@@ -24,17 +24,26 @@ The status line then reads `Researching: <topic>`, and the **Datasets** pane ope
 
 After loading a topic, give a short summary of what the pane shows. Read each
 `data/<topic>/*/source.json` and report its title, source, number of snapshots, latest
-snapshot and latest period. Skip `dashboard-*` folders.
+snapshot and latest period. Skip `dashboard-*` folders there, and list the dashboards
+(from each `dashboard-*/dashboard.json`: title, page version, saved date) separately.
 
 ## The pane
 
 - `/datasets` opens it. It also opens by itself when the topic changes.
-- Each dataset folder under the topic, except `dashboard-*`, is read from its `source.json`.
-  The pane shows the dataset's title, source, latest period, upstream update, latest snapshot,
-  publisher, units, notes, fields and measures.
-- Folders a tool call named this session are marked ● and listed first, open. Press `c` to
-  collapse all and `e` to expand all.
-- `source.json` is read again after every tool call under the topic.
+- Two tabs, under the topic header: **Datasets** (the default, hotkey `1`) and **Dashboards**
+  (hotkey `2`). The pane goes back to Datasets when the topic changes.
+- **Datasets**: each dataset folder under the topic, except `dashboard-*`, read from its
+  `source.json`. The pane shows the dataset's title, source, latest period, upstream update,
+  latest snapshot, publisher, units, notes, fields and measures. Press `c` to collapse all and
+  `e` to expand all.
+- **Dashboards**: each `dashboard-*` folder, read from its `dashboard.json` and `index.html`:
+  title, folder, page version, saved date, local only or published (or its `artifact_status`),
+  the section ids (`#overview`, ...), the dataset folders its data is derived from (a `?` marks
+  one with no folder under the topic), and links to `standalone.html` and the published
+  artifact. A missing `standalone.html` is flagged.
+- Folders a tool call named this session are marked ● and listed first (datasets open).
+- `source.json`, `dashboard.json` and `index.html` are read again after every tool call under
+  the topic.
 
 ## Depends on
 
@@ -43,3 +52,8 @@ write: `snapshots[]` (`file`, `fetched_at`, `upstream_updated`, `latest_period`,
 `fields[]` (`name`, `role`, `categories`, `min`/`max`, `blanks`, `distinct`, `first`/`last`)
 and `measures[]` (`statistic`, `unit`, `min`/`max`). If you change one side, change the
 other to match.
+
+The Dashboards tab reads what the `save-dashboard` skill writes: `dashboard.json` (`title`,
+`page_version`, `saved_at`, `artifact_url`, `artifact_status`, `datasets.*.derived_from` as a
+string or list of `../<folder>/<file>` paths), the `id`s of `<header>` and `<section>` elements
+in `index.html`, and `standalone.html`. Keep the two in step as well.

@@ -22,14 +22,19 @@ well loads it twice. Saving a file in the mod reloads it.
   Loose files directly in `data/` and `data/` folders inside other projects (such as
   `data-gov-ie-mcp/data/`) are ignored.
 - **`/datasets`:** opens the **Datasets** side pane. It also opens by itself when the topic
-  changes. For each dataset folder under the topic (except `dashboard-*`) it shows the title,
+  changes. It has two tabs: **Datasets** (the default, `1`) and **Dashboards** (`2`); a new
+  topic shows Datasets again.
+- **Datasets tab:** for each dataset folder under the topic (except `dashboard-*`) it shows the title,
   source, latest period, upstream update date, latest snapshot (file, rows, fetch date,
   snapshot count), publisher, units, notes, fields with their roles, measures, and a link to
   the landing page.
+- **Dashboards tab:** for each `dashboard-*` folder, from its `dashboard.json` and `index.html`:
+  title, page version, saved date, local only or published, section ids, the dataset folders
+  its data comes from, and links to `standalone.html` and the published artifact.
 - **Used datasets:** folders a tool call named this session are marked ● and listed first,
   open. The others start closed. Click a dataset to open or close it. Press `c` to collapse
   all and `e` to expand all.
-- **Live updates:** `source.json` files are read again after every tool call under the topic,
+- **Live updates:** `source.json`, `dashboard.json` and `index.html` files are read again after every tool call under the topic,
   so a new snapshot or a `describe_fields.py` run shows straight away.
 
 ## Depends on
@@ -42,6 +47,11 @@ The pane depends on the `source.json` layout written by the `opendata-research` 
 - `measures[]`: `statistic`, `unit`, `min`/`max`
 
 If you change one side, change the other to match.
+
+The Dashboards tab reads what the `save-dashboard` skill writes: `dashboard.json` (`title`,
+`page_version`, `saved_at`, `artifact_url`, `artifact_status`, `datasets.*.derived_from` as a
+string or list of `../<folder>/<file>` paths), the `id`s of `<header>` and `<section>` elements
+in `index.html`, and `standalone.html`. Keep the two in step as well.
 
 ## Files
 

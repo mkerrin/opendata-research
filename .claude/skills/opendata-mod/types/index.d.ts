@@ -34,11 +34,42 @@ export type Dataset = {
 /** The datasets of one topic, read from their source.json files. */
 export type TopicDatasets = { topic: Topic; list: Dataset[] }
 
+/** What the pane shows of one data/<topic>/dashboard-<name>/ folder. */
+export type Dashboard = {
+  folder: string
+  /** Absolute path of the folder, for file:// links. */
+  dir: string
+  title: string
+  pageVersion?: number
+  savedAt?: string
+  artifactUrl?: string
+  /** e.g. "deleted 2026-11-20", from dashboard.json. */
+  artifactStatus?: string
+  /** Dataset ids the page loads (dashboard.json `datasets` keys). */
+  datasets: string[]
+  /** Dataset folders of this topic its data is derived from (`derived_from`). */
+  sources: string[]
+  /** ids of the page's header and sections, in page order (index.html). */
+  sections: string[]
+  hasStandalone: boolean
+  /** dashboard.json could not be read or parsed. */
+  error?: string
+}
+
+/** The dashboards of one topic. */
+export type TopicDashboards = { topic: Topic; list: Dashboard[] }
+
+/** Which tab of the pane is shown. */
+export type PaneTab = 'datasets' | 'dashboards'
+
 declare module 'claude-code' {
   interface PluginState {
     'opendata-mod': {
       topic: Topic
       datasets: Shaped<TopicDatasets>
+      dashboards: Shaped<TopicDashboards>
+      /** The pane's tab; back to datasets when the topic changes. */
+      tab: PaneTab
       /** Dataset folders touched this session, per topic. */
       used: Shaped<Record<string, string[]>>
       /** `<topic>/<folder>` whose open/closed state the person flipped. */

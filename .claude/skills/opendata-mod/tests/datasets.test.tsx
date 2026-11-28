@@ -22,6 +22,21 @@ const SOURCE = JSON.stringify({
   measures: [{ statistic: 'Completions', unit: 'Number', min: 0, max: 4567 }],
 })
 
+const BOARD = `${TOPIC}/dashboard-monthly`
+
+const BOARD_JSON = JSON.stringify({
+  title: 'Housing supply, monthly',
+  artifact_url: null,
+  page_version: 10,
+  saved_at: '2026-11-20',
+  datasets: {
+    completions: { derived_from: '../cso-HSM14/2026-10-18.csv' },
+    pipeline: { derived_from: ['../cso-NDM01/2026-10-01.csv'] },
+  },
+})
+
+const BOARD_HTML = '<div class="hs"><header class="hs-head" id="summary"><h1>x</h1></header><section class="hs-card" id="completions-chart"><h2>y</h2></section></div>'
+
 const PANE = {
   plugin: 'opendata-mod',
   component: 'Pane',
@@ -43,16 +58,25 @@ const engine = (on: Parameters<TestBody>[1]) => {
   on('tool.call', () => ({ result: {} }))
   on('session.cwd', () => ({ value: ROOT }))
   on('fs.exists', (_, e) => ({
-    value: [TOPIC, `${TOPIC}/cso-HSM14/source.json`].includes(e.path),
+    value: [
+      TOPIC,
+      `${TOPIC}/cso-HSM14/source.json`,
+      `${BOARD}/dashboard.json`,
+      `${BOARD}/index.html`,
+      `${BOARD}/standalone.html`,
+    ].includes(e.path),
   }))
   on('fs.list', () => ({
     value: [
       { name: 'cso-HSM14', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
       { name: 'cso-NOSRC', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
+      { name: 'dashboard-monthly', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
       { name: 'notes.org', kind: 'file', size: 10, mtimeMs: 0, isLink: false },
     ],
   }))
-  on('fs.read', () => ({ value: SOURCE }))
+  on('fs.read', (_, e) => ({
+    value: e.path.endsWith('dashboard.json') ? BOARD_JSON : e.path.endsWith('index.html') ? BOARD_HTML : SOURCE,
+  }))
 }
 
 test('a dataset the session used shows its metadata and fields', async ($, on) => {
@@ -63,7 +87,7 @@ test('a dataset the session used shows its metadata and fields', async ($, on) =
 
   const ui = await $.ui.mount(PANE)
 
-  expect((await ui.find({ type: 'Text', text: /1 dataset · 1 used/ }))).toBeTruthy()
+  expect((await ui.find({ type: 'Text', text: /1 dataset · 1 dashboard · 1 used/ }))).toBeTruthy()
   expect((await ui.find({ type: 'Text', text: /^Housing supply$/ }))).toBeTruthy()
   expect((await ui.find({ type: 'Text', text: /data to 2026M09 · updated 2026-10-01/ }))).toBeTruthy()
   expect((await ui.find({ type: 'Text', text: /1,234 rows/ }))).toBeTruthy()
@@ -101,4 +125,45 @@ test('collapse all closes every dataset, expand all opens them', async ($, on) =
   await ui.press({ key: 'expand-all' })
   expect(await ui.find({ type: 'Text', text: /1,234 rows/ })).toBeTruthy()
   await ui.unmount()
+})
+
+test('the dashboards tab lists each dashboard with its sections and sources', async ($, on) => {
+  engine(on)
+
+  // @ts-ignore TS2589: the tool-call union is too deep for tsc here; runs fine
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/cso-HSM14/2026-10-18.csv` })
+
+  const ui = await $.ui.mount(PANE)
+
+  // Datasets is the default tab; the dashboard folder is not listed as a dataset.
+  expect(await ui.find({ type: 'Text', text: /1 dataset · 1 dashboard · 1 used/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /^Housing completions$/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /Housing supply, monthly/ })).toBeFalsy()
+
+  await ui.press({ key: 'tab-dashboards' })
+  expect(await ui.find({ type: 'Text', text: /Housing supply, monthly/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /dashboard-monthly · page v10 · saved 2026-11-20 · local only/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /#summary #completions-chart/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /cso-HSM14, cso-NDM01\?/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /^Housing completions$/ })).toBeFalsy()
+
+  await ui.press({ key: 'tab-datasets' })
+  expect(await ui.find({ type: 'Text', text: /^Housing completions$/ })).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a new topic shows the datasets tab again', async ($, on) => {
+  engine(on)
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'tab-dashboards' })
+  expect(await ui.find({ type: 'Text', text: /Housing supply, monthly/ })).toBeTruthy()
+  await ui.unmount()
+
+  await $.tool.call({ tool: 'Read', file_path: `${ROOT}/data/rental-housing/notes.org` })
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const again = await $.ui.mount(PANE)
+  expect(await again.find({ type: 'Text', text: /^Housing completions$/ })).toBeTruthy()
+  await again.unmount()
 })

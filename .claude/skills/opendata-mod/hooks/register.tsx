@@ -2,10 +2,13 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type {
+  Dashboard,
   Dataset,
   FieldSummary,
   MeasureSummary,
+  PaneTab,
   Topic,
+  TopicDashboards,
   TopicDatasets,
 } from '../types'
 
@@ -20,6 +23,12 @@ const datasets = atom(
   { topic: null, list: [] },
   { shape: 'datasets-1' },
 )
+const dashboards = atom(
+  { plugin: 'opendata-mod', key: 'dashboards' } as const,
+  { topic: null, list: [] },
+  { shape: 'dashboards-1' },
+)
+const tab = atom({ plugin: 'opendata-mod', key: 'tab' } as const, 'datasets' as PaneTab)
 const used = atom({ plugin: 'opendata-mod', key: 'used' } as const, {}, {
   shape: 'used-1',
 })
@@ -241,13 +250,105 @@ const loadDatasets = async (
   return { topic: name, list: list.filter(d => d !== null) }
 }
 
+const SECTION_ID = /<(?:header|section)\b[^>]*\bid="([^"]+)"/g
+const DERIVED_FOLDER = /(?:^|[\s,(])\.\.\/([A-Za-z0-9][\w.-]*)\//g
+
+/** One dashboard-<name>/ folder: its dashboard.json, index.html sections and standalone.html. */
+export const summariseDashboard = (
+  folder: string,
+  dir: string,
+  json: string | null,
+  html: string | null,
+  hasStandalone: boolean,
+): Dashboard => {
+  const base: Dashboard = {
+    folder,
+    dir,
+    title: folder.replace(/^dashboard-/, '').replace(/-/g, ' '),
+    datasets: [],
+    sources: [],
+    sections: html === null ? [] : [...html.matchAll(SECTION_ID)].map(m => m[1] ?? '').filter(Boolean),
+    hasStandalone,
+  }
+
+  if (json === null) {
+    return { ...base, error: 'no dashboard.json' }
+  }
+
+  try {
+    const d = asRecord(JSON.parse(json))
+    const sets = asRecord(d.datasets)
+    const sources = new Set<string>()
+
+    // derived_from is a string ("../cso-X/2026-01-01.csv, ...") or a list of them.
+    for (const value of Object.values(sets)) {
+      const from = asRecord(value).derived_from
+      const texts = (Array.isArray(from) ? from : [from]).filter((t): t is string => typeof t === 'string')
+
+      for (const text of texts) {
+        for (const m of text.matchAll(DERIVED_FOLDER)) {
+          if (m[1] !== undefined) sources.add(m[1])
+        }
+      }
+    }
+
+    return {
+      ...base,
+      title: str(d.title) ?? base.title,
+      pageVersion: num(d.page_version),
+      savedAt: str(d.saved_at),
+      artifactUrl: str(d.artifact_url),
+      artifactStatus: str(d.artifact_status),
+      datasets: Object.keys(sets),
+      sources: [...sources].sort(),
+    }
+  } catch (error) {
+    return { ...base, error: `dashboard.json unreadable: ${String(error)}` }
+  }
+}
+
+const readIf = async ($: EngineInterface, path: string) =>
+  (await $.fs.exists(path)) ? $.fs.read(path) : null
+
+const loadDashboards = async (
+  $: EngineInterface,
+  name: string,
+): Promise<TopicDashboards> => {
+  const dir = await topicDir($, name)
+
+  if (dir === null) {
+    return { topic: name, list: [] }
+  }
+
+  const folders = (await $.fs.list(dir))
+    .filter(entry => entry.kind === 'dir' && entry.name.startsWith('dashboard-'))
+    .map(entry => entry.name)
+    .sort()
+
+  const list = await Promise.all(
+    folders.map(async folder => {
+      const at = `${dir}/${folder}`
+      const [json, html, hasStandalone] = await Promise.all([
+        readIf($, `${at}/dashboard.json`).catch(() => null),
+        readIf($, `${at}/index.html`).catch(() => null),
+        $.fs.exists(`${at}/standalone.html`).catch(() => false),
+      ])
+
+      return summariseDashboard(folder, at, json, html, hasStandalone)
+    }),
+  )
+
+  return { topic: name, list }
+}
+
 const refresh = async ($: EngineInterface, name: string) => {
-  const loaded = await loadDatasets($, name).catch(() => ({
-    topic: name,
-    list: [],
-  }))
+  const [loaded, boards] = await Promise.all([
+    loadDatasets($, name).catch(() => ({ topic: name, list: [] })),
+    loadDashboards($, name).catch(() => ({ topic: name, list: [] })),
+  ])
 
   await update($, datasets, () => loaded)
+  await update($, dashboards, () => boards)
 }
 
 // ---------------------------------------------------------------- the pane
@@ -313,6 +414,7 @@ export const register: Register = on => {
 
     if (isNew) {
       await update($, topic, () => found.topic)
+      await update($, tab, () => 'datasets')
       $.ui.status(label(found.topic))
     }
 
@@ -342,6 +444,8 @@ export const register: Register = on => {
     const loaded = await read($, datasets)
     const usedHere = current === null ? [] : ((await read($, used))[current] ?? [])
     const flipped = await read($, toggled)
+    const shown = await read($, tab)
+    const boardsLoaded = await read($, dashboards)
 
     if (current === null) {
       return (
@@ -379,16 +483,75 @@ export const register: Register = on => {
     const anyOpen = list.some(isOpen)
     const anyClosed = list.some(d => !isOpen(d))
 
+    const boards = boardsLoaded.topic === current ? boardsLoaded.list : []
+    const boardUsed = (b: Dashboard) => usedHere.includes(b.folder)
+    const boardsOrdered = [...boards.filter(boardUsed), ...boards.filter(b => !boardUsed(b))]
+    const datasetFolders = new Set(list.map(d => d.folder))
+    const setTab = (to: PaneTab) => () => void update($, tab, () => to)
+    const tabButton = (to: PaneTab, hotkey: string, text: string) => (
+      <Button
+        key={`tab-${to}`}
+        hotkey={hotkey}
+        variant={shown === to ? 'primary' : 'secondary'}
+        dimColor={shown !== to}
+        onPress={setTab(to)}
+      >
+        {text}
+      </Button>
+    )
+
     return (
       <Box flexDirection="column">
         <Box flexDirection="column" borderStyle="round" borderColor="claude" paddingX={1}>
           <Text dimColor size="caption">TOPIC</Text>
           <Text bold color="claude" size="heading" wrap="wrap">{topicTitle(current)}</Text>
           <Text dimColor wrap="wrap">
-            data/{current}/ · {list.length} dataset{list.length === 1 ? '' : 's'} · {list.filter(isUsed).length} used this session
+            data/{current}/ · {list.length} dataset{list.length === 1 ? '' : 's'} · {boards.length} dashboard{boards.length === 1 ? '' : 's'} · {list.filter(isUsed).length} used this session
           </Text>
         </Box>
-        {list.length > 0 && (
+        <Box flexDirection="row" gap={1} marginTop={1}>
+          {tabButton('datasets', '1', `Datasets (${list.length})`)}
+          {tabButton('dashboards', '2', `Dashboards (${boards.length})`)}
+        </Box>
+        {shown === 'dashboards' && boards.length === 0 && (
+          <Text dimColor>No dashboard-*/ folders under data/{current}/.</Text>
+        )}
+        {shown === 'dashboards' && boardsOrdered.map(b => (
+          <Box key={b.folder} flexDirection="column" marginTop={1}>
+            <Text bold={boardUsed(b)} wrap="wrap">{boardUsed(b) ? '● ' : ''}{b.title}</Text>
+            <Text dimColor wrap="wrap">
+              {[
+                b.folder,
+                b.pageVersion !== undefined && `page v${b.pageVersion}`,
+                b.savedAt && `saved ${b.savedAt}`,
+                b.artifactStatus ?? (b.artifactUrl !== undefined ? 'published' : 'local only'),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </Text>
+            {b.error !== undefined && <Text color="warning">{b.error}</Text>}
+            <Box flexDirection="column" paddingLeft={2}>
+              {b.sections.length > 0 && (
+                <Text wrap="wrap">
+                  <Text dimColor>sections: </Text>{b.sections.map(s => `#${s}`).join(' ')}
+                </Text>
+              )}
+              {b.sources.length > 0 && (
+                <Text wrap="wrap">
+                  <Text dimColor>data from: </Text>{b.sources.map(f => (datasetFolders.has(f) ? f : `${f}?`)).join(', ')}
+                </Text>
+              )}
+              {b.sources.length === 0 && b.datasets.length > 0 && (
+                <Text wrap="wrap"><Text dimColor>datasets: </Text>{b.datasets.join(', ')}</Text>
+              )}
+              {b.hasStandalone
+                ? <Link href={`file://${b.dir}/standalone.html`} label="standalone.html" />
+                : <Text color="warning">no standalone.html: build it with build_standalone.py</Text>}
+              {b.artifactUrl !== undefined && <Link href={b.artifactUrl} label={b.artifactUrl} />}
+            </Box>
+          </Box>
+        ))}
+        {shown === 'datasets' && list.length > 0 && (
           <Box flexDirection="row" gap={2}>
             <Button key="collapse-all" plain hotkey="c" dimColor={!anyOpen} onPress={setAll(false)}>
               Collapse all
@@ -398,10 +561,10 @@ export const register: Register = on => {
             </Button>
           </Box>
         )}
-        {list.length === 0 && (
+        {shown === 'datasets' && list.length === 0 && (
           <Text dimColor>No source.json found under data/{current}/.</Text>
         )}
-        {ordered.map(d => (
+        {shown === 'datasets' && ordered.map(d => (
           <Box key={d.folder} flexDirection="column" marginTop={1}>
             <Button key={`toggle-${d.folder}`} plain dimColor={!isUsed(d)} onPress={toggle(d)}>
               {isOpen(d) ? '▾' : '▸'} {isUsed(d) ? '● ' : ''}{d.folder}
