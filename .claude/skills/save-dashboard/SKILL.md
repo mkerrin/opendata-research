@@ -109,7 +109,9 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
    (`overview` on the header, `retail-wholesale`, `components`, `sources`),
    and put a `#` link to that `id` beside its heading (`h1`/`h2`).
    - Add the links in the page script, once at start-up, not in the
-     markup: loop over `root.querySelectorAll(':scope > [id]')`, take each
+     markup: loop over `root.querySelectorAll('header[id], section[id]')`
+     (any depth, so cards inside a side-by-side grid wrapper are included;
+     a card with no `id` gets none, so give every card one), take each
      one's first `h1, h2`, wrap it in a flex `<div class="…-h">` and append
      `<a class="…-anchor" href="#<id>" title="Link to this section"
      aria-label="Link to section <id>">#</a>`. Skip a heading whose parent is
@@ -125,7 +127,9 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
    - A section with no heading (e.g. a row of tiles) gets no link of its
      own; the link on the heading just above it covers it.
    Example: the `.ep-anchor` loop at the top of the script in
-   `data/electricity-prices/dashboard-electricity-prices/index.html`.
+   `data/electricity-prices/dashboard-electricity-prices/index.html`; other
+   dashboards use the same loop as a self-contained block at the start of
+   their script.
 5. **`dashboard.json`**: see the format below, with `"artifact_url": null`
    while it is local only.
 6. **Build** `standalone.html`, **check it renders** (including that every
