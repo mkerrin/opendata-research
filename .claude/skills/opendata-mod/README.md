@@ -30,7 +30,8 @@ well loads it twice. Saving a file in the mod reloads it.
   the landing page.
 - **Dashboards tab:** for each `dashboard-*` folder, from its `dashboard.json` and `index.html`:
   title, page version, saved date, local only or published, section ids, the dataset folders
-  its data comes from, and links to `standalone.html` and the published artifact.
+  its data comes from, a button that opens `standalone.html` in the default browser
+  (`xdg-open`, or `open` on macOS), and a link to the published artifact.
 - **Used datasets:** folders a tool call named this session are marked ● and listed first,
   open. The others start closed. Click a dataset to open or close it. Press `c` to collapse
   all and `e` to expand all.

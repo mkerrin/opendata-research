@@ -341,6 +341,20 @@ const loadDashboards = async (
   return { topic: name, list }
 }
 
+/** Opens a local file in the default browser: xdg-open (Linux), else open (macOS). */
+const openInBrowser = async ($: EngineInterface, path: string) => {
+  for (const argv of [['xdg-open', path], ['open', path]]) {
+    try {
+      const { exitCode } = await $.process.run(argv, { timeoutMs: 15000 })
+      if (exitCode === 0) return
+    } catch {
+      // not on this system: try the next opener
+    }
+  }
+
+  $.ui.toast(`Could not open ${path} in a browser`)
+}
+
 const refresh = async ($: EngineInterface, name: string) => {
   const [loaded, boards] = await Promise.all([
     loadDatasets($, name).catch(() => ({ topic: name, list: [] })),
@@ -545,7 +559,11 @@ export const register: Register = on => {
                 <Text wrap="wrap"><Text dimColor>datasets: </Text>{b.datasets.join(', ')}</Text>
               )}
               {b.hasStandalone
-                ? <Link href={`file://${b.dir}/standalone.html`} label="standalone.html" />
+                ? (
+                  <Button key={`open-${b.folder}`} plain onPress={() => openInBrowser($, `${b.dir}/standalone.html`)}>
+                    ↗ Open standalone.html in browser
+                  </Button>
+                )
                 : <Text color="warning">no standalone.html: build it with build_standalone.py</Text>}
               {b.artifactUrl !== undefined && <Link href={b.artifactUrl} label={b.artifactUrl} />}
             </Box>

@@ -133,7 +133,8 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   read from each `source.json`: title, source, latest period, upstream update, latest snapshot,
   fields and measures; press `c` to collapse all and `e` to expand all. Dashboards lists every
   `dashboard-*` folder from its `dashboard.json` and `index.html`: title, page version, saved
-  date, local or published, section ids, source dataset folders, and a `standalone.html` link.
+  date, local or published, section ids, source dataset folders, and a button that opens
+  `standalone.html` in the default browser.
   Folders a tool call named this session are marked ● and listed first.
 - It re-reads `source.json` after every matching tool call, so a new snapshot or a
   `describe_fields.py` run shows up straight away. The pane depends on the `source.json` keys

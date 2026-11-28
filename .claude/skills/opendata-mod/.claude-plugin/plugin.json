@@ -1,6 +1,6 @@
 {
   "name": "opendata-mod",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Shows the opendata research topic (data/<topic>/) in the status line, and its datasets (fields, provenance) and dashboards in a tabbed side pane",
   "types": "./types/index.d.ts"
 }

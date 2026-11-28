@@ -39,8 +39,9 @@ snapshot and latest period. Skip `dashboard-*` folders there, and list the dashb
 - **Dashboards**: each `dashboard-*` folder, read from its `dashboard.json` and `index.html`:
   title, folder, page version, saved date, local only or published (or its `artifact_status`),
   the section ids (`#overview`, ...), the dataset folders its data is derived from (a `?` marks
-  one with no folder under the topic), and links to `standalone.html` and the published
-  artifact. A missing `standalone.html` is flagged.
+  one with no folder under the topic), a button that opens `standalone.html` in the default
+  browser (`xdg-open`, or `open` on macOS), and a link to the published artifact. A missing
+  `standalone.html` is flagged.
 - Folders a tool call named this session are marked ● and listed first (datasets open).
 - `source.json`, `dashboard.json` and `index.html` are read again after every tool call under
   the topic.

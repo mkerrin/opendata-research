@@ -152,6 +152,22 @@ test('the dashboards tab lists each dashboard with its sections and sources', as
   await ui.unmount()
 })
 
+test('the open button opens standalone.html in the default browser', async ($, on) => {
+  engine(on)
+  const ran: string[][] = []
+  on('process.run', (_, e) => {
+    ran.push([...e.argv])
+    return { value: { exitCode: 0, stdout: '', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
+  })
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'tab-dashboards' })
+  await ui.press({ key: 'open-dashboard-monthly' })
+  expect(ran).toEqual([['xdg-open', `${BOARD}/standalone.html`]])
+  await ui.unmount()
+})
+
 test('a new topic shows the datasets tab again', async ($, on) => {
   engine(on)
 
