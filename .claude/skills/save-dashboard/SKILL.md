@@ -124,18 +124,44 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      `:focus-visible` with a visible focus outline. Give the sections
      `scroll-margin-top`, and style `.card:target` (e.g. a stronger border)
      so the section linked to stands out.
-   - A section with no heading (e.g. a row of tiles) gets no link of its
-     own; the link on the heading just above it covers it.
+   - A section with no heading gets no link of its own; the link on the
+     heading just above it covers it.
    Example: the `.ep-anchor` loop at the top of the script in
    `data/electricity-prices/dashboard-electricity-prices/index.html`; other
    dashboards use the same loop as a self-contained block at the start of
    their script.
-5. **`dashboard.json`**: see the format below, with `"artifact_url": null`
+5. **Highlight tiles in their section cards**: don't put the headline
+   figures in a row of tiles at the top. Each tile goes at the **top right of
+   the section card whose chart it is about**, so it draws the eye to that
+   chart (e.g. retail, wholesale and spot changes in the wholesale/retail
+   card; Ireland's household price and EU rank in the household price card).
+   The page summary stays in the header as the lede.
+   - Markup: wrap the card's heading row (heading and selectors),
+     description and "Sources:" line in
+     `<div class="…-card-top"><div class="…-card-main">…</div>` followed by
+     `<div class="…-card-tiles" id="…-tiles-<section>" aria-label="Highlights"></div></div>`,
+     then the legend and chart as before.
+   - Style: `…-card-top` is a grid, `minmax(0, 1fr) auto`; `…-card-tiles`
+     wraps its tiles right-aligned (`flex-wrap`, max width about 40rem) and
+     hides when `:empty`. A tile (`flex: 1 1 11rem`, max about 14rem) is
+     lighter than the card: page background, thin border, value at heading
+     size. Below about 900px wide the top becomes one column, tiles under the
+     notes, with no sideways scroll.
+   - Content: a label with its period, the value and unit, then one line of
+     context as bold value + words pairs (EU rank, EU-27 value, change on a
+     year, distance from a peak). Build every tile with one function.
+   - One to three tiles a card. A tile follows its card's selectors (e.g. the
+     business tile follows Business size) and is drawn in the same render as
+     the chart. A figure with no chart of its own belongs in the lede, not a
+     tile.
+   Example: `tileEl`, `bizTile` and the `…-card-tiles` boxes in
+   `data/electricity-prices/dashboard-electricity-prices/index.html`.
+6. **`dashboard.json`**: see the format below, with `"artifact_url": null`
    while it is local only.
-6. **Build** `standalone.html`, **check it renders** (including that every
-   section heading has its `#` link), and **log it**: steps 4–6 under
-   "Saving a claude.ai Dashboard artifact" below.
-7. **Ask about publishing** (guard below), but only after the local copy is
+7. **Build** `standalone.html`, **check it renders** (including that every
+   section heading has its `#` link and every tile sits in its card), and
+   **log it**: steps 4–6 under "Saving a claude.ai Dashboard artifact" below.
+8. **Ask about publishing** (guard below), but only after the local copy is
    built and checked.
 
 ## Guard: ask before publishing to claude.ai
@@ -176,7 +202,8 @@ no publishing approval.
    table at the bottom, with IDs, anchors and a "Sources:" line in each
    chart section), add or convert it in the local `index.html` after
    saving. Likewise add the section anchors (step 4 there) if the page lacks
-   them. Bump `page_version` after either change, and say so. The online copy only changes if the user
+   them, and move a separate row of tiles into their cards (step 5 there).
+   Bump `page_version` after any of these changes, and say so. The online copy only changes if the user
    agrees to republish.
 2. **Data**: read `datasets` the same way. For each dataset, save the file it
    points to next to `index.html`. Use the local file you uploaded if you
