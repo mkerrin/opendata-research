@@ -141,16 +141,21 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      `<div class="…-card-top"><div class="…-card-main">…</div>` followed by
      `<div class="…-card-tiles" id="…-tiles-<section>" aria-label="Highlights"></div></div>`,
      then the legend and chart as before.
-   - Style: `…-card-top` is a grid, `minmax(0, 1fr) auto`; `…-card-tiles`
-     wraps its tiles right-aligned (`flex-wrap`, max width about 40rem) and
-     hides when `:empty`. A tile (`flex: 1 1 11rem`, max about 14rem) is
-     lighter than the card: page background, thin border, value at heading
-     size. Below about 900px wide the top becomes one column, tiles under the
-     notes, with no sideways scroll.
+   - Style: `…-card-top` is a grid,
+     `minmax(0, 1fr) fit-content(min(40rem, 45%))`, so the tiles never take
+     more than 45% of the card and wrap onto more rows instead; `…-card-tiles`
+     wraps its tiles right-aligned (`flex-wrap`) and hides when `:empty`. A
+     tile (`flex: 1 1 11rem`, max about 14rem) is lighter than the card: page
+     background, thin border, value at heading size. Make the card a
+     container (`.…-card:has(> .…-card-top) { container-type: inline-size }`)
+     and stack the tiles under the notes with `@container (max-width: 46rem)`,
+     so a narrow card (side-by-side grids) stacks even on a wide screen; below
+     about 900px wide everything stacks, with no sideways scroll.
    - Content: a label with its period, the value and unit, then one line of
      context as bold value + words pairs (EU rank, EU-27 value, change on a
      year, distance from a peak). Build every tile with one function.
-   - One to three tiles a card. A tile follows its card's selectors (e.g. the
+   - One to three tiles a card, or one per line of the chart when the tiles
+     are that chart's latest values (e.g. one per bedroom size). A tile follows its card's selectors (e.g. the
      business tile follows Business size) and is drawn in the same render as
      the chart. A figure with no chart of its own belongs in the lede, not a
      tile.
