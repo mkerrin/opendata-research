@@ -104,11 +104,34 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      "Licence: "), since the header is hidden.
    Example: `data/electricity-prices/dashboard-electricity-prices/index.html`
    (the `#sources` section and the `.ep-src-line` paragraphs).
-4. **`dashboard.json`**: see the format below, with `"artifact_url": null`
+4. **Section anchors**: every section can be linked to directly. Give each
+   top-level part of the page an `id` in kebab-case that names what it shows
+   (`overview` on the header, `retail-wholesale`, `components`, `sources`),
+   and put a `#` link to that `id` beside its heading (`h1`/`h2`).
+   - Add the links in the page script, once at start-up, not in the
+     markup: loop over `root.querySelectorAll(':scope > [id]')`, take each
+     one's first `h1, h2`, wrap it in a flex `<div class="…-h">` and append
+     `<a class="…-anchor" href="#<id>" title="Link to this section"
+     aria-label="Link to section <id>">#</a>`. Skip a heading whose parent is
+     already the wrapper. Sections added later then get a link without extra
+     work.
+   - Put the link **beside** the heading, never inside it: headings are
+     often rewritten with `textContent` on each render, which would wipe it.
+     Keep the heading's own `id` on the heading.
+   - Show the link always, muted (`opacity` about .55), stronger on hover and
+     `:focus-visible` with a visible focus outline. Give the sections
+     `scroll-margin-top`, and style `.card:target` (e.g. a stronger border)
+     so the section linked to stands out.
+   - A section with no heading (e.g. a row of tiles) gets no link of its
+     own; the link on the heading just above it covers it.
+   Example: the `.ep-anchor` loop at the top of the script in
+   `data/electricity-prices/dashboard-electricity-prices/index.html`.
+5. **`dashboard.json`**: see the format below, with `"artifact_url": null`
    while it is local only.
-5. **Build** `standalone.html`, **check it renders**, and **log it**: steps
-   4–6 under "Saving a claude.ai Dashboard artifact" below.
-6. **Ask about publishing** (guard below), but only after the local copy is
+6. **Build** `standalone.html`, **check it renders** (including that every
+   section heading has its `#` link), and **log it**: steps 4–6 under
+   "Saving a claude.ai Dashboard artifact" below.
+7. **Ask about publishing** (guard below), but only after the local copy is
    built and checked.
 
 ## Guard: ask before publishing to claude.ai
@@ -148,7 +171,8 @@ no publishing approval.
    section in the form step 3 of "Building a report locally" describes (a
    table at the bottom, with IDs, anchors and a "Sources:" line in each
    chart section), add or convert it in the local `index.html` after
-   saving, bump `page_version`, and say so. The online copy only changes if the user
+   saving. Likewise add the section anchors (step 4 there) if the page lacks
+   them. Bump `page_version` after either change, and say so. The online copy only changes if the user
    agrees to republish.
 2. **Data**: read `datasets` the same way. For each dataset, save the file it
    points to next to `index.html`. Use the local file you uploaded if you
