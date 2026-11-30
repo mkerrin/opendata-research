@@ -54,7 +54,7 @@ found that it can often find quite a lot of useful material this way.
 
 ### Coming back to your research
 
-Research is saved locally in data/<topic>/ and persists between Claude Code sessions.
+Research is saved locally in `data/<topic>/` and persists between Claude Code sessions.
 
 To pick up where you left off, start Claude Code in the
 opendata-research folder and ask it to load a topic by name:
@@ -64,13 +64,24 @@ opendata-research folder and ask it to load a topic by name:
 
 Claude loads the topic and summarises its datasets, including where they came from, how many snapshots are available and the latest data period.
 
-The status line shows Researching: <topic>.
+The status line shows `Researching: <topic>`.
 
-Each topic also has a notes.org file containing the research questions, findings and data-specific gotchas from earlier sessions.
+To refresh the data, just ask:
+
+- "Refresh the energy datasets"
+- "Is there newer data for cso-MSM01?"
+- "Refresh data"
+
+Claude downloads each dataset again. If nothing has changed, it keeps
+no duplicate and says so.  If something has, it saves the download as
+a new dated snapshot, reports new periods, revised values and removed
+rows, re-runs the topic's scripts, notes whether the findings changed,
+and logs the refresh in `notes.org`. Dashboards built from the changed
+data are regenerated too.
 
 ### The Datasets pane
 
-Run `/datasets` tpo open the **Datasets** side pane. It also opens by itself when you load or switch research topic. It has two tabs:
+Run `/datasets` to open the **Datasets** side pane. It also opens by itself when you load or switch research topic. It has two tabs:
 
 - **Datasets** (`1`, the default) lists each dataset in the topic with its title, source,
   latest period, when the source last updated it, your latest snapshot, and its fields and
@@ -85,19 +96,9 @@ To give you an idea this looks:
 
 ![Claude Code with the Datasets pane open beside the chat, after a refresh of the electricity-prices topic](dataset-screenshot.png)
 
-### Refreshing the data
-
-Ask Claude to check for new releases, for example:
-
-- "Refresh the energy datasets"
-- "Is there newer data for cso-MSM01?"
-
-Claude downloads each dataset again as a new dated file. If nothing changed upstream it says
-so and keeps no duplicate. Otherwise it reports new periods, revised values and removed rows,
-re-runs the topic's scripts, notes whether the findings changed, and logs the refresh in
-`notes.org`. To update a dashboard with the new data, ask Claude to rebuild it.
-
 ### Where results go
+
+Each topic also has a notes.org file containing the research questions, findings and data-specific gotchas from earlier sessions.
 
 Each research topic gets its own folder under `data/`:
 
