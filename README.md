@@ -1,20 +1,20 @@
 # opendata-research workspace
 
 A [Claude Code](https://claude.com/claude-code) powered workspace for
-exploring, analysing and visualising online datasets.
+exploring, analysing and visualising online open data.
 
 The workspace provides Claude with guidance and tools to discover
 datasets, download data, combine sources, run analyses and create
 visualisations in a consistent way.
 
-Reputability is a central goal. The research process tracks where
+Reproducibility is a central goal. The research process tracks where
 datasets come from, their licences and when they were
 downloaded. Original data files are preserved as dated snapshots
 rather than overwritten. Claude also generates scripts to replay the
 analysis, making it easier to check, share and update the results
-later. That is the goal.
+later.
 
-For now I am concentrating on Irish and European open data datasets. I
+For now I am concentrating on open datasets from Ireland and Europe. I
 will try to publish selected dashboards at
 https://mkerrin.github.io/opendata-research/ when the results are
 noteworthy and the dataset licence permits publication.
@@ -39,7 +39,7 @@ The skills can also be run by name:
 ### MCP and data access
 
 I use MCP servers to give Claude structured access to some data
-API. These provide convenient ways to discover and retrieve datasets
+APIs. These provide convenient ways to discover and retrieve datasets
 from the CSO, data.gov.ie and Eurostat.
 
 You don't have to use MCP, though. Claude can also use its normal web
@@ -92,7 +92,7 @@ Run `/datasets` to open the **Datasets** side pane. It also opens by itself when
 Datasets and dashboards used in this session are marked ● and listed first. The pane updates
 as soon as a new snapshot is saved.
 
-To give you an idea this looks:
+Here's what the Datasets pane looks like:
 
 ![Claude Code with the Datasets pane open beside the chat, after a refresh of the electricity-prices topic](dataset-screenshot.png)
 
@@ -127,7 +127,7 @@ claude.ai.
 1. Clone this repo:
 
    ```sh
-   git clone git@github.com:mkerrin/opendata-research.git
+   git clone https://github.com/mkerrin/opendata-research.git
    cd opendata-research
    ```
 
