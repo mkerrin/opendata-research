@@ -1,7 +1,9 @@
 import { expect, test } from 'claude-code/testing'
 import type { TestBody } from 'claude-code/testing'
 
-const ROOT = '/home/michael/src/opendatamcp'
+// A made-up checkout: the mod must not care where the workspace lives or what
+// its folder is called.
+const ROOT = '/work/open-data-clone'
 const TOPIC = `${ROOT}/data/housing-supply`
 
 const SOURCE = JSON.stringify({
@@ -59,6 +61,7 @@ const engine = (on: Parameters<TestBody>[1]) => {
   on('session.cwd', () => ({ value: ROOT }))
   on('fs.exists', (_, e) => ({
     value: [
+      `${ROOT}/data`,
       TOPIC,
       `${TOPIC}/cso-HSM14/source.json`,
       `${BOARD}/dashboard.json`,

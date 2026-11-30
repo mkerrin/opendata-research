@@ -36,11 +36,19 @@ const toggled = atom({ plugin: 'opendata-mod', key: 'toggled' } as const, [], {
   shape: 'toggled-1',
 })
 
-// data/<topic>/... at the workspace root; skips flat files in data/ and
-// nested data/ folders such as data-gov-ie-mcp/data/. The optional second
-// segment is the dataset folder (cso-HSM14/, dgi-<name>/, ...).
-const TOPIC_PATH =
-  /(?:^|[\s"'=]|opendatamcp\/)data\/([a-z0-9][a-z0-9-]*)\/(?:([A-Za-z0-9][\w.-]*)\/)?/g
+// data/<topic>/... at the workspace root: relative (data/x/) or absolute under
+// the root found from the session's folder (<root>/data/x/), whatever the
+// clone is called. Skips flat files in data/ and nested data/ folders such as
+// data-gov-ie-mcp/data/. The optional second segment is the dataset folder
+// (cso-HSM14/, dgi-<name>/, ...).
+const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+const topicPath = (root: string | null) =>
+  new RegExp(
+    `(?:^|[\\s"'=]${root === null ? '' : `|${escapeRe(root)}/`})` +
+      'data/([a-z0-9][a-z0-9-]*)/(?:([A-Za-z0-9][\\w.-]*)/)?',
+    'g',
+  )
 
 const ARG_KEYS = ['file_path', 'path', 'command', 'notebook_path']
 
@@ -53,7 +61,12 @@ const label = (name: Topic) =>
 type Found = { topic: string; folders: string[] }
 
 /** The first topic the call names, and every dataset folder under it. */
-export const findTopic = (args: Record<string, unknown>): Found | null => {
+export const findTopic = (
+  args: Record<string, unknown>,
+  root: string | null = null,
+): Found | null => {
+  const pattern = topicPath(root)
+
   for (const key of ARG_KEYS) {
     const value = args[key]
 
@@ -63,7 +76,7 @@ export const findTopic = (args: Record<string, unknown>): Found | null => {
 
     let found: Found | null = null
 
-    for (const match of value.matchAll(TOPIC_PATH)) {
+    for (const match of value.matchAll(pattern)) {
       const name = match[1]
 
       if (name === undefined) {
@@ -187,6 +200,34 @@ export const summarise = (folder: string, text: string): Dataset => {
     fields: asList(d.fields).map(describeField),
     measures: asList(d.measures).map(describeMeasure),
   }
+}
+
+const roots = new Map<string, string>()
+
+/**
+ * The workspace root: the session's folder or the nearest folder above it
+ * that holds a data/ folder. Cached per session folder once found.
+ */
+const workspaceRoot = async ($: EngineInterface): Promise<string | null> => {
+  const cwd = (await $.session.cwd()).replace(/\/+$/, '')
+  const known = roots.get(cwd)
+
+  if (known !== undefined) {
+    return known
+  }
+
+  let dir = cwd
+
+  for (let depth = 0; depth < 8 && dir !== ''; depth++) {
+    if (await $.fs.exists(`${dir}/data`)) {
+      roots.set(cwd, dir)
+      return dir
+    }
+
+    dir = dir.slice(0, dir.lastIndexOf('/'))
+  }
+
+  return null
 }
 
 /** data/<name>/ under the session's folder or the nearest folder above it. */
@@ -418,7 +459,8 @@ export const register: Register = on => {
   })
 
   on('tool.call', async ($, e, next) => {
-    const found = findTopic(e as unknown as Record<string, unknown>)
+    const root = await workspaceRoot($).catch(() => null)
+    const found = findTopic(e as unknown as Record<string, unknown>, root)
 
     if (found === null) {
       return next(e)

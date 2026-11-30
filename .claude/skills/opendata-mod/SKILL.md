@@ -17,8 +17,11 @@ The topic is the first `data/<topic>/` path a tool call names in `file_path`, `p
 matches, `data/electricity-prices` does not. To load or switch topic, name a path under it:
 
 ```sh
-ls /home/michael/src/opendatamcp/data/<topic>/
+ls data/<topic>/
 ```
+
+An absolute path works too (`<workspace>/data/<topic>/`), whatever the checkout folder is
+called: the workspace is the session's folder or the nearest folder above it with a `data/`.
 
 The status line then reads `Researching: <topic>`, and the **Datasets** pane opens.
 
