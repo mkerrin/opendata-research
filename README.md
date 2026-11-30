@@ -174,6 +174,8 @@ claude.ai.
   `uvx --refresh --from git+https://github.com/mkerrin/cso-ie-mcp python -c ''`, then run
   `/mcp` and reconnect them or restart Claude Code. A running server keeps the old code.
 - To work on a server's code, clone its repo and point `.mcp.json` at the clone with
-  `"command": "uv", "args": ["run", "--directory", "/path/to/clone", "<command>"]`.
+  `"command": "uv", "args": ["run", "--directory", "${CLAUDE_PROJECT_DIR:-.}/<clone>", "<command>"]`.
+  Claude Code sets `CLAUDE_PROJECT_DIR` to the folder it was started in, so a clone inside
+  `opendata-research` needs no absolute path.
 - Eurostat datasets can be very large. Ask for specific countries and years.
 - `CLAUDE.md` has the technical details of how the workspace and servers fit together.

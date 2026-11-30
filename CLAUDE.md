@@ -46,8 +46,12 @@ uv run server.py                            # eurostat-mcp
 cd mcp-cso-ie && npm install && npm start    # tsx server.ts (stdio); `npm run typecheck` = tsc --noEmit
 ```
 
-Each project ships a `.mcp.json` that registers it with absolute `--directory` paths under
-`/home/michael/src/opendatamcp/...`. **Editing source does not affect an already-running
+Each project ships a `.mcp.json` that registers it with `--directory ${CLAUDE_PROJECT_DIR:-.}`
+(the top-level one with `${CLAUDE_PROJECT_DIR:-.}/<project>`), so no absolute paths. Claude
+Code sets `CLAUDE_PROJECT_DIR` to the folder the session started in. The top-level file
+therefore resolves only from the workspace root: a session started inside a sub-project
+also loads it, and the *other* servers fail there, while that sub-project's own server
+works. **Editing source does not affect an already-running
 server** — the process holds the old code until you reconnect it (`/mcp` → reconnect) or
 restart the session.
 
