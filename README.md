@@ -1,18 +1,50 @@
 # opendata-research workspace
 
 A [Claude Code](https://claude.com/claude-code) powered workspace for
-reproducible research with open data datasets. It provides tools to
-discover, download, snapshot, analyse, and visualise the datasets. For
-now I am concentrating on Irish and European open data datasets.
+exploring, analysing and visualising online datasets.
 
-I publish selected dashboards at
+The workspace provides Claude with guidance and tools to discover
+datasets, download data, combine sources, run analyses and create
+visualisations in a consistent way.
+
+Reputability is a central goal. The research process tracks where
+datasets come from, their licences and when they were
+downloaded. Original data files are preserved as dated snapshots
+rather than overwritten. Claude also generates scripts to replay the
+analysis, making it easier to check, share and update the results
+later. That is the goal.
+
+For now I am concentrating on Irish and European open data datasets. I
+will try to publish selected dashboards at
 https://mkerrin.github.io/opendata-research/ when the results are
 noteworthy and the dataset licence permits publication.
 
-The workspace connects Claude Code to three public data sources
-through MCP servers. Project skills support dataset discovery, dated
-snapshots, research notes, and the creation of offline HTML
-dashboards.
+## What can you do?
+
+Just use Claude Code as normal. Ask questions in plain language and Claude will help find the relevant data and carry out the research.
+
+- "Find CSO data on new house completions by county"
+- "How current is the rent index data, and when was it last updated?"
+- "Download the vacancy data and chart it as a dashboard"
+- "Compare Irish electricity prices with the EU average"
+
+The skills can also be run by name:
+
+| Command              | What it does                                                    |
+|----------------------|-----------------------------------------------------------------|
+| `/opendata-research` | Find and download datasets, record their fields, and keep notes |
+| `/save-dashboard`    | Build a chart or dashboard as a self-contained HTML file that opens offline       |
+| `/opendata-mod`      | Switch research topic. `/datasets` opens a side pane listing the topic's datasets |
+
+### MCP and data access
+
+I use MCP servers to give Claude structured access to some data
+API. These provide convenient ways to discover and retrieve datasets
+from the CSO, data.gov.ie and Eurostat.
+
+You don't have to use MCP, though. Claude can also use its normal web
+search capabilities to discover data sources and find datasets. I've
+found that it can often find quite a lot of useful material this way.
 
 | Source               | MCP server    | Repository                                                            |
 |----------------------|---------------|-----------------------------------------------------------------------|
@@ -20,7 +52,68 @@ dashboards.
 | data.gov.ie (CKAN)   | `data-gov-ie` | [mkerrin/data-gov-ie-mcp](https://github.com/mkerrin/data-gov-ie-mcp) |
 | Eurostat (SDMX)      | `eurostat`    | [mkerrin/eurostat-mcp](https://github.com/mkerrin/eurostat-mcp)       |
 
-All three APIs are public and need no API key. The servers only read data.
+### Coming back to your research
+
+Research is saved locally in data/<topic>/ and persists between Claude Code sessions.
+
+To pick up where you left off, start Claude Code in the
+opendata-research folder and ask it to load a topic by name:
+
+- "Load energy data"
+- "Switch to the housing-supply research"
+
+Claude loads the topic and summarises its datasets, including where they came from, how many snapshots are available and the latest data period.
+
+The status line shows Researching: <topic>.
+
+Each topic also has a notes.org file containing the research questions, findings and data-specific gotchas from earlier sessions.
+
+### The Datasets pane
+
+Run `/datasets` tpo open the **Datasets** side pane. It also opens by itself when you load or switch research topic. It has two tabs:
+
+- **Datasets** (`1`, the default) lists each dataset in the topic with its title, source,
+  latest period, when the source last updated it, your latest snapshot, and its fields and
+  measures. Press `c` to collapse all and `e` to expand all.
+- **Dashboards** (`2`) lists the topic's dashboards with their page version, sections and
+  source datasets, and a button that opens each one in your browser.
+
+Datasets and dashboards used in this session are marked ● and listed first. The pane updates
+as soon as a new snapshot is saved.
+
+To give you an idea this looks:
+
+![Claude Code with the Datasets pane open beside the chat, after a refresh of the electricity-prices topic](dataset-screenshot.png)
+
+### Refreshing the data
+
+Ask Claude to check for new releases, for example:
+
+- "Refresh the energy datasets"
+- "Is there newer data for cso-MSM01?"
+
+Claude downloads each dataset again as a new dated file. If nothing changed upstream it says
+so and keeps no duplicate. Otherwise it reports new periods, revised values and removed rows,
+re-runs the topic's scripts, notes whether the findings changed, and logs the refresh in
+`notes.org`. To update a dashboard with the new data, ask Claude to rebuild it.
+
+### Where results go
+
+Each research topic gets its own folder under `data/`:
+
+```
+data/<topic>/
+  notes.org              research log: datasets, fields, questions, findings
+  cso-<TABLE>/           one folder per dataset
+    source.json          where it came from, snapshots, fields
+    YYYY-MM-DD.csv       dated download, never edited
+  dashboard-<name>/
+    standalone.html      open this in any browser
+```
+
+Downloads are never overwritten: fetching a dataset again saves a new dated file, so you can
+compare releases. Dashboards are saved locally. Claude asks before publishing anything to
+claude.ai.
 
 ## Requirements
 
@@ -74,74 +167,6 @@ All three APIs are public and need no API key. The servers only read data.
 
    Run `/mcp` to check that `cso-ireland`, `data-gov-ie` and `eurostat` are connected. The
    skills in `.claude/skills/` load on their own.
-
-## Use
-
-Ask questions in plain language. Claude searches CSO first, then data.gov.ie, and Eurostat
-for EU comparisons. For example:
-
-- "Find CSO data on new house completions by county"
-- "How current is the rent index data, and when was it last updated?"
-- "Download the vacancy data and chart it as a dashboard"
-- "Compare Irish electricity prices with the EU average"
-
-The skills can also be run by name:
-
-| Command | What it does |
-|---|---|
-| `/opendata-research` | Find and download datasets, record their fields, and keep notes |
-| `/save-dashboard` | Build a chart or dashboard as a self-contained HTML file that opens offline |
-| `/opendata-mod` | Switch research topic. `/datasets` opens a side pane listing the topic's datasets |
-
-### Coming back to your research
-
-Your research stays in `data/<topic>/` between sessions. To pick it up again, start Claude
-Code in the `opendata-research` folder and ask it to load the topic by name:
-
-- "Load energy data"
-- "Switch to the housing-supply research"
-
-Claude loads the topic and summarises its datasets: where each one came from, how many
-snapshots it has, and the latest period. The status line shows `Researching: <topic>`.
-`notes.org` in the topic folder has the questions, findings and gotchas from earlier sessions.
-
-### The Datasets pane
-
-`/datasets` opens the **Datasets** side pane. It also opens by itself when you load or switch
-topic. It lists each dataset in the topic with its title, source, latest period, when the
-source last updated it, your latest snapshot, and its fields and measures. Datasets used in
-this session are marked ● and listed first. Press `c` to collapse all and `e` to expand all.
-The pane updates as soon as a new snapshot is saved.
-
-### Refreshing the data
-
-Ask Claude to check for new releases, for example:
-
-- "Refresh the energy datasets"
-- "Is there newer data for cso-MSM01?"
-
-Claude downloads each dataset again as a new dated file. If nothing changed upstream it says
-so and keeps no duplicate. Otherwise it reports new periods, revised values and removed rows,
-re-runs the topic's scripts, notes whether the findings changed, and logs the refresh in
-`notes.org`. To update a dashboard with the new data, ask Claude to rebuild it.
-
-### Where results go
-
-Each research topic gets its own folder under `data/`:
-
-```
-data/<topic>/
-  notes.org              research log: datasets, fields, questions, findings
-  cso-<TABLE>/           one folder per dataset
-    source.json          where it came from, snapshots, fields
-    YYYY-MM-DD.csv       dated download, never edited
-  dashboard-<name>/
-    standalone.html      open this in any browser
-```
-
-Downloads are never overwritten: fetching a dataset again saves a new dated file, so you can
-compare releases. Dashboards are saved locally. Claude asks before publishing anything to
-claude.ai.
 
 ## Notes
 
