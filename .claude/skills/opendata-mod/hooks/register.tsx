@@ -5,6 +5,7 @@ import type {
   Dashboard,
   Dataset,
   FieldSummary,
+  LicenceSummary,
   MeasureSummary,
   PaneTab,
   Topic,
@@ -54,6 +55,9 @@ const ARG_KEYS = ['file_path', 'path', 'command', 'notebook_path']
 
 const MAX_CATEGORIES = 4
 const MAX_TEXT = 240
+
+/** The licence name on a dataset's one-line summary, before it is clipped. */
+const MAX_LICENCE = 40
 
 const label = (name: Topic) =>
   name === null ? undefined : `Researching: ${name}`
@@ -169,6 +173,27 @@ const describeMeasure = (raw: unknown): MeasureSummary => {
   }
 }
 
+/** source.json `licence`: an object (name, url, policy, ...), or a bare name in older files. */
+const describeLicence = (raw: unknown): LicenceSummary | undefined => {
+  const plain = str(raw)
+
+  if (plain !== undefined) return { name: clip(plain) ?? plain }
+
+  const l = asRecord(raw)
+  const name = str(l.name)
+
+  if (name === undefined) return undefined
+
+  return {
+    name: clip(name) ?? name,
+    url: str(l.url) ?? str(l.policy),
+    attribution: clip(str(l.attribution)),
+    requires: clip(str(l.requires)),
+    restrictions: clip(str(l.restrictions)),
+    checked: str(l.checked),
+  }
+}
+
 /** One source.json as the pane shows it. */
 export const summarise = (folder: string, text: string): Dataset => {
   const d = asRecord(JSON.parse(text))
@@ -183,7 +208,7 @@ export const summarise = (folder: string, text: string): Dataset => {
     publisher: str(d.publisher),
     landingPage: str(d.landing_page),
     units: str(d.units),
-    licence: clip(str(d.licence)),
+    licence: describeLicence(d.licence),
     notes: clip(str(d.notes) ?? str(d.download_note)),
     filter: clip(str(d.filter) ?? str(d.slice)),
     snapshotCount: snapshots.length,
@@ -635,6 +660,7 @@ export const register: Register = on => {
                 SOURCE_NAMES[d.source] ?? d.source,
                 d.latest?.latestPeriod && `data to ${d.latest.latestPeriod}`,
                 d.latest?.upstreamUpdated && `updated ${d.latest.upstreamUpdated}`,
+                d.licence && clip(d.licence.name, MAX_LICENCE),
               ]
                 .filter(Boolean)
                 .join(' · ')}
@@ -651,7 +677,22 @@ export const register: Register = on => {
                 {d.publisher !== undefined && <Text dimColor wrap="wrap">publisher: {d.publisher}</Text>}
                 {d.units !== undefined && <Text dimColor wrap="wrap">units: {d.units}</Text>}
                 {d.filter !== undefined && <Text dimColor wrap="wrap">slice: {d.filter}</Text>}
-                {d.licence !== undefined && <Text dimColor wrap="wrap">licence: {d.licence}</Text>}
+                {d.licence !== undefined && (
+                  <Text dimColor wrap="wrap">
+                    licence: {d.licence.name}
+                    {d.licence.checked === undefined ? '' : ` · checked ${d.licence.checked}`}
+                  </Text>
+                )}
+                {d.licence?.url !== undefined && <Text dimColor wrap="wrap">terms: {d.licence.url}</Text>}
+                {d.licence?.attribution !== undefined && (
+                  <Text dimColor wrap="wrap">credit: {d.licence.attribution}</Text>
+                )}
+                {d.licence?.requires !== undefined && (
+                  <Text dimColor wrap="wrap">requires: {d.licence.requires}</Text>
+                )}
+                {d.licence?.restrictions !== undefined && (
+                  <Text dimColor wrap="wrap">restrictions: {d.licence.restrictions}</Text>
+                )}
                 {d.notes !== undefined && <Text color="warning" wrap="wrap">note: {d.notes}</Text>}
                 {d.fields.length > 0 && <Text bold>Fields</Text>}
                 {[...d.fields].sort(byRole).map(f => (

@@ -26,7 +26,8 @@ well loads it twice. Saving a file in the mod reloads it.
   topic shows Datasets again.
 - **Datasets tab:** for each dataset folder under the topic (except `dashboard-*`) it shows the title,
   source, latest period, upstream update date, latest snapshot (file, rows, fetch date,
-  snapshot count), publisher, units, notes, fields with their roles, measures, and a link to
+  snapshot count), publisher, units, licence (terms link, credit line, requirements and
+  restrictions), notes, fields with their roles, measures, and a link to
   the landing page.
 - **Dashboards tab:** for each `dashboard-*` folder, from its `dashboard.json` and `index.html`:
   title, page version, saved date, local only or published, section ids, the dataset folders

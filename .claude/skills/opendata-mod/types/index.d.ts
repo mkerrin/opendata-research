@@ -5,6 +5,19 @@ export type FieldSummary = { name: string; role: string; detail: string }
 
 export type MeasureSummary = { statistic: string; unit: string; range: string }
 
+/** A dataset's reuse terms, from source.json `licence` (see opendata-research §2.2). */
+export type LicenceSummary = {
+  /** e.g. "CC BY 4.0", or "none stated" when the publisher gives no terms. */
+  name: string
+  /** The licence text, else the page that states the terms. */
+  url?: string
+  attribution?: string
+  requires?: string
+  restrictions?: string
+  /** Date the terms were last checked. */
+  checked?: string
+}
+
 /** What the pane shows of one data/<topic>/<folder>/source.json. */
 export type Dataset = {
   folder: string
@@ -14,7 +27,7 @@ export type Dataset = {
   publisher?: string
   landingPage?: string
   units?: string
-  licence?: string
+  licence?: LicenceSummary
   notes?: string
   filter?: string
   snapshotCount: number

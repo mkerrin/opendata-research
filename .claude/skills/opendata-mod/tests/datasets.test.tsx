@@ -13,6 +13,14 @@ const SOURCE = JSON.stringify({
   publisher: 'Central Statistics Office',
   landing_page: 'https://data.cso.ie/table/HSM14',
   units: 'Number',
+  licence: {
+    name: 'CC BY 4.0',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+    policy: 'https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/',
+    attribution: 'Source: Central Statistics Office, Ireland',
+    restrictions: 'CSO logo may not be used for commercial purposes.',
+    checked: '2026-11-20',
+  },
   snapshots: [
     { file: '2026-10-18.csv', fetched_at: '2026-10-18T10:00:00Z', upstream_updated: '2026-10-01', latest_period: '2026M09', rows: 1234 },
   ],
@@ -54,7 +62,7 @@ const PANE = {
   },
 } as const
 
-const engine = (on: Parameters<TestBody>[1]) => {
+const engine = (on: Parameters<TestBody>[1], source = SOURCE) => {
   on('ui.status', () => ({ value: undefined }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('tool.call', () => ({ result: {} }))
@@ -78,7 +86,7 @@ const engine = (on: Parameters<TestBody>[1]) => {
     ],
   }))
   on('fs.read', (_, e) => ({
-    value: e.path.endsWith('dashboard.json') ? BOARD_JSON : e.path.endsWith('index.html') ? BOARD_HTML : SOURCE,
+    value: e.path.endsWith('dashboard.json') ? BOARD_JSON : e.path.endsWith('index.html') ? BOARD_HTML : source,
   }))
 }
 
@@ -96,6 +104,36 @@ test('a dataset the session used shows its metadata and fields', async ($, on) =
   expect((await ui.find({ type: 'Text', text: /1,234 rows/ }))).toBeTruthy()
   expect((await ui.find({ type: 'Text', text: /Carlow, Cavan, Clare, Cork, \+22/ }))).toBeTruthy()
   expect((await ui.find({ type: 'Text', text: /2016 January – 2026 September/ }))).toBeTruthy()
+  await ui.unmount()
+})
+
+test('each dataset shows its licence, and its terms when open', async ($, on) => {
+  engine(on)
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+
+  const ui = await $.ui.mount(PANE)
+
+  expect(await ui.find({ type: 'Text', text: /updated 2026-10-01 · CC BY 4\.0/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /credit:/ })).toBeFalsy()
+
+  await ui.press({ key: 'toggle-cso-HSM14' })
+  expect(await ui.find({ type: 'Text', text: /licence: CC BY 4\.0 · checked 2026-11-20/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /terms: https:\/\/creativecommons\.org\/licenses\/by\/4\.0\// })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /credit: Source: Central Statistics Office, Ireland/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /restrictions: CSO logo/ })).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a licence saved as a bare name still shows', async ($, on) => {
+  engine(on, JSON.stringify({ ...JSON.parse(SOURCE), licence: 'OGL v3' }))
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/cso-HSM14/2026-10-18.csv` })
+
+  const ui = await $.ui.mount(PANE)
+
+  expect(await ui.find({ type: 'Text', text: /updated 2026-10-01 · OGL v3/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /licence: OGL v3$/ })).toBeTruthy()
   await ui.unmount()
 })
 
