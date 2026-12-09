@@ -9,8 +9,6 @@ export type MeasureSummary = { statistic: string; unit: string; range: string }
 export type LicenceSummary = {
   /** e.g. "CC BY 4.0", or "none stated" when the publisher gives no terms. */
   name: string
-  /** The licence text, else the page that states the terms. */
-  url?: string
   attribution?: string
   requires?: string
   restrictions?: string

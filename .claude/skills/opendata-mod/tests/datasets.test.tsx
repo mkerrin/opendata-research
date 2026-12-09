@@ -107,7 +107,7 @@ test('a dataset the session used shows its metadata and fields', async ($, on) =
   await ui.unmount()
 })
 
-test('each dataset shows its licence, and its terms when open', async ($, on) => {
+test('each dataset shows its licence, credit and restrictions when open, but not its terms link', async ($, on) => {
   engine(on)
 
   await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
@@ -118,9 +118,13 @@ test('each dataset shows its licence, and its terms when open', async ($, on) =>
   expect(await ui.find({ type: 'Text', text: /credit:/ })).toBeFalsy()
 
   await ui.press({ key: 'toggle-cso-HSM14' })
-  expect(await ui.find({ type: 'Text', text: /licence: CC BY 4\.0 · checked 2026-11-20/ })).toBeTruthy()
-  expect(await ui.find({ type: 'Text', text: /terms: https:\/\/creativecommons\.org\/licenses\/by\/4\.0\// })).toBeTruthy()
-  expect(await ui.find({ type: 'Text', text: /credit: Source: Central Statistics Office, Ireland/ })).toBeTruthy()
+  expect(
+    await ui.find({
+      type: 'Text',
+      text: /licence: CC BY 4\.0 · checked 2026-11-20 · credit: Source: Central Statistics Office, Ireland/,
+    }),
+  ).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /terms:/ })).toBeFalsy()
   expect(await ui.find({ type: 'Text', text: /restrictions: CSO logo/ })).toBeTruthy()
   await ui.unmount()
 })

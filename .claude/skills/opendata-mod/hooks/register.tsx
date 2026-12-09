@@ -173,7 +173,7 @@ const describeMeasure = (raw: unknown): MeasureSummary => {
   }
 }
 
-/** source.json `licence`: an object (name, url, policy, ...), or a bare name in older files. */
+/** source.json `licence`: an object (name, attribution, ...), or a bare name in older files. Its url and policy are not shown. */
 const describeLicence = (raw: unknown): LicenceSummary | undefined => {
   const plain = str(raw)
 
@@ -186,7 +186,6 @@ const describeLicence = (raw: unknown): LicenceSummary | undefined => {
 
   return {
     name: clip(name) ?? name,
-    url: str(l.url) ?? str(l.policy),
     attribution: clip(str(l.attribution)),
     requires: clip(str(l.requires)),
     restrictions: clip(str(l.restrictions)),
@@ -681,11 +680,8 @@ export const register: Register = on => {
                   <Text dimColor wrap="wrap">
                     licence: {d.licence.name}
                     {d.licence.checked === undefined ? '' : ` · checked ${d.licence.checked}`}
+                    {d.licence.attribution === undefined ? '' : ` · credit: ${d.licence.attribution}`}
                   </Text>
-                )}
-                {d.licence?.url !== undefined && <Text dimColor wrap="wrap">terms: {d.licence.url}</Text>}
-                {d.licence?.attribution !== undefined && (
-                  <Text dimColor wrap="wrap">credit: {d.licence.attribution}</Text>
                 )}
                 {d.licence?.requires !== undefined && (
                   <Text dimColor wrap="wrap">requires: {d.licence.requires}</Text>
