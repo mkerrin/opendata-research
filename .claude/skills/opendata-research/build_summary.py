@@ -105,7 +105,7 @@ def main() -> None:
     title = topic_title(topic)
     published = sum(1 for b in boards if b["meta"].get("artifact_url"))
     status_line = ("None is published to claude.ai." if not published
-                   else f"{published} of them also published to claude.ai.")
+                   else f"{published} {'is' if published == 1 else 'are'} also published to claude.ai.")
     out = [f"""<!DOCTYPE html>
 <html lang="en">
 <head>
