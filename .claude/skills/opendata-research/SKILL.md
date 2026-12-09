@@ -373,8 +373,10 @@ data/<topic>/dashboard-<name>/
    `dash/params` exists only online. Load the `dataviz` skill before
    choosing chart forms and colours.
    **Sources**: the page ends with a Sources card: a table with one row per
-   source (ID, dataset, coverage and provenance, last updated, licence), each
-   row anchored as `#src-<ID>`, and a "Sources: <ID>, ..." line of links
+   source (ID, dataset, used in, coverage and provenance, last updated,
+   licence), each row anchored as `#src-<ID>` and its Used in cell linking
+   back to the headline (`#overview`) and each section that uses the source,
+   and a "Sources: <ID>, ..." line of links
    under every chart section's description (`save-dashboard` skill, step 3).
    **Licence**: each row's Licence column gives that source's terms from its
    `source.json` `licence`, linked to the page that states them. The Sources

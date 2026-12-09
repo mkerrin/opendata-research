@@ -53,9 +53,9 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
    section points to it. Take its facts from each dataset's `source.json`,
    not from memory. Write it all as static markup, not `data-source` marks,
    so it shows even when data fails to load.
-   - **Sources table**: one row per source, with five columns: **ID**,
-     **Dataset**, **Coverage and provenance**, **Last updated** and
-     **Licence**. The ID is the publisher's own table code (`CPM24`, `WPM37`,
+   - **Sources table**: one row per source, with six columns: **ID**,
+     **Dataset**, **Used in**, **Coverage and provenance**, **Last updated**
+     and **Licence**. The ID is the publisher's own table code (`CPM24`, `WPM37`,
      `nrg_pc_204`). When a source has no code, use a short kebab-case label
      (`ember-wholesale`, `CRU-PSO`). Give each row the anchor
      `id="src-<ID>"`, and make its ID cell a link to that anchor
@@ -65,6 +65,17 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      - **Dataset**: the publisher, and the table or file name linked to its
        landing page (e.g. Central Statistics Office, *Consumer Price Index
        detailed sub-indices* → https://data.cso.ie/table/CPM24).
+     - **Used in**: links back to every part of the page that uses this
+       source, one per line (`<br>` between them), in page order. Start with
+       `<a href="#overview">Headline</a>` when the headline or lede quotes a
+       figure from it, then one link per chart section whose "Sources:" line
+       (below) names its ID, `<a href="#<section id>">`, with the section's
+       default `<h2>` text as the link text (headings that script rewrites
+       with the selectors still get their static default). Give the cell a
+       class (e.g. `ev-src-used`) and build it from the Sources lines, so the
+       two always agree: every ID in a section's Sources line has that
+       section in its row, and nothing else. On narrow screens show the links
+       inline after a muted "Used in: " label, hiding the `<br>`s.
      - **Coverage and provenance**: the measure and units, the time span, the
        geography and breakdowns the page uses, any derivation done here
        (e.g. "worked out as I_TAX minus X_TAX", linking the ID it was taken
@@ -97,7 +108,14 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      ones only some selector settings use. Keep it a separate element
      from the description: descriptions are often filled in by script with
      `textContent`, which would wipe a line placed inside them. Check that
-     every `#src-` link has a matching row.
+     every `#src-` link has a matching row, and that the row's Used in
+     cell links back to the section.
+   - **Column widths**: the Coverage and provenance column holds the most
+     text, so give it a percentage width (about `width: 34%` on its `td`)
+     and set it back to `auto` in the narrow-screen layout. `min-width` on a
+     table cell is ignored by browsers, so it can't stop a column being
+     squeezed. Check the widths in the browser after adding a column: a
+     cached copy can hide the change, so load `standalone.html?v=<n>`.
    - On a phone-width screen, stack each table row into a block (hide the
      table header, `display: block` on `tr` and `td`), and label the Last
      updated and Licence cells with a `::before` ("Last updated: ",
