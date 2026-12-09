@@ -107,6 +107,9 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
        (`<p class="…-notes-h"><a href="#prices">ESB's prices</a></p>`), in
        page order, then a `<ul class="…-notes">`. A note that covers two
        sections links both in its heading.
+       When every note covers the whole page, or there are only one or two
+       notes, use one list with no headings, linking sections inside the text.
+       A page with no caveats has no Notes entry.
      - Each point is one caveat in one to three sentences, starting with a
        few bold words that say it (`<li><b>Overstay fees are not
        included</b> in the costs shown: …</li>`), so a reader can skim the
