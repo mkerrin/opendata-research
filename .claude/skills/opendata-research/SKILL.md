@@ -387,6 +387,9 @@ data/<topic>/dashboard-<name>/
    licensed, say "personal use only" in that entry and add a footnote listing which views use which
    source and any open alternative (with its date range). When a page
    switches source, keep a dated footnote saying what was replaced and why.
+   Write the Notes and Licence entries as short grouped lists with bold
+   lead-ins, under headings that link to the sections they explain, never as
+   one long paragraph (`save-dashboard` skill, step 3).
 3. **`dashboard.json`**: as in the `save-dashboard` skill, with
    `"artifact_url": null` while it is local only. `title`, `attribution` and
    each dataset's `local_file` and `derived_from` are required. Also write

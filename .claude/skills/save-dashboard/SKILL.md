@@ -101,6 +101,25 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      here, any disclaimer a licence requires, and whether the page can be
      shared (see the `opendata-research` skill, §4). Each source's own
      terms are in the Licence column.
+   - **Write both as short lists, never one long paragraph**:
+     - **Notes**: group the points under small headings named after the page
+       parts they explain, each heading a link to that section
+       (`<p class="…-notes-h"><a href="#prices">ESB's prices</a></p>`), in
+       page order, then a `<ul class="…-notes">`. A note that covers two
+       sections links both in its heading.
+     - Each point is one caveat in one to three sentences, starting with a
+       few bold words that say it (`<li><b>Overstay fees are not
+       included</b> in the costs shown: …</li>`), so a reader can skim the
+       bold text alone. Put the figures and definitions after the lead-in.
+     - **Licence**: first a `<p>` with the shareability verdict in bold (e.g.
+       **Personal use only.**), which source causes it and which views use
+       it. Then a list of each source's terms and credit, one per item,
+       and a list of the changes made here, one kind of change per item.
+     - Style: headings in the normal text colour at medium weight, list
+       markers muted, a little space between items, `max-width` about 80ch.
+       Keep the `<dl>` stacking to one column on narrow screens.
+     - Example: the `#sources` `<dl>` and the `.ev-notes` styles in
+       `data/electricity-prices/dashboard-ev-chargers/index.html`.
    - **A "Sources:" line in every chart section**: directly under the
      section's description (`.ep-note`, or whatever the page calls it), add a
      static `<p>` reading `Sources: <a href="#src-CPM24">CPM24</a>, ...`
