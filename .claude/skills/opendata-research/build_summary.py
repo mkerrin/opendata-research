@@ -1,0 +1,166 @@
+"""Write data/<topic>/summary.html: one short page listing every dashboard in a topic and what it shows.
+
+Usage:  python3 -I .claude/skills/opendata-research/build_summary.py data/<topic>
+
+For each data/<topic>/dashboard-*/ folder it reads:
+  dashboard.json   title, summary (a hand-written paragraph: what the dashboard shows), page_version, saved_at,
+                   artifact_url / artifact_status, and licence (only to say whether the page can be shared)
+  index.html       the id and <h1>/<h2> heading of each <header> and <section> (the Sources card and the page
+                   header are left out)
+and the topic's notes.org #+TITLE for the page heading.
+
+Data sources are left out on purpose, to keep the page short and readable: each dashboard lists them in its own
+Sources card. Dashboards are listed most recently saved first. A dashboard with no "summary" in its
+dashboard.json is listed with a note asking for one, and the script prints which ones those are.
+"""
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+
+def text(fragment: str) -> str:
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def read_sections(page: str) -> list[dict]:
+    """Section ids and headings from a dashboard's index.html."""
+    sections = []
+    for m in re.finditer(r"<(header|section)\b[^>]*\bid=\"([^\"]+)\"[^>]*>(.*?)</\1>", page, re.S):
+        sid, body = m.group(2), m.group(3)
+        h = re.search(r"<h[12][^>]*>(.*?)</h[12]>", body, re.S)
+        heading = text(h.group(1)) if h else sid
+        sections.append({"id": sid, "tag": m.group(1), "heading": heading.rstrip("#").strip()})
+    return sections
+
+
+def sharing(licence: str) -> str:
+    """One line on whether the page can be shared, from dashboard.json's licence paragraph."""
+    if re.search(r"personal use only", licence, re.I):
+        return "Personal use only: not every source is openly licensed."
+    if re.search(r"shareable", licence, re.I):
+        return "Shareable, with credit to its sources."
+    return "Not stated: see the dashboard's Sources card."
+
+
+def topic_title(topic: Path) -> str:
+    notes = topic / "notes.org"
+    if notes.exists():
+        m = re.search(r"^#\+TITLE:\s*(.+)$", notes.read_text(encoding="utf-8"), re.M)
+        if m:
+            return m.group(1).strip()
+    return topic.name.replace("-", " ").capitalize()
+
+
+def esc(s) -> str:
+    return html.escape(str(s or ""), quote=True)
+
+
+STYLE = """
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d8dee4; --card:#ffffff; --bg:#f6f8fa; --accent:#0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e6edf3; --muted:#9198a1; --line:#30363d; --card:#161b22; --bg:#0d1117; --accent:#4493f8; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  h2 { font-size:21px; margin:0; }
+  h3 { font-size:15px; margin:18px 0 8px; }
+  a { color:var(--accent); }
+  .lede, .muted { color:var(--muted); }
+  .toc { margin:18px 0 28px; padding:0; list-style:none; display:grid; gap:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin:0 0 22px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--muted); font-size:13px; margin:6px 0 12px; }
+  .open { font-weight:600; }
+  code { font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; }
+  ol.sections li { break-inside:avoid; margin:0 0 4px; }
+  .sharing { font-size:13.5px; color:var(--muted); margin:14px 0 0; }
+  @media (max-width:700px) { ol.sections { columns:1; } }
+"""
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        sys.exit("usage: build_summary.py data/<topic>")
+    topic = Path(sys.argv[1]).resolve()
+    out_path = topic / "summary.html"
+
+    boards = []
+    for d in sorted(topic.glob("dashboard-*/")):
+        if not (d / "dashboard.json").exists():
+            print(f"  skipped {d.name}: no dashboard.json")
+            continue
+        meta = json.loads((d / "dashboard.json").read_text(encoding="utf-8"))
+        page = d / "index.html"
+        sections = read_sections(page.read_text(encoding="utf-8")) if page.exists() else []
+        sections = [s for s in sections if s["id"] != "sources" and s["tag"] != "header"]
+        boards.append({"dir": d.name, "meta": meta, "sections": sections,
+                       "standalone": (d / "standalone.html").exists()})
+    boards.sort(key=lambda b: (b["meta"].get("saved_at") or "", b["meta"].get("page_version") or 0), reverse=True)
+
+    title = topic_title(topic)
+    published = sum(1 for b in boards if b["meta"].get("artifact_url"))
+    status_line = ("None is published to claude.ai." if not published
+                   else f"{published} of them also published to claude.ai.")
+    out = [f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}: dashboards</title>
+<style>{STYLE}</style>
+</head>
+<body>
+<main>
+<h1>{esc(title)}: dashboards</h1>
+<p class="lede">The {len(boards)} dashboard{"" if len(boards) == 1 else "s"} in this research topic: what each shows and
+its sections, most recently saved first. Each opens offline from its <code>standalone.html</code>. {status_line}</p>
+<ul class="toc">"""]
+    for b in boards:
+        out.append(f'  <li><a href="#{esc(b["dir"])}">{esc(b["meta"].get("title"))}</a> '
+                   f'<span class="muted">· saved {esc(b["meta"].get("saved_at"))}</span></li>')
+    out.append("</ul>")
+
+    for b in boards:
+        m, d = b["meta"], b["dir"]
+        url = m.get("artifact_url")
+        status = f'<a href="{esc(url)}">published</a>' if url else esc(m.get("artifact_status") or "local only")
+        out.append(f'<section class="card" id="{esc(d)}">')
+        out.append(f'<h2>{esc(m.get("title"))}</h2>')
+        out.append('<div class="meta">'
+                   f'<span><code>{esc(d)}/</code></span>'
+                   f'<span>page version {esc(m.get("page_version"))}</span>'
+                   f'<span>saved {esc(m.get("saved_at"))}</span><span>{status}</span>'
+                   + (f'<span><a class="open" href="{esc(d)}/standalone.html">Open dashboard</a></span>'
+                      if b["standalone"] else "<span>no standalone.html: build it first</span>")
+                   + "</div>")
+        out.append(f'<p>{esc(m["summary"])}</p>' if m.get("summary") else
+                   '<p class="muted">No description yet: add a "summary" to its dashboard.json.</p>')
+        if b["sections"]:
+            out.append('<h3>Sections</h3><ol class="sections">')
+            for s in b["sections"]:
+                out.append(f'  <li><a href="{esc(d)}/standalone.html#{esc(s["id"])}">{esc(s["heading"])}</a></li>')
+            out.append("</ol>")
+        out.append(f'<p class="sharing"><strong>Sharing:</strong> {esc(sharing(m.get("licence") or ""))}</p>')
+        out.append("</section>")
+
+    out.append("""<p class="muted">Generated by <code>build_summary.py</code> (opendata-research skill) from each
+dashboard's <code>dashboard.json</code> and <code>index.html</code>. Each dashboard lists its data sources in its own
+Sources card.</p>
+</main>
+</body>
+</html>
+""")
+    out_path.write_text("\n".join(out), encoding="utf-8")
+    print(f"wrote {out_path}: {len(boards)} dashboards")
+    for b in boards:
+        note = "" if b["meta"].get("summary") else "  (no summary in dashboard.json)"
+        print(f"  {b['dir']}: {len(b['sections'])} sections{note}")
+
+
+if __name__ == "__main__":
+    main()

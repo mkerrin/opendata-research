@@ -105,7 +105,7 @@ automatically.
 
 | Skill | Use it for | Bundled files |
 |---|---|---|
-| `opendata-research` | Finding datasets (CSO first, then data.gov.ie), checking how current they really are, downloading dated snapshots, saving each dataset's fields, comparing refreshes, logging research in `notes.org`, and building reports | `describe_fields.py`: profiles a snapshot, writes `fields`/`measures` into its `source.json`, and prints an org table for `notes.org` |
+| `opendata-research` | Finding datasets (CSO first, then data.gov.ie), checking how current they really are, downloading dated snapshots, saving each dataset's fields, comparing refreshes, logging research in `notes.org`, and building reports | `describe_fields.py`: profiles a snapshot, writes `fields`/`measures` into its `source.json`, and prints an org table for `notes.org`. `build_summary.py`: writes `data/<topic>/summary.html`, a short list of the topic's dashboards (description, sections, sharing) from each `dashboard.json` and `index.html` |
 | `save-dashboard` | Building or saving a chart, report or dashboard as local self-contained HTML, including backing up a claude.ai artifact, with its data and provenance | `build_standalone.py` + `vendor/d3.v7.9.0.min.js`: inlines d3, the data and a stand-in for the claude.ai `dash` runtime into `standalone.html`, which opens offline |
 | `opendata-mod` | Loading or switching the research topic (`Researching: <topic>` status line) and viewing its datasets, fields and provenance in the `/datasets` side pane | the mod below (`.claude-plugin/`, `hooks/`, `types/`, `tests/`) |
 
@@ -164,10 +164,13 @@ data/<topic>/                    # e.g. housing-supply, irish-budget, rental-hou
     YYYY-MM-DD.csv               # raw snapshot, never edited
   make_*.py, *.py                # scripts that cut the latest snapshot into derived data
   dashboard-<name>/              # index.html, data CSVs, dashboard.json, standalone.html (built)
+  summary.html                   # built by build_summary.py: the topic's dashboards at a glance
 ```
 
 Rebuild a report after changing its page or data with
-`python3 -I .claude/skills/save-dashboard/build_standalone.py data/<topic>/dashboard-<name>`.
+`python3 -I .claude/skills/save-dashboard/build_standalone.py data/<topic>/dashboard-<name>`, then the topic's
+summary page with `python3 -I .claude/skills/opendata-research/build_summary.py data/<topic>`. Its descriptions
+come from each `dashboard.json`'s `summary` key, and it deliberately leaves out data sources.
 
 The flat files directly in `data/` (tsm10, sei03, wpm39 CSVs, `plot_*.py`, PNGs) and
 `data-gov-ie-mcp/data/` are older ad-hoc exploration output from before the skills. Leave

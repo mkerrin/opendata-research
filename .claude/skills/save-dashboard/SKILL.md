@@ -219,6 +219,7 @@ no publishing approval.
    ```json
    {
      "title": "Irish Government Spending to 2026Q1",
+     "summary": "What the dashboard shows, in one plain paragraph (no figures, no source names).",
      "artifact_url": "https://claude.ai/artifact/<id>",
      "artifact_type": "Dashboard (https://claude.ai/artifact/GZLZthZ2sQjn7T16skfdeF)",
      "page_version": 3,
@@ -238,6 +239,8 @@ no publishing approval.
      `dash.data(...)` and `dash.calc` inputs.
    - `derived_from` points at the raw snapshot the data was cut from.
    - `attribution` is the footer line of the standalone page: name the publisher, table and units.
+   - `summary` is shown on the topic's `summary.html` (opendata-research skill, §4.1). For a dashboard
+     saved from claude.ai, write it after looking at the page, then rebuild that summary.
    - For a local-only report, `artifact_url` is `null` and `artifact_type`
      and `source` can be left out. The builder needs only `title`,
      `attribution` and each dataset's `local_file`.

@@ -1,6 +1,6 @@
 ---
 name: opendata-research
-description: Find, download and track Irish open data with the data-gov-ie and cso-ireland MCP servers. Use when searching for datasets on a topic, finding the data behind a news story, downloading or refreshing a dataset, checking how up to date a dataset really is, listing the fields a dataset has, checking a dataset's licence or reuse terms, comparing a new download with an earlier one, recording research findings, or charting it as a report or dashboard. Stores data as dated snapshots under data/<topic>/, saves every dataset's fields and licence for reuse, logs research in data/<topic>/notes.org, and builds reports as local self-contained HTML; asks before publishing anything to claude.ai.
+description: Find, download and track Irish open data with the data-gov-ie and cso-ireland MCP servers. Use when searching for datasets on a topic, finding the data behind a news story, downloading or refreshing a dataset, checking how up to date a dataset really is, listing the fields a dataset has, checking a dataset's licence or reuse terms, comparing a new download with an earlier one, recording research findings, charting it as a report or dashboard, or listing a topic's dashboards in a summary page. Stores data as dated snapshots under data/<topic>/, saves every dataset's fields and licence for reuse, logs research in data/<topic>/notes.org, and builds reports as local self-contained HTML; asks before publishing anything to claude.ai.
 ---
 
 # Open data research
@@ -122,6 +122,7 @@ data/<topic>/                     # kebab-case topic, e.g. irish-budget, house-p
   <analysis>.py                   # scripts that read snapshots
   <outputs>.png / .csv            # derived outputs, named after the script
   dashboard-<name>/               # local HTML reports and dashboards (§4), standalone.html offline
+  summary.html                    # built: one short page listing the topic's dashboards (§4.1)
 ```
 
 - `<source>` is `cso`, `dgi` (data.gov.ie), `eurostat` or the publisher's
@@ -269,6 +270,7 @@ When a dataset is downloaded again:
    (period + dimensions) and report three things: **new periods** added,
    **revised values** (old → new, largest first), and rows **removed**.
 3. Re-run the topic's analysis scripts and note whether the conclusions changed.
+   Rebuild any dashboard whose data changed, then the topic summary (§4.1).
 4. Record the comparison in `notes.org` under that dataset.
 
 ## 3. Track the research in `data/<topic>/notes.org`
@@ -389,7 +391,11 @@ data/<topic>/dashboard-<name>/
    `licence` (one paragraph: each source's terms, and whether the page is
    shareable), end `attribution` with a short licence line so the
    standalone footer shows it, and add `source_change` (date, replaced,
-   why) when a page changes source.
+   why) when a page changes source. Write `summary` too: one plain paragraph,
+   right after `title`, saying what the dashboard shows, in the order of
+   its sections, with no figures that go stale and no source names (the
+   topic's `summary.html` shows it, §4.1). Update it when sections are
+   added, removed or reordered.
 4. **Build and check**:
    `python3 -I .claude/skills/save-dashboard/build_standalone.py data/<topic>/dashboard-<name>`,
    then look at it once as the `save-dashboard` skill describes (serve the
@@ -397,6 +403,36 @@ data/<topic>/dashboard-<name>/
    screenshot and stop the server).
 5. **Log** `[[file:dashboard-<name>/standalone.html]]` under the question's
    `*** Outputs` in `notes.org`.
+6. **Rebuild the topic summary** (§4.1).
+
+### 4.1 The topic summary: `data/<topic>/summary.html`
+
+One short page listing every dashboard in the topic, so the user can see at a
+glance what exists and open it. Build it with:
+
+```sh
+python3 -I .claude/skills/opendata-research/build_summary.py data/<topic>
+```
+
+For each `dashboard-*/` folder, most recently saved first, it shows the
+title, folder, page version, saved date, local or published, an **Open
+dashboard** link to `standalone.html`, the `summary` paragraph from
+`dashboard.json`, the list of sections (each heading linking into the page,
+read from the `<section>` ids and `<h2>`s of `index.html`; the header and
+the Sources card are left out) and one **Sharing** line taken from
+`licence` ("Shareable, with credit to its sources" or "Personal use only").
+The page heading is the `#+TITLE` of `notes.org`.
+
+- **No data sources on this page.** The user found the per-section sources,
+  source tables and licence paragraphs too much to read (2026-12-09); each
+  dashboard's own Sources card has them. Don't add them back.
+- The script prints any dashboard with no `summary` in its `dashboard.json`.
+  Write one (as in step 3) after checking what the page shows, rather than
+  leaving the "No description yet" note.
+- Rebuild it whenever a dashboard is created, changes version, is renamed,
+  published or removed, and after a refresh that rebuilt any dashboard.
+  It is local like the dashboards; publishing it falls under the same guard.
+- Log it once under `* Revisions` the first time it is made for a topic.
 
 A one-off static chart can still be a matplotlib PNG from an analysis script
 (§2 layout). Use the HTML report when the user wants something to explore,
@@ -441,7 +477,8 @@ with can open and download them. It is the user's call, every time.
 4. If an earlier snapshot exists, compare against it.
 5. Analyse with a script that reads the latest snapshot.
 6. Charts and reports: choose fields from `source.json` `fields`/`measures`, then build
-   `data/<topic>/dashboard-<name>/standalone.html` locally (§4), with a Licence entry in its Sources card.
+   `data/<topic>/dashboard-<name>/standalone.html` locally (§4), with a Licence entry in its Sources card
+   and a `summary` in `dashboard.json`. Then rebuild `data/<topic>/summary.html` (§4.1).
 7. Ask before publishing anything to claude.ai, naming any source that isn't openly licensed.
    Publish only on an explicit yes (§4 guard).
 8. Log prompts, datasets, findings, gotchas and outputs in `data/<topic>/notes.org`. Don't touch `opendata.org`.
