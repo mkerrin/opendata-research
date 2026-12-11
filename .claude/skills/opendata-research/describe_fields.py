@@ -12,6 +12,10 @@ For each snapshot:
 CSO PxStat CSVs are recognised: code columns are paired with their label
 column, TLIST(...) is the time field, STATISTIC/UNIT/VALUE are the measure.
 Any other CSV is profiled column by column.
+
+A CSV with no header row (e.g. the Department of Finance's Exchequer receipts) is read with the column
+names listed in its source.json "columns" key, so every row counts as data. Write that key by hand before
+profiling; the raw snapshot itself is never edited.
 """
 import csv
 import json
@@ -29,8 +33,8 @@ def is_number(v):
         return False
 
 
-def profile(path):
-    rows = list(csv.DictReader(open(path, encoding="utf-8-sig")))
+def profile(path, columns=None):
+    rows = list(csv.DictReader(open(path, encoding="utf-8-sig"), fieldnames=columns or None))
     cols = list(rows[0].keys()) if rows else []
     cso = {"STATISTIC", "UNIT", "VALUE"} <= set(cols)
     fields = []
@@ -147,7 +151,7 @@ for arg in sys.argv[1:]:
     ds_dir = snap.parent
     src = ds_dir / "source.json"
     meta = json.loads(src.read_text()) if src.exists() else {}
-    rows, fields, measures = profile(snap)
+    rows, fields, measures = profile(snap, meta.get("columns"))
     meta["fields"] = fields
     if measures:
         meta["measures"] = measures
