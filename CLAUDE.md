@@ -137,7 +137,7 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   changes). It has two tabs, `1` **Datasets** (the default; a new topic goes back to it) and
   `2` **Dashboards**. Datasets lists every dataset folder under the topic except `dashboard-*`,
   read from each `source.json`: title, source, latest period, upstream update, latest snapshot,
-  licence, fields and measures; press `c` to collapse all and `e` to expand all. Dashboards lists every
+  licence, fields, measures and a button that opens its source page; press `c` to collapse all and `e` to expand all. Dashboards lists every
   `dashboard-*` folder from its `dashboard.json` and `index.html`: title, page version, saved
   date, on the web (`published`, from the `publish-dashboard` skill) or local, section ids, source
   dataset folders, and buttons that open `standalone.html`, the web copy and any claude.ai artifact in

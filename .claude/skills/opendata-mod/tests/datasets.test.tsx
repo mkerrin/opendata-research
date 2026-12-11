@@ -129,6 +129,23 @@ test('each dataset shows its licence, credit and restrictions when open, but not
   await ui.unmount()
 })
 
+test('the source page button opens the dataset landing page in the default browser', async ($, on) => {
+  engine(on)
+  const ran: string[][] = []
+  on('process.run', (_, e) => {
+    ran.push([...e.argv])
+    return { value: { exitCode: 0, stdout: '', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
+  })
+
+  // @ts-ignore TS2589: the tool-call union is too deep for tsc here; runs fine
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/cso-HSM14/2026-10-18.csv` })
+  const ui = await $.ui.mount(PANE)
+  expect(await ui.find({ text: /Open source page: https:\/\/data\.cso\.ie\/table\/HSM14/ })).toBeTruthy()
+  await ui.press({ key: 'open-source-cso-HSM14' })
+  expect(ran).toEqual([['xdg-open', 'https://data.cso.ie/table/HSM14']])
+  await ui.unmount()
+})
+
 test('a licence saved as a bare name still shows', async ($, on) => {
   engine(on, JSON.stringify({ ...JSON.parse(SOURCE), licence: 'OGL v3' }))
 

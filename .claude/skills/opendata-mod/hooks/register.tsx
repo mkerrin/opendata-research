@@ -720,7 +720,11 @@ export const register: Register = on => {
                     {m.statistic} <Text dimColor>{m.unit === '' ? '' : `${m.unit} · `}{m.range}</Text>
                   </Text>
                 ))}
-                {d.landingPage !== undefined && <Link href={d.landingPage} label={d.landingPage} />}
+                {d.landingPage !== undefined && (
+                  <Button key={`open-source-${d.folder}`} plain onPress={() => openInBrowser($, d.landingPage!)}>
+                    {`↗ Open source page: ${d.landingPage}`}
+                  </Button>
+                )}
               </Box>
             )}
           </Box>

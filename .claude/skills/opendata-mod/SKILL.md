@@ -38,7 +38,8 @@ snapshot and latest period. Skip `dashboard-*` folders there, and list the dashb
 - **Datasets**: each dataset folder under the topic, except `dashboard-*`, read from its
   `source.json`. The pane shows the dataset's title, source, latest period, upstream update,
   latest snapshot, publisher, units, licence (name on the summary line; one line with name, checked date and credit,
-  requirements and restrictions when open), notes, fields and measures. Press `c` to collapse all and
+  requirements and restrictions when open), notes, fields, measures, and a button that opens the
+  dataset's source page (`landing_page`) in the browser. Press `c` to collapse all and
   `e` to expand all.
 - **Dashboards**: each `dashboard-*` folder, read from its `dashboard.json` and `index.html`:
   title, folder, page version, saved date, on the web (with its page version, and a note when the
