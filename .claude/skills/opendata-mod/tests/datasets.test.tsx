@@ -197,19 +197,26 @@ test('the dashboards tab lists each dashboard with its sections and sources', as
   await ui.unmount()
 })
 
-test('a dashboard published on the web shows its address and when the local page is newer', async ($, on) => {
+test('a dashboard published on the web shows its address, opens it, and flags a newer local page', async ($, on) => {
   const url = 'https://example.github.io/repo/dashboards/housing-supply/dashboard-monthly/standalone.html'
   engine(on, SOURCE, JSON.stringify({
     ...JSON.parse(BOARD_JSON),
     published: { url, published_at: '2026-12-11', page_version: 9, branch: 'public' },
   }))
+  const ran: string[][] = []
+  on('process.run', (_, e) => {
+    ran.push([...e.argv])
+    return { value: { exitCode: 0, stdout: '', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
+  })
 
   await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
   const ui = await $.ui.mount(PANE)
   await ui.press({ key: 'tab-dashboards' })
   expect(await ui.find({ type: 'Text', text: /saved 2026-11-20 · on the web \(v9\), local v10 is newer$/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /local only/ })).toBeFalsy()
-  expect(await ui.find({ type: 'Link', href: url })).toBeTruthy()
+  expect(await ui.find({ text: /Open web copy: https:\/\/example\.github\.io\/repo\/dashboards/ })).toBeTruthy()
+  await ui.press({ key: 'open-web-dashboard-monthly' })
+  expect(ran).toEqual([['xdg-open', url]])
   await ui.unmount()
 })
 

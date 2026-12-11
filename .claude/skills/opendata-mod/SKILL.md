@@ -45,7 +45,7 @@ snapshot and latest period. Skip `dashboard-*` folders there, and list the dashb
   local page is newer), local only or published to claude.ai (or its `artifact_status`),
   the section ids (`#overview`, ...), the dataset folders its data is derived from (a `?` marks
   one with no folder under the topic), a button that opens `standalone.html` in the default
-  browser (`xdg-open`, or `open` on macOS), and links to the web copy and the published artifact. A missing
+  browser (`xdg-open`, or `open` on macOS), and buttons that open the web copy and the claude.ai artifact in the browser. A missing
   `standalone.html` is flagged.
 - Folders a tool call named this session are marked ● and listed first (datasets open).
 - `source.json`, `dashboard.json` and `index.html` are read again after every tool call under

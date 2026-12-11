@@ -140,8 +140,8 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   licence, fields and measures; press `c` to collapse all and `e` to expand all. Dashboards lists every
   `dashboard-*` folder from its `dashboard.json` and `index.html`: title, page version, saved
   date, on the web (`published`, from the `publish-dashboard` skill) or local, section ids, source
-  dataset folders, a button that opens `standalone.html` in the default browser and a link to the
-  web copy.
+  dataset folders, and buttons that open `standalone.html`, the web copy and any claude.ai artifact in
+  the default browser.
   Folders a tool call named this session are marked ● and listed first.
 - It re-reads `source.json` after every matching tool call, so a new snapshot or a
   `describe_fields.py` run shows up straight away. The pane depends on the `source.json` keys

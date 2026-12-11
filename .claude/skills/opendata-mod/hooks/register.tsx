@@ -640,8 +640,16 @@ export const register: Register = on => {
                   </Button>
                 )
                 : <Text color="warning">no standalone.html: build it with build_standalone.py</Text>}
-              {b.publishedUrl !== undefined && <Link href={b.publishedUrl} label={b.publishedUrl} />}
-              {b.artifactUrl !== undefined && <Link href={b.artifactUrl} label={b.artifactUrl} />}
+              {b.publishedUrl !== undefined && (
+                <Button key={`open-web-${b.folder}`} plain onPress={() => openInBrowser($, b.publishedUrl!)}>
+                  {`↗ Open web copy: ${b.publishedUrl}`}
+                </Button>
+              )}
+              {b.artifactUrl !== undefined && (
+                <Button key={`open-artifact-${b.folder}`} plain onPress={() => openInBrowser($, b.artifactUrl!)}>
+                  {`↗ Open claude.ai artifact: ${b.artifactUrl}`}
+                </Button>
+              )}
             </Box>
           </Box>
         ))}
