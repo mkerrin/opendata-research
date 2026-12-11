@@ -160,7 +160,7 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
 records, not scratch**: don't delete or tidy them.
 
 ```
-data/<topic>/                    # e.g. housing-supply, irish-budget, rental-housing
+data/<topic>/                    # e.g. housing-supply, irish-public-spending, rental-housing
   notes.org                      # * Datasets, * Fields, * Questions (prompts, findings, gotchas), * Revisions
   cso-<MATRIX>/ | dgi-<name>/    # one folder per dataset
     source.json                  # provenance, snapshots (sha256, latest period), fields, measures

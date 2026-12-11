@@ -114,7 +114,7 @@ views only it has up to 2025, with a footnote explaining the licence.
 ## 2. Store the data as dated snapshots
 
 ```
-data/<topic>/                     # kebab-case topic, e.g. irish-budget, house-prices
+data/<topic>/                     # kebab-case topic, e.g. irish-public-spending, house-prices
   notes.org                       # research log (§3)
   <source>-<id>/                  # e.g. cso-GFQ04, dgi-voted-public-expenditure
     source.json                   # where it came from (below)

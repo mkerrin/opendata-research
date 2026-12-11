@@ -31,7 +31,7 @@ data/<topic>/
 ```
 
 Examples: `data/rental-housing/dashboard-county-rents/`,
-`data/irish-budget/dashboard-spending/`.
+`data/irish-public-spending/dashboard-spending/`.
 
 ## Building a report locally (the default)
 
