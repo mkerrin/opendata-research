@@ -19,12 +19,29 @@ The topic is part of the path so that two topics can each have a dashboard of th
 ## What gets published
 
 - `standalone.html`: the self-contained offline page (d3, data and the `dash` stand-in inlined), built by
-  `save-dashboard`'s `build_standalone.py`.
+  `save-dashboard`'s `build_standalone.py`. The published copy gets a **breadcrumb bar** at the top,
+  `<site> › <topic> › <dashboard>`, linking to the home page (`../../../`) and the topic page (`../`), styled with
+  the page's own colour tokens so it follows light and dark mode. The local `standalone.html` is not changed.
 - Any local file `standalone.html` references (`src`, `href`, `url(...)`), copied with the same relative path.
   Today's standalone pages inline everything, so this is normally nothing. A reference outside the dashboard
   folder is refused: it would break once published.
 - `dashboard.json`: the page's provenance record (title, attribution, licence, datasets and the raw snapshots they
   came from), with a `published` block added.
+
+The site's index pages are regenerated on every publish, from every `dashboard.json` on the branch (GitHub
+Pages serves a folder's `README.md` as its index page, so these are the pages the breadcrumbs link to):
+
+- `dashboards/<topic>/README.md`, the **topic page**: a link back to the home page, the topic title (the topic's
+  `notes.org` `#+TITLE`), then each published dashboard of the topic, latest published first: title linked to
+  its page, its `summary`, page version and date published, and links to each section.
+- `README.md`, the **home page**: only the part between `<!-- dashboards:start ... -->` and
+  `<!-- dashboards:end -->` is generated, listing each topic (linked to its topic page) and its dashboards with
+  their summaries. Everything else in `README.md` is the user's own text and is kept; the section is appended
+  at the end if the markers are missing. Don't edit inside the markers: it is overwritten.
+
+The topic title and section list (`id`, heading, read from `index.html` as `build_summary.py` does) are stored in
+the published copy's `published` block (`topic_title`, `sections`), so a topic page can be rebuilt from the branch
+alone.
 
 Not published: `index.html`, the data CSVs (they are inlined in `standalone.html`), raw snapshots, scripts and
 `notes.org`.
@@ -66,7 +83,8 @@ Run it from the main checkout (the folder that holds `data/`). It:
 - fetches `origin/public` and checks it out in a temporary git worktree, so the user's checkout never switches
   branch and uncommitted work is untouched; builds on the local `public` branch if that is ahead (unpushed
   commits), and stops if the two have diverged;
-- replaces `dashboards/<topic>/<dashboard>/` with the new copy, commits `Publish <topic>/<dashboard> v<N>`, pushes
+- replaces `dashboards/<topic>/<dashboard>/` with the new copy (breadcrumbs added), regenerates the topic pages and
+  the home page's dashboards section, commits `Publish <topic>/<dashboard> v<N>`, pushes
   to `origin public`, moves the local `public` branch to match and removes the temporary worktree;
 - makes no commit when the public branch already has this exact copy (republishing an unchanged page keeps its
   earlier `published_at`);
@@ -82,12 +100,14 @@ Run it from the main checkout (the folder that holds `data/`). It:
   ```
   The published copy of `dashboard.json` carries the same block without `commit`.
 
-Options: `--dry-run`; `--base-url <url>` for a custom domain; `--licence-override` (see the guard).
+Options: `--dry-run` (add `--show` to print the generated READMEs and the breadcrumb bar); `--base-url <url>` for
+a custom domain; `--licence-override` (see the guard).
 
 ## After publishing
 
 1. **Check it is live**: GitHub Pages takes a minute or two. Open the address in the Playwright browser, check the
-   page renders and the console is clean, then close it. A 404 straight after the push is usually just the
+   page renders, the console is clean and the breadcrumb links reach the topic page
+   (`<site>/dashboards/<topic>/`) and the home page, then close it. A 404 straight after the push is usually just the
    build; check `gh api repos/<owner>/<repo>/pages/builds/latest --jq .status`.
 2. **Rebuild the topic summary** so it shows the address:
    ```sh
@@ -104,7 +124,8 @@ Options: `--dry-run`; `--base-url <url>` for a custom domain; `--licence-overrid
 - **After a change** (new data, page edits): rebuild `standalone.html`, ask again, then run the script again. The
   summary and the pane flag a published copy older than the local page.
 - **Unpublishing** has no script: with the user's yes, remove `dashboards/<topic>/<dashboard>/` on the `public`
-  branch in a temporary worktree (`git worktree add --detach <tmp> origin/public`, `git rm -r`, commit, `git push
+  branch in a temporary worktree (`git worktree add --detach <tmp> origin/public`, `git rm -r`; take its entry out of `dashboards/<topic>/README.md`, or remove that file if it was the topic's
+  last dashboard, and out of the generated section of `README.md`; commit, `git push
   origin HEAD:public`, `git worktree remove <tmp>`), then delete the `published` block from `dashboard.json` (or
   set `"published": {"status": "removed YYYY-MM-DD", ...}`), rebuild the summary and log it. The old copy stays in
   the branch history.
