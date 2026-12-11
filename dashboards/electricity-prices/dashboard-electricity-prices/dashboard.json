@@ -1,0 +1,38 @@
+{
+  "title": "Electricity prices in Ireland",
+  "summary": "Whether the prices households pay have kept up with wholesale prices in Ireland. One chart puts three series on a common base: the consumer price index for electricity (what households pay), the wholesale price index for electricity, and the monthly average spot price. Each series can be turned on or off, and the gap between wholesale and retail suggests whether more tariff rises are likely.",
+  "artifact_url": null,
+  "page_version": 27,
+  "saved_at": "2026-12-11",
+  "attribution": "Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits.",
+  "datasets": {
+    "monthly": {
+      "title": "Monthly electricity price indices",
+      "description": "Long table (month, series, value), 2015-01 to 2026-10 (spot to 2026-11): Retail electricity and All items CPI (CPM24, base Dec 2023 = 100) and Wholesale electricity (WPM37, base 2021 = 100, from 2021-01). The page rebases each series to Jan 2021 = 100; plus Ireland's day-ahead spot price (Ember, EUR/MWh, full months 2018-10 to 2026-11). The page rebases each series to Jan 2021 = 100.",
+      "local_file": "monthly.csv",
+      "derived_from": "../cso-CPM24/2026-12-10.csv, ../cso-WPM37/2026-11-23.csv, ../ember-wholesale-monthly/2026-12-10.csv, ../ember-wholesale-daily/2026-12-10.csv (last full month)",
+      "built_by": "../make_dashboard_data.py"
+    }
+  },
+  "licence": "CSO tables CPM24 and WPM37: CC BY 4.0, copyright Government of Ireland, credit the CSO (https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/). Ember wholesale prices (spot price line and tile): CC BY 4.0 (Ember Energy Research), credit Ember and ENTSO-E/EMR/SEMOpx; checked 2026-11-21. The PSO levy (CRU, no licence stated) moved to dashboard-pso-levy on 2026-11-28 and the Eurostat price comparisons to dashboard-electricity-prices-europe on 2026-12-06, so this page is openly licensed throughout and shareable with the credits.",
+  "change": {
+    "date": "2026-12-06",
+    "what": "v23: the Eurostat sections comparing Ireland with the EU (#ireland-eu, #business, #ranking-households, #ranking-business, #components), their data files and Sources rows moved to dashboard-electricity-prices-europe (page v5). Lede and household/components tiles went with them; the lede now covers retail, wholesale and spot prices."
+  },
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/electricity-prices/dashboard-electricity-prices/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/electricity-prices/dashboard-electricity-prices/",
+    "published_at": "2026-12-11",
+    "page_version": 27,
+    "topic_title": "Electricity prices",
+    "sections": [
+      {
+        "id": "retail-wholesale",
+        "heading": "Wholesale and retail electricity prices · January 2021 = 100"
+      }
+    ]
+  }
+}

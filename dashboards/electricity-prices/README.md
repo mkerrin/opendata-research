@@ -2,7 +2,15 @@
 
 # Electricity prices
 
-1 dashboard from the `electricity-prices` research topic, latest published first. Each is a single page that opens in the browser, with its data built in; its Sources card says where the data came from and under what licence.
+2 dashboards from the `electricity-prices` research topic, latest published first. Each is a single page that opens in the browser, with its data built in; its Sources card says where the data came from and under what licence.
+
+## [Electricity prices in Ireland](dashboard-electricity-prices/standalone.html)
+
+Whether the prices households pay have kept up with wholesale prices in Ireland. One chart puts three series on a common base: the consumer price index for electricity (what households pay), the wholesale price index for electricity, and the monthly average spot price. Each series can be turned on or off, and the gap between wholesale and retail suggests whether more tariff rises are likely.
+
+Page version 27, published 2026-12-11.
+
+Sections: [Wholesale and retail electricity prices · January 2021 = 100](dashboard-electricity-prices/standalone.html#retail-wholesale)
 
 ## [Electricity prices in Ireland and Europe](dashboard-electricity-prices-europe/standalone.html)
 

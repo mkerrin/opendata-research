@@ -14,6 +14,7 @@ produce interesting graphs.
 
 ### [Electricity prices](dashboards/electricity-prices/)
 
+- [Electricity prices in Ireland](dashboards/electricity-prices/dashboard-electricity-prices/standalone.html): Whether the prices households pay have kept up with wholesale prices in Ireland. One chart puts three series on a common base: the consumer price index for electricity (what households pay), the wholesale price index for electricity, and the monthly average spot price. Each series can be turned on or off, and the gap between wholesale and retail suggests whether more tariff rises are likely.
 - [Electricity prices in Ireland and Europe](dashboards/electricity-prices/dashboard-electricity-prices-europe/standalone.html): How much Irish households and businesses pay for electricity compared with the rest of the EU. It shows the price per kWh for Ireland and the EU average over time, with any half-year picked out (for businesses, every business size compared in it), rankings of EU countries for households and for businesses for any half-year since 2015, what the price is made of (energy and supply, network charges, taxes and levies) with any year compared in detail, electricity inflation against all consumer prices over a chosen period, and a ranking of how much prices changed in each EU country over that period.
 
 <!-- dashboards:end -->
