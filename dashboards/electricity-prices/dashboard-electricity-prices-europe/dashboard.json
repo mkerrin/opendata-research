@@ -54,6 +54,37 @@
     "branch": "public",
     "path": "dashboards/electricity-prices/dashboard-electricity-prices-europe/",
     "published_at": "2026-12-11",
-    "page_version": 15
+    "page_version": 15,
+    "topic_title": "Electricity prices",
+    "sections": [
+      {
+        "id": "ireland-eu",
+        "heading": "Household price per kWh, Ireland and the EU"
+      },
+      {
+        "id": "business",
+        "heading": "Business price per kWh, Ireland and the EU"
+      },
+      {
+        "id": "ranking-households",
+        "heading": "EU household electricity prices"
+      },
+      {
+        "id": "ranking-business",
+        "heading": "EU business electricity prices"
+      },
+      {
+        "id": "components",
+        "heading": "What the price is made of · € per kWh"
+      },
+      {
+        "id": "trend",
+        "heading": "Electricity prices over time"
+      },
+      {
+        "id": "ranking",
+        "heading": "Change in electricity prices across the EU"
+      }
+    ]
   }
 }
