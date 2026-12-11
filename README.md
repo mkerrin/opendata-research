@@ -27,6 +27,7 @@ Just use Claude Code as normal. Ask questions in plain language and Claude will 
 - "How current is the rent index data, and when was it last updated?"
 - "Download the vacancy data and chart it as a dashboard"
 - "Compare Irish electricity prices with the EU average"
+- "Publish the electricity prices dashboard"
 
 The skills can also be run by name:
 
@@ -34,6 +35,7 @@ The skills can also be run by name:
 |----------------------|-----------------------------------------------------------------|
 | `/opendata-research` | Find and download datasets, record their fields, and keep notes |
 | `/save-dashboard`    | Build a chart or dashboard as a self-contained HTML file that opens offline       |
+| `/publish-dashboard` | Publish a dashboard to the web, on this repo's GitHub Pages site                  |
 | `/opendata-mod`      | Switch research topic. `/datasets` opens a side pane listing the topic's datasets |
 
 ### MCP and data access
@@ -85,9 +87,11 @@ Run `/datasets` to open the **Datasets** side pane. It also opens by itself when
 
 - **Datasets** (`1`, the default) lists each dataset in the topic with its title, source,
   latest period, when the source last updated it, your latest snapshot, and its fields and
-  measures. Press `c` to collapse all and `e` to expand all.
+  measures, with a button that opens the source's own page. Press `c` to collapse all and
+  `e` to expand all.
 - **Dashboards** (`2`) lists the topic's dashboards with their page version, sections and
-  source datasets, and a button that opens each one in your browser.
+  source datasets, and a button that opens each one in your browser. A published dashboard
+  also shows its web version and a button that opens the published copy.
 
 Datasets and dashboards used in this session are marked ● and listed first. The pane updates
 as soon as a new snapshot is saved.
@@ -114,7 +118,34 @@ data/<topic>/
 
 Downloads are never overwritten: fetching a dataset again saves a new dated file, so you can
 compare releases. Dashboards are saved locally. Claude asks before publishing anything to
-claude.ai.
+claude.ai or the web.
+
+Each topic also gets a `summary.html` listing its dashboards: what each one shows, its
+sections, whether it can be shared, and whether it is published on the web, with a link if
+it is.
+
+### Publishing a dashboard
+
+Ask Claude to publish a dashboard, or run `/publish-dashboard`, and it goes on this repo's
+GitHub Pages site, https://mkerrin.github.io/opendata-research/:
+
+- "Publish the electricity prices dashboard"
+- "Show what publishing the spot prices dashboard would change"
+- "Republish the Europe dashboard with the new data"
+
+Claude first checks the dashboard's licence and refuses one that is for personal use only,
+checks the page is up to date, and shows what would change. It publishes only when you say
+yes, for that dashboard and that time.
+
+Publishing copies the dashboard's `standalone.html` and `dashboard.json` to
+`dashboards/<topic>/<dashboard>/` on the `public` branch and pushes it. It also updates the
+site's index pages: the home page lists every published topic and dashboard, and each topic
+has its own page with each dashboard's summary and links to its sections. The published page
+gets breadcrumb links at the top back to its topic page and the home page.
+
+The published address is saved in the dashboard's `dashboard.json`, so `summary.html` and the
+Datasets pane show which dashboards are on the web, and flag a local dashboard that has
+changed since it was published.
 
 ## Requirements
 
