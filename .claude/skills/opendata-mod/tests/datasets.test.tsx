@@ -62,7 +62,7 @@ const PANE = {
   },
 } as const
 
-const engine = (on: Parameters<TestBody>[1], source = SOURCE) => {
+const engine = (on: Parameters<TestBody>[1], source = SOURCE, boardJson = BOARD_JSON) => {
   on('ui.status', () => ({ value: undefined }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('tool.call', () => ({ result: {} }))
@@ -86,7 +86,7 @@ const engine = (on: Parameters<TestBody>[1], source = SOURCE) => {
     ],
   }))
   on('fs.read', (_, e) => ({
-    value: e.path.endsWith('dashboard.json') ? BOARD_JSON : e.path.endsWith('index.html') ? BOARD_HTML : source,
+    value: e.path.endsWith('dashboard.json') ? boardJson : e.path.endsWith('index.html') ? BOARD_HTML : source,
   }))
 }
 
@@ -194,6 +194,22 @@ test('the dashboards tab lists each dashboard with its sections and sources', as
 
   await ui.press({ key: 'tab-datasets' })
   expect(await ui.find({ type: 'Text', text: /^Housing completions$/ })).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a dashboard published on the web shows its address and when the local page is newer', async ($, on) => {
+  const url = 'https://example.github.io/repo/dashboards/housing-supply/dashboard-monthly/standalone.html'
+  engine(on, SOURCE, JSON.stringify({
+    ...JSON.parse(BOARD_JSON),
+    published: { url, published_at: '2026-12-11', page_version: 9, branch: 'public' },
+  }))
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'tab-dashboards' })
+  expect(await ui.find({ type: 'Text', text: /saved 2026-11-20 · on the web \(v9\), local v10 is newer$/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /local only/ })).toBeFalsy()
+  expect(await ui.find({ type: 'Link', href: url })).toBeTruthy()
   await ui.unmount()
 })
 

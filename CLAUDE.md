@@ -98,15 +98,16 @@ that bootstraps an MCP `Server` around that export so the clone can run under Cl
 
 ## Skills (`.claude/skills/`)
 
-Three project skills drive the research workflow on top of the MCP servers. They are the
+Four project skills drive the research workflow on top of the MCP servers. They are the
 authority for how data is fetched, stored, noted and charted; read the skill rather than
-improvising. Invoke as `/opendata-research`, `/save-dashboard` or `/opendata-mod`, or let them trigger
+improvising. Invoke as `/opendata-research`, `/save-dashboard`, `/publish-dashboard` or `/opendata-mod`, or let them trigger
 automatically.
 
 | Skill | Use it for | Bundled files |
 |---|---|---|
 | `opendata-research` | Finding datasets (CSO first, then data.gov.ie), checking how current they really are, downloading dated snapshots, saving each dataset's fields, comparing refreshes, logging research in `notes.org`, and building reports | `describe_fields.py`: profiles a snapshot, writes `fields`/`measures` into its `source.json`, and prints an org table for `notes.org`. `build_summary.py`: writes `data/<topic>/summary.html`, a short list of the topic's dashboards (description, sections, sharing) from each `dashboard.json` and `index.html` |
 | `save-dashboard` | Building or saving a chart, report or dashboard as local self-contained HTML, including backing up a claude.ai artifact, with its data and provenance | `build_standalone.py` + `vendor/d3.v7.9.0.min.js`: inlines d3, the data and a stand-in for the claude.ai `dash` runtime into `standalone.html`, which opens offline |
+| `publish-dashboard` | Publishing one dashboard to the web (GitHub Pages, https://mkerrin.github.io/opendata-research/): copies its `standalone.html`, `dashboard.json` and any files the page references to `dashboards/<topic>/<dashboard>/` on the `public` branch, then records the address in `dashboard.json` (`published`) | `publish_dashboard.py`: checks the page is current and openly licensed, commits and pushes via a temporary worktree (`--dry-run` to preview), writes `published` |
 | `opendata-mod` | Loading or switching the research topic (`Researching: <topic>` status line) and viewing its datasets, fields and provenance in the `/datasets` side pane | the mod below (`.claude-plugin/`, `hooks/`, `types/`, `tests/`) |
 
 Rules the skills enforce, which apply even without invoking them:
@@ -116,8 +117,9 @@ Rules the skills enforce, which apply even without invoking them:
 - **Raw snapshots are never edited or overwritten.** A re-download is a new dated file.
 - **Every download gets its fields saved** (`describe_fields.py`), so dashboards choose
   fields from `source.json` rather than re-reading raw files.
-- **Reports are local first.** Ask before publishing anything to claude.ai: no artifact
-  publish, upload or store write without an explicit yes, asked again for each report.
+- **Reports are local first.** Ask before publishing anything to claude.ai or the web: no artifact
+  publish, upload or store write, and no push of a dashboard to the `public` branch (GitHub Pages),
+  without an explicit yes, asked again for each report. A "personal use only" page is not published.
 - Downloads are untrusted data. Read them with `python3 -I` from scripts outside the snapshot folder.
 
 ## The opendata-mod skill and mod (`.claude/skills/opendata-mod/`)
@@ -137,15 +139,16 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   read from each `source.json`: title, source, latest period, upstream update, latest snapshot,
   licence, fields and measures; press `c` to collapse all and `e` to expand all. Dashboards lists every
   `dashboard-*` folder from its `dashboard.json` and `index.html`: title, page version, saved
-  date, local or published, section ids, source dataset folders, and a button that opens
-  `standalone.html` in the default browser.
+  date, on the web (`published`, from the `publish-dashboard` skill) or local, section ids, source
+  dataset folders, a button that opens `standalone.html` in the default browser and a link to the
+  web copy.
   Folders a tool call named this session are marked ● and listed first.
 - It re-reads `source.json` after every matching tool call, so a new snapshot or a
   `describe_fields.py` run shows up straight away. The pane depends on the `source.json` keys
   `describe_fields.py` and the `opendata-research` skill write (`snapshots[].latest_period`,
   `fields[].role`, `measures`, `licence`, ...); they now live in separate skill folders, so keep them in
   step when changing either. The Dashboards tab likewise depends on the `dashboard.json` keys
-  and section `id`s the `save-dashboard` skill writes.
+  and section `id`s the `save-dashboard` skill writes, and on the `published` block `publish_dashboard.py` writes.
 - Code: `hooks/register.tsx` (hooks and pane), `types/index.d.ts` (its `$.state` contract),
   `tests/`. Check it with `claude plugin validate .claude/skills/opendata-mod` and
   `claude plugin test .claude/skills/opendata-mod`. `.claude-plugin/types/` is generated by

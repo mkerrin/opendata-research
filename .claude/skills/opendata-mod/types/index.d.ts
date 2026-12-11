@@ -56,6 +56,12 @@ export type Dashboard = {
   artifactUrl?: string
   /** e.g. "deleted 2026-11-20", from dashboard.json. */
   artifactStatus?: string
+  /** Address of the copy on the web (GitHub Pages), from dashboard.json `published.url` (publish-dashboard skill). */
+  publishedUrl?: string
+  /** `published.published_at`: date the web copy was published. */
+  publishedAt?: string
+  /** `published.page_version`: page version of the web copy, to spot a newer local page. */
+  publishedVersion?: number
   /** Dataset ids the page loads (dashboard.json `datasets` keys). */
   datasets: string[]
   /** Dataset folders of this topic its data is derived from (`derived_from`). */

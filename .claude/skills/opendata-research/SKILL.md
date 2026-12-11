@@ -426,6 +426,10 @@ dashboard** link to `standalone.html`, the `summary` paragraph from
 read from the `<section>` ids and `<h2>`s of `index.html`; the header and
 the Sources card are left out) and one **Sharing** line taken from
 `licence` ("Shareable, with credit to its sources" or "Personal use only").
+An **On the web** line says whether the dashboard is published on GitHub Pages
+(`dashboard.json` `published`, written by the `publish-dashboard` skill): the
+date, page version and address, flagged when the local page is newer, or
+"not published". The opening paragraph counts the published ones.
 The page heading is the `#+TITLE` of `notes.org`.
 
 - **No data sources on this page.** The user found the per-section sources,
@@ -471,6 +475,9 @@ with can open and download them. It is the user's call, every time.
   footer links the online copy, and add the link to `notes.org`.
 - If the user declines, or doesn't answer in a background job, leave the
   report local. Say where it is, and that it can be published on request.
+- Publishing on the web (GitHub Pages, the `public` branch) is the
+  `publish-dashboard` skill, with the same guard: licence check, dry run,
+  an explicit yes for each dashboard and each republish.
 
 ## Quick checklist
 

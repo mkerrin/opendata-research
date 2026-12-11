@@ -233,6 +233,10 @@ with can open and download them. It is the user's call, every time.
   footer links the online copy, and add the link to `notes.org`.
 - If the user declines, or doesn't answer in a background job, leave the
   report local. Say where it is, and that it can be published on request.
+- To put the page on the public web instead (GitHub Pages, from the
+  repository's `public` branch), use the `publish-dashboard` skill. It has the
+  same guard and writes a `published` block into `dashboard.json`; keep that
+  block when editing the file.
 
 ## Saving a claude.ai Dashboard artifact
 
@@ -281,6 +285,8 @@ no publishing approval.
    - `attribution` is the footer line of the standalone page: name the publisher, table and units.
    - `summary` is shown on the topic's `summary.html` (opendata-research skill, §4.1). For a dashboard
      saved from claude.ai, write it after looking at the page, then rebuild that summary.
+   - `published` is written only by the `publish-dashboard` skill (address, date, page version and commit of the
+     copy on GitHub Pages). Leave it out of a new dashboard and keep it when editing.
    - For a local-only report, `artifact_url` is `null` and `artifact_type`
      and `source` can be left out. The builder needs only `title`,
      `attribution` and each dataset's `local_file`.

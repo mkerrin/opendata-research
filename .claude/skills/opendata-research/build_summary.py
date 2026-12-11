@@ -4,7 +4,9 @@ Usage:  python3 -I .claude/skills/opendata-research/build_summary.py data/<topic
 
 For each data/<topic>/dashboard-*/ folder it reads:
   dashboard.json   title, summary (a hand-written paragraph: what the dashboard shows), page_version, saved_at,
-                   artifact_url / artifact_status, and licence (only to say whether the page can be shared)
+                   published (written by the publish-dashboard skill: url, published_at, page_version of the
+                   copy on the web), artifact_url / artifact_status (claude.ai), and licence (only to say
+                   whether the page can be shared)
   index.html       the id and <h1>/<h2> heading of each <header> and <section> (the Sources card and the page
                    header are left out)
 and the topic's notes.org #+TITLE for the page heading.
@@ -45,6 +47,21 @@ def sharing(licence: str) -> str:
     return "Not stated: see the dashboard's Sources card."
 
 
+def web_status(m: dict) -> str:
+    """HTML for one line: published on the web (with its address) or not, from dashboard.json's "published"."""
+    pub = m.get("published") or {}
+    url = pub.get("url")
+    if not url:
+        return "<strong>On the web:</strong> not published."
+    when = f' on {esc(pub["published_at"])}' if pub.get("published_at") else ""
+    line = (f'<strong>On the web:</strong> published{when} (page version {esc(pub.get("page_version"))}) at '
+            f'<a class="url" href="{esc(url)}">{esc(url)}</a>')
+    local, online = m.get("page_version"), pub.get("page_version")
+    if isinstance(local, int) and isinstance(online, int) and local > online:
+        line += f' <span class="stale">· local page version {local} is newer: publish again to update it</span>'
+    return line
+
+
 def topic_title(topic: Path) -> str:
     notes = topic / "notes.org"
     if notes.exists():
@@ -79,6 +96,10 @@ STYLE = """
   ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; }
   ol.sections li { break-inside:avoid; margin:0 0 4px; }
   .sharing { font-size:13.5px; color:var(--muted); margin:14px 0 0; }
+  .web { font-size:13.5px; margin:10px 0 0; }
+  .web .url { word-break:break-all; }
+  .stale { color:#9a6700; }
+  @media (prefers-color-scheme: dark) { .stale { color:#d29922; } }
   @media (max-width:700px) { ol.sections { columns:1; } }
 """
 
@@ -103,9 +124,12 @@ def main() -> None:
     boards.sort(key=lambda b: (b["meta"].get("saved_at") or "", b["meta"].get("page_version") or 0), reverse=True)
 
     title = topic_title(topic)
-    published = sum(1 for b in boards if b["meta"].get("artifact_url"))
-    status_line = ("None is published to claude.ai." if not published
-                   else f"{published} {'is' if published == 1 else 'are'} also published to claude.ai.")
+    on_web = sum(1 for b in boards if (b["meta"].get("published") or {}).get("url"))
+    on_claude = sum(1 for b in boards if b["meta"].get("artifact_url"))
+    status_line = ("None is published on the web." if not on_web
+                   else f"{on_web} {'is' if on_web == 1 else 'are'} published on the web: see each card for its address.")
+    if on_claude:
+        status_line += f" {on_claude} {'is' if on_claude == 1 else 'are'} also published to claude.ai."
     out = [f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -128,7 +152,10 @@ its sections, most recently saved first. Each opens offline from its <code>stand
     for b in boards:
         m, d = b["meta"], b["dir"]
         url = m.get("artifact_url")
-        status = f'<a href="{esc(url)}">published</a>' if url else esc(m.get("artifact_status") or "local only")
+        pub_url = (m.get("published") or {}).get("url")
+        status = ("published on the web" if pub_url else "not published") + (
+            f' · <a href="{esc(url)}">claude.ai artifact</a>' if url
+            else f' · claude.ai: {esc(m["artifact_status"])}' if m.get("artifact_status") else "")
         out.append(f'<section class="card" id="{esc(d)}">')
         out.append(f'<h2>{esc(m.get("title"))}</h2>')
         out.append('<div class="meta">'
@@ -145,6 +172,7 @@ its sections, most recently saved first. Each opens offline from its <code>stand
             for s in b["sections"]:
                 out.append(f'  <li><a href="{esc(d)}/standalone.html#{esc(s["id"])}">{esc(s["heading"])}</a></li>')
             out.append("</ol>")
+        out.append(f'<p class="web">{web_status(m)}</p>')
         out.append(f'<p class="sharing"><strong>Sharing:</strong> {esc(sharing(m.get("licence") or ""))}</p>')
         out.append("</section>")
 
@@ -159,7 +187,8 @@ Sources card.</p>
     print(f"wrote {out_path}: {len(boards)} dashboards")
     for b in boards:
         note = "" if b["meta"].get("summary") else "  (no summary in dashboard.json)"
-        print(f"  {b['dir']}: {len(b['sections'])} sections{note}")
+        pub = (b["meta"].get("published") or {}).get("url")
+        print(f"  {b['dir']}: {len(b['sections'])} sections{note}" + (f"  published: {pub}" if pub else ""))
 
 
 if __name__ == "__main__":

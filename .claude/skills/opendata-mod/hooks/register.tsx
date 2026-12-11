@@ -364,6 +364,9 @@ export const summariseDashboard = (
       savedAt: str(d.saved_at),
       artifactUrl: str(d.artifact_url),
       artifactStatus: str(d.artifact_status),
+      publishedUrl: str(asRecord(d.published).url),
+      publishedAt: str(asRecord(d.published).published_at),
+      publishedVersion: num(asRecord(d.published).page_version),
       datasets: Object.keys(sets),
       sources: [...sources].sort(),
     }
@@ -604,7 +607,13 @@ export const register: Register = on => {
                 b.folder,
                 b.pageVersion !== undefined && `page v${b.pageVersion}`,
                 b.savedAt && `saved ${b.savedAt}`,
-                b.artifactStatus ?? (b.artifactUrl !== undefined ? 'published' : 'local only'),
+                b.publishedUrl !== undefined && (
+                  `on the web (v${b.publishedVersion ?? '?'})` +
+                  (b.pageVersion !== undefined && b.publishedVersion !== undefined && b.pageVersion > b.publishedVersion
+                    ? `, local v${b.pageVersion} is newer`
+                    : '')
+                ),
+                b.artifactStatus ?? (b.artifactUrl !== undefined ? 'published' : b.publishedUrl === undefined && 'local only'),
               ]
                 .filter(Boolean)
                 .join(' · ')}
@@ -631,6 +640,7 @@ export const register: Register = on => {
                   </Button>
                 )
                 : <Text color="warning">no standalone.html: build it with build_standalone.py</Text>}
+              {b.publishedUrl !== undefined && <Link href={b.publishedUrl} label={b.publishedUrl} />}
               {b.artifactUrl !== undefined && <Link href={b.artifactUrl} label={b.artifactUrl} />}
             </Box>
           </Box>
