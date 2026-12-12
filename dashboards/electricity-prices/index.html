@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity prices: dashboards</title>
+<style>
+  :root { --ink:#1f2328; --muted:#59636e; --line:#d8dee4; --card:#ffffff; --bg:#f6f8fa; --accent:#0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e6edf3; --muted:#9198a1; --line:#30363d; --card:#161b22; --bg:#0d1117; --accent:#4493f8; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  h2 { font-size:21px; margin:0; }
+  h3 { font-size:15px; margin:18px 0 8px; }
+  a { color:var(--accent); }
+  .lede, .muted { color:var(--muted); }
+  .toc { margin:18px 0 28px; padding:0; list-style:none; display:grid; gap:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin:0 0 22px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--muted); font-size:13px; margin:6px 0 12px; }
+  .open { font-weight:600; }
+  code { font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; }
+  ol.sections li { break-inside:avoid; margin:0 0 4px; }
+  .sharing { font-size:13.5px; color:var(--muted); margin:14px 0 0; }
+  .web { font-size:13.5px; margin:10px 0 0; }
+  .web .url { word-break:break-all; }
+  .stale { color:#9a6700; }
+  @media (prefers-color-scheme: dark) { .stale { color:#d29922; } }
+  @media (max-width:700px) { ol.sections { columns:1; } }
+
+  .crumbs { display:flex; flex-wrap:wrap; gap:4px 8px; color:var(--muted); font-size:13px; margin:0 0 18px; }
+  .crumbs a { color:inherit; }
+  ul.boards { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:12px; }
+  ul.boards p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">opendata research</a> <span aria-hidden="true">›</span> <span aria-current="page">Electricity prices</span></nav>
+<h1>Electricity prices: dashboards</h1>
+<p class="lede">The 2 published dashboards from the <code>electricity-prices</code> research topic:
+what each shows and its sections, latest published first. Each is a single page that opens in the browser,
+with its data built in; its Sources card says where the data came from and under what licence.</p>
+<ul class="toc">
+  <li><a href="#dashboard-electricity-prices">Electricity prices in Ireland</a> <span class="muted">· published 2026-12-12</span></li>
+  <li><a href="#dashboard-electricity-prices-europe">Electricity prices in Ireland and Europe</a> <span class="muted">· published 2026-12-11</span></li>
+</ul>
+<section class="card" id="dashboard-electricity-prices">
+<h2>Electricity prices in Ireland</h2>
+<div class="meta"><span>page version 27</span><span>published 2026-12-12</span><span><a class="open" href="dashboard-electricity-prices/standalone.html">Open dashboard</a></span></div>
+<p>Whether the prices households pay have kept up with wholesale prices in Ireland. One chart puts three series on a common base: the consumer price index for electricity (what households pay), the wholesale price index for electricity, and the monthly average spot price. Each series can be turned on or off, and the gap between wholesale and retail suggests whether more tariff rises are likely.</p>
+<h3>Sections</h3><ol class="sections">
+  <li><a href="dashboard-electricity-prices/standalone.html#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></li>
+</ol>
+<p class="sharing"><strong>Sharing:</strong> Shareable, with credit to its sources.</p>
+</section>
+<section class="card" id="dashboard-electricity-prices-europe">
+<h2>Electricity prices in Ireland and Europe</h2>
+<div class="meta"><span>page version 15</span><span>published 2026-12-11</span><span><a class="open" href="dashboard-electricity-prices-europe/standalone.html">Open dashboard</a></span></div>
+<p>How much Irish households and businesses pay for electricity compared with the rest of the EU. It shows the price per kWh for Ireland and the EU average over time, with any half-year picked out (for businesses, every business size compared in it), rankings of EU countries for households and for businesses for any half-year since 2015, what the price is made of (energy and supply, network charges, taxes and levies) with any year compared in detail, electricity inflation against all consumer prices over a chosen period, and a ranking of how much prices changed in each EU country over that period.</p>
+<h3>Sections</h3><ol class="sections">
+  <li><a href="dashboard-electricity-prices-europe/standalone.html#ireland-eu">Household price per kWh, Ireland and the EU</a></li>
+  <li><a href="dashboard-electricity-prices-europe/standalone.html#business">Business price per kWh, Ireland and the EU</a></li>
+  <li><a href="dashboard-electricity-prices-europe/standalone.html#ranking-households">EU household electricity prices</a></li>
+  <li><a href="dashboard-electricity-prices-europe/standalone.html#ranking-business">EU business electricity prices</a></li>
+  <li><a href="dashboard-electricity-prices-europe/standalone.html#components">What the price is made of · € per kWh</a></li>
+  <li><a href="dashboard-electricity-prices-europe/standalone.html#trend">Electricity prices over time</a></li>
+  <li><a href="dashboard-electricity-prices-europe/standalone.html#ranking">Change in electricity prices across the EU</a></li>
+</ol>
+<p class="sharing"><strong>Sharing:</strong> Shareable, with credit to its sources.</p>
+</section>
+<p class="muted">Generated by <code>publish_dashboard.py</code> (publish-dashboard skill) from each published
+dashboard's <code>dashboard.json</code>. Each dashboard lists its data sources in its own Sources card.</p>
+</main>
+</body>
+</html>
