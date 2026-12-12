@@ -9,6 +9,7 @@ dashboard runtime (`dash`), so it opens offline in any browser.
 """
 import html as htmllib
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -21,6 +22,29 @@ if len(sys.argv) != 2:
 DIR = Path(sys.argv[1]).resolve()
 META = json.loads((DIR / "dashboard.json").read_text())
 PAGE = (DIR / "index.html").read_text()
+
+
+def check_anchors(page):
+    """Step 4 of the skill: every section can be linked to. Refuse to build a page that would ship without anchors."""
+    problems = []
+    tags = re.findall(r"<(header|section)\b([^>]*)>", page)
+    noid = [t for t, attrs in tags if not re.search(r"\bid=", attrs)]
+    if noid:
+        problems.append(f"{len(noid)} <header>/<section> element(s) have no id, so they cannot be linked to: give each a kebab-case id")
+    if any(re.search(r"\bid=", attrs) for _, attrs in tags):
+        scripts = " ".join(re.findall(r"<script\b[^>]*>(.*?)</script>", page, re.S))
+        styles = " ".join(re.findall(r"<style\b[^>]*>(.*?)</style>", page, re.S))
+        if not re.search(r"querySelectorAll\(\s*['\"`]header\[id\],\s*section\[id\]['\"`]\s*\)", scripts):
+            problems.append("the page script has no section-anchor loop: paste vendor/section-anchors.js at the start of its <script>")
+        if not re.search(r"\.[\w-]+-anchor\b", styles) or ":target" not in styles:
+            problems.append("the page style has no -anchor and :target rules: paste vendor/section-anchors.css into its <style>")
+    if problems:
+        sys.exit(f"{DIR / 'index.html'}: section anchors missing (save-dashboard skill, step 4):\n  - " + "\n  - ".join(problems)
+                 + f"\nSnippets: {SKILL / 'vendor'}")
+
+
+check_anchors(PAGE)
+
 
 FORMATS = {".csv": "csv", ".tsv": "tsv", ".json": "json"}
 blocks = []

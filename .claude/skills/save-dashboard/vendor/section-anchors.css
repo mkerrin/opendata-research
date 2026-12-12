@@ -1,0 +1,8 @@
+/* Section anchors (save-dashboard skill, step 4). Paste into the page's <style> and replace "gs" with the page's
+   class prefix, and ".gs-card" with its card class. */
+.gs-h { display: flex; align-items: baseline; gap: var(--cds-gap-xs); min-width: 0; }
+.gs-anchor { flex: none; color: var(--color-fg-muted); text-decoration: none; font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); font-weight: 400; opacity: .55; }
+.gs-anchor:hover, .gs-anchor:focus-visible { opacity: 1; color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; }
+.gs-anchor:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; border-radius: 2px; }
+header[id], section[id] { scroll-margin-top: var(--cds-gap-lg); }
+.gs-card:target { border-color: var(--color-fg-muted); }

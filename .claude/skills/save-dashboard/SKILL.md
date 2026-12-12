@@ -148,6 +148,19 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
    top-level part of the page an `id` in kebab-case that names what it shows
    (`overview` on the header, `retail-wholesale`, `components`, `sources`),
    and put a `#` link to that `id` beside its heading (`h1`/`h2`).
+   - **Start every new page from the bundled snippets**, so no page ships
+     without them: paste `vendor/section-anchors.js` at the start of the
+     page's `<script>` (set `P` to the page's class prefix) and
+     `vendor/section-anchors.css` into its `<style>` (rename the `gs` prefix
+     and the card class). A page generated from a template gets them from
+     the template.
+   - **`build_standalone.py` enforces this**: it refuses to build, and says
+     what to paste, when a `<header>` or `<section>` has no `id`, when the
+     script has no `querySelectorAll('header[id], section[id]')` loop, or
+     when the style has no `…-anchor` or `:target` rule. Don't work around
+     the error; fix the page. (On 2026-12-12, 20 of 23 dashboards in
+     irish-public-spending had been built without the loop, because nothing
+     checked it.)
    - Add the links in the page script, once at start-up, not in the
      markup: loop over `root.querySelectorAll('header[id], section[id]')`
      (any depth, so cards inside a side-by-side grid wrapper are included;
@@ -166,10 +179,9 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      so the section linked to stands out.
    - A section with no heading gets no link of its own; the link on the
      heading just above it covers it.
-   Example: the `.ep-anchor` loop at the top of the script in
-   `data/electricity-prices/dashboard-electricity-prices/index.html`; other
-   dashboards use the same loop as a self-contained block at the start of
-   their script.
+   Example: `vendor/section-anchors.js` and `vendor/section-anchors.css`;
+   in use, the `.ep-anchor` loop at the top of the script in
+   `data/electricity-prices/dashboard-electricity-prices/index.html`.
 5. **Highlight tiles in their section cards**: don't put the headline
    figures in a row of tiles at the top. Each tile goes at the **top right of
    the section card whose chart it is about**, so it draws the eye to that
@@ -250,8 +262,9 @@ no publishing approval.
    section in the form step 3 of "Building a report locally" describes (a
    table at the bottom, with IDs, anchors and a "Sources:" line in each
    chart section), add or convert it in the local `index.html` after
-   saving. Likewise add the section anchors (step 4 there) if the page lacks
-   them, and move a separate row of tiles into their cards (step 5 there).
+   saving. Likewise add the section anchors (step 4 there, from the
+   `vendor/` snippets) if the page lacks them; the build refuses a page
+   without them, and move a separate row of tiles into their cards (step 5 there).
    Bump `page_version` after any of these changes, and say so. The online copy only changes if the user
    agrees to republish.
 2. **Data**: read `datasets` the same way. For each dataset, save the file it
@@ -294,7 +307,9 @@ no publishing approval.
    ```sh
    python3 -I .claude/skills/save-dashboard/build_standalone.py data/<topic>/dashboard-<name>
    ```
-   It inlines d3 (bundled in `vendor/`, so no network is needed), every
+   It first checks the section anchors (step 4 of "Building a report
+   locally") and stops with what to fix if any are missing. It inlines d3
+   (bundled in `vendor/`, so no network is needed), every
    dataset, light and dark theme tokens, and a stand-in for the dashboard's
    `dash` runtime. Supported features: `dash.data`, `dash.calc`, `dash.onData`,
    `dash.colors` and `dash.params`/`setParams`. Live queries, loaders and refresh
