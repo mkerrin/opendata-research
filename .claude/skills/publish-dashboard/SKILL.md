@@ -28,16 +28,18 @@ The topic is part of the path so that two topics can each have a dashboard of th
 - `dashboard.json`: the page's provenance record (title, attribution, licence, datasets and the raw snapshots they
   came from), with a `published` block added.
 
-The site's index pages are regenerated on every publish, from every `dashboard.json` on the branch (GitHub
-Pages serves a folder's `README.md` as its index page, so these are the pages the breadcrumbs link to):
+The site's index pages are regenerated on every publish, from every `dashboard.json` on the branch. They are
+`index.html` pages in the same format and styles as a topic's `summary.html` (the script borrows
+`opendata-research/build_summary.py`'s CSS and helpers, so the two stay in step), and they are what the breadcrumbs
+link to:
 
-- `dashboards/<topic>/README.md`, the **topic page**: a link back to the home page, the topic title (the topic's
-  `notes.org` `#+TITLE`), then each published dashboard of the topic, latest published first: title linked to
-  its page, its `summary`, page version and date published, and links to each section.
-- `README.md`, the **home page**: only the part between `<!-- dashboards:start ... -->` and
-  `<!-- dashboards:end -->` is generated, listing each topic (linked to its topic page) and its dashboards with
-  their summaries. Everything else in `README.md` is the user's own text and is kept; the section is appended
-  at the end if the markers are missing. Don't edit inside the markers: it is overwritten.
+- `dashboards/<topic>/index.html`, the **topic page**: a breadcrumb back to the home page, `<topic title>: dashboards`
+  (the topic's `notes.org` `#+TITLE`), a contents list, then a card for each published dashboard of the topic,
+  latest published first: title, page version, date published, an "Open dashboard" link, its `summary`, its
+  numbered section links and a sharing line from its licence.
+- `index.html`, the **home page**: the site title (`SITE_TITLE` in the script, also the first breadcrumb), a short
+  introduction linking the repository, a contents list of topics, then a card per topic linking its topic page and
+  listing its dashboards with their summaries. The whole page is generated: edit the script, not the page.
 
 The topic title and section list (`id`, heading, read from `index.html` as `build_summary.py` does) are stored in
 the published copy's `published` block (`topic_title`, `sections`), so a topic page can be rebuilt from the branch
@@ -100,7 +102,7 @@ Run it from the main checkout (the folder that holds `data/`). It:
   ```
   The published copy of `dashboard.json` carries the same block without `commit`.
 
-Options: `--dry-run` (add `--show` to print the generated READMEs and the breadcrumb bar); `--base-url <url>` for
+Options: `--dry-run` (add `--show` to print the generated index pages and the breadcrumb bar); `--base-url <url>` for
 a custom domain; `--licence-override` (see the guard).
 
 ## After publishing
@@ -124,8 +126,9 @@ a custom domain; `--licence-override` (see the guard).
 - **After a change** (new data, page edits): rebuild `standalone.html`, ask again, then run the script again. The
   summary and the pane flag a published copy older than the local page.
 - **Unpublishing** has no script: with the user's yes, remove `dashboards/<topic>/<dashboard>/` on the `public`
-  branch in a temporary worktree (`git worktree add --detach <tmp> origin/public`, `git rm -r`; take its entry out of `dashboards/<topic>/README.md`, or remove that file if it was the topic's
-  last dashboard, and out of the generated section of `README.md`; commit, `git push
-  origin HEAD:public`, `git worktree remove <tmp>`), then delete the `published` block from `dashboard.json` (or
-  set `"published": {"status": "removed YYYY-MM-DD", ...}`), rebuild the summary and log it. The old copy stays in
-  the branch history.
+  branch in a temporary worktree (`git worktree add --detach <tmp> origin/public`, `git rm -r`; remove the whole
+  `dashboards/<topic>/` folder if it was the topic's last dashboard; commit, `git push origin HEAD:public`,
+  `git worktree remove <tmp>`), then delete the `published` block from `dashboard.json` (or set
+  `"published": {"status": "removed YYYY-MM-DD", ...}`), rebuild the summary and log it. The `index.html` pages
+  still list the removed dashboard until the next publish regenerates them, so edit its card and its home-page entry
+  out by hand in the same commit. The old copy stays in the branch history.
