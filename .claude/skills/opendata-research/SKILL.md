@@ -374,6 +374,10 @@ data/<topic>/dashboard-<name>/
    (`dash.params().x ?? 'default'`). Offline the params start empty, because
    `dash/params` exists only online. Load the `dataviz` skill before
    choosing chart forms and colours.
+   **Header**: the title, one sentence on what the page shows in section
+   order (no stale figures, no source names), any live headline figures,
+   and links to other dashboards as short labelled lists, never a long
+   sentence (`save-dashboard` skill, step 2).
    **Sources**: the page ends with a Sources card: a table with one row per
    source (ID, dataset, used in, coverage and provenance, last updated,
    licence), each row anchored as `#src-<ID>` and its Used in cell linking

@@ -48,6 +48,20 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
    (`dash.params().x ?? 'default'`). Offline the params start empty, because
    `dash/params` exists only online. Load the `dataviz` skill before
    choosing chart forms and colours.
+   **Header** (`<header id="overview">`): keep it to a few lines that say
+   what is on the page.
+   - The `<h1>`, then **one plain sentence on what the page shows, in the
+     order of its sections**, written to the same rules as the `summary` in
+     `dashboard.json`: no figures that go stale, no source names. Update it
+     with the `summary` when sections are added, removed or reordered.
+   - Then the headline figures, if any, filled from the data (the lede).
+   - Links to other dashboards go last, as short labelled lists, one
+     `<p class="note">` per group (e.g. `<b>Related dashboards:</b>` and
+     `<b>Department dashboards:</b>`), the links separated by ` · `, each
+     named in a few words. Never a sentence that describes every linked
+     dashboard: the spending dashboard's header had grown into 300 words of
+     links that said nothing about the page itself (fixed 2026-12-13; see
+     the header of `data/irish-public-spending/dashboard-spending/index.html`).
 3. **Sources section at the bottom**: every report ends with a "Sources"
    card (`<section id="sources">`), after the last chart, and every chart
    section points to it. Take its facts from each dataset's `source.json`,
