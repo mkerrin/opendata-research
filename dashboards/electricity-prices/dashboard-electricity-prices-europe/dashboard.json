@@ -2,8 +2,8 @@
   "title": "Electricity prices in Ireland and Europe",
   "summary": "How much Irish households and businesses pay for electricity compared with the rest of the EU. It shows the price per kWh for Ireland and the EU average over time, with any half-year picked out (for businesses, every business size compared in it), rankings of EU countries for households and for businesses for any half-year since 2015, what the price is made of (energy and supply, network charges, taxes and levies) with any year compared in detail, electricity inflation against all consumer prices over a chosen period, and a ranking of how much prices changed in each EU country over that period.",
   "artifact_url": null,
-  "page_version": 15,
-  "saved_at": "2026-12-11",
+  "page_version": 16,
+  "saved_at": "2026-12-13",
   "attribution": "Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit.",
   "licence": "Eurostat prc_hicp_minr, nrg_pc_204, nrg_pc_204_c, nrg_pc_205, nrg_pc_205_c: © European Union, free reuse under Commission Decision 2011/833/EU with the source acknowledged, changes stated and a disclaimer that Eurostat is not responsible for modified data (https://ec.europa.eu/eurostat/help/copyright-notice); EU-27 countries and aggregates only, so the commercial-reuse exceptions do not apply. Changes: rebased to January of the chosen year; electricity divided by all items; half-years averaged to years; taxes derived as differences between tax bases. Shareable with the credit. Checked 2026-11-20.",
   "datasets": {
@@ -53,8 +53,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/electricity-prices/dashboard-electricity-prices-europe/",
-    "published_at": "2026-12-12",
-    "page_version": 15,
+    "published_at": "2026-12-13",
+    "page_version": 16,
     "topic_title": "Electricity prices",
     "sections": [
       {
