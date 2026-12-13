@@ -76,30 +76,45 @@ def esc(s) -> str:
 
 
 STYLE = """
-  :root { --ink:#1f2328; --muted:#59636e; --line:#d8dee4; --card:#ffffff; --bg:#f6f8fa; --accent:#0969da; }
+  /* The dashboards' look (save-dashboard build_standalone.py TOKENS and the gs- card styles): keep the values in step.
+     --ink, --muted, --line, --card, --bg and --accent are kept as names because publish_dashboard.py's index pages use them. */
+  :root {
+    color-scheme: light;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --bg: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --muted: #6b6a66; --line: #e1e0d9; --warn: #8a5a00;
+    --accent: var(--ink); --radius: 8px;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --ink:#e6edf3; --muted:#9198a1; --line:#30363d; --card:#161b22; --bg:#0d1117; --accent:#4493f8; }
+    :root { color-scheme: dark; --bg: #0d0d0d; --card: #1a1a19; --ink: #f0efec; --muted: #a3a29a; --line: #2c2c2a; --warn: #fab219; }
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  main { max-width:1000px; margin:0 auto; padding:32px 20px 60px; }
-  h1 { font-size:28px; margin:0 0 6px; }
-  h2 { font-size:21px; margin:0; }
-  h3 { font-size:15px; margin:18px 0 8px; }
-  a { color:var(--accent); }
-  .lede, .muted { color:var(--muted); }
-  .toc { margin:18px 0 28px; padding:0; list-style:none; display:grid; gap:4px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin:0 0 22px; }
-  .meta { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--muted); font-size:13px; margin:6px 0 12px; }
-  .open { font-weight:600; }
-  code { font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace; }
-  ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); font-size:15px; line-height:1.5; }
+  main { max-width:1100px; margin:0 auto; padding:24px max(16px, env(safe-area-inset-left, 0px)) 32px; display:grid; gap:20px; }
+  main > * { margin:0; }
+  h1 { font-family:var(--font-serif); font-weight:400; font-size:1.875rem; margin:0; text-wrap:balance; }
+  h2 { font-size:1.0625rem; font-weight:600; margin:0; }
+  h3 { font-size:0.75rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:16px 0 6px; }
+  a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+  a:hover { text-decoration-thickness:2px; }
+  .lede { color:var(--muted); max-width:70ch; }
+  main > h1 + .lede { margin-top:-16px; }
+  .muted { color:var(--muted); }
+  main > p.muted { font-size:0.75rem; }
+  .toc { padding:0; list-style:none; display:grid; gap:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; min-width:0; }
+  .card:target { border-color:var(--muted); }
+  .card > p { max-width:75ch; }
+  .meta { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:0.75rem; margin:4px 0 12px; }
+  .open { font-weight:600; color:var(--ink); }
+  code { font:0.8125rem ui-monospace,SFMono-Regular,Menlo,monospace; }
+  ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; font-size:0.875rem; }
   ol.sections li { break-inside:avoid; margin:0 0 4px; }
-  .sharing { font-size:13.5px; color:var(--muted); margin:14px 0 0; }
-  .web { font-size:13.5px; margin:10px 0 0; }
+  .sharing { font-size:0.75rem; color:var(--muted); margin:14px 0 0; }
+  .sharing strong { color:var(--ink); font-weight:600; }
+  .web { font-size:0.75rem; color:var(--muted); margin:10px 0 0; }
   .web .url { word-break:break-all; }
-  .stale { color:#9a6700; }
-  @media (prefers-color-scheme: dark) { .stale { color:#d29922; } }
+  .stale { color:var(--warn); }
   @media (max-width:700px) { ol.sections { columns:1; } }
 """
 
