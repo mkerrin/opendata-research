@@ -58,7 +58,10 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
    - Links to other dashboards go last, as short labelled lists, one
      `<p class="note">` per group (e.g. `<b>Related dashboards:</b>` and
      `<b>Department dashboards:</b>`), the links separated by ` · `, each
-     named in a few words. Never a sentence that describes every linked
+     named in a few words. Let the lists run the full width of the page
+     (`max-width: 100%` on the header's `.note`, with the `<b>` label in the
+     text colour at medium weight); the description and lede above keep
+     their narrower reading width. Never a sentence that describes every linked
      dashboard: the spending dashboard's header had grown into 300 words of
      links that said nothing about the page itself (fixed 2026-12-13; see
      the header of `data/irish-public-spending/dashboard-spending/index.html`).
