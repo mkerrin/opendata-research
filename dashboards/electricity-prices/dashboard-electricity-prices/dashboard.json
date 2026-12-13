@@ -2,8 +2,8 @@
   "title": "Electricity prices in Ireland",
   "summary": "Whether the prices households pay have kept up with wholesale prices in Ireland. One chart puts three series on a common base: the consumer price index for electricity (what households pay), the wholesale price index for electricity, and the monthly average spot price. Each series can be turned on or off, and the gap between wholesale and retail suggests whether more tariff rises are likely.",
   "artifact_url": null,
-  "page_version": 27,
-  "saved_at": "2026-12-11",
+  "page_version": 28,
+  "saved_at": "2026-12-13",
   "attribution": "Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits.",
   "datasets": {
     "monthly": {
@@ -25,8 +25,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/electricity-prices/dashboard-electricity-prices/",
-    "published_at": "2026-12-12",
-    "page_version": 27,
+    "published_at": "2026-12-13",
+    "page_version": 28,
     "topic_title": "Electricity prices",
     "sections": [
       {
