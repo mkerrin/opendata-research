@@ -441,6 +441,8 @@ The page heading is the `#+TITLE` of `notes.org`.
 - **No data sources on this page.** The user found the per-section sources,
   source tables and licence paragraphs too much to read (2026-12-09); each
   dashboard's own Sources card has them. Don't add them back.
+  When `sources.html` (§4.2) exists, the opening paragraph and the footer
+  link to it; that link is the only mention of sources.
 - The script prints any dashboard with no `summary` in its `dashboard.json`.
   Write one (as in step 3) after checking what the page shows, rather than
   leaving the "No description yet" note.
