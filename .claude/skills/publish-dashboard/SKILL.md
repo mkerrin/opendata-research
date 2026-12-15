@@ -20,8 +20,9 @@ The topic is part of the path so that two topics can each have a dashboard of th
 
 - `standalone.html`: the self-contained offline page (d3, data and the `dash` stand-in inlined), built by
   `save-dashboard`'s `build_standalone.py`. The published copy gets a **breadcrumb bar** at the top,
-  `<site> › <topic> › <dashboard>`, linking to the home page (`../../../`) and the topic page (`../`), styled with
-  the page's own colour tokens so it follows light and dark mode. The local `standalone.html` is not changed.
+  `<site> › <topic> › <dashboard>`, linking to the home page (`../../../`) and the topic page (`../`), with an
+  **About** link at its right-hand end (`../../../about.html`), styled with the page's own colour tokens so it
+  follows light and dark mode. The local `standalone.html` is not changed.
 - Any local file `standalone.html` references (`src`, `href`, `url(...)`), copied with the same relative path.
   Today's standalone pages inline everything, so this is normally nothing. A reference outside the dashboard
   folder is refused: it would break once published.
@@ -40,6 +41,14 @@ link to:
 - `index.html`, the **home page**: the site title (`SITE_TITLE` in the script, also the first breadcrumb), a short
   introduction linking the repository, a contents list of topics, then a card per topic linking its topic page and
   listing its dashboards with their summaries. The whole page is generated: edit the script, not the page.
+- `about.html`, the **About page**, rendered from `about.org` at the repository root (the author's text: edit
+  `about.org`, not the page). The first `*` heading and its text become the page heading and introduction, each
+  later `*` heading a card; paragraphs, `- ` lists, `[[url][text]]` links and bare domains such as `data.gov.ie`
+  are understood. Without `about.org` the published `about.html` is left as it is.
+
+Every page's breadcrumb row ends, on the right, with an **About** link to `about.html`, in the breadcrumb style
+(the home page's row holds only that link). On every publish the script also rewrites the breadcrumb bar of each
+dashboard already on the branch, so a change to the bar reaches every published page; only the bar changes.
 
 The topic title and section list (`id`, heading, read from `index.html` as `build_summary.py` does) are stored in
 the published copy's `published` block (`topic_title`, `sections`), so a topic page can be rebuilt from the branch
@@ -102,8 +111,17 @@ Run it from the main checkout (the folder that holds `data/`). It:
   ```
   The published copy of `dashboard.json` carries the same block without `commit`.
 
-Options: `--dry-run` (add `--show` to print the generated index pages and the breadcrumb bar); `--base-url <url>` for
-a custom domain; `--licence-override` (see the guard).
+Options: `--dry-run` (add `--show` to print the generated index pages, `about.html` and the breadcrumb bar);
+`--base-url <url>` for a custom domain; `--licence-override` (see the guard).
+
+To update only the site pages (after editing `about.org`, or a change to the index pages or the breadcrumb bar),
+with no dashboard published, give `--site` instead of a dashboard folder. It regenerates the index pages and
+`about.html`, refreshes every dashboard's breadcrumb bar and commits `Update site pages`. It pushes to the public
+web like a publish, so dry-run it first and ask the same way:
+
+```sh
+python3 -I .claude/skills/publish-dashboard/publish_dashboard.py --site --dry-run --show
+```
 
 ## After publishing
 

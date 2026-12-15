@@ -26,6 +26,9 @@ What it does, in order (it stops at the first problem and changes nothing):
                                     back to the home page
      index.html                     the home page: each topic as a card (linked to its topic page) listing its
                                     dashboards with their summaries
+     about.html                     the About page, rendered from about.org at the repository root
+   Every page's breadcrumb row ends with an About link on the right, and the breadcrumb bar of every dashboard
+   already on the branch is rewritten, so all published pages carry the current bar.
 5. Commits ("Publish <topic>/<dashboard> v<N>") and pushes to origin public, moves the local public branch to the
    new commit, and removes the temporary worktree. Nothing to commit (same files as last time) is reported, not an
    error.
@@ -36,6 +39,9 @@ What it does, in order (it stops at the first problem and changes nothing):
 
 --dry-run does steps 1-4, prints the files, target path, URL and the diff against the public branch, then removes
 the worktree: no commit, no push, no change to dashboard.json.
+
+--site (instead of a dashboard folder) regenerates only the site pages: the index pages, about.html and every
+dashboard's breadcrumb bar, committed as "Update site pages". It pushes like a publish: dry-run it first.
 
 The site address comes from the origin remote (github.com:<owner>/<repo> -> https://<owner>.github.io/<repo>/);
 --base-url overrides it (e.g. for a custom domain).
@@ -59,6 +65,9 @@ REMOTE = "origin"
 SITE_DIR = "dashboards"
 SITE_TITLE = "opendata research"  # the home page heading and the first breadcrumb
 CRUMBS_CLASS = "pub-crumbs"
+ABOUT_CLASS = "pub-about"     # the About link, at the right-hand end of every page's breadcrumb row
+ABOUT_PAGE = "about.html"     # at the site root, rendered from about.org at the repository root
+ABOUT_SOURCE = "about.org"
 LOCAL_REF = re.compile(r"""\b(?:src|href|poster)\s*=\s*["']([^"'#][^"']*)["']|url\(\s*["']?([^"')]+)["']?\s*\)""")
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.I)
 
@@ -132,21 +141,56 @@ def read_sections(board: Path) -> list[dict]:
     return out
 
 
-def with_breadcrumbs(page: str, site: str, topic: str, title: str) -> str:
-    """The published copy of standalone.html: a breadcrumb bar first inside #dash-root (or <body>)."""
+def crumbs_bar(site: str, topic: str, title: str) -> str:
+    """The breadcrumb bar of a published standalone.html: <site> › <topic> › <dashboard>, with About on the right."""
     e = html.escape
     sep = '<span aria-hidden="true">›</span>'
-    nav = (f'<style>.{CRUMBS_CLASS}{{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 0 16px;'
-           f'font:0.8125rem/1.4 var(--font-anthropic-sans,system-ui,sans-serif);color:var(--color-fg-muted,#6b6a66)}}'
-           f'.{CRUMBS_CLASS} a{{color:inherit;text-decoration:underline;text-underline-offset:2px}}'
-           f'.{CRUMBS_CLASS} a:hover{{color:var(--color-fg,inherit)}}'
-           f'.{CRUMBS_CLASS} [aria-current]{{color:var(--color-fg,inherit)}}</style>\n'
-           f'<nav class="{CRUMBS_CLASS}" aria-label="Breadcrumb"><a href="../../../">{e(site)}</a> {sep} '
-           f'<a href="../">{e(topic)}</a> {sep} <span aria-current="page">{e(title)}</span></nav>\n')
+    return (f'<style>.{CRUMBS_CLASS}{{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 0 16px;'
+            f'font:0.8125rem/1.4 var(--font-anthropic-sans,system-ui,sans-serif);color:var(--color-fg-muted,#6b6a66)}}'
+            f'.{CRUMBS_CLASS} a{{color:inherit;text-decoration:underline;text-underline-offset:2px}}'
+            f'.{CRUMBS_CLASS} a:hover{{color:var(--color-fg,inherit)}}'
+            f'.{CRUMBS_CLASS} [aria-current]{{color:var(--color-fg,inherit)}}'
+            f'.{CRUMBS_CLASS} .{ABOUT_CLASS}{{margin-left:auto}}</style>\n'
+            f'<nav class="{CRUMBS_CLASS}" aria-label="Breadcrumb"><a href="../../../">{e(site)}</a> {sep} '
+            f'<a href="../">{e(topic)}</a> {sep} <span aria-current="page">{e(title)}</span>'
+            f'<a class="{ABOUT_CLASS}" href="../../../{ABOUT_PAGE}">About</a></nav>\n')
+
+
+# A bar written by crumbs_bar (or by earlier versions of this script, which had no About link).
+CRUMBS_BLOCK = re.compile(r'<style>\.' + CRUMBS_CLASS + r'\{.*?</style>\n<nav class="' + CRUMBS_CLASS + r'".*?</nav>\n', re.S)
+
+
+def with_breadcrumbs(page: str, site: str, topic: str, title: str) -> str:
+    """The published copy of standalone.html: a breadcrumb bar first inside #dash-root (or <body>).
+    A page that already has one (a published copy) has it replaced, so the bar can be refreshed in place."""
+    nav = crumbs_bar(site, topic, title)
+    if CRUMBS_BLOCK.search(page):
+        return CRUMBS_BLOCK.sub(lambda _: nav, page, count=1)
     for anchor in ('<div id="dash-root">', "<body>"):
         if anchor in page:
             return page.replace(anchor, anchor + "\n" + nav, 1)
     die("standalone.html has neither <div id=\"dash-root\"> nor <body>: cannot add the breadcrumb bar")
+
+
+def refresh_crumbs(wt: Path) -> list[str]:
+    """Rewrite the breadcrumb bar of every published standalone.html on the branch (e.g. after the bar changes),
+    from its published dashboard.json. Returns the pages that changed."""
+    changed = []
+    for meta_path in sorted((wt / SITE_DIR).glob("*/*/dashboard.json")):
+        page_path = meta_path.parent / "standalone.html"
+        if not page_path.exists():
+            continue
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        topic = meta_path.parent.parent.name
+        old = page_path.read_text(encoding="utf-8")
+        new = with_breadcrumbs(old, SITE_TITLE, title_of(topic, [meta]), meta.get("title") or meta_path.parent.name)
+        if new != old:
+            page_path.write_text(new, encoding="utf-8")
+            changed.append(str(page_path.relative_to(wt)))
+    return changed
 
 
 def _summary_module():
@@ -166,12 +210,29 @@ esc = summary.esc
 INDEX_STYLE = summary.STYLE + """
   .crumbs { display:flex; flex-wrap:wrap; gap:4px 8px; color:var(--muted); font-size:13px; margin:0 0 18px; }
   .crumbs a { color:inherit; }
+  .crumbs [aria-current] { color:var(--ink); }
+  .crumbs .pub-about { margin-left:auto; }
   ul.boards { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:12px; }
   ul.boards p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .card > ul { max-width:75ch; margin:8px 0 0; padding-left:20px; display:grid; gap:6px; }
+  .card > p + p { margin-top:10px; }
 """
 
+INDEX_FOOTER = ("Generated by <code>publish_dashboard.py</code> (publish-dashboard skill) from each published\n"
+                "dashboard's <code>dashboard.json</code>. Each dashboard lists its data sources in its own Sources card.")
 
-def render_page(title: str, body: list[str]) -> str:
+
+def crumbs(root: str, trail: list[str], current: str = "") -> str:
+    """The breadcrumb row of an index page: links in `trail` (already HTML), the current page, About on the right.
+    `root` is the relative path to the site root ("", "../../")."""
+    sep = ' <span aria-hidden="true">›</span> '
+    parts = list(trail) + ([f'<span aria-current="page">{esc(current)}</span>'] if current else [])
+    about_current = ' aria-current="page"' if current == "About" and not trail[1:] else ""
+    return (f'<nav class="crumbs" aria-label="Breadcrumb">{sep.join(parts)}'
+            f'<a class="{ABOUT_CLASS}" href="{root}{ABOUT_PAGE}"{about_current}>About</a></nav>')
+
+
+def render_page(title: str, body: list[str], footer: str = INDEX_FOOTER) -> str:
     """A whole index page in the summary.html format."""
     return "\n".join([f"""<!DOCTYPE html>
 <html lang="en">
@@ -182,12 +243,116 @@ def render_page(title: str, body: list[str]) -> str:
 <style>{INDEX_STYLE}</style>
 </head>
 <body>
-<main>""", *body, """<p class="muted">Generated by <code>publish_dashboard.py</code> (publish-dashboard skill) from each published
-dashboard's <code>dashboard.json</code>. Each dashboard lists its data sources in its own Sources card.</p>
+<main>""", *body, f"""<p class="muted">{footer}</p>
 </main>
 </body>
 </html>
 """])
+
+
+# about.org -> about.html: the small part of org syntax about.org uses. "* Heading" starts a section (the first
+# one is the page heading, its text the introduction; the rest are cards), blank lines split paragraphs, "- " starts
+# a list item (indented lines continue it), "#+KEYWORD" lines are skipped. Links: [[url][text]], [[url]], bare
+# https:// URLs and bare domains (data.gov.ie, github.com/owner/repo).
+ORG_LINK = re.compile(r"\[\[([^\]]+)\](?:\[([^\]]+)\])?\]")
+BARE_LINK = re.compile(r"(?<![\w/.@-])((?:https?://)?(?:[a-z0-9-]+\.)+(?:ie|eu|com|org|io|net)(?:/[\w./~%-]*[\w/~%-])?)(?![\w@-])", re.I)
+
+
+def org_inline(s: str) -> str:
+    out, last = [], 0
+    for m in ORG_LINK.finditer(s):
+        out.append(_bare_links(s[last:m.start()]))
+        url, label = m.group(1), m.group(2) or m.group(1)
+        out.append(f'<a href="{esc(url)}">{esc(label)}</a>')
+        last = m.end()
+    out.append(_bare_links(s[last:]))
+    return "".join(out)
+
+
+def _bare_links(s: str) -> str:
+    out, last = [], 0
+    for m in BARE_LINK.finditer(s):
+        out.append(esc(s[last:m.start()]))
+        text = m.group(1)
+        url = text if re.match(r"https?://", text, re.I) else "https://" + text
+        out.append(f'<a href="{esc(url)}">{esc(text)}</a>')
+        last = m.end()
+    out.append(esc(s[last:]))
+    return "".join(out)
+
+
+def org_sections(text: str) -> list[tuple[str, list[str]]]:
+    """[(heading, [html block, ...])] for each top-level heading of an org file."""
+    sections: list[tuple[str, list[str]]] = []
+    para: list[str] = []
+    items: list[str] = []
+
+    def blocks() -> list[str]:
+        if not sections:
+            sections.append(("", []))
+        return sections[-1][1]
+
+    def flush_para() -> None:
+        if para:
+            blocks().append(f"<p>{org_inline(' '.join(para))}</p>")
+            para.clear()
+
+    def flush_list() -> None:
+        if items:
+            blocks().append("<ul>\n" + "\n".join(f"  <li>{org_inline(i)}</li>" for i in items) + "\n</ul>")
+            items.clear()
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("#+") or line.startswith("# "):
+            continue
+        if m := re.match(r"^(\*+)\s+(.*)$", raw):
+            flush_para(); flush_list()
+            if len(m.group(1)) == 1:
+                sections.append((m.group(2).strip(), []))
+            else:
+                blocks().append(f"<h3>{org_inline(m.group(2).strip())}</h3>")
+        elif not line:
+            flush_para()  # a blank line ends a paragraph; list items separated by blank lines stay one list
+        elif m := re.match(r"^\s*[-+]\s+(.*)$", raw):
+            flush_para()
+            items.append(m.group(1).strip())
+        elif items and not para and raw[:1].isspace():
+            items[-1] += " " + line
+        else:
+            flush_list()
+            para.append(line)
+    flush_para(); flush_list()
+    return [s for s in sections if s[0] or s[1]]
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "section"
+
+
+def about_page(text: str) -> str:
+    """about.html at the site root, from about.org: the first heading and its text as the page heading and
+    introduction, every later heading as a card."""
+    sections = org_sections(text)
+    if not sections:
+        die(f"{ABOUT_SOURCE} has no content")
+    (title, intro), rest = sections[0], sections[1:]
+    title = title or "About"
+    out = [crumbs("", [f'<a href="./">{esc(SITE_TITLE)}</a>'], "About"),
+           f"<h1>{esc(title)}</h1>"]
+    out += [b.replace("<p>", '<p class="lede">', 1) if b.startswith("<p>") else b for b in intro]
+    if rest:
+        out.append('<ul class="toc">')
+        out += [f'  <li><a href="#{slug(h)}">{esc(h)}</a></li>' for h, _ in rest]
+        out.append("</ul>")
+    for heading, body in rest:
+        out.append(f'<section class="card" id="{slug(heading)}">')
+        out.append(f"<h2>{esc(heading)}</h2>")
+        out += body
+        out.append("</section>")
+    return render_page(f"{title}: {SITE_TITLE}", out,
+                       footer=f"Generated by <code>publish_dashboard.py</code> (publish-dashboard skill) from "
+                              f"<code>{ABOUT_SOURCE}</code>.")
 
 
 def published_boards(wt: Path) -> dict[str, list[dict]]:
@@ -225,8 +390,7 @@ def plural(n: int, word: str) -> str:
 def topic_index(topic: str, boards: list[dict]) -> str:
     """dashboards/<topic>/index.html: one card per published dashboard, as summary.html lays out a topic."""
     title = title_of(topic, boards)
-    out = [f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">{esc(SITE_TITLE)}</a>'
-           f' <span aria-hidden="true">›</span> <span aria-current="page">{esc(title)}</span></nav>',
+    out = [crumbs("../../", [f'<a href="../../">{esc(SITE_TITLE)}</a>'], title),
            f"<h1>{esc(title)}: dashboards</h1>",
            f'<p class="lede">The {plural(len(boards), "published dashboard")} from the <code>{esc(topic)}</code> research topic:\n'
            "what each shows and its sections, latest published first. Each is a single page that opens in the browser,\n"
@@ -263,7 +427,8 @@ def home_index(topics: dict[str, list[dict]], repo_name: str) -> str:
     order = sorted(topics.items(), key=lambda kv: title_of(*kv).lower())
     n = sum(len(b) for b in topics.values())
     repo = f'<a href="https://github.com/{esc(repo_name)}">github.com/{esc(repo_name)}</a>' if re.fullmatch(r"[\w.-]+/[\w.-]+", repo_name) else "this repository"
-    out = [f"<h1>{esc(SITE_TITLE)}</h1>",
+    out = [crumbs("", []),
+           f"<h1>{esc(SITE_TITLE)}</h1>",
            f'<p class="lede">{plural(n, "dashboard")} in {plural(len(topics), "topic")}, made from open data sources,\n'
            f"mostly about Ireland. All were made with <a href=\"https://claude.com/claude-code\">Claude Code</a>, guided by\n"
            f"{repo} (the repository behind this site), to find interesting datasets, combine them and chart them.</p>",
@@ -301,6 +466,25 @@ def write_indexes(wt: Path, repo_name: str) -> list[str]:
     return written
 
 
+def write_about(wt: Path, repo: Path) -> list[str]:
+    """about.html at the site root from <repo>/about.org. Without about.org the branch's copy (if any) is kept."""
+    source = repo / ABOUT_SOURCE
+    if not source.exists():
+        if (wt / ABOUT_PAGE).exists():
+            print(f"warning: no {ABOUT_SOURCE} in {repo}: keeping the published {ABOUT_PAGE} as it is")
+        else:
+            print(f"warning: no {ABOUT_SOURCE} in {repo} and no {ABOUT_PAGE} on the branch: the About links will 404")
+        return []
+    (wt / ABOUT_PAGE).write_text(about_page(source.read_text(encoding="utf-8")), encoding="utf-8")
+    return [ABOUT_PAGE]
+
+
+def write_site(wt: Path, repo_name: str, repo: Path) -> tuple[list[str], list[str]]:
+    """Every generated page: the index pages, about.html, and the breadcrumb bar of each published dashboard.
+    Returns (site pages, dashboard pages whose bar changed)."""
+    return write_indexes(wt, repo_name) + write_about(wt, repo), refresh_crumbs(wt)
+
+
 def needed_files(board: Path) -> list[Path]:
     """standalone.html plus every local file it references, all inside the dashboard folder."""
     page = board / "standalone.html"
@@ -325,38 +509,40 @@ def needed_files(board: Path) -> list[Path]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("dashboard", help="data/<topic>/dashboard-<name>")
+    ap.add_argument("dashboard", nargs="?", help="data/<topic>/dashboard-<name> (leave out with --site)")
+    ap.add_argument("--site", action="store_true",
+                    help="regenerate only the site pages (index pages, about.html, every dashboard's breadcrumb bar)")
     ap.add_argument("--dry-run", action="store_true", help="show what would be published; no commit, no push")
-    ap.add_argument("--show", action="store_true", help="with --dry-run: print the index pages and the breadcrumb bar")
+    ap.add_argument("--show", action="store_true",
+                    help="with --dry-run: print the index pages, about.html and the breadcrumb bar")
     ap.add_argument("--licence-override", action="store_true",
                     help="publish a personal-use-only page (only with the rights holder's permission)")
     ap.add_argument("--base-url", help="site address instead of https://<owner>.github.io/<repo>/")
     args = ap.parse_args()
+    if args.site == bool(args.dashboard):
+        ap.error("give a dashboard folder, or --site with no dashboard")
 
-    board = Path(args.dashboard).resolve()
-    meta_path = board / "dashboard.json"
-    if not board.name.startswith("dashboard-") or not meta_path.exists():
-        die(f"{board} is not a dashboard folder (dashboard-*/ with a dashboard.json)")
-    if not (board / "standalone.html").exists():
-        die(f"no standalone.html in {board}: build it first with build_standalone.py")
-    topic = board.parent.name
-    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    board = meta_path = meta = None
+    if args.dashboard:
+        board = Path(args.dashboard).resolve()
+        meta_path = board / "dashboard.json"
+        if not board.name.startswith("dashboard-") or not meta_path.exists():
+            die(f"{board} is not a dashboard folder (dashboard-*/ with a dashboard.json)")
+        if not (board / "standalone.html").exists():
+            die(f"no standalone.html in {board}: build it first with build_standalone.py")
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        check_fresh(board, meta)
+        sharing = check_licence(meta, args.licence_override)
+        files = needed_files(board)
 
-    check_fresh(board, meta)
-    sharing = check_licence(meta, args.licence_override)
-    files = needed_files(board)
-
-    repo = Path(git("rev-parse", "--show-toplevel", cwd=board))
+    repo = Path(git("rev-parse", "--show-toplevel", cwd=board or Path.cwd()))
     remote_url = git("remote", "get-url", REMOTE, cwd=repo)
     if args.base_url:
         repo_name, base = remote_url, args.base_url
     else:
         repo_name, base = pages_base(remote_url)
     base = base.rstrip("/") + "/"
-    rel = f"{SITE_DIR}/{topic}/{board.name}/"
-    url = f"{base}{rel}standalone.html"
     today = datetime.date.today().isoformat()
-    version = meta.get("page_version")
 
     # Base the commit on the local public branch if it already contains origin/public, else on origin/public.
     git("fetch", "--quiet", REMOTE, BRANCH, cwd=repo)
@@ -374,56 +560,68 @@ def main() -> None:
     wt = tmp / BRANCH
     git("worktree", "add", "--quiet", "--detach", str(wt), start, cwd=repo)
     try:
-        dest = wt / rel
-        t_title = topic_title(board.parent)
-        # The published copy of each file: standalone.html with the breadcrumb bar, the rest as they are.
-        copies = {}
-        for f in files:
-            name = f.relative_to(board)
-            copies[name] = (with_breadcrumbs(f.read_text(encoding="utf-8"), SITE_TITLE, t_title, meta.get("title") or board.name)
-                            .encode("utf-8") if str(name) == "standalone.html" else f.read_bytes())
-        # Republishing an unchanged page keeps the earlier published_at, so it makes no new commit.
-        prev = {}
-        if (dest / "dashboard.json").exists():
-            old = json.loads((dest / "dashboard.json").read_text(encoding="utf-8"))
-            same = all((dest / n).exists() and (dest / n).read_bytes() == data for n, data in copies.items())
-            if same and {k: v for k, v in old.items() if k != "published"} == {k: v for k, v in meta.items() if k != "published"}:
-                prev = old.get("published") or {}
-        if dest.exists():
-            shutil.rmtree(dest)
-        dest.mkdir(parents=True)
-        for name, data in copies.items():
-            (dest / name).parent.mkdir(parents=True, exist_ok=True)
-            (dest / name).write_bytes(data)
-        record = {"url": url, "site": "GitHub Pages", "repo": repo_name, "branch": BRANCH, "path": rel,
-                  "published_at": prev.get("published_at") or today, "page_version": version}
-        public_meta = dict(meta, published=dict(record, topic_title=t_title, sections=read_sections(board)))
-        (dest / "dashboard.json").write_text(json.dumps(public_meta, indent=2, ensure_ascii=False) + "\n",
-                                             encoding="utf-8")
-        indexes = write_indexes(wt, repo_name)
-        git("add", "--all", rel, *indexes, cwd=wt)
+        if board:
+            topic = board.parent.name
+            version = meta.get("page_version")
+            rel = f"{SITE_DIR}/{topic}/{board.name}/"
+            url = f"{base}{rel}standalone.html"
+            dest = wt / rel
+            t_title = topic_title(board.parent)
+            # The published copy of each file: standalone.html with the breadcrumb bar, the rest as they are.
+            copies = {}
+            for f in files:
+                name = f.relative_to(board)
+                copies[name] = (with_breadcrumbs(f.read_text(encoding="utf-8"), SITE_TITLE, t_title,
+                                                 meta.get("title") or board.name)
+                                .encode("utf-8") if str(name) == "standalone.html" else f.read_bytes())
+            # Republishing an unchanged page keeps the earlier published_at, so it makes no new commit.
+            prev = {}
+            if (dest / "dashboard.json").exists():
+                old = json.loads((dest / "dashboard.json").read_text(encoding="utf-8"))
+                same = all((dest / n).exists() and (dest / n).read_bytes() == data for n, data in copies.items())
+                if same and {k: v for k, v in old.items() if k != "published"} == {k: v for k, v in meta.items() if k != "published"}:
+                    prev = old.get("published") or {}
+            if dest.exists():
+                shutil.rmtree(dest)
+            dest.mkdir(parents=True)
+            for name, data in copies.items():
+                (dest / name).parent.mkdir(parents=True, exist_ok=True)
+                (dest / name).write_bytes(data)
+            record = {"url": url, "site": "GitHub Pages", "repo": repo_name, "branch": BRANCH, "path": rel,
+                      "published_at": prev.get("published_at") or today, "page_version": version}
+            public_meta = dict(meta, published=dict(record, topic_title=t_title, sections=read_sections(board)))
+            (dest / "dashboard.json").write_text(json.dumps(public_meta, indent=2, ensure_ascii=False) + "\n",
+                                                 encoding="utf-8")
+        pages, bars = write_site(wt, repo_name, repo)
+        git("add", "--all", *([rel] if board else []), *pages, *bars, cwd=wt)
         changed = git("diff", "--cached", "--stat", cwd=wt)
 
-        print(f"dashboard:  {topic}/{board.name} (page version {version}, licence: {sharing})")
-        print(f"files:      {', '.join(str(f.relative_to(board)) for f in files)} (with breadcrumbs) + dashboard.json")
-        print(f"indexes:    {', '.join(indexes)}")
-        topic_url = f"{base}{SITE_DIR}/{topic}/"
-        print(f"topic page: {topic_url}")
-        print(f"target:     {BRANCH}:{rel}")
-        print(f"address:    {url}")
-        print(changed or "no changes: the public branch already has this exact copy")
+        if board:
+            print(f"dashboard:  {topic}/{board.name} (page version {version}, licence: {sharing})")
+            print(f"files:      {', '.join(str(f.relative_to(board)) for f in files)} (with breadcrumbs) + dashboard.json")
+            print(f"topic page: {base}{SITE_DIR}/{topic}/")
+            print(f"target:     {BRANCH}:{rel}")
+            print(f"address:    {url}")
+        print(f"site pages: {', '.join(pages)}")
+        if bars:
+            print(f"breadcrumb bars refreshed: {', '.join(bars)}")
+        print(f"about page: {base}{ABOUT_PAGE}")
+        print(changed or "no changes: the public branch already has these exact pages")
         if args.dry_run:
             if args.show:
-                for p in [*indexes]:
+                for p in pages:
                     print(f"\n----- {p} -----\n" + (wt / p).read_text(encoding="utf-8"))
-                page = (dest / "standalone.html").read_text(encoding="utf-8")
-                i = page.find(f'<nav class="{CRUMBS_CLASS}"')
-                print("----- breadcrumb bar -----\n" + page[i:page.find("</nav>", i) + 6])
-            print("dry run: nothing committed or pushed, dashboard.json unchanged")
+                shown = (dest / "standalone.html") if board else next(iter(sorted((wt / SITE_DIR).glob("*/*/standalone.html"))), None)
+                if shown:
+                    page = shown.read_text(encoding="utf-8")
+                    i = page.find(f'<nav class="{CRUMBS_CLASS}"')
+                    print(f"----- breadcrumb bar ({shown.relative_to(wt)}) -----\n" + page[i:page.find("</nav>", i) + 6])
+            print("dry run: nothing committed or pushed" + (", dashboard.json unchanged" if board else ""))
             return
 
         if changed:
-            git("commit", "--quiet", "-m", f"Publish {topic}/{board.name} v{version}", cwd=wt)
+            msg = f"Publish {topic}/{board.name} v{version}" if board else "Update site pages"
+            git("commit", "--quiet", "-m", msg, cwd=wt)
         sha = git("rev-parse", "HEAD", cwd=wt)
         if sha != remote_sha:
             git("push", "--quiet", REMOTE, f"HEAD:refs/heads/{BRANCH}", cwd=wt)
@@ -434,6 +632,8 @@ def main() -> None:
         git("worktree", "remove", "--force", str(wt), cwd=repo)
         shutil.rmtree(tmp, ignore_errors=True)
 
+    if not board:
+        return
     # The record does not change the page, so keep dashboard.json's modification time: otherwise the freshness
     # check would call standalone.html stale on the next publish.
     stat = meta_path.stat()
