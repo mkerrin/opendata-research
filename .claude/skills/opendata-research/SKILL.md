@@ -449,6 +449,30 @@ The page heading is the `#+TITLE` of `notes.org`.
   It is local like the dashboards; publishing it falls under the same guard.
 - Log it once under `* Revisions` the first time it is made for a topic.
 
+### 4.2 The topic's sources: `data/<topic>/sources.html`
+
+One page listing every data source the topic's dashboards use, for the user
+who wants the sources the summary leaves out. Build it with:
+
+```sh
+python3 -I .claude/skills/opendata-research/build_sources.py data/<topic>
+```
+
+It reads the Sources table of each `dashboard-*/index.html` (the
+`<tr id="src-...">` rows) and merges the rows into one per dataset, in the
+same columns: ID, Dataset, Used in, Coverage and provenance, Last updated,
+Licence. A row joins the dataset folder whose `source.json` names one of the
+row's Dataset links; a row with no folder (such as a catalogue search) keeps
+its own ID. **Used in** lists each dashboard, linked to its own Sources row,
+then the sections that use the data. **Coverage and provenance** gives the
+dataset as downloaded (from `source.json`) and, in a fold, what each
+dashboard cut from it. Datasets downloaded but used by no dashboard are
+listed at the end.
+
+- Rebuild it with the summary: whenever a dashboard's Sources section
+  changes, a dashboard is added, renamed or removed, or a refresh adds a
+  snapshot. It is local; publishing it falls under the same guard.
+
 A one-off static chart can still be a matplotlib PNG from an analysis script
 (§2 layout). Use the HTML report when the user wants something to explore,
 share or keep.
