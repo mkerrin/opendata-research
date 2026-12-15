@@ -48,13 +48,17 @@
 
   .crumbs { display:flex; flex-wrap:wrap; gap:4px 8px; color:var(--muted); font-size:13px; margin:0 0 18px; }
   .crumbs a { color:inherit; }
+  .crumbs [aria-current] { color:var(--ink); }
+  .crumbs .pub-about { margin-left:auto; }
   ul.boards { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:12px; }
   ul.boards p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .card > ul { max-width:75ch; margin:8px 0 0; padding-left:20px; display:grid; gap:6px; }
+  .card > p + p { margin-top:10px; }
 </style>
 </head>
 <body>
 <main>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">opendata research</a> <span aria-hidden="true">›</span> <span aria-current="page">Electricity prices</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">opendata research</a> <span aria-hidden="true">›</span> <span aria-current="page">Electricity prices</span><a class="pub-about" href="../../about.html">About</a></nav>
 <h1>Electricity prices: dashboards</h1>
 <p class="lede">The 2 published dashboards from the <code>electricity-prices</code> research topic:
 what each shows and its sections, latest published first. Each is a single page that opens in the browser,
