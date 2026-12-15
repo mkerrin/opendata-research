@@ -332,7 +332,7 @@ def slug(s: str) -> str:
 
 def about_page(text: str) -> str:
     """about.html at the site root, from about.org: the first heading and its text as the page heading and
-    introduction, every later heading as a card."""
+    introduction, every later heading as a card (no contents list, unlike the index pages)."""
     sections = org_sections(text)
     if not sections:
         die(f"{ABOUT_SOURCE} has no content")
@@ -341,10 +341,7 @@ def about_page(text: str) -> str:
     out = [crumbs("", [f'<a href="./">{esc(SITE_TITLE)}</a>'], "About"),
            f"<h1>{esc(title)}</h1>"]
     out += [b.replace("<p>", '<p class="lede">', 1) if b.startswith("<p>") else b for b in intro]
-    if rest:
-        out.append('<ul class="toc">')
-        out += [f'  <li><a href="#{slug(h)}">{esc(h)}</a></li>' for h, _ in rest]
-        out.append("</ul>")
+    # No contents list: the page is short enough to read straight through.
     for heading, body in rest:
         out.append(f'<section class="card" id="{slug(heading)}">')
         out.append(f"<h2>{esc(heading)}</h2>")
