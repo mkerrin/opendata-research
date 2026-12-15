@@ -1,0 +1,33 @@
+* About
+
+This is a research project that brings together multiple open data sources
+to create interactive dashboards to explore topics of public interest.
+
+
+* Methodology
+
+Claude Code is used extensively to automate and assist with the
+research, exploration and development of the dashboards.
+
+It is guided by a set of skills, tools and conventions maintained in
+the GitHub project github.com/mkerrin/opendata-research. These support
+the discovery, downloading and tracking of datasets, as well as the generation,
+validation and publication of dashboards. This set of tools makes this
+project feasible as an independent effort.
+
+Dashboard headlines, descriptions, analysis and visualisations are
+AI-generated and may contain errors, misinterpret or overlook
+important context. Where errors are identified, the tooling is
+reviewed and updated as appropriate.
+
+
+* Data sources
+
+The project makes use of publicly available data from a range of
+sources, including:
+
+- data.gov.ie – Ireland's national open data portal.
+
+- CSO PxStat – Statistics published by the Central Statistics Office.
+
+- Eurostat – Statistical data covering the European Union and its member states.
