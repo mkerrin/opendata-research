@@ -361,3 +361,14 @@ new data. Record it in `notes.org` the same way.
   note it in `notes.org`. The page can be republished from `index.html` and
   its data files, but only after asking.
 - Never edit `standalone.html` by hand. Change `index.html` or the data and rebuild.
+
+## Retiring a dashboard
+
+When a dashboard is replaced (e.g. its charts moved into another one), keep its folder as a record; don't delete it.
+- Point every link to it, in other pages and in generators such as `make_dept_dashboards.py`, at its replacement, and
+  rebuild those pages.
+- Move the home of any data file other scripts read from it to the replacement, and change those scripts to read from
+  there. The retired folder stops being written.
+- Add `"retired": "YYYY-MM-DD: <why, and where it went>"` to its `dashboard.json`, and leave the rest of the file and
+  folder as they were. `build_summary.py` then leaves it out of the topic's `summary.html`; rebuild that.
+- Log it in `notes.org`.

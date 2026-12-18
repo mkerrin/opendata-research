@@ -437,6 +437,8 @@ An **On the web** line says whether the dashboard is published on GitHub Pages
 date, page version and address, flagged when the local page is newer, or
 "not published". The opening paragraph counts the published ones.
 The page heading is the `#+TITLE` of `notes.org`.
+A dashboard whose `dashboard.json` has `retired` (when and why) is left out;
+its folder is kept as a record (see the `save-dashboard` skill, "Retiring a dashboard").
 
 - **No data sources on this page.** The user found the per-section sources,
   source tables and licence paragraphs too much to read (2026-12-09); each

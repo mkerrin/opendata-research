@@ -13,7 +13,9 @@ and the topic's notes.org #+TITLE for the page heading.
 
 Data sources are left out on purpose, to keep the page short and readable: each dashboard lists them in its own
 Sources card. Dashboards are listed most recently saved first. A dashboard with no "summary" in its
-dashboard.json is listed with a note asking for one, and the script prints which ones those are.
+dashboard.json is listed with a note asking for one, and the script prints which ones those are. A dashboard whose
+dashboard.json has "retired" (when and why, e.g. "2026-12-18: moved into dashboard-revenue") is left out: its folder is
+kept as a record, but it is no longer a dashboard of the topic.
 """
 
 import html
@@ -131,6 +133,9 @@ def main() -> None:
             print(f"  skipped {d.name}: no dashboard.json")
             continue
         meta = json.loads((d / "dashboard.json").read_text(encoding="utf-8"))
+        if meta.get("retired"):
+            print(f"  skipped {d.name}: retired ({meta['retired']})")
+            continue
         page = d / "index.html"
         sections = read_sections(page.read_text(encoding="utf-8")) if page.exists() else []
         sections = [s for s in sections if s["id"] != "sources" and s["tag"] != "header"]
