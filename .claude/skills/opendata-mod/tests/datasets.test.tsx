@@ -237,6 +237,21 @@ test('a dashboard published on the web shows its address, opens it, and flags a 
   await ui.unmount()
 })
 
+test('a retired dashboard is labelled retired, with when and why, and not counted as a dashboard', async ($, on) => {
+  engine(on, SOURCE, JSON.stringify({
+    ...JSON.parse(BOARD_JSON),
+    retired: '2026-12-18: its charts moved into dashboard-revenue',
+  }))
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const ui = await $.ui.mount(PANE)
+  expect(await ui.find({ type: 'Text', text: /1 dataset · 0 dashboards \(\+1 retired\) · / })).toBeTruthy()
+  await ui.press({ key: 'tab-dashboards' })
+  expect(await ui.find({ type: 'Text', text: /Housing supply, monthly \[retired\]/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /^retired 2026-12-18: its charts moved into dashboard-revenue$/ })).toBeTruthy()
+  await ui.unmount()
+})
+
 test('the open button opens standalone.html in the default browser', async ($, on) => {
   engine(on)
   const ran: string[][] = []

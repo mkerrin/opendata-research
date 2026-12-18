@@ -367,6 +367,7 @@ export const summariseDashboard = (
       publishedUrl: str(asRecord(d.published).url),
       publishedAt: str(asRecord(d.published).published_at),
       publishedVersion: num(asRecord(d.published).page_version),
+      retired: str(d.retired),
       datasets: Object.keys(sets),
       sources: [...sources].sort(),
     }
@@ -568,7 +569,10 @@ export const register: Register = on => {
 
     const boards = boardsLoaded.topic === current ? boardsLoaded.list : []
     const boardUsed = (b: Dashboard) => usedHere.includes(b.folder)
-    const boardsOrdered = [...boards.filter(boardUsed), ...boards.filter(b => !boardUsed(b))]
+    // Used this session first, then the rest, then retired ones (kept as records) last.
+    const live = boards.filter(b => b.retired === undefined)
+    const retiredBoards = boards.filter(b => b.retired !== undefined)
+    const boardsOrdered = [...live.filter(boardUsed), ...live.filter(b => !boardUsed(b)), ...retiredBoards]
     const datasetFolders = new Set(list.map(d => d.folder))
     const setTab = (to: PaneTab) => () => void update($, tab, () => to)
     const tabButton = (to: PaneTab, hotkey: string, text: string) => (
@@ -589,7 +593,7 @@ export const register: Register = on => {
           <Text dimColor size="caption">TOPIC</Text>
           <Text bold color="claude" size="heading" wrap="wrap">{topicTitle(current)}</Text>
           <Text dimColor wrap="wrap">
-            data/{current}/ · {list.length} dataset{list.length === 1 ? '' : 's'} · {boards.length} dashboard{boards.length === 1 ? '' : 's'} · {list.filter(isUsed).length} used this session
+            data/{current}/ · {list.length} dataset{list.length === 1 ? '' : 's'} · {live.length} dashboard{live.length === 1 ? '' : 's'}{retiredBoards.length > 0 ? ` (+${retiredBoards.length} retired)` : ''} · {list.filter(isUsed).length} used this session
           </Text>
         </Box>
         <Box flexDirection="row" gap={1} marginTop={1}>
@@ -601,7 +605,10 @@ export const register: Register = on => {
         )}
         {shown === 'dashboards' && boardsOrdered.map(b => (
           <Box key={b.folder} flexDirection="column" marginTop={1}>
-            <Text bold={boardUsed(b)} wrap="wrap">{boardUsed(b) ? '● ' : ''}{b.title}</Text>
+            <Text bold={boardUsed(b)} dimColor={b.retired !== undefined} wrap="wrap">
+              {boardUsed(b) ? '● ' : ''}{b.title}{b.retired !== undefined ? ' [retired]' : ''}
+            </Text>
+            {b.retired !== undefined && <Text color="warning" wrap="wrap">{`retired ${b.retired}`}</Text>}
             <Text dimColor wrap="wrap">
               {[
                 b.folder,

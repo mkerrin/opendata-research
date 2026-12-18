@@ -62,6 +62,8 @@ export type Dashboard = {
   publishedAt?: string
   /** `published.page_version`: page version of the web copy, to spot a newer local page. */
   publishedVersion?: number
+  /** When and why it was retired (dashboard.json `retired`, save-dashboard skill): kept as a record, replaced by another. */
+  retired?: string
   /** Dataset ids the page loads (dashboard.json `datasets` keys). */
   datasets: string[]
   /** Dataset folders of this topic its data is derived from (`derived_from`). */

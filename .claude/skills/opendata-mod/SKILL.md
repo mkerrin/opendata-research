@@ -47,7 +47,8 @@ snapshot and latest period. Skip `dashboard-*` folders there, and list the dashb
   the section ids (`#overview`, ...), the dataset folders its data is derived from (a `?` marks
   one with no folder under the topic), a button that opens `standalone.html` in the default
   browser (`xdg-open`, or `open` on macOS), and buttons that open the web copy and the claude.ai artifact in the browser. A missing
-  `standalone.html` is flagged.
+  `standalone.html` is flagged. A retired dashboard (`retired` in its `dashboard.json`) is labelled
+  `[retired]` with when and why, listed last, and counted apart in the topic header (`+1 retired`).
 - Folders a tool call named this session are marked ● and listed first (datasets open).
 - `source.json`, `dashboard.json` and `index.html` are read again after every tool call under
   the topic.
@@ -61,7 +62,7 @@ and `measures[]` (`statistic`, `unit`, `min`/`max`). If you change one side, cha
 other to match.
 
 The Dashboards tab reads what the `save-dashboard` skill writes: `dashboard.json` (`title`,
-`page_version`, `saved_at`, `artifact_url`, `artifact_status`, `published` (`url`, `published_at`,
+`page_version`, `saved_at`, `artifact_url`, `artifact_status`, `retired`, `published` (`url`, `published_at`,
 `page_version`, from the `publish-dashboard` skill), `datasets.*.derived_from` as a
 string or list of `../<folder>/<file>` paths), the `id`s of `<header>` and `<section>` elements
 in `index.html`, and `standalone.html`. Keep the two in step as well.

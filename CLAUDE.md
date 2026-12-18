@@ -141,7 +141,7 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   `dashboard-*` folder from its `dashboard.json` and `index.html`: title, page version, saved
   date, on the web (`published`, from the `publish-dashboard` skill) or local, section ids, source
   dataset folders, and buttons that open `standalone.html`, the web copy and any claude.ai artifact in
-  the default browser.
+  the default browser. A dashboard with `retired` in its `dashboard.json` is labelled retired and listed last.
   Folders a tool call named this session are marked ● and listed first.
 - It re-reads `source.json` after every matching tool call, so a new snapshot or a
   `describe_fields.py` run shows up straight away. The pane depends on the `source.json` keys
