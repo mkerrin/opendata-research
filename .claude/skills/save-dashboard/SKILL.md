@@ -139,7 +139,7 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
        markers muted, a little space between items, `max-width` about 80ch.
        Keep the `<dl>` stacking to one column on narrow screens.
      - Example: the `#sources` `<dl>` and the `.ev-notes` styles in
-       `data/electricity-prices/dashboard-ev-chargers/index.html`.
+       `data/energy-prices/dashboard-ev-chargers/index.html`.
    - **A "Sources:" line in every chart section**: directly under the
      section's description (`.ep-note`, or whatever the page calls it), add a
      static `<p>` reading `Sources: <a href="#src-CPM24">CPM24</a>, ...`
@@ -159,7 +159,7 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      table header, `display: block` on `tr` and `td`), and label the Last
      updated and Licence cells with a `::before` ("Last updated: ",
      "Licence: "), since the header is hidden.
-   Example: `data/electricity-prices/dashboard-electricity-prices/index.html`
+   Example: `data/energy-prices/dashboard-electricity-prices/index.html`
    (the `#sources` section and the `.ep-src-line` paragraphs).
 4. **Section anchors**: every section can be linked to directly. Give each
    top-level part of the page an `id` in kebab-case that names what it shows
@@ -198,7 +198,7 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      heading just above it covers it.
    Example: `vendor/section-anchors.js` and `vendor/section-anchors.css`;
    in use, the `.ep-anchor` loop at the top of the script in
-   `data/electricity-prices/dashboard-electricity-prices/index.html`.
+   `data/energy-prices/dashboard-electricity-prices/index.html`.
 5. **Highlight tiles in their section cards**: don't put the headline
    figures in a row of tiles at the top. Each tile goes at the **top right of
    the section card whose chart it is about**, so it draws the eye to that
@@ -229,7 +229,7 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      the chart. A figure with no chart of its own belongs in the lede, not a
      tile.
    Example: `tileEl`, `bizTile` and the `…-card-tiles` boxes in
-   `data/electricity-prices/dashboard-electricity-prices/index.html`.
+   `data/energy-prices/dashboard-electricity-prices/index.html`.
 6. **`dashboard.json`**: see the format below, with `"artifact_url": null`
    while it is local only.
 7. **Build** `standalone.html`, **check it renders** (including that every

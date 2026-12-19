@@ -13,8 +13,8 @@ data. That is the `opendata-research` skill's job.
 ## Loading or switching a topic
 
 The topic is the first `data/<topic>/` path a tool call names in `file_path`, `path`,
-`command` or `notebook_path`. The trailing slash is required: `data/electricity-prices/`
-matches, `data/electricity-prices` does not. To load or switch topic, name a path under it:
+`command` or `notebook_path`. The trailing slash is required: `data/energy-prices/`
+matches, `data/energy-prices` does not. To load or switch topic, name a path under it:
 
 ```sh
 ls data/<topic>/
