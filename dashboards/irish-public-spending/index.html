@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irish public spending: dashboards</title>
+<style>
+  /* The dashboards' look (save-dashboard build_standalone.py TOKENS and the gs- card styles): keep the values in step.
+     --ink, --muted, --line, --card, --bg and --accent are kept as names because publish_dashboard.py's index pages use them. */
+  :root {
+    color-scheme: light;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --bg: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --muted: #6b6a66; --line: #e1e0d9; --warn: #8a5a00;
+    --accent: var(--ink); --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #0d0d0d; --card: #1a1a19; --ink: #f0efec; --muted: #a3a29a; --line: #2c2c2a; --warn: #fab219; }
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); font-size:15px; line-height:1.5; }
+  main { max-width:1100px; margin:0 auto; padding:24px max(16px, env(safe-area-inset-left, 0px)) 32px; display:grid; gap:20px; }
+  main > * { margin:0; }
+  h1 { font-family:var(--font-serif); font-weight:400; font-size:1.875rem; margin:0; text-wrap:balance; }
+  h2 { font-size:1.0625rem; font-weight:600; margin:0; }
+  h3 { font-size:0.75rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:16px 0 6px; }
+  a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+  a:hover { text-decoration-thickness:2px; }
+  .lede { color:var(--muted); max-width:70ch; }
+  main > h1 + .lede { margin-top:-16px; }
+  .muted { color:var(--muted); }
+  main > p.muted { font-size:0.75rem; }
+  .toc { padding:0; list-style:none; display:grid; gap:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; min-width:0; }
+  .card:target { border-color:var(--muted); }
+  .card > p { max-width:75ch; }
+  .meta { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:0.75rem; margin:4px 0 12px; }
+  .open { font-weight:600; color:var(--ink); }
+  code { font:0.8125rem ui-monospace,SFMono-Regular,Menlo,monospace; }
+  ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; font-size:0.875rem; }
+  ol.sections li { break-inside:avoid; margin:0 0 4px; }
+  .sharing { font-size:0.75rem; color:var(--muted); margin:14px 0 0; }
+  .sharing strong { color:var(--ink); font-weight:600; }
+  .web { font-size:0.75rem; color:var(--muted); margin:10px 0 0; }
+  .web .url { word-break:break-all; }
+  .stale { color:var(--warn); }
+  @media (max-width:700px) { ol.sections { columns:1; } }
+
+  .crumbs { display:flex; flex-wrap:wrap; gap:4px 8px; color:var(--muted); font-size:13px; margin:0 0 18px; }
+  .crumbs a { color:inherit; }
+  .crumbs [aria-current] { color:var(--ink); }
+  .crumbs .pub-about { margin-left:auto; }
+  ul.boards { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:12px; }
+  ul.boards p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .card > ul { max-width:75ch; margin:8px 0 0; padding-left:20px; display:grid; gap:6px; }
+  .card > p + p { margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">opendata research</a> <span aria-hidden="true">›</span> <span aria-current="page">Irish public spending</span><a class="pub-about" href="../../about.html">About</a></nav>
+<h1>Irish public spending: dashboards</h1>
+<p class="lede">The 1 published dashboard from the <code>irish-public-spending</code> research topic:
+what each shows and its sections, latest published first. Each is a single page that opens in the browser,
+with its data built in; its Sources card says where the data came from and under what licence.</p>
+<ul class="toc">
+  <li><a href="#dashboard-gov-spending">Irish Government Spending and Revenue</a> <span class="muted">· published 2026-12-19</span></li>
+</ul>
+<section class="card" id="dashboard-gov-spending">
+<h2>Irish Government Spending and Revenue</h2>
+<div class="meta"><span>page version 45</span><span>published 2026-12-19</span><span><a class="open" href="dashboard-gov-spending/standalone.html">Open dashboard</a></span></div>
+<p>What the Irish government takes in and where it comes from: revenue by source (income tax, VAT, corporation tax, social contributions and others) with other taxes and other revenue item by item for any period, and each source&#x27;s trend in euro or as a share of revenue. It also sets revenue against spending since 2000 with the surplus or deficit between them, follows revenue into spending types, and breaks spending down by type and by government department: each department&#x27;s spending in any year since 1994, then one department&#x27;s spending over time, charts of its programmes and of its subheads in the chosen year by pay, non-pay, pensions and capital (one programme&#x27;s subheads alone on a click), and the open datasets that break its spending down further.</p>
+<h3>Sections</h3><ol class="sections">
+  <li><a href="dashboard-gov-spending/standalone.html#revenue-spending">Spending and revenue</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#revenue-mix">Where the money comes from</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#revenue-trend">Revenue sources over time</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#flows">Where the money flows</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#mix-chart">Where the money goes</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#dept-flows">How each department&#x27;s money is spent</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#departments">Spending by department</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#department">One department</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#programmes">Programmes of the department</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#subheads">Subheads of the department</a></li>
+  <li><a href="dashboard-gov-spending/standalone.html#datasets">More detail on this department&#x27;s spending</a></li>
+</ol>
+<p class="sharing"><strong>Sharing:</strong> Shareable, with credit to its sources.</p>
+</section>
+<p class="muted">Generated by <code>publish_dashboard.py</code> (publish-dashboard skill) from each published
+dashboard's <code>dashboard.json</code>. Each dashboard lists its data sources in its own Sources card.</p>
+</main>
+</body>
+</html>
