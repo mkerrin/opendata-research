@@ -1,0 +1,57 @@
+{
+  "title": "Local government council budgets",
+  "summary": "What Ireland's councils plan to spend on day-to-day services. It shows every council's adopted budget by division each year since 2013, each council's budget in a chosen year, one council's (or all councils') budget over time, its divisions and the services within them, each of which can be shown beside the 3 or 5 years before or either side (services can also be narrowed to a chosen few), with income and net cost; clicking a bar or column filters the charts below it.",
+  "artifact_url": null,
+  "page_version": 7,
+  "saved_at": "2026-12-19",
+  "attribution": "Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike).",
+  "datasets": {
+    "budgets": {
+      "title": "Council budgets by service",
+      "description": "Each council's and the regional assemblies' adopted revenue budget, 2013-2026: year, council, division (A-H), service code, expenditure and income in €.",
+      "local_file": "budgets.csv",
+      "derived_from": "../dgi-local-authority-and-regional-assembly-annual-budgets/2026-12-11.combined.csv",
+      "built_by": "../make_council_budgets_data.py"
+    },
+    "services": {
+      "title": "Service names",
+      "description": "One name per service code, the name in the latest year it appears, with its division.",
+      "local_file": "services.csv",
+      "derived_from": "../dgi-local-authority-and-regional-assembly-annual-budgets/2026-12-11.combined.csv",
+      "built_by": "../make_council_budgets_data.py"
+    }
+  },
+  "licence": "Council budgets: CC BY-SA 4.0 (share-alike), credit the Department of Housing, Local Government and Heritage (data.gov.ie record, checked 2026-12-11). Changes: 14 workbooks combined, lines summed by council, year and service, one name kept per service, amounts rounded and scaled. Shareable with this credit, under CC BY-SA 4.0 because of the share-alike source.",
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/irish-public-spending/dashboard-council-budgets/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/irish-public-spending/dashboard-council-budgets/",
+    "published_at": "2026-12-19",
+    "page_version": 7,
+    "topic_title": "Irish public spending",
+    "sections": [
+      {
+        "id": "all-years",
+        "heading": "All councils' budgets by division"
+      },
+      {
+        "id": "councils",
+        "heading": "Budgets by council"
+      },
+      {
+        "id": "council",
+        "heading": "One council"
+      },
+      {
+        "id": "divisions",
+        "heading": "Divisions"
+      },
+      {
+        "id": "services",
+        "heading": "Services"
+      }
+    ]
+  }
+}
