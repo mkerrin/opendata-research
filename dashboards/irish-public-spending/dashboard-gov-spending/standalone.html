@@ -26215,7 +26215,8 @@ Taoiseach's Group,contract-notices-published-on-etenders,eTenders contract notic
   });
   const listeners = [];
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const params = {};
+  // Start from the address's query string, so a link such as ?dd=<department>#department opens on that choice.
+  const params = Object.fromEntries(new URLSearchParams(location.search));
   window.dash = {
     get colors() { return ['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'].map(css); },
     calc(id, spec) { store[id] = spec.fn(...spec.inputs.map((i) => store[i])); },
@@ -26361,7 +26362,6 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <p>What the government spends and takes in: spending against revenue since 2000, where revenue comes from and how each source has changed, how revenue flows into spending, what the money is spent on, each department's spending by pay, non-pay, pensions and capital, one department's spending over time, charts of its programmes and its subheads in the chosen year, and the open datasets with more detail on it.</p>
     <p>Government spent €<span data-source="headline" data-row="0" data-field="total" class="dash-skeleton">—</span>bn in <span data-source="headline" data-row="0" data-field="quarter" class="dash-skeleton">—</span>, <span data-source="headline" data-row="0" data-field="yoy_pct" class="dash-skeleton">—</span> on the same quarter a year earlier. Social benefits and public sector pay made up <span data-source="headline" data-row="0" data-field="pay_social_share_pct" class="dash-skeleton">—</span> of it. Over the four quarters to <span data-source="headline" data-row="0" data-field="quarter" class="dash-skeleton">—</span> it took in €<span data-source="headline" data-row="0" data-field="rev_4q" class="dash-skeleton">—</span>bn and spent €<span data-source="headline" data-row="0" data-field="total_4q" class="dash-skeleton">—</span>bn, <span data-source="headline" data-row="0" data-field="balance_4q_phrase" class="dash-skeleton">—</span>.</p>
     <p class="note"><b>Related dashboards:</b> <a href="../dashboard-european-general-expenditure/standalone.html">spending by function</a> · <a href="../dashboard-gov-debt/standalone.html">debt and interest</a> · <a href="../dashboard-etenders/standalone.html">eTenders procurement</a>.</p>
-    <p class="note"><b>Department dashboards:</b> <a href="../dashboard-health/standalone.html">health</a> · <a href="../dashboard-education/standalone.html">education</a> · <a href="../dashboard-social-protection/standalone.html">social protection</a> · <a href="../dashboard-housing/standalone.html">housing</a> · <a href="../dashboard-transport/standalone.html">transport</a> · <a href="../dashboard-children/standalone.html">children, disability and equality</a> · <a href="../dashboard-justice/standalone.html">justice</a> · <a href="../dashboard-further-higher-education/standalone.html">further and higher education</a> · <a href="../dashboard-agriculture/standalone.html">agriculture</a> · <a href="../dashboard-public-expenditure/standalone.html">public expenditure and reform</a> · <a href="../dashboard-culture/standalone.html">culture, communications and sport</a> · <a href="../dashboard-defence/standalone.html">defence</a> · <a href="../dashboard-enterprise/standalone.html">enterprise, tourism and employment</a> · <a href="../dashboard-foreign-affairs/standalone.html">foreign affairs</a> · <a href="../dashboard-climate/standalone.html">climate, energy and environment</a> · <a href="../dashboard-finance/standalone.html">finance</a> · <a href="../dashboard-rural/standalone.html">rural, community and Gaeltacht</a> · <a href="../dashboard-taoiseach/standalone.html">Taoiseach's group</a>.</p>
   </header>
 
   <section class="gs-card" id="revenue-spending">
@@ -27405,19 +27405,13 @@ const DEPT_DETAIL = {
   'Housing, Local Government & Heritage Group': { url: '../dashboard-housing/standalone.html', name: 'housing dashboard', adds: 'homeless services, council budgets, payments over €20,000 and LIHAF projects' },
   'Social Protection': { url: '../dashboard-social-protection/standalone.html', name: 'social protection dashboard', adds: 'spending by scheme, the Social Insurance Fund, all social protection by function and the department\'s tenders' },
   'Transport': { url: '../dashboard-transport/standalone.html', name: 'transport dashboard', adds: 'spending by programme, road grants to each council and council roads budgets' },
-  'Children, Disability And Equality Group': { url: '../dashboard-children/standalone.html', name: 'children dashboard', adds: "spending on disability, childcare and Tusla, and the tenders of Tusla and the equality bodies" },
   'Justice, Home Affairs And Migration Group': { url: '../dashboard-justice/standalone.html', name: 'justice dashboard', adds: "the Garda, prisons and courts votes, Courts Service purchase orders and justice tenders" },
   'Further & Higher Education, Research, Innovation & Science': { url: '../dashboard-further-higher-education/standalone.html', name: 'further and higher education dashboard', adds: "higher education, skills and research spending, university R&D, Research Ireland grants and university tenders" },
   'Agriculture, Food And The Marine': { url: '../dashboard-agriculture/standalone.html', name: 'agriculture dashboard', adds: "CAP payments by measure and county, subsidies and farm income, forestry payments and agriculture tenders" },
-  'Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group': { url: '../dashboard-public-expenditure/standalone.html', name: 'public expenditure dashboard', adds: "civil service pensions, the OPW and the group's offices, and OGP and OPW tenders" },
   'Culture, Communications And Sport': { url: '../dashboard-culture/standalone.html', name: 'culture dashboard', adds: "arts, sport, broadcasting and communications spending, Arts Council awards and tenders" },
-  'Defence Group': { url: '../dashboard-defence/standalone.html', name: 'defence dashboard', adds: "the Defence and Army Pensions votes and Defence Forces tenders" },
-  'Enterprise, Tourism And Employment': { url: '../dashboard-enterprise/standalone.html', name: 'enterprise dashboard', adds: "enterprise, innovation and tourism spending and the tenders of IDA, Enterprise Ireland and Fáilte Ireland" },
   'Foreign Affairs And Trade Group': { url: '../dashboard-foreign-affairs/standalone.html', name: 'foreign affairs dashboard', adds: "Irish Aid spending, all official development assistance, aid as a share of GNI and tenders" },
   'Climate, Energy And The Environment': { url: '../dashboard-climate/standalone.html', name: 'climate dashboard', adds: "energy and climate spending, environmental subsidies across government and tenders" },
   'Finance Group': { url: '../dashboard-finance/standalone.html', name: 'finance dashboard', adds: "the Revenue and Finance votes, the costliest tax reliefs and tenders" },
-  'Rural And Community Development And The Gaeltacht': { url: '../dashboard-rural/standalone.html', name: 'rural and community dashboard', adds: "community, rural and Gaeltacht spending and the tenders of Údarás, Pobal and local development companies" },
-  "Taoiseach's Group": { url: '../dashboard-taoiseach/standalone.html', name: "Taoiseach's group dashboard", adds: "the CSO, DPP and law offices votes and their tenders" },
 };
 
 dash.calc('deptyears', {
