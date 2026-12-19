@@ -1,0 +1,59 @@
+{
+  "title": "Energy use in Ireland",
+  "summary": "All the energy Ireland's users take in, from 1990, as one drill-down: total use each year by sector or by fuel group, the sectors in a chosen year, one sector or sub-sector over time, its sub-sectors (industries, transport modes, and commercial and public services activities), and the fuels it uses, then data centres (information and communication) beside the largest industries since 2009. Clicking a year, sector, sub-sector or fuel filters the charts below it, choosing a fuel follows only that fuel through every chart, and any set of sub-sectors from one or more sectors can be ticked and shown on their own and added together; the sub-sector and fuel charts can show the years before or around the chosen year as a trend.",
+  "artifact_url": null,
+  "page_version": 9,
+  "saved_at": "2026-12-19",
+  "attribution": "Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01), total final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here.",
+  "datasets": {
+    "energy_use": {
+      "title": "Final energy use by sector, sub-sector and fuel",
+      "description": "Long table (year, sector, sub, fuel, gwh), 1990-2025, cut by make_energy_use_data.py. 7 sectors (Industry, Transport, Homes, Commercial services, Public services, Agriculture, Fisheries); subs are industry's 14 sub-sectors, transport's 10 modes and the 10 services activities (from 2009; 'Not split before 2009' earlier); 19 fuels that sum to each flow's total. ktoe x 11.63 = GWh. Zero rows dropped; sectors sum to SEI01 total final energy consumption (015) within whole-ktoe rounding.",
+      "local_file": "energy_use.csv",
+      "derived_from": "../cso-SEI01/2026-11-20.csv",
+      "built_by": "../make_energy_use_data.py"
+    }
+  },
+  "licence": "SEI01 Energy Balance: CC BY 4.0 (data.gov.ie record sei01-energy-balance). Source: SEAI. Changes: fuels grouped, services split into commercial and public, ktoe converted to TWh. The page is shareable, with credit to SEAI.",
+  "replaces": [
+    "dashboard-industry-energy",
+    "dashboard-non-industry-energy"
+  ],
+  "renamed": "2026-12-19: folder renamed from dashboard-energy-use",
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/energy/dashboard-energy-use-ireland/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/energy/dashboard-energy-use-ireland/",
+    "published_at": "2026-12-19",
+    "page_version": 9,
+    "topic_title": "Energy",
+    "sections": [
+      {
+        "id": "all-years",
+        "heading": "All energy use"
+      },
+      {
+        "id": "sectors",
+        "heading": "Sectors"
+      },
+      {
+        "id": "sector",
+        "heading": "One sector"
+      },
+      {
+        "id": "sub-sectors",
+        "heading": "Sub-sectors"
+      },
+      {
+        "id": "fuels",
+        "heading": "Fuels"
+      },
+      {
+        "id": "data-centres",
+        "heading": "Data centres and the largest industries"
+      }
+    ]
+  }
+}

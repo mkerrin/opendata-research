@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy: dashboards</title>
+<style>
+  /* The dashboards' look (save-dashboard build_standalone.py TOKENS and the gs- card styles): keep the values in step.
+     --ink, --muted, --line, --card, --bg and --accent are kept as names because publish_dashboard.py's index pages use them. */
+  :root {
+    color-scheme: light;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --bg: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --muted: #6b6a66; --line: #e1e0d9; --warn: #8a5a00;
+    --accent: var(--ink); --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #0d0d0d; --card: #1a1a19; --ink: #f0efec; --muted: #a3a29a; --line: #2c2c2a; --warn: #fab219; }
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); font-size:15px; line-height:1.5; }
+  main { max-width:1100px; margin:0 auto; padding:24px max(16px, env(safe-area-inset-left, 0px)) 32px; display:grid; gap:20px; }
+  main > * { margin:0; }
+  h1 { font-family:var(--font-serif); font-weight:400; font-size:1.875rem; margin:0; text-wrap:balance; }
+  h2 { font-size:1.0625rem; font-weight:600; margin:0; }
+  h3 { font-size:0.75rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:16px 0 6px; }
+  a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+  a:hover { text-decoration-thickness:2px; }
+  .lede { color:var(--muted); max-width:70ch; }
+  main > h1 + .lede { margin-top:-16px; }
+  .muted { color:var(--muted); }
+  main > p.muted { font-size:0.75rem; }
+  .toc { padding:0; list-style:none; display:grid; gap:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; min-width:0; }
+  .card:target { border-color:var(--muted); }
+  .card > p { max-width:75ch; }
+  .meta { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:0.75rem; margin:4px 0 12px; }
+  .open { font-weight:600; color:var(--ink); }
+  code { font:0.8125rem ui-monospace,SFMono-Regular,Menlo,monospace; }
+  ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; font-size:0.875rem; }
+  ol.sections li { break-inside:avoid; margin:0 0 4px; }
+  .sharing { font-size:0.75rem; color:var(--muted); margin:14px 0 0; }
+  .sharing strong { color:var(--ink); font-weight:600; }
+  .web { font-size:0.75rem; color:var(--muted); margin:10px 0 0; }
+  .web .url { word-break:break-all; }
+  .stale { color:var(--warn); }
+  @media (max-width:700px) { ol.sections { columns:1; } }
+
+  .crumbs { display:flex; flex-wrap:wrap; gap:4px 8px; color:var(--muted); font-size:13px; margin:0 0 18px; }
+  .crumbs a { color:inherit; }
+  .crumbs [aria-current] { color:var(--ink); }
+  .crumbs .pub-about { margin-left:auto; }
+  ul.boards { margin:12px 0 0; padding:0; list-style:none; display:grid; gap:12px; }
+  ul.boards p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .card > ul { max-width:75ch; margin:8px 0 0; padding-left:20px; display:grid; gap:6px; }
+  .card > p + p { margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">opendata research</a> <span aria-hidden="true">›</span> <span aria-current="page">Energy</span><a class="pub-about" href="../../about.html">About</a></nav>
+<h1>Energy: dashboards</h1>
+<p class="lede">The 1 published dashboard from the <code>energy</code> research topic:
+what each shows and its sections, latest published first. Each is a single page that opens in the browser,
+with its data built in; its Sources card says where the data came from and under what licence.</p>
+<ul class="toc">
+  <li><a href="#dashboard-energy-use-ireland">Energy use in Ireland</a> <span class="muted">· published 2026-12-19</span></li>
+</ul>
+<section class="card" id="dashboard-energy-use-ireland">
+<h2>Energy use in Ireland</h2>
+<div class="meta"><span>page version 9</span><span>published 2026-12-19</span><span><a class="open" href="dashboard-energy-use-ireland/standalone.html">Open dashboard</a></span></div>
+<p>All the energy Ireland&#x27;s users take in, from 1990, as one drill-down: total use each year by sector or by fuel group, the sectors in a chosen year, one sector or sub-sector over time, its sub-sectors (industries, transport modes, and commercial and public services activities), and the fuels it uses, then data centres (information and communication) beside the largest industries since 2009. Clicking a year, sector, sub-sector or fuel filters the charts below it, choosing a fuel follows only that fuel through every chart, and any set of sub-sectors from one or more sectors can be ticked and shown on their own and added together; the sub-sector and fuel charts can show the years before or around the chosen year as a trend.</p>
+<h3>Sections</h3><ol class="sections">
+  <li><a href="dashboard-energy-use-ireland/standalone.html#all-years">All energy use</a></li>
+  <li><a href="dashboard-energy-use-ireland/standalone.html#sectors">Sectors</a></li>
+  <li><a href="dashboard-energy-use-ireland/standalone.html#sector">One sector</a></li>
+  <li><a href="dashboard-energy-use-ireland/standalone.html#sub-sectors">Sub-sectors</a></li>
+  <li><a href="dashboard-energy-use-ireland/standalone.html#fuels">Fuels</a></li>
+  <li><a href="dashboard-energy-use-ireland/standalone.html#data-centres">Data centres and the largest industries</a></li>
+</ol>
+<p class="sharing"><strong>Sharing:</strong> Shareable, with credit to its sources.</p>
+</section>
+<p class="muted">Generated by <code>publish_dashboard.py</code> (publish-dashboard skill) from each published
+dashboard's <code>dashboard.json</code>. Each dashboard lists its data sources in its own Sources card.</p>
+</main>
+</body>
+</html>
