@@ -26,6 +26,13 @@ The topic is part of the path so that two topics can each have a dashboard of th
 - Any local file `standalone.html` references (`src`, `href`, `url(...)`), copied with the same relative path.
   Today's standalone pages inline everything, so this is normally nothing. A reference outside the dashboard
   folder is refused: it would break once published.
+- **Links to other dashboards of the topic** (`../dashboard-<name>/standalone.html`, in the markup, built by the
+  page's script or in its data) are pages, not files, so they are allowed. The published copy gets a small script
+  after the breadcrumb bar (`<script id="pub-links">`) listing the topic's dashboards on the branch; it turns a
+  link to any other dashboard into plain text as the page renders, so nothing on the web points at a missing page.
+  Every publish rewrites that list in every published page, so publishing a dashboard later brings the links to it
+  back everywhere without republishing the pages that link to it. The script prints which linked dashboards are
+  not on the web yet (`links to:`). Pages with no such links get no script.
 - `dashboard.json`: the page's provenance record (title, attribution, licence, datasets and the raw snapshots they
   came from), with a `published` block added.
 

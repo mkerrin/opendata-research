@@ -12,8 +12,10 @@ What it does, in order (it stops at the first problem and changes nothing):
    page and its inlined data public). --licence-override skips this; use it only when the user has said they have
    the rights holder's permission.
 3. Finds the files the page needs: standalone.html itself, plus any local file it references (src/href/url(...)).
-   A reference outside the dashboard folder is refused. Today's standalone pages inline everything, so this is
-   normally just standalone.html; dashboard.json is copied alongside as the page's provenance record.
+   A reference outside the dashboard folder is refused, except a link to another dashboard of the same topic
+   (../dashboard-<name>/standalone.html): that is a page, published beside this one or not at all. Today's
+   standalone pages inline everything, so this is normally just standalone.html; dashboard.json is copied
+   alongside as the page's provenance record.
 4. Fetches origin/public and checks it out into a temporary git worktree (the user's checkout never changes
    branch). Copies the files to dashboards/<topic>/<dashboard>/, replacing an earlier copy there, with a
    "published" block written into the copied dashboard.json (plus the topic title and the page's sections, for
@@ -29,6 +31,11 @@ What it does, in order (it stops at the first problem and changes nothing):
      about.html                     the About page, rendered from about.org at the repository root
    Every page's breadcrumb row ends with an About link on the right, and the breadcrumb bar of every dashboard
    already on the branch is rewritten, so all published pages carry the current bar.
+   A published page that links to other dashboards of its topic also gets a small script after the bar, listing
+   the topic's dashboards on the branch: at load, and whenever the page's own script adds links, it turns a link
+   to a dashboard not in that list into plain text, so nothing on the web points at a missing page. The list is
+   rewritten in every page on every publish, so publishing a dashboard later brings the links to it back
+   everywhere without republishing the pages that link to it.
 5. Commits ("Publish <topic>/<dashboard> v<N>") and pushes to origin public, moves the local public branch to the
    new commit, and removes the temporary worktree. Nothing to commit (same files as last time) is reported, not an
    error.
@@ -68,6 +75,9 @@ CRUMBS_CLASS = "pub-crumbs"
 ABOUT_CLASS = "pub-about"     # the About link, at the right-hand end of every page's breadcrumb row
 ABOUT_PAGE = "about.html"     # at the site root, rendered from about.org at the repository root
 ABOUT_SOURCE = "about.org"
+# A link from one dashboard to another of the same topic: a page, not a file this one needs.
+SIBLING_REF = re.compile(r"\.\./(dashboard-[a-z0-9-]+)/standalone\.html")
+LINKS_ID = "pub-links"
 LOCAL_REF = re.compile(r"""\b(?:src|href|poster)\s*=\s*["']([^"'#][^"']*)["']|url\(\s*["']?([^"')]+)["']?\s*\)""")
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.I)
 
@@ -172,9 +182,43 @@ def with_breadcrumbs(page: str, site: str, topic: str, title: str) -> str:
     die("standalone.html has neither <div id=\"dash-root\"> nor <body>: cannot add the breadcrumb bar")
 
 
+def links_block(published: set[str]) -> str:
+    """The script, after the breadcrumb bar, that unlinks links to dashboards of the topic not on the web."""
+    names = json.dumps(sorted(published))
+    return (f'<script id="{LINKS_ID}">/* publish-dashboard: dashboards of this topic on the web; links to others '
+            f'become plain text */(() => {{ const on = new Set({names}); '
+            r"const re = /^\.\.\/(dashboard-[a-z0-9-]+)\/standalone\.html/; "
+            "const fix = (root) => { if (!root.querySelectorAll) return; "
+            "const all = root.matches && root.matches('a[href]') ? [root] : [...root.querySelectorAll('a[href]')]; "
+            "for (const a of all) { const m = re.exec(a.getAttribute('href') || ''); "
+            "if (m && !on.has(m[1])) a.replaceWith(document.createTextNode(a.textContent)); } }; "
+            "new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) fix(n); })"
+            ".observe(document.documentElement, { childList: true, subtree: true }); "
+            "document.addEventListener('DOMContentLoaded', () => fix(document)); })();</script>\n")
+
+
+LINKS_BLOCK = re.compile(r'<script id="' + LINKS_ID + r'">.*?</script>\n', re.S)
+
+
+def with_sibling_links(page: str, published: set[str]) -> str:
+    """The published page with its links block (re)written, if it links to other dashboards; else as it is."""
+    if not SIBLING_REF.search(LINKS_BLOCK.sub("", page)):
+        return page
+    block = links_block(published)
+    if LINKS_BLOCK.search(page):
+        return LINKS_BLOCK.sub(lambda _: block, page, count=1)
+    m = CRUMBS_BLOCK.search(page)
+    if not m:
+        die("published page has no breadcrumb bar to put the links script after")
+    return page[:m.end()] + block + page[m.end():]
+
+
 def refresh_crumbs(wt: Path) -> list[str]:
     """Rewrite the breadcrumb bar of every published standalone.html on the branch (e.g. after the bar changes),
-    from its published dashboard.json. Returns the pages that changed."""
+    from its published dashboard.json, and its list of the topic's dashboards on the web (with_sibling_links).
+    Returns the pages that changed."""
+    on_web = {t.name: {d.name for d in t.iterdir() if (d / "dashboard.json").exists()}
+              for t in (wt / SITE_DIR).iterdir() if t.is_dir()} if (wt / SITE_DIR).exists() else {}
     changed = []
     for meta_path in sorted((wt / SITE_DIR).glob("*/*/dashboard.json")):
         page_path = meta_path.parent / "standalone.html"
@@ -187,6 +231,7 @@ def refresh_crumbs(wt: Path) -> list[str]:
         topic = meta_path.parent.parent.name
         old = page_path.read_text(encoding="utf-8")
         new = with_breadcrumbs(old, SITE_TITLE, title_of(topic, [meta]), meta.get("title") or meta_path.parent.name)
+        new = with_sibling_links(new, on_web.get(topic, set()))
         if new != old:
             page_path.write_text(new, encoding="utf-8")
             changed.append(str(page_path.relative_to(wt)))
@@ -492,8 +537,8 @@ def needed_files(board: Path) -> list[Path]:
         if not ref or EXTERNAL.match(ref):
             continue
         ref = ref.split("#")[0].split("?")[0]
-        if not ref:
-            continue
+        if not ref or SIBLING_REF.fullmatch(ref):
+            continue  # empty, or another dashboard's page (handled by with_sibling_links)
         target = (board / ref).resolve()
         if board.resolve() not in target.parents:
             die(f"standalone.html references {ref!r}, outside the dashboard folder: it would not work once published")
@@ -575,7 +620,10 @@ def main() -> None:
             prev = {}
             if (dest / "dashboard.json").exists():
                 old = json.loads((dest / "dashboard.json").read_text(encoding="utf-8"))
-                same = all((dest / n).exists() and (dest / n).read_bytes() == data for n, data in copies.items())
+                def on_branch(n):
+                    data = (dest / n).read_bytes()
+                    return LINKS_BLOCK.sub("", data.decode("utf-8")).encode("utf-8") if str(n) == "standalone.html" else data
+                same = all((dest / n).exists() and on_branch(n) == data for n, data in copies.items())
                 if same and {k: v for k, v in old.items() if k != "published"} == {k: v for k, v in meta.items() if k != "published"}:
                     prev = old.get("published") or {}
             if dest.exists():
@@ -599,6 +647,12 @@ def main() -> None:
             print(f"topic page: {base}{SITE_DIR}/{topic}/")
             print(f"target:     {BRANCH}:{rel}")
             print(f"address:    {url}")
+            linked = sorted(set(SIBLING_REF.findall(copies[Path("standalone.html")].decode("utf-8"))) - {board.name})
+            if linked:
+                here = {d.name for d in (wt / SITE_DIR / topic).iterdir() if (d / "dashboard.json").exists()}
+                off = [d for d in linked if d not in here]
+                print(f"links to:   {len(linked)} other dashboards; {len(linked) - len(off)} on the web"
+                      + (f", {len(off)} not (shown as plain text until published): {', '.join(off)}" if off else ""))
         print(f"site pages: {', '.join(pages)}")
         if bars:
             print(f"breadcrumb bars refreshed: {', '.join(bars)}")
