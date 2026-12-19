@@ -1,0 +1,90 @@
+{
+  "title": "Electricity prices in Ireland and Europe",
+  "summary": "How much Irish households and businesses pay for electricity compared with the rest of the EU. It shows the price per kWh for Ireland and the EU average over time, with any half-year picked out (for businesses, every business size compared in it), rankings of EU countries for households and for businesses for any half-year since 2015, what the price is made of (energy and supply, network charges, taxes and levies) with any year compared in detail, electricity inflation against all consumer prices over a chosen period, and a ranking of how much prices changed in each EU country over that period.",
+  "artifact_url": null,
+  "page_version": 16,
+  "saved_at": "2026-12-13",
+  "attribution": "Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit.",
+  "licence": "Eurostat prc_hicp_minr, nrg_pc_204, nrg_pc_204_c, nrg_pc_205, nrg_pc_205_c: © European Union, free reuse under Commission Decision 2011/833/EU with the source acknowledged, changes stated and a disclaimer that Eurostat is not responsible for modified data (https://ec.europa.eu/eurostat/help/copyright-notice); EU-27 countries and aggregates only, so the commercial-reuse exceptions do not apply. Changes: rebased to January of the chosen year; electricity divided by all items; half-years averaged to years; taxes derived as differences between tax bases. Shareable with the credit. Checked 2026-11-20.",
+  "datasets": {
+    "hicp": {
+      "title": "HICP electricity and all items, EU-27",
+      "description": "Long table (month, geo, item, index, rch_a): item E = electricity (CP0451), T = all items (TOTAL); index = HICP 2025=100 (I25); rch_a = published annual rate of change, % (blank before it exists). 27 EU countries, EU27_2020 and EA, 2015-01 to 2026-11.",
+      "local_file": "hicp.csv",
+      "derived_from": "../eurostat-prc_hicp_minr/2026-12-19.csv",
+      "built_by": "../make_europe_data.py"
+    },
+    "eu_prices": {
+      "title": "Household electricity prices, EU-27, band DC",
+      "description": "Long table (period, geo, tax, eur_kwh): half-yearly household prices for consumption 2,500-4,999 kWh, all taxes included (I_TAX) and excluding taxes (X_TAX), 27 EU countries and EU27_2020, 2015-S1 to 2026-S1.",
+      "local_file": "eu_prices.csv",
+      "derived_from": "../eurostat-nrg_pc_204/2026-10-31.csv",
+      "built_by": "../make_europe_data.py"
+    },
+    "components": {
+      "title": "Household electricity price components, Ireland and EU-27",
+      "description": "Long table (year, geo, component, eur_kwh), 2017-2025, band DC: Energy and supply and Network from nrg_pc_204_c; Taxes and levies (net) = mean of the two half-years' I_TAX minus X_TAX from nrg_pc_204, negative when credits exceeded taxes.",
+      "local_file": "components.csv",
+      "derived_from": "../eurostat-nrg_pc_204_c/2026-10-31.csv, ../eurostat-nrg_pc_204/2026-10-31.csv",
+      "built_by": "../make_europe_data.py"
+    },
+    "business_prices": {
+      "title": "Business electricity prices, EU-27, by consumption band",
+      "description": "Long table (period, geo, band, eur_kwh): half-yearly non-household prices excluding VAT and recoverable taxes (X_VAT), bands IA (<20 MWh) to IG (>=150,000 MWh), 27 EU countries and EU27_2020, 2015-S1 to 2026-S1. Note the band code IE (20,000-69,999 MWh) is distinct from the geo code IE (Ireland).",
+      "local_file": "business_prices.csv",
+      "derived_from": "../eurostat-nrg_pc_205/2026-10-31.csv",
+      "built_by": "../make_europe_data.py"
+    },
+    "business_components": {
+      "title": "Business electricity price components, Ireland and EU-27, by band",
+      "description": "Long table (year, geo, band, component, eur_kwh), 2017-2025, bands IA-IG: Energy and supply and Network from nrg_pc_205_c; Taxes and levies (non-recoverable) = mean of the two half-years' X_VAT minus X_TAX from nrg_pc_205 (VAT excluded, as businesses reclaim it). Parts match the mean X_VAT price within EUR 0.009/kWh.",
+      "local_file": "business_components.csv",
+      "derived_from": "../eurostat-nrg_pc_205_c/2026-10-31.csv, ../eurostat-nrg_pc_205/2026-10-31.csv",
+      "built_by": "../make_europe_data.py"
+    }
+  },
+  "change": {
+    "date": "2026-12-06",
+    "what": "v6: price-level sections (household and business prices, EU rankings, components) moved above the HICP change sections; the price-level lede paragraph now comes first. v5: those sections moved here from dashboard-electricity-prices."
+  },
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/energy-prices/dashboard-electricity-prices-europe/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/energy-prices/dashboard-electricity-prices-europe/",
+    "published_at": "2026-12-19",
+    "page_version": 16,
+    "topic_title": "Energy prices",
+    "sections": [
+      {
+        "id": "ireland-eu",
+        "heading": "Household price per kWh, Ireland and the EU"
+      },
+      {
+        "id": "business",
+        "heading": "Business price per kWh, Ireland and the EU"
+      },
+      {
+        "id": "ranking-households",
+        "heading": "EU household electricity prices"
+      },
+      {
+        "id": "ranking-business",
+        "heading": "EU business electricity prices"
+      },
+      {
+        "id": "components",
+        "heading": "What the price is made of · € per kWh"
+      },
+      {
+        "id": "trend",
+        "heading": "Electricity prices over time"
+      },
+      {
+        "id": "ranking",
+        "heading": "Change in electricity prices across the EU"
+      }
+    ]
+  }
+}
