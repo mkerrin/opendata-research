@@ -23,7 +23,7 @@ ls data/<topic>/
 An absolute path works too (`<workspace>/data/<topic>/`), whatever the checkout folder is
 called: the workspace is the session's folder or the nearest folder above it with a `data/`.
 
-The status line then reads `Researching: <topic>`, and the **Datasets** pane opens.
+The footer then reads `Researching: <topic>` on its right, beside the mode labels, and the **Datasets** pane opens.
 
 After loading a topic, give a short summary of what the pane shows. Read each
 `data/<topic>/*/source.json` and report its title, source, number of snapshots, latest

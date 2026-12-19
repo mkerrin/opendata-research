@@ -59,6 +59,8 @@ const MAX_TEXT = 240
 /** The licence name on a dataset's one-line summary, before it is clipped. */
 const MAX_LICENCE = 40
 
+// Drawn among the footer's mode labels on its right (SessionMode), not as a
+// status entry, which the engine draws on the left as "opendata-mod: ...".
 const label = (name: Topic) =>
   name === null ? undefined : `Researching: ${name}`
 
@@ -461,7 +463,8 @@ const byRole = (a: FieldSummary, b: FieldSummary) => {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const current = await read($, topic)
-    $.ui.status(label(current))
+    // Clear the status entry an earlier version set: the label is on the right now.
+    $.ui.status(undefined)
     await $.command.register({
       name: 'datasets',
       description: 'Show the datasets of the current research topic in a side pane',
@@ -499,7 +502,6 @@ export const register: Register = on => {
     if (isNew) {
       await update($, topic, () => found.topic)
       await update($, tab, () => 'datasets')
-      $.ui.status(label(found.topic))
     }
 
     if (found.folders.length > 0) {
@@ -521,6 +523,12 @@ export const register: Register = on => {
 
     return result
   }).catch(($, e, next) => next(e))
+
+  // "Researching: <topic>" at the right of the prompt footer, after any other mode labels.
+  on('ui.render', { component: 'SessionMode' }, async ($, e, next) => {
+    const text = label(await read($, topic))
+    return text === undefined ? next(e) : next({ ...e, props: { ...e.props, modes: [...e.props.modes, text] } })
+  })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text, Button, Link } = $.ui.resolve(e)

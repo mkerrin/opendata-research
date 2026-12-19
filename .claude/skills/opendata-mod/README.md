@@ -16,7 +16,7 @@ well loads it twice. Saving a file in the mod reloads it.
 
 ## What it does
 
-- **Status line:** `Researching: <topic>`. The topic comes from the first `data/<topic>/`
+- **Status line:** `Researching: <topic>`, at the right of the prompt footer beside the mode labels. The topic comes from the first `data/<topic>/`
   path a tool call names in `file_path`, `path`, `command` or `notebook_path`. The trailing
   slash is required: `data/electricity-prices/` matches, `data/electricity-prices` does not.
   Loose files directly in `data/` and `data/` folders inside other projects (such as
