@@ -3,7 +3,7 @@
   "summary": "What the Irish government takes in and where it comes from: revenue by source (income tax, VAT, corporation tax, social contributions and others) with other taxes and other revenue item by item for any period, and each source's trend in euro or as a share of revenue. It also sets revenue against spending since 2000 with the surplus or deficit between them, follows revenue into spending types, and breaks spending down by type and by government department: each department's spending in any year since 1994, then one department's spending over time, charts of its programmes and of its subheads in the chosen year by pay, non-pay, pensions and capital (one programme's subheads alone on a click), and the open datasets that break its spending down further.",
   "artifact_url": "https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp",
   "artifact_type": "Dashboard (https://claude.ai/artifact/GZLZthZ2sQjn7T16skfdeF)",
-  "page_version": 48,
+  "page_version": 50,
   "saved_at": "2026-12-19",
   "attribution": "Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026.",
   "datasets": {
@@ -71,7 +71,7 @@
     "branch": "public",
     "path": "dashboards/irish-public-spending/dashboard-gov-spending/",
     "published_at": "2026-12-19",
-    "page_version": 48,
+    "page_version": 50,
     "topic_title": "Irish public spending",
     "sections": [
       {
