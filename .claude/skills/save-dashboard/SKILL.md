@@ -371,4 +371,12 @@ When a dashboard is replaced (e.g. its charts moved into another one), keep its 
   there. The retired folder stops being written.
 - Add `"retired": "YYYY-MM-DD: <why, and where it went>"` to its `dashboard.json`, and leave the rest of the file and
   folder as they were. `build_summary.py` then leaves it out of the topic's `summary.html`; rebuild that.
+- Rebuild its `standalone.html` (`build_standalone.py`): with `retired` set, the build puts a warning at the top of the
+  page, "Retired <date>. This dashboard is no longer kept up to date ..." followed by the reason, with any
+  `dashboard-<name>` it names linked to that dashboard. So write the reason for a reader: why, and where its charts
+  went. Don't edit `index.html` for this; the warning comes from `dashboard.json` alone. A page that already has its
+  own notice (an element whose class ends in `-retired`, such as `gs-retired`) keeps that one instead, without a second
+  warning. Check it once in the browser.
+- If it is published on the web, ask whether to republish it (the web copy then shows the warning too) or unpublish
+  it (`publish-dashboard` skill).
 - Log it in `notes.org`.

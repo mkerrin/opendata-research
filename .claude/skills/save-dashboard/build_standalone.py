@@ -105,6 +105,10 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
   padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .sa-foot { margin-top: 20px; font-size: 0.75rem; color: var(--color-fg-muted); overflow-wrap: anywhere; }
 .sa-foot a { color: inherit; }
+.sa-retired { margin: 0 0 20px; padding: 10px 14px; border: 1px solid var(--color-warn);
+  border-left-width: 4px; border-radius: 6px; color: var(--color-fg); font-size: 0.875rem; line-height: 1.5; }
+.sa-retired b { color: var(--color-warn); }
+.sa-retired a { color: inherit; }
 """
 
 # Stand-in for the dashboard runtime: all data is inline, so every dataset is
@@ -152,6 +156,26 @@ foot.append(f"Built {date.today().isoformat()}.")
 if META.get("artifact_url"):
     foot.append(f'Online version: <a href="{esc(META["artifact_url"])}">claude.ai artifact</a>.')
 
+# A retired dashboard (dashboard.json "retired": "YYYY-MM-DD: why, and where it went") says so at the top, so
+# nobody takes it for a current page. A dashboard-<name> the reason names links to that dashboard. A page that
+# already carries its own notice (an element whose class ends in "-retired", e.g. gs-retired) keeps just that.
+banner = ""
+OWN_NOTICE = re.search(r'class="[^"]*?[\w-]-retired\b', PAGE)
+if META.get("retired") and OWN_NOTICE:
+    print("retired: the page has its own notice; no banner added")
+elif META.get("retired"):
+    when, _, why = str(META["retired"]).partition(": ")
+    if not why:
+        when, why = "", when
+    why = why[:1].upper() + why[1:]
+    text = re.sub(r"\b(dashboard-[a-z0-9][a-z0-9-]*)\b",
+                  lambda m: f'<a href="../{m[1]}/standalone.html">{m[1]}</a>'
+                  if (DIR.parent / m[1] / "standalone.html").exists() and m[1] != DIR.name else m[1],
+                  esc(why))
+    banner = (f'<div class="sa-retired" role="note"><b>Retired{" " + esc(when) if when else ""}.</b> '
+              f'This dashboard is no longer kept up to date: its data and links may be stale. {text}</div>')
+    print(f"retired: {META['retired'][:80]}")
+
 out = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -165,6 +189,7 @@ out = f"""<!doctype html>
 </head>
 <body>
 <div id="dash-root">
+{banner}
 {PAGE}
 <p class="sa-foot">{" ".join(f for f in foot if f)}</p>
 </div>
