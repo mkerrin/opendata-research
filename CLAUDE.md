@@ -131,7 +131,7 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
 
 - **Status line**: `Researching: <topic>`, at the right of the prompt footer beside the mode labels, set from the first `data/<topic>/` path a tool call
   names (in `file_path`, `path`, `command` or `notebook_path`). The path needs the trailing
-  slash: `data/energy-prices/` matches, `data/energy-prices` does not. To switch
+  slash: `data/ferry-fares/` matches, `data/ferry-fares` does not. To switch
   topic, touch a path under the other topic, e.g. `ls data/<topic>/`.
 - **`/datasets`** opens the **Datasets** side pane (it also opens on its own when the topic
   changes). It has three tabs, `1` **Datasets** (the default; a new topic goes back to it),
@@ -160,7 +160,7 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
 records, not scratch**: don't delete or tidy them.
 
 ```
-data/<topic>/                    # e.g. housing-supply, irish-public-spending, rental-housing
+data/<topic>/                    # e.g. ferry-fares, school-places (each topic's own name)
   notes.org                      # * Datasets, * Fields, * Questions (prompts, findings, gotchas), * Revisions
   cso-<MATRIX>/ | dgi-<name>/    # one folder per dataset
     source.json                  # provenance, snapshots (sha256, latest period), fields, measures

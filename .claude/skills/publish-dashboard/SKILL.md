@@ -83,8 +83,8 @@ the claude.ai guard in the `save-dashboard` skill:
    python3 -I .claude/skills/publish-dashboard/publish_dashboard.py data/<topic>/dashboard-<name> --dry-run
    ```
 4. **Ask** with `AskUserQuestion`, naming the dashboard, the address and the licence, e.g.
-   *"Publish 'Electricity prices in Ireland and Europe' (page v15, all sources openly licensed) to
-   https://mkerrin.github.io/opendata-research/dashboards/energy-prices/dashboard-electricity-prices-europe/standalone.html?
+   *"Publish 'Ferry fares in Ireland' (page v3, all sources openly licensed) to
+   https://mkerrin.github.io/opendata-research/dashboards/ferry-fares/dashboard-fares/standalone.html?
    Anyone will be able to see it."* with **"Keep it local (Recommended)"** and **"Publish on the web"**.
    - "Make a dashboard", "share it", "save it" are not a yes. A yes covers this dashboard, this time: ask again
      for another dashboard and for a republish after the page or its data changed.

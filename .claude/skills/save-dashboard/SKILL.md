@@ -30,8 +30,8 @@ data/<topic>/
     standalone.html                # built: offline copy, opens in any browser
 ```
 
-Examples: `data/rental-housing/dashboard-county-rents/`,
-`data/irish-public-spending/dashboard-spending/`.
+Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
+`data/ferry-fares/dashboard-routes/`.
 
 ## Building a report locally (the default)
 
@@ -63,8 +63,7 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      text colour at medium weight); the description and lede above keep
      their narrower reading width. Never a sentence that describes every linked
      dashboard: the spending dashboard's header had grown into 300 words of
-     links that said nothing about the page itself (fixed 2026-12-13; see
-     the header of `data/irish-public-spending/dashboard-spending/index.html`).
+     links that said nothing about the page itself (fixed 2026-12-13).
 3. **Sources section at the bottom**: every report ends with a "Sources"
    card (`<section id="sources">`), after the last chart, and every chart
    section points to it. Take its facts from each dataset's `source.json`,
@@ -138,8 +137,8 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      - Style: headings in the normal text colour at medium weight, list
        markers muted, a little space between items, `max-width` about 80ch.
        Keep the `<dl>` stacking to one column on narrow screens.
-     - Example: the `#sources` `<dl>` and the `.ev-notes` styles in
-       `data/energy-prices/dashboard-ev-chargers/index.html`.
+     - Example: the `#sources` `<dl>` and its notes styles in
+       any current dashboard's `index.html` (`ls data/*/dashboard-*/index.html`).
    - **A "Sources:" line in every chart section**: directly under the
      section's description (`.ep-note`, or whatever the page calls it), add a
      static `<p>` reading `Sources: <a href="#src-CPM24">CPM24</a>, ...`
@@ -159,8 +158,8 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      table header, `display: block` on `tr` and `td`), and label the Last
      updated and Licence cells with a `::before` ("Last updated: ",
      "Licence: "), since the header is hidden.
-   Example: `data/energy-prices/dashboard-electricity-prices/index.html`
-   (the `#sources` section and the `.ep-src-line` paragraphs).
+   Example: the `#sources` section and the `…-src-line` paragraphs in
+   any current dashboard's `index.html` (`ls data/*/dashboard-*/index.html`).
 4. **Section anchors**: every section can be linked to directly. Give each
    top-level part of the page an `id` in kebab-case that names what it shows
    (`overview` on the header, `retail-wholesale`, `components`, `sources`),
@@ -197,8 +196,8 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
    - A section with no heading gets no link of its own; the link on the
      heading just above it covers it.
    Example: `vendor/section-anchors.js` and `vendor/section-anchors.css`;
-   in use, the `.ep-anchor` loop at the top of the script in
-   `data/energy-prices/dashboard-electricity-prices/index.html`.
+   in use, the `…-anchor` loop at the top of the script in
+   any current dashboard's `index.html` (`ls data/*/dashboard-*/index.html`).
 5. **Highlight tiles in their section cards**: don't put the headline
    figures in a row of tiles at the top. Each tile goes at the **top right of
    the section card whose chart it is about**, so it draws the eye to that
@@ -228,8 +227,8 @@ Examples: `data/rental-housing/dashboard-county-rents/`,
      business tile follows Business size) and is drawn in the same render as
      the chart. A figure with no chart of its own belongs in the lede, not a
      tile.
-   Example: `tileEl`, `bizTile` and the `…-card-tiles` boxes in
-   `data/energy-prices/dashboard-electricity-prices/index.html`.
+   Example: `tileEl` and the `…-card-tiles` boxes in
+   any current dashboard's `index.html` (`ls data/*/dashboard-*/index.html`).
 6. **`dashboard.json`**: see the format below, with `"artifact_url": null`
    while it is local only.
 7. **Build** `standalone.html`, **check it renders** (including that every
