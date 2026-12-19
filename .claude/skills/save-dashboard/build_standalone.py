@@ -120,7 +120,8 @@ SHIM = """
   });
   const listeners = [];
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const params = {};
+  // Start from the address's query string, so a link such as ?dd=<department>#department opens on that choice.
+  const params = Object.fromEntries(new URLSearchParams(location.search));
   window.dash = {
     get colors() { return ['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'].map(css); },
     calc(id, spec) { store[id] = spec.fn(...spec.inputs.map((i) => store[i])); },
