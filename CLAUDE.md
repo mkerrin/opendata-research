@@ -105,7 +105,7 @@ automatically.
 
 | Skill | Use it for | Bundled files |
 |---|---|---|
-| `opendata-research` | Finding datasets (CSO first, then data.gov.ie), checking how current they really are, downloading dated snapshots, saving each dataset's fields, comparing refreshes, logging research in `notes.org`, and building reports | `describe_fields.py`: profiles a snapshot, writes `fields`/`measures` into its `source.json`, and prints an org table for `notes.org`. `build_summary.py`: writes `data/<topic>/summary.html`, a short list of the topic's dashboards (description, sections, sharing) from each `dashboard.json` and `index.html` |
+| `opendata-research` | Finding datasets (CSO first, then data.gov.ie), checking how current they really are, downloading dated snapshots, saving each dataset's fields, comparing refreshes, logging research in `notes.org`, and building reports | `describe_fields.py`: profiles a snapshot, writes `fields`/`measures` into its `source.json`, and prints an org table for `notes.org`. `build_summary.py`: writes `data/<topic>/summary.html`, a short list of the topic's dashboards (description, sections, sharing) from each `dashboard.json` and `index.html`. `build_sources.py`: writes `data/<topic>/sources.html`, every data source the dashboards use, one row per dataset in the dashboards' Sources columns |
 | `save-dashboard` | Building or saving a chart, report or dashboard as local self-contained HTML, including backing up a claude.ai artifact, with its data and provenance | `build_standalone.py` + `vendor/d3.v7.9.0.min.js`: inlines d3, the data and a stand-in for the claude.ai `dash` runtime into `standalone.html`, which opens offline; refuses a page without section anchors. `vendor/section-anchors.js`/`.css`: the anchor snippets every page starts from |
 | `publish-dashboard` | Publishing one dashboard to the web (GitHub Pages, https://mkerrin.github.io/opendata-research/): copies its `standalone.html`, `dashboard.json` and any files the page references to `dashboards/<topic>/<dashboard>/` on the `public` branch, then records the address in `dashboard.json` (`published`) | `publish_dashboard.py`: checks the page is current and openly licensed, commits and pushes via a temporary worktree (`--dry-run` to preview), writes `published` |
 | `opendata-mod` | Loading or switching the research topic (`Researching: <topic>` status line) and viewing its datasets, fields and provenance in the `/datasets` side pane | the mod below (`.claude-plugin/`, `hooks/`, `types/`, `tests/`) |
@@ -168,12 +168,15 @@ data/<topic>/                    # e.g. housing-supply, irish-public-spending, r
   make_*.py, *.py                # scripts that cut the latest snapshot into derived data
   dashboard-<name>/              # index.html, data CSVs, dashboard.json, standalone.html (built)
   summary.html                   # built by build_summary.py: the topic's dashboards at a glance
+  sources.html                   # built by build_sources.py: every dashboard's data sources, one row per dataset
 ```
 
 Rebuild a report after changing its page or data with
 `python3 -I .claude/skills/save-dashboard/build_standalone.py data/<topic>/dashboard-<name>`, then the topic's
 summary page with `python3 -I .claude/skills/opendata-research/build_summary.py data/<topic>`. Its descriptions
 come from each `dashboard.json`'s `summary` key, and it deliberately leaves out data sources.
+The sources are on `sources.html` instead: rebuild it with
+`python3 -I .claude/skills/opendata-research/build_sources.py data/<topic>` after a Sources section changes.
 
 The flat files directly in `data/` (tsm10, sei03, wpm39 CSVs, `plot_*.py`, PNGs) and
 `data-gov-ie-mcp/data/` are older ad-hoc exploration output from before the skills. Leave

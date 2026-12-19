@@ -443,6 +443,8 @@ its folder is kept as a record (see the `save-dashboard` skill, "Retiring a dash
 - **No data sources on this page.** The user found the per-section sources,
   source tables and licence paragraphs too much to read (2026-12-09); each
   dashboard's own Sources card has them. Don't add them back.
+  When `sources.html` (§4.2) exists, the opening paragraph and the footer
+  link to it; that link is the only mention of sources.
 - The script prints any dashboard with no `summary` in its `dashboard.json`.
   Write one (as in step 3) after checking what the page shows, rather than
   leaving the "No description yet" note.
@@ -450,6 +452,30 @@ its folder is kept as a record (see the `save-dashboard` skill, "Retiring a dash
   published or removed, and after a refresh that rebuilt any dashboard.
   It is local like the dashboards; publishing it falls under the same guard.
 - Log it once under `* Revisions` the first time it is made for a topic.
+
+### 4.2 The topic's sources: `data/<topic>/sources.html`
+
+One page listing every data source the topic's dashboards use, for the user
+who wants the sources the summary leaves out. Build it with:
+
+```sh
+python3 -I .claude/skills/opendata-research/build_sources.py data/<topic>
+```
+
+It reads the Sources table of each `dashboard-*/index.html` (the
+`<tr id="src-...">` rows) and merges the rows into one per dataset, in the
+same columns: ID, Dataset, Used in, Coverage and provenance, Last updated,
+Licence. A row joins the dataset folder whose `source.json` names one of the
+row's Dataset links; a row with no folder (such as a catalogue search) keeps
+its own ID. **Used in** lists each dashboard, linked to its own Sources row,
+then the sections that use the data. **Coverage and provenance** gives the
+dataset as downloaded (from `source.json`) and, in a fold, what each
+dashboard cut from it. Datasets downloaded but used by no dashboard are
+listed at the end.
+
+- Rebuild it with the summary: whenever a dashboard's Sources section
+  changes, a dashboard is added, renamed or removed, or a refresh adds a
+  snapshot. It is local; publishing it falls under the same guard.
 
 A one-off static chart can still be a matplotlib PNG from an analysis script
 (§2 layout). Use the HTML report when the user wants something to explore,
