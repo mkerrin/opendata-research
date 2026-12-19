@@ -9,9 +9,9 @@
   "datasets": {
     "hicp": {
       "title": "HICP electricity and all items, EU-27",
-      "description": "Long table (month, geo, item, index, rch_a): item E = electricity (CP0451), T = all items (TOTAL); index = HICP 2025=100 (I25); rch_a = published annual rate of change, % (blank before it exists). 27 EU countries, EU27_2020 and EA, 2015-01 to 2026-10.",
+      "description": "Long table (month, geo, item, index, rch_a): item E = electricity (CP0451), T = all items (TOTAL); index = HICP 2025=100 (I25); rch_a = published annual rate of change, % (blank before it exists). 27 EU countries, EU27_2020 and EA, 2015-01 to 2026-11.",
       "local_file": "hicp.csv",
-      "derived_from": "../eurostat-prc_hicp_minr/2026-12-02.csv",
+      "derived_from": "../eurostat-prc_hicp_minr/2026-12-19.csv",
       "built_by": "../make_europe_data.py"
     },
     "eu_prices": {
@@ -53,7 +53,7 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/electricity-prices/dashboard-electricity-prices-europe/",
-    "published_at": "2026-12-13",
+    "published_at": "2026-12-19",
     "page_version": 16,
     "topic_title": "Electricity prices",
     "sections": [
