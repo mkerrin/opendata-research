@@ -79,7 +79,7 @@ export type Dashboard = {
 export type TopicDashboards = { topic: Topic; list: Dashboard[] }
 
 /** Which tab of the pane is shown. */
-export type PaneTab = 'datasets' | 'dashboards'
+export type PaneTab = 'datasets' | 'dashboards' | 'retired'
 
 declare module 'claude-code' {
   interface PluginState {

@@ -569,10 +569,10 @@ export const register: Register = on => {
 
     const boards = boardsLoaded.topic === current ? boardsLoaded.list : []
     const boardUsed = (b: Dashboard) => usedHere.includes(b.folder)
-    // Used this session first, then the rest, then retired ones (kept as records) last.
+    // Retired dashboards (kept as records) have a tab of their own; each tab lists those used this session first.
     const live = boards.filter(b => b.retired === undefined)
     const retiredBoards = boards.filter(b => b.retired !== undefined)
-    const boardsOrdered = [...live.filter(boardUsed), ...live.filter(b => !boardUsed(b)), ...retiredBoards]
+    const usedFirst = (bs: Dashboard[]) => [...bs.filter(boardUsed), ...bs.filter(b => !boardUsed(b))]
     const datasetFolders = new Set(list.map(d => d.folder))
     const setTab = (to: PaneTab) => () => void update($, tab, () => to)
     const tabButton = (to: PaneTab, hotkey: string, text: string) => (
@@ -587,6 +587,64 @@ export const register: Register = on => {
       </Button>
     )
 
+    const boardCard = (b: Dashboard) => (
+      <Box key={b.folder} flexDirection="column" marginTop={1}>
+        <Text bold={boardUsed(b)} dimColor={b.retired !== undefined} wrap="wrap">
+          {boardUsed(b) ? '● ' : ''}{b.title}
+        </Text>
+        {b.retired !== undefined && <Text color="warning" wrap="wrap">{`retired ${b.retired}`}</Text>}
+        <Text dimColor wrap="wrap">
+          {[
+            b.folder,
+            b.pageVersion !== undefined && `page v${b.pageVersion}`,
+            b.savedAt && `saved ${b.savedAt}`,
+            b.publishedUrl !== undefined && (
+              `on the web (v${b.publishedVersion ?? '?'})` +
+              (b.pageVersion !== undefined && b.publishedVersion !== undefined && b.pageVersion > b.publishedVersion
+                ? `, local v${b.pageVersion} is newer`
+                : '')
+            ),
+            b.artifactStatus ?? (b.artifactUrl !== undefined ? 'published' : b.publishedUrl === undefined && 'local only'),
+          ]
+            .filter(Boolean)
+            .join(' · ')}
+        </Text>
+        {b.error !== undefined && <Text color="warning">{b.error}</Text>}
+        <Box flexDirection="column" paddingLeft={2}>
+          {b.sections.length > 0 && (
+            <Text wrap="wrap">
+              <Text dimColor>sections: </Text>{b.sections.map(s => `#${s}`).join(' ')}
+            </Text>
+          )}
+          {b.sources.length > 0 && (
+            <Text wrap="wrap">
+              <Text dimColor>data from: </Text>{b.sources.map(f => (datasetFolders.has(f) ? f : `${f}?`)).join(', ')}
+            </Text>
+          )}
+          {b.sources.length === 0 && b.datasets.length > 0 && (
+            <Text wrap="wrap"><Text dimColor>datasets: </Text>{b.datasets.join(', ')}</Text>
+          )}
+          {b.hasStandalone
+            ? (
+              <Button key={`open-${b.folder}`} plain onPress={() => openInBrowser($, `${b.dir}/standalone.html`)}>
+                ↗ Open standalone.html in browser
+              </Button>
+            )
+            : <Text color="warning">no standalone.html: build it with build_standalone.py</Text>}
+          {b.publishedUrl !== undefined && (
+            <Button key={`open-web-${b.folder}`} plain onPress={() => openInBrowser($, b.publishedUrl!)}>
+              {`↗ Open web copy: ${b.publishedUrl}`}
+            </Button>
+          )}
+          {b.artifactUrl !== undefined && (
+            <Button key={`open-artifact-${b.folder}`} plain onPress={() => openInBrowser($, b.artifactUrl!)}>
+              {`↗ Open claude.ai artifact: ${b.artifactUrl}`}
+            </Button>
+          )}
+        </Box>
+      </Box>
+    )
+
     return (
       <Box flexDirection="column">
         <Box flexDirection="column" borderStyle="round" borderColor="claude" paddingX={1}>
@@ -598,68 +656,21 @@ export const register: Register = on => {
         </Box>
         <Box flexDirection="row" gap={1} marginTop={1}>
           {tabButton('datasets', '1', `Datasets (${list.length})`)}
-          {tabButton('dashboards', '2', `Dashboards (${boards.length})`)}
+          {tabButton('dashboards', '2', `Dashboards (${live.length})`)}
+          {tabButton('retired', '3', `Retired (${retiredBoards.length})`)}
         </Box>
-        {shown === 'dashboards' && boards.length === 0 && (
-          <Text dimColor>No dashboard-*/ folders under data/{current}/.</Text>
+        {shown === 'dashboards' && live.length === 0 && (
+          <Text dimColor>
+            {retiredBoards.length > 0
+              ? `No dashboards under data/${current}/ except retired ones (tab 3).`
+              : `No dashboard-*/ folders under data/${current}/.`}
+          </Text>
         )}
-        {shown === 'dashboards' && boardsOrdered.map(b => (
-          <Box key={b.folder} flexDirection="column" marginTop={1}>
-            <Text bold={boardUsed(b)} dimColor={b.retired !== undefined} wrap="wrap">
-              {boardUsed(b) ? '● ' : ''}{b.title}{b.retired !== undefined ? ' [retired]' : ''}
-            </Text>
-            {b.retired !== undefined && <Text color="warning" wrap="wrap">{`retired ${b.retired}`}</Text>}
-            <Text dimColor wrap="wrap">
-              {[
-                b.folder,
-                b.pageVersion !== undefined && `page v${b.pageVersion}`,
-                b.savedAt && `saved ${b.savedAt}`,
-                b.publishedUrl !== undefined && (
-                  `on the web (v${b.publishedVersion ?? '?'})` +
-                  (b.pageVersion !== undefined && b.publishedVersion !== undefined && b.pageVersion > b.publishedVersion
-                    ? `, local v${b.pageVersion} is newer`
-                    : '')
-                ),
-                b.artifactStatus ?? (b.artifactUrl !== undefined ? 'published' : b.publishedUrl === undefined && 'local only'),
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </Text>
-            {b.error !== undefined && <Text color="warning">{b.error}</Text>}
-            <Box flexDirection="column" paddingLeft={2}>
-              {b.sections.length > 0 && (
-                <Text wrap="wrap">
-                  <Text dimColor>sections: </Text>{b.sections.map(s => `#${s}`).join(' ')}
-                </Text>
-              )}
-              {b.sources.length > 0 && (
-                <Text wrap="wrap">
-                  <Text dimColor>data from: </Text>{b.sources.map(f => (datasetFolders.has(f) ? f : `${f}?`)).join(', ')}
-                </Text>
-              )}
-              {b.sources.length === 0 && b.datasets.length > 0 && (
-                <Text wrap="wrap"><Text dimColor>datasets: </Text>{b.datasets.join(', ')}</Text>
-              )}
-              {b.hasStandalone
-                ? (
-                  <Button key={`open-${b.folder}`} plain onPress={() => openInBrowser($, `${b.dir}/standalone.html`)}>
-                    ↗ Open standalone.html in browser
-                  </Button>
-                )
-                : <Text color="warning">no standalone.html: build it with build_standalone.py</Text>}
-              {b.publishedUrl !== undefined && (
-                <Button key={`open-web-${b.folder}`} plain onPress={() => openInBrowser($, b.publishedUrl!)}>
-                  {`↗ Open web copy: ${b.publishedUrl}`}
-                </Button>
-              )}
-              {b.artifactUrl !== undefined && (
-                <Button key={`open-artifact-${b.folder}`} plain onPress={() => openInBrowser($, b.artifactUrl!)}>
-                  {`↗ Open claude.ai artifact: ${b.artifactUrl}`}
-                </Button>
-              )}
-            </Box>
-          </Box>
-        ))}
+        {shown === 'dashboards' && usedFirst(live).map(boardCard)}
+        {shown === 'retired' && retiredBoards.length === 0 && (
+          <Text dimColor>No retired dashboards under data/{current}/.</Text>
+        )}
+        {shown === 'retired' && usedFirst(retiredBoards).map(boardCard)}
         {shown === 'datasets' && list.length > 0 && (
           <Box flexDirection="row" gap={2}>
             <Button key="collapse-all" plain hotkey="c" dimColor={!anyOpen} onPress={setAll(false)}>

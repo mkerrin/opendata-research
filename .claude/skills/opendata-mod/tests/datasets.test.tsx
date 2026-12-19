@@ -237,7 +237,7 @@ test('a dashboard published on the web shows its address, opens it, and flags a 
   await ui.unmount()
 })
 
-test('a retired dashboard is labelled retired, with when and why, and not counted as a dashboard', async ($, on) => {
+test('a retired dashboard is on the retired tab, with when and why, and not on the dashboards tab', async ($, on) => {
   engine(on, SOURCE, JSON.stringify({
     ...JSON.parse(BOARD_JSON),
     retired: '2026-12-18: its charts moved into dashboard-revenue',
@@ -247,7 +247,10 @@ test('a retired dashboard is labelled retired, with when and why, and not counte
   const ui = await $.ui.mount(PANE)
   expect(await ui.find({ type: 'Text', text: /1 dataset · 0 dashboards \(\+1 retired\) · / })).toBeTruthy()
   await ui.press({ key: 'tab-dashboards' })
-  expect(await ui.find({ type: 'Text', text: /Housing supply, monthly \[retired\]/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /except retired ones \(tab 3\)/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /Housing supply, monthly/ })).toBeFalsy()
+  await ui.press({ key: 'tab-retired' })
+  expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /^retired 2026-12-18: its charts moved into dashboard-revenue$/ })).toBeTruthy()
   await ui.unmount()
 })

@@ -22,17 +22,19 @@ well loads it twice. Saving a file in the mod reloads it.
   Loose files directly in `data/` and `data/` folders inside other projects (such as
   `data-gov-ie-mcp/data/`) are ignored.
 - **`/datasets`:** opens the **Datasets** side pane. It also opens by itself when the topic
-  changes. It has two tabs: **Datasets** (the default, `1`) and **Dashboards** (`2`); a new
-  topic shows Datasets again.
+  changes. It has three tabs: **Datasets** (the default, `1`), **Dashboards** (`2`) and
+  **Retired** (`3`); a new topic shows Datasets again.
 - **Datasets tab:** for each dataset folder under the topic (except `dashboard-*`) it shows the title,
   source, latest period, upstream update date, latest snapshot (file, rows, fetch date,
   snapshot count), publisher, units, licence (one line: name, checked date, credit; then requirements and
   restrictions), notes, fields with their roles, measures, and a link to
   the landing page.
-- **Dashboards tab:** for each `dashboard-*` folder, from its `dashboard.json` and `index.html`:
+- **Dashboards tab:** for each `dashboard-*` folder that is not retired, from its `dashboard.json` and `index.html`:
   title, page version, saved date, local only or published, section ids, the dataset folders
   its data comes from, a button that opens `standalone.html` in the default browser
   (`xdg-open`, or `open` on macOS), and a link to the published artifact.
+- **Retired tab:** the dashboards whose `dashboard.json` has `retired`, shown the same way with when
+  and why they were retired. They are kept as records and left off the Dashboards tab.
 - **Used datasets:** folders a tool call named this session are marked ● and listed first,
   open. The others start closed. Click a dataset to open or close it. Press `c` to collapse
   all and `e` to expand all.

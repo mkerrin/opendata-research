@@ -134,14 +134,14 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   slash: `data/electricity-prices/` matches, `data/electricity-prices` does not. To switch
   topic, touch a path under the other topic, e.g. `ls data/<topic>/`.
 - **`/datasets`** opens the **Datasets** side pane (it also opens on its own when the topic
-  changes). It has two tabs, `1` **Datasets** (the default; a new topic goes back to it) and
-  `2` **Dashboards**. Datasets lists every dataset folder under the topic except `dashboard-*`,
+  changes). It has three tabs, `1` **Datasets** (the default; a new topic goes back to it),
+  `2` **Dashboards** and `3` **Retired**. Datasets lists every dataset folder under the topic except `dashboard-*`,
   read from each `source.json`: title, source, latest period, upstream update, latest snapshot,
   licence, fields, measures and a button that opens its source page; press `c` to collapse all and `e` to expand all. Dashboards lists every
-  `dashboard-*` folder from its `dashboard.json` and `index.html`: title, page version, saved
+  `dashboard-*` folder that is not retired from its `dashboard.json` and `index.html`: title, page version, saved
   date, on the web (`published`, from the `publish-dashboard` skill) or local, section ids, source
   dataset folders, and buttons that open `standalone.html`, the web copy and any claude.ai artifact in
-  the default browser. A dashboard with `retired` in its `dashboard.json` is labelled retired and listed last.
+  the default browser. A dashboard with `retired` in its `dashboard.json` is listed on the Retired tab instead, with when and why.
   Folders a tool call named this session are marked ● and listed first.
 - It re-reads `source.json` after every matching tool call, so a new snapshot or a
   `describe_fields.py` run shows up straight away. The pane depends on the `source.json` keys
