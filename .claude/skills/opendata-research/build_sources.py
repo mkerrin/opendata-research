@@ -7,6 +7,7 @@ Reads each dashboard-*/index.html Sources table (its <tr id="src-..."> rows, as 
 dashboard.json (title), and each dataset folder's source.json. A row belongs to the dataset folder whose
 source.json names one of the row's Dataset links (landing page, download or per-year file); a row that matches no
 folder is kept under its own ID. Datasets downloaded but used by no dashboard are listed at the end.
+A dashboard whose dashboard.json has "retired" is left out, as on summary.html.
 Styling comes from build_summary.py, so the page looks like summary.html. Rebuild after changing a Sources section.
 """
 import importlib.util
@@ -79,6 +80,9 @@ def main() -> None:
         if not (d / "index.html").exists():
             continue
         meta = json.loads((d / "dashboard.json").read_text(encoding="utf-8")) if (d / "dashboard.json").exists() else {}
+        if meta.get("retired"):
+            print(f"  skipped {d.name}: retired ({meta['retired']})")
+            continue
         title = meta.get("title") or d.name
         rows = read_rows((d / "index.html").read_text(encoding="utf-8"))
         boards.append((d.name, len(rows)))
