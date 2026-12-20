@@ -380,7 +380,8 @@ data/<topic>/dashboard-<name>/
    sentence (`save-dashboard` skill, step 2).
    **Sources**: the page ends with a Sources card: a table with one row per
    source (ID, dataset, used in, coverage and provenance, last updated,
-   licence), each row anchored as `#src-<ID>` and its Used in cell linking
+   licence), each row anchored as `#src-<ID>`, where `<ID>` is the `id` in the
+   dataset's `source.json`, and its Used in cell linking
    back to the headline (`#overview`) and each section that uses the source,
    and a "Sources: <ID>, ..." line of links
    under every chart section's description (`save-dashboard` skill, step 3).
@@ -466,7 +467,8 @@ It reads the Sources table of each `dashboard-*/index.html` (the
 `<tr id="src-...">` rows) and merges the rows into one per dataset, in the
 same columns: ID, Dataset, Used in, Coverage and provenance, Last updated,
 Licence. A row joins the dataset folder whose `source.json` names one of the
-row's Dataset links; a row with no folder (such as a catalogue search) keeps
+row's Dataset links, and is anchored `#src-<id>` from that `source.json`, as on
+the dashboards; a row with no folder (such as a catalogue search) keeps
 its own ID. **Used in** lists each dashboard, linked to its own Sources row,
 then the sections that use the data. **Coverage and provenance** gives the
 dataset as downloaded (from `source.json`) and, in a fold, what each

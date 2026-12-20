@@ -46,6 +46,45 @@ def check_anchors(page):
 check_anchors(PAGE)
 
 
+def dataset_urls(sj):
+    """The addresses that identify a dataset folder: its landing page(s) and download URL."""
+    urls = [sj.get("landing_page"), sj.get("download_url"), *(sj.get("landing_pages") or [])]
+    return {u for u in urls if isinstance(u, str) and u}
+
+
+def check_sources(page):
+    """Step 3 of the skill: each Sources row's anchor is src-<id> from the source.json of the dataset it links to,
+    and every #src- link on the page has a row. Retired pages are kept as records and not checked."""
+    if META.get("retired"):
+        return
+    m = re.search(r'<section[^>]*id="sources".*?<tbody>(.*?)</tbody>', page, re.S)
+    if not m:
+        return
+    folders = []
+    for p in sorted(DIR.parent.glob("*/source.json")):
+        if not p.parent.name.startswith("dashboard-"):
+            sj = json.loads(p.read_text(encoding="utf-8"))
+            folders.append((p.parent.name, sj.get("id"), dataset_urls(sj)))
+    problems = []
+    rows = re.findall(r'<tr id="(src-[^"]*)">(.*?)</tr>', m.group(1), re.S)
+    for rid, row in rows:
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+        hrefs = set(re.findall(r'href="([^"#][^"]*)"', cells[1])) if len(cells) > 1 else set()
+        hits = [(f, i) for f, i, urls in folders if i and hrefs & urls]
+        if hits and rid not in {f"src-{i}" for _, i in hits}:
+            want = " or ".join(f"src-{i} ({f}/source.json)" for f, i in hits)
+            problems.append(f"row {rid} links the dataset in {hits[0][0]}/, so its id must be {want}")
+    ids = {rid for rid, _ in rows}
+    for bad in sorted(set(re.findall(r'href="#(src-[^"]*)"', page)) - ids):
+        problems.append(f"#{bad} is linked but no Sources row has that id")
+    if problems:
+        sys.exit(f"{DIR / 'index.html'}: Sources ids (save-dashboard skill, step 3):\n  - " + "\n  - ".join(problems)
+                 + "\nRename the row's id and every #src- link to it; the link text can stay.")
+
+
+check_sources(PAGE)
+
+
 FORMATS = {".csv": "csv", ".tsv": "tsv", ".json": "json"}
 blocks = []
 for ds_id, ds in META["datasets"].items():

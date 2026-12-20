@@ -96,7 +96,7 @@ def main() -> None:
     for key, rows in order:
         folder = None if key.startswith("other:") else key
         sj = folders[folder][0] if folder else {}
-        anchor = "src-" + (folder or key[6:])
+        anchor = "src-" + (sj.get("id") or folder if folder else key[6:])  # the same src-<source.json id> the dashboards use
         # Used in: each dashboard, linked to its own Sources row, then the sections that use the data.
         used = []
         for r in sorted(rows, key=lambda r: r["title"].lower()):

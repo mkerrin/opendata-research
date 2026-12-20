@@ -71,11 +71,17 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
    so it shows even when data fails to load.
    - **Sources table**: one row per source, with six columns: **ID**,
      **Dataset**, **Used in**, **Coverage and provenance**, **Last updated**
-     and **Licence**. The ID is the publisher's own table code (`CPM24`, `WPM37`,
-     `nrg_pc_204`). When a source has no code, use a short kebab-case label
-     (`ember-wholesale`, `CRU-PSO`). Give each row the anchor
-     `id="src-<ID>"`, and make its ID cell a link to that anchor
-     (`<a href="#src-<ID>">`), so a row can be linked to directly.
+     and **Licence**. The ID is the `id` in the dataset folder's `source.json`,
+     exactly as written there (`CPM24`, `nrg_pc_204`,
+     `voted-public-expenditure`), so a row can be traced to its folder. Only a
+     source with no dataset folder under the topic (a catalogue, a boundary file
+     fetched by hand) gets a short kebab-case label instead (`catalogue`,
+     `CRU-PSO`). Give each row the anchor `id="src-<ID>"`, and make its ID cell
+     a link to that anchor (`<a href="#src-<ID>">`), so a row can be linked to
+     directly. The link text may be a shorter, readable name; the anchor may not.
+     `build_standalone.py` refuses a row whose Dataset links name a folder's
+     `landing_page`, `landing_pages` or `download_url` but whose anchor is not
+     `src-<that folder's id>`.
      Style `tr:target` so the linked row is highlighted. In the other
      columns give:
      - **Dataset**: the publisher, and the table or file name linked to its
