@@ -2,8 +2,8 @@
   "title": "Local government council budgets",
   "summary": "What Ireland's councils plan to spend on day-to-day services. It shows every council's adopted budget by division each year since 2013, each council's budget in a chosen year, one council's (or all councils') budget over time, its divisions and the services within them, each of which can be shown beside the 3 or 5 years before or either side (services can also be narrowed to a chosen few), with income and net cost; clicking a bar or column filters the charts below it.",
   "artifact_url": null,
-  "page_version": 7,
-  "saved_at": "2026-12-19",
+  "page_version": 8,
+  "saved_at": "2026-12-20",
   "attribution": "Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike).",
   "datasets": {
     "budgets": {
@@ -28,8 +28,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/irish-public-spending/dashboard-council-budgets/",
-    "published_at": "2026-12-19",
-    "page_version": 7,
+    "published_at": "2026-12-20",
+    "page_version": 8,
     "topic_title": "Irish public spending",
     "sections": [
       {
