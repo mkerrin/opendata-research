@@ -2,8 +2,8 @@
   "title": "Oil and gas prices in Ireland",
   "summary": "Weekly prices of a litre of petrol, diesel and heating oil in Ireland since 2005, with or without taxes or as the tax share, against the EU average; each EU country's price in a chosen week split into price before tax and taxes; half-yearly gas prices for households and, separately, for businesses, by yearly use and tax level, Ireland against the EU-27; each EU country's gas price in a chosen half-year; and each year's gas price split into the gas and its supply, the network, carbon and other taxes and VAT. Every section can add other EU countries for comparison, and every chart opens larger with its summary and data tables.",
   "artifact_url": null,
-  "page_version": 6,
-  "saved_at": "2026-12-19",
+  "page_version": 7,
+  "saved_at": "2026-12-20",
   "attribution": "Source: European Commission, Weekly Oil Bulletin price history, weekly to 2026-12-14 (https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en); Eurostat nrg_pc_202, nrg_pc_203 (gas prices, half-yearly to 2026-S1), nrg_pc_202_c, nrg_pc_203_c (gas price components, 2017-2025). Licence: Commission and Eurostat reuse with acknowledgement; units converted and components derived here, Eurostat is not responsible for the changed data.",
   "datasets": {
     "oil": {
@@ -41,8 +41,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy-prices/dashboard-oil-gas-prices/",
-    "published_at": "2026-12-19",
-    "page_version": 6,
+    "published_at": "2026-12-20",
+    "page_version": 7,
     "topic_title": "Energy prices",
     "sections": [
       {
