@@ -2,8 +2,8 @@
   "title": "Public EV charging in Ireland: every operator's prices and the network",
   "summary": "What it costs to charge an electric car at a public charger in Ireland, operator by operator, and where the chargers are. It compares every operator's price per kWh without an account with the price of charging at home, counts public charging locations by county and operator, with charging points, and maps every public location with its price (filter by operator).",
   "artifact_url": null,
-  "page_version": 16,
-  "saved_at": "2026-12-13",
+  "page_version": 17,
+  "saved_at": "2026-12-20",
   "attribution": "Source: Transport Infrastructure Ireland, Data Exchange Platform (DXP) OCPI static and tariffs feeds, all participating operators' public charging locations and prices without an account, downloaded 2026-12-19 (https://www.zevi.ie/data-exchange-platform-dxp-api-service), CC BY 4.0; Tailte Éireann county boundaries 2019 (CC BY 4.0); CSO PCIEV03, public EV charging locations and points by county, end 2025 (https://data.cso.ie/table/PCIEV03), CC BY 4.0; Eurostat nrg_pc_204, household electricity prices, Ireland, band DC, EUR/kWh (https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), © European Union, modified here. Licence: shareable with credit.",
   "licence": "All sources openly licensed, so the page is shareable with credit: TII DXP (locations and tariffs): CC BY 4.0, credit Transport Infrastructure Ireland (checked 2026-12-06). CSO PCIEV03: CC BY 4.0, credit the CSO. Tailte Éireann county boundaries: CC BY 4.0. Eurostat nrg_pc_204: Eurostat reuse policy, credit Eurostat, Ireland only, Eurostat not responsible for modified data. ESB's price plans (esb.ie, all rights reserved) and site list moved to dashboard-esb-ev-charges on 2026-12-09.",
   "datasets": {
@@ -56,8 +56,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy-prices/dashboard-ev-chargers/",
-    "published_at": "2026-12-19",
-    "page_version": 16,
+    "published_at": "2026-12-20",
+    "page_version": 17,
     "topic_title": "Energy prices",
     "sections": [
       {
