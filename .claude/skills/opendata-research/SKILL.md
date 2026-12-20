@@ -374,6 +374,8 @@ data/<topic>/dashboard-<name>/
    (`dash.params().x ?? 'default'`). Offline the params start empty, because
    `dash/params` exists only online. Load the `dataviz` skill before
    choosing chart forms and colours.
+   **Money in billions to 2 decimal places** (`€33.86bn`), rounded only when
+   formatted, never in a calc (`save-dashboard` skill, step 2).
    **Header**: the title, one sentence on what the page shows in section
    order (no stale figures, no source names), any live headline figures,
    and links to other dashboards as short labelled lists, never a long

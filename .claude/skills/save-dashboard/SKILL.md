@@ -48,6 +48,15 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
    (`dash.params().x ?? 'default'`). Offline the params start empty, because
    `dash/params` exists only online. Load the `dataviz` skill before
    choosing chart forms and colours.
+   **Money values in billions: always 2 decimal places** (`€33.86bn`, not
+   `€33.9bn`), wherever the page shows them: the headline, tiles, tooltips,
+   chart labels and tables. Format them with one helper (e.g.
+   `const bn2 = (v) => '€' + v.toFixed(2) + 'bn'`), not a `toFixed` per call.
+   Round only when formatting: a `dash.calc` returns full precision. Rounding
+   to 1 decimal in a calc made the spending headline read `€33.90bn` for
+   €33.86bn (fixed 2026-12-20). Percentages, € million values and axis ticks
+   keep their own formats. Apply it to an older page when that page is next
+   changed.
    **Header** (`<header id="overview">`): keep it to a few lines that say
    what is on the page.
    - The `<h1>`, then **one plain sentence on what the page shows, in the
