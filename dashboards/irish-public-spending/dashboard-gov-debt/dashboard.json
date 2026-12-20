@@ -2,8 +2,8 @@
   "title": "Irish Government Debt and Interest",
   "summary": "How much the Irish government owes and what it pays to borrow. It shows gross and net debt at the end of each quarter since 2000 in euro, then gross debt as a share of GDP, and the interest paid on the debt with the average interest rate.",
   "artifact_url": null,
-  "page_version": 4,
-  "saved_at": "2026-12-19",
+  "page_version": 5,
+  "saved_at": "2026-12-20",
   "attribution": "Source: CSO tables GFQ13 (General Government gross and net debt), GFQ12 (gross debt as % of GDP) and GFQ04 (interest paid), € million (https://data.cso.ie/table/GFQ13, https://data.cso.ie/table/GFQ12, https://data.cso.ie/table/GFQ04). Licence: CSO data, CC BY 4.0.",
   "datasets": {
     "gfq13": {
@@ -31,8 +31,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/irish-public-spending/dashboard-gov-debt/",
-    "published_at": "2026-12-19",
-    "page_version": 4,
+    "published_at": "2026-12-20",
+    "page_version": 5,
     "topic_title": "Irish public spending",
     "sections": [
       {
