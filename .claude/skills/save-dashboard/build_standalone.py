@@ -73,7 +73,9 @@ def check_sources(page):
         hits = [(f, i) for f, i, urls in folders if i and hrefs & urls]
         if hits and rid not in {f"src-{i}" for _, i in hits}:
             want = " or ".join(f"src-{i} ({f}/source.json)" for f, i in hits)
-            problems.append(f"row {rid} links the dataset in {hits[0][0]}/, so its id must be {want}")
+            what = f"the dataset in {hits[0][0]}/" if len(hits) == 1 else "an address shared by " + ", ".join(f"{f}/" for f, _ in hits)
+            problems.append(f"row {rid} links {what}, so its id must be {want}"
+                            + (": pick the folder whose data the row describes" if len(hits) > 1 else ""))
     ids = {rid for rid, _ in rows}
     for bad in sorted(set(re.findall(r'href="#(src-[^"]*)"', page)) - ids):
         problems.append(f"#{bad} is linked but no Sources row has that id")
