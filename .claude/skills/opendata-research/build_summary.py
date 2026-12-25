@@ -9,7 +9,9 @@ For each data/<topic>/dashboard-*/ folder it reads:
                    whether the page can be shared)
   index.html       the id and <h1>/<h2> heading of each <header> and <section> (the Sources card and the page
                    header are left out)
-and the topic's notes.org #+TITLE for the page heading.
+and the topic's notes.org #+TITLE for the page heading, and any #+SUMMARY_NOTE: lines in notes.org, each shown as a
+paragraph under the opening one (org links [[url][text]] and bare https:// addresses become links), e.g. to say which
+publisher's collection the topic covers.
 
 Data sources: each dashboard gets one short Sources list under its sections, each source's ID and title from its
 Sources table (via build_sources.py's board_sources, so the IDs and anchors match), linked to its row on sources.html
@@ -82,6 +84,24 @@ def topic_title(topic: Path) -> str:
         if m:
             return m.group(1).strip()
     return topic.name.replace("-", " ").capitalize()
+
+
+def summary_notes(topic: Path) -> list[str]:
+    """HTML for each #+SUMMARY_NOTE: line in notes.org: escaped text, with org links and bare URLs made into links."""
+    notes = topic / "notes.org"
+    if not notes.exists():
+        return []
+    out = []
+    for line in re.findall(r"^#\+SUMMARY_NOTE:\s*(.+)$", notes.read_text(encoding="utf-8"), re.M):
+        parts, pos = [], 0
+        for m in re.finditer(r"\[\[(https?://[^\]]+)\](?:\[([^\]]+)\])?\]|(https?://[^\s<>\]]+)", line):
+            parts.append(esc(line[pos:m.start()]))
+            url = m.group(1) or m.group(3)
+            parts.append(f'<a href="{esc(url)}">{esc(m.group(2) or url)}</a>')
+            pos = m.end()
+        parts.append(esc(line[pos:]))
+        out.append("".join(parts).strip())
+    return out
 
 
 def esc(s) -> str:
@@ -184,7 +204,7 @@ def main() -> None:
 <h1>{esc(title)}: dashboards</h1>
 <p class="lede">The {len(boards)} dashboard{"" if len(boards) == 1 else "s"} in this research topic: what each shows and
 its sections and data sources, most recently saved first. Each opens offline from its <code>standalone.html</code>. {status_line}</p>
-<ul class="toc">"""]
+""" + "".join(f'<p class="lede">{n}</p>\n' for n in summary_notes(topic)) + """<ul class="toc">"""]
     for b in boards:
         out.append(f'  <li><a href="#{esc(b["dir"])}">{esc(b["meta"].get("title"))}</a> '
                    f'<span class="muted">· saved {esc(b["meta"].get("saved_at"))}</span></li>')

@@ -439,7 +439,9 @@ An **On the web** line says whether the dashboard is published on GitHub Pages
 (`dashboard.json` `published`, written by the `publish-dashboard` skill): the
 date, page version and address, flagged when the local page is newer, or
 "not published". The opening paragraph counts the published ones.
-The page heading is the `#+TITLE` of `notes.org`.
+The page heading is the `#+TITLE` of `notes.org`. Each `#+SUMMARY_NOTE:` line at the top of `notes.org`
+becomes a paragraph under the opening one (org links `[[url][text]]` and bare `https://` addresses become
+links): use it to say what the topic covers, e.g. which publisher's collection.
 A dashboard whose `dashboard.json` has `retired` (when and why) is left out;
 its folder is kept as a record (see the `save-dashboard` skill, "Retiring a dashboard").
 
