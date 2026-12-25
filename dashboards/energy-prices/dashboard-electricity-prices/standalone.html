@@ -511,6 +511,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 2026-11,All items,108.1
 2026-11,Retail electricity,102.8
 2026-11,Spot price (day-ahead),301.3
+2026-11,Wholesale electricity,219.4
 </script>
 <script>
 (function () {
@@ -595,6 +596,26 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .ep-chart.ep-tall { min-height: 620px; }
 .ep-chart.ep-small { min-height: 260px; }
 .ep-chart svg { display: block; overflow: visible; }
+.ep-expand { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-sm); cursor: pointer; white-space: nowrap; }
+.ep-expand:hover { border-color: var(--color-fg-muted); }
+.ep-expand:focus-visible, .ep-zoom-ctl button:focus-visible, .ep-modal-close:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+.ep-modal { width: min(1200px, 96vw); max-width: none; max-height: 94vh; padding: var(--cds-pad-lg); background: var(--color-panel); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); font-family: var(--font-anthropic-sans); }
+.ep-modal::backdrop { background: rgb(0 0 0 / 0.45); }
+.ep-modal-head { display: flex; gap: var(--cds-gap-md); justify-content: space-between; align-items: baseline; margin-bottom: var(--cds-gap-sm); }
+.ep-modal-head h3 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.ep-modal-close { font: inherit; font-size: var(--cds-font-size-body); line-height: 1; color: var(--color-fg-muted); background: none; border: 1px solid transparent; border-radius: var(--cds-radius); padding: 4px 8px; cursor: pointer; }
+.ep-modal-close:hover { color: var(--color-fg); border-color: var(--color-border-line); }
+.ep-modal-tools { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-lg); justify-content: space-between; align-items: center; margin-bottom: var(--cds-gap-sm); }
+.ep-modal-tools .ep-toggles { margin-bottom: 0; }
+.ep-zoom-ctl { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ep-zoom-ctl output { margin-right: var(--cds-gap-xs); color: var(--color-fg); }
+.ep-zoom-ctl button { font: inherit; min-width: 28px; height: 26px; padding: 0 8px; color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); cursor: pointer; }
+.ep-zoom-ctl button:hover:not(:disabled) { border-color: var(--color-fg-muted); }
+.ep-zoom-ctl button:disabled { color: var(--color-fg-muted); opacity: .5; cursor: default; }
+.ep-chart.ep-modal-chart { height: min(62vh, 660px); min-height: 280px; cursor: grab; touch-action: none; user-select: none; }
+.ep-chart.ep-modal-chart:active { cursor: grabbing; }
+.ep-chart.ep-modal-chart:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.ep-modal .ep-note { margin: var(--cds-gap-sm) 0 0; }
 .ep-chart svg text { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
 .ep svg text.ep-end { fill: var(--color-fg); }
 .ep svg text.ep-hl { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
@@ -611,6 +632,17 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .ep-fail { display: flex; align-items: center; justify-content: center; gap: var(--cds-gap-xs); min-height: inherit; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 .ep-fail::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--color-bad); }
 .ep-table-wrap { overflow-x: auto; margin-top: var(--cds-gap-lg); }
+.ep-rw-data { margin-top: var(--cds-gap-lg); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+.ep-rw-data-head { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); justify-content: space-between; align-items: baseline; }
+.ep-rw-data .ep-note { margin-bottom: 0; }
+.ep-rw-data .ep-table-wrap { margin-top: var(--cds-gap-sm); max-height: 30rem; overflow-y: auto; }
+.ep-rw-data thead th { position: sticky; top: 0; background: var(--color-panel); vertical-align: bottom; white-space: normal; min-width: 7rem; }
+.ep-rw-data thead th:first-child { min-width: 0; }
+.ep-th-unit { display: block; font-weight: 400; }
+.ep-rw-data td.ep-na { color: var(--color-fg-muted); }
+.ep-rw-data .ep-table td:first-child { display: table-cell; }
+.ep-rw-data-foot { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; margin-top: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ep-rw-data-foot a, .ep-rw-data-head a { color: var(--color-fg); text-decoration: underline; text-underline-offset: 2px; font-size: var(--cds-font-size-caption); }
 table.ep-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
 .ep-table th { text-align: right; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
 .ep-table td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
@@ -671,7 +703,7 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   <section class="ep-card" id="retail-wholesale">
     <div class="ep-card-top">
       <div class="ep-card-main">
-      <div class="ep-card-head"><h2>Wholesale and retail electricity prices · January 2021 = 100</h2></div>
+      <div class="ep-card-head"><h2>Wholesale and retail electricity prices · January 2021 = 100</h2><button type="button" class="ep-expand" id="ep-rw-expand" aria-haspopup="dialog" aria-controls="ep-rw-modal" title="Open the chart in a larger view where you can zoom into a period">⤢ Expand and zoom</button></div>
       <p class="ep-note">How far each price has moved since January 2021. The day-ahead spot price (dashed) is what electricity traded for in the next-day auction; the CSO wholesale index follows it almost exactly, so the two lines mostly overlap, and both swing hard from month to month. Retail prices follow slowly, months later, as suppliers change their tariffs. All items is the overall consumer price index, for comparison. Click a series below to show or hide it; the scale adjusts to the lines shown. Hover to read each month.</p>
       <p class="ep-note ep-src-line">Sources: <a href="#src-CPM24">CPM24</a>, <a href="#src-WPM37">WPM37</a>, <a href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></p>
       </div>
@@ -679,6 +711,26 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     </div>
     <div class="ep-toggles"><div class="ep-legend" id="ep-rw-legend" role="group" aria-label="Series shown"></div></div>
     <div class="ep-chart dash-skeleton" id="ep-rw" data-source="monthly"></div>
+    <div class="ep-rw-data" id="retail-wholesale-data">
+      <div class="ep-rw-data-head"><h3>Latest months in the data</h3><a id="ep-rw-csv" href="#" download="electricity-prices-ireland-monthly.csv">Download all months (CSV)</a></div>
+      <p class="ep-note">The values behind the chart, newest first, as published: the CSO indices on their own base periods and the spot price in euro per MWh (the chart rebases all four to January 2021 = 100). A dash means no figure for that month yet, or before the series starts.</p>
+      <div class="ep-table-wrap"><table class="ep-table dash-skeleton" id="ep-rw-table" data-source="monthly"></table></div>
+      <div class="ep-rw-data-foot"><span id="ep-rw-count"></span><button type="button" class="ep-toggle-all" id="ep-rw-more"></button><button type="button" class="ep-toggle-all" id="ep-rw-less" hidden>Show fewer</button></div>
+    </div>
+    <dialog class="ep-modal" id="ep-rw-modal" aria-labelledby="ep-rw-modal-h">
+      <div class="ep-modal-head"><h3 id="ep-rw-modal-h">Wholesale and retail electricity prices · January 2021 = 100</h3><button type="button" class="ep-modal-close" aria-label="Close" title="Close (Esc)">✕</button></div>
+      <div class="ep-modal-tools">
+        <div class="ep-modal-toggles"></div>
+        <div class="ep-zoom-ctl" role="group" aria-label="Zoom">
+          <output id="ep-rw-range" aria-live="polite"></output>
+          <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" data-zoom="reset" title="Show the whole period">Reset</button>
+        </div>
+      </div>
+      <div class="ep-chart ep-modal-chart" id="ep-rw-big" tabindex="0" aria-label="Zoomable chart: scroll or pinch to zoom, drag or use the arrow keys to move along the period"></div>
+      <p class="ep-note">Scroll or pinch over the chart to zoom into a period, drag (or use the arrow keys) to move along it, and double-click to zoom in. Zoomed in, the scale fits the months shown and need not start at zero; the index stays January 2021 = 100.</p>
+    </dialog>
   </section>
 
   <section class="ep-card ep-sources" id="sources" aria-labelledby="ep-sources-h">
@@ -688,7 +740,7 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
           <tr id="src-CPM24"><td><a class="ep-src-id" href="#src-CPM24">CPM24</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/CPM24">Consumer Price Index detailed sub-indices</a> (retail prices)</td><td class="ep-src-used"><a href="#overview">Headline</a><br><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Electricity (COICOP 04.5.1) and All items, monthly index, base December 2023 = 100, shown here from January 2015 to November 2026. Downloaded 2026-12-10.</td><td class="ep-src-date">2026-12-10</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
-          <tr id="src-WPM37"><td><a class="ep-src-id" href="#src-WPM37">WPM37</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/WPM37">Wholesale Price Index (excluding VAT)</a></td><td class="ep-src-used"><a href="#overview">Headline</a><br><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Electricity, monthly index, base 2021 = 100, January 2021 to October 2026. Downloaded 2026-11-23.</td><td class="ep-src-date">2026-11-23</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="src-WPM37"><td><a class="ep-src-id" href="#src-WPM37">WPM37</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/WPM37">Wholesale Price Index (excluding VAT)</a></td><td class="ep-src-used"><a href="#overview">Headline</a><br><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Electricity, monthly index, base 2021 = 100, January 2021 to November 2026. Downloaded 2026-12-25.</td><td class="ep-src-date">2026-12-22</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-european-wholesale-electricity-price-data-monthly"><td><a class="ep-src-id" href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></td><td>Ember, <a href="https://ember-energy.org/data/european-wholesale-electricity-price-data">European Wholesale Electricity Price Data</a> (spot prices)</td><td class="ep-src-used"><a href="#overview">Headline</a><br><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Ireland's day-ahead price in the Single Electricity Market (from SEMOpx), monthly average weighted by demand, euro per MWh, October 2018 to November 2026 (a month is added once it is complete). Downloaded 2026-12-06. On the chart it is rebased to January 2021 = 100 like the other lines; the tile gives the price itself. See the separate spot prices dashboard for daily prices and other countries.</td><td class="ep-src-date">2026-12-06</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Ember Energy Research; credit Ember and ENTSO-E, EMR and SEMOpx</span></td></tr>
         </tbody>
       </table>
@@ -789,48 +841,69 @@ dash.calc('monthlySeries', {
 
   // Time line chart: lines = [{ name, color, dash, values: [[Date, v]] }]; one y axis.
   // band (optional): { name, color, values: [[Date, lo, hi]] }, drawn as a tinted area behind the lines.
-  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref, yMin, band, yLabel }) {
+  // Optional: height (px, else 280/340 by width); xDomain [Date, Date] draws only that period (zoomed),
+  // with the y scale fitted to it; returns the plot's left and right margins so a zoom can line up with it.
+  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref, yMin, band, yLabel, height, xDomain }) {
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
     const W = box.clientWidth;
-    const H = W < 560 ? 280 : 340;
+    const H = height ?? (W < 560 ? 280 : 340);
+    if (xDomain) {
+      // Keep one point either side of the period so lines run to the plot's edges.
+      const [a, b] = xDomain.map(Number);
+      const clipV = (vs, at) => vs.filter((d, i) => { const t = +at(d); return (t >= a && t <= b) || (vs[i + 1] && +at(vs[i + 1]) >= a && t < a) || (vs[i - 1] && +at(vs[i - 1]) <= b && t > b); });
+      lines = lines.map((l) => ({ ...l, values: clipV(l.values, (d) => d[0]) })).filter((l) => l.values.length);
+      if (band) band = { ...band, values: clipV(band.values, (d) => d[0]) };
+      if (!lines.length) return { ml: 0, mr: 0 };
+    }
+    const inView = (d) => !xDomain || (d[0] >= xDomain[0] && d[0] <= xDomain[1]);
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
     const measure = (s, cls) => { const t = svg.append('text').attr('class', cls || null).text(s); const w = t.node().getComputedTextLength(); t.remove(); return w; };
     const all = lines.flatMap((l) => l.values);
     const bandV = band?.values ?? [];
-    const y = d3.scaleLinear([Math.min(yMin ?? 0, d3.min(bandV, (d) => d[1]) ?? 0), Math.max(d3.max(all, (d) => d[1]), d3.max(bandV, (d) => d[2]) ?? -Infinity)], [H - 24, 10]).nice(5);
+    const yAll = xDomain ? (all.filter(inView).length ? all.filter(inView) : all) : all;
+    // Zoomed, the scale fits the values in view rather than starting at zero, so small moves show.
+    const yLo = xDomain ? d3.min(yAll, (d) => d[1]) : Math.min(yMin ?? 0, d3.min(bandV, (d) => d[1]) ?? 0);
+    const y = d3.scaleLinear([yLo, Math.max(d3.max(yAll, (d) => d[1]), d3.max(bandV, (d) => d[2]) ?? -Infinity)], [H - 24, 10]).nice(5);
     const yTicks = y.ticks(5);
     const ml = d3.max(yTicks, (t) => measure(yFmt(t))) + 10 + (yLabel ? 18 : 0);
     const endText = (l) => l.name;
     // Optional y-axis title, rotated, centred on the plot height, left of the tick labels.
     if (yLabel) svg.append('text').attr('class', 'ep-axis-title').attr('transform', `translate(11, ${(10 + H - 24) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(yLabel);
     const mr = W < 560 ? 12 : d3.max(lines, (l) => measure(endText(l), 'ep-end')) + 16;
-    const x = d3.scaleTime(d3.extent(all, (d) => d[0]), [ml, W - mr]);
+    const x = d3.scaleTime(xDomain ?? d3.extent(all, (d) => d[0]), [ml, W - mr]);
     for (const t of yTicks) {
       svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', 'var(--cds-chart-grid)');
       svg.append('text').attr('x', ml - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(yFmt(t));
     }
-    if (ref != null) svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(ref)).attr('y2', y(ref)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    if (ref != null && ref >= y.domain()[0] && ref <= y.domain()[1]) svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(ref)).attr('y2', y(ref)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
     svg.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', H - 24).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-axis)');
-    for (const t of x.ticks(W < 560 ? 4 : 8)) svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(d3.timeFormat('%Y')(t));
+    const span = (x.domain()[1] - x.domain()[0]) / 864e5;
+    // Year labels for a long period; months (with the year at January) once zoomed in.
+    const xTicks = span > 4 * 365 ? x.ticks(W < 560 ? 4 : 8) : x.ticks(d3.timeMonth.every(span > 2 * 365 ? 6 : span > 365 ? 3 : span > 180 ? 2 : 1)).filter((t, i, a) => W >= 560 || a.length <= 6 || i % 2 === 0);
+    const xFmt = span > 4 * 365 ? d3.timeFormat('%Y') : (t) => d3.timeFormat(t.getMonth() === 0 ? '%Y' : '%b')(t);
+    for (const t of xTicks) svg.append('text').attr('x', x(t)).attr('y', H - 6).attr('text-anchor', 'middle').text(xFmt(t));
     if (bandV.length) {
       const bg = svg.append('g').attr('pointer-events', 'none');
       bg.append('path').attr('d', d3.area().x((d) => x(d[0])).y0((d) => y(d[1])).y1((d) => y(d[2]))(bandV)).attr('fill', band.color).attr('opacity', 0.16);
       for (const k of [1, 2]) bg.append('path').attr('d', d3.line().x((d) => x(d[0])).y((d) => y(d[k]))(bandV)).attr('fill', 'none').attr('stroke', band.color).attr('stroke-width', 1.5).attr('stroke-dasharray', '2 2');
     }
     const path = d3.line().x((d) => x(d[0])).y((d) => y(d[1]));
-    const g = svg.append('g').attr('fill', 'none').attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    const clipId = 'ep-clip-' + (box.id || 'c');
+    svg.append('clipPath').attr('id', clipId).append('rect').attr('x', ml).attr('y', 0).attr('width', Math.max(0, W - mr - ml)).attr('height', H - 24);
+    const g = svg.append('g').attr('fill', 'none').attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round').attr('clip-path', xDomain ? `url(#${clipId})` : null);
     for (const l of lines) {
       g.append('path').attr('d', path(l.values)).attr('stroke', 'var(--color-panel)').attr('stroke-width', 5);
       g.append('path').attr('d', path(l.values)).attr('stroke', l.color).attr('stroke-width', 2).attr('stroke-dasharray', l.dash || null);
     }
-    const ends = lines.map((l) => ({ l, x: x(l.values.at(-1)[0]), y: y(l.values.at(-1)[1]) })).sort((a, b) => a.y - b.y);
+    // End markers at each line's last point in view (its last point when not zoomed).
+    const ends = lines.map((l) => ({ l, d: l.values.filter(inView).at(-1) })).filter((e) => e.d).map((e) => ({ ...e, x: x(e.d[0]), y: y(e.d[1]) })).sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
     for (const e of ends) {
-      svg.append('circle').attr('cx', e.x).attr('cy', y(e.l.values.at(-1)[1])).attr('r', 4).attr('fill', e.l.color).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+      svg.append('circle').attr('cx', e.x).attr('cy', y(e.d[1])).attr('r', 4).attr('fill', e.l.color).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
       if (W >= 560) svg.append('text').attr('class', 'ep-end').attr('x', e.x + 8).attr('y', e.y).attr('dy', '0.32em').text(endText(e.l));
     }
-    const dates = [...new Set(all.map((d) => +d[0]))].sort((a, b) => a - b);
+    const dates = [...new Set(all.filter(inView).map((d) => +d[0]))].sort((a, b) => a - b);
     const rule = svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
     svg.append('rect').attr('x', ml - 6).attr('y', 0).attr('width', Math.max(0, W - mr - ml + 12)).attr('height', H - 24).attr('fill', 'transparent')
       .on('pointermove', (event) => {
@@ -847,6 +920,7 @@ dash.calc('monthlySeries', {
         tooltip(box, items, x(t), H / 2, W, H);
       })
       .on('pointerleave', () => { rule.attr('visibility', 'hidden'); hideTip(box); });
+    return { ml, mr };
   }
 
   // A highlight tile: { label, value, unit, subs: [[bold, text], ...] }, shown at the top right of its section card.
@@ -928,13 +1002,125 @@ dash.calc('monthlySeries', {
       rwFocus = null;
       f?.focus();
     }
-    timeLines(root.querySelector('#ep-rw'), shown, { yFmt: (t) => d3.format(',.0f')(t), tipFmt: (v) => d3.format(',.1f')(v), tipDate: monthFmt, ref: 100, yLabel: 'Index, January 2021 = 100' });
+    const opts = { yFmt: (t) => d3.format(',.0f')(t), tipFmt: (v) => d3.format(',.1f')(v), tipDate: monthFmt, ref: 100, yLabel: 'Index, January 2021 = 100' };
+    timeLines(root.querySelector('#ep-rw'), shown, opts);
+    rwModal.lines = shown; rwModal.opts = opts;
+    rwModal.draw();
   }
+
+  // The wholesale/retail chart in a modal, zoomable along the time axis. The series toggles move into the
+  // modal while it is open (and back after), so they keep working there; the zoom lives only in the modal,
+  // so scrolling the page never zooms the chart on it.
+  const rwModal = (() => {
+    const dlg = root.querySelector('#ep-rw-modal');
+    const box = dlg.querySelector('#ep-rw-big');
+    const toggles = root.querySelector('#retail-wholesale .ep-toggles');
+    const home = toggles.parentNode, homeNext = toggles.nextSibling;
+    const rangeOut = dlg.querySelector('#ep-rw-range');
+    const btn = (k) => dlg.querySelector(`[data-zoom="${k}"]`);
+    const M = { lines: null, opts: null, t: d3.zoomIdentity, ml: 60, mr: 140, draw };
+    const MAX_K = 24;
+    const zoom = d3.zoom().scaleExtent([1, MAX_K])
+      .filter((e) => (!e.ctrlKey || e.type === 'wheel') && !e.button)
+      .wheelDelta((e) => -Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY) * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002), 0.5))
+      .on('zoom', (e) => { M.t = e.transform; draw(); });
+    d3.select(box).call(zoom);
+    const full = () => d3.extent(M.lines.flatMap((l) => l.values), (d) => d[0]);
+    function draw() {
+      if (!dlg.open || !M.lines) return;
+      const W = box.clientWidth, H = box.clientHeight;
+      const base = d3.scaleTime(full(), [M.ml, W - M.mr]);
+      const dom = M.t.rescaleX(base).domain();
+      const r = timeLines(box, M.lines, { ...M.opts, height: H, xDomain: M.t.k === 1 && !M.t.x ? null : dom });
+      if (r.ml !== M.ml || r.mr !== M.mr) { M.ml = r.ml; M.mr = r.mr; }
+      zoom.extent([[M.ml, 0], [W - M.mr, H]]).translateExtent([[M.ml, 0], [W - M.mr, H]]);
+      const [a, b] = M.t.k === 1 ? full() : dom;
+      const months = Math.round((b - a) / (30.44 * 864e5)) + 1;
+      rangeOut.textContent = `${monthFmt(a)} – ${monthFmt(b)}` + (M.t.k > 1 ? ` · ${months} months` : ' · whole period');
+      btn('in').disabled = M.t.k >= MAX_K - 1e-6;
+      btn('out').disabled = btn('reset').disabled = M.t.k <= 1 + 1e-6;
+    }
+    const zoomBy = (k) => d3.select(box).transition().duration(250).call(zoom.scaleBy, k);
+    const reset = () => d3.select(box).transition().duration(250).call(zoom.transform, d3.zoomIdentity);
+    btn('in').addEventListener('click', () => zoomBy(2));
+    btn('out').addEventListener('click', () => zoomBy(0.5));
+    btn('reset').addEventListener('click', reset);
+    box.addEventListener('keydown', (e) => {
+      const W = box.clientWidth - M.ml - M.mr;
+      const moves = { ArrowLeft: () => zoom.translateBy(d3.select(box), W / 8 / M.t.k, 0), ArrowRight: () => zoom.translateBy(d3.select(box), -W / 8 / M.t.k, 0), '+': () => zoomBy(2), '=': () => zoomBy(2), '-': () => zoomBy(0.5), '0': reset };
+      if (moves[e.key]) { e.preventDefault(); moves[e.key](); }
+    });
+    root.querySelector('#ep-rw-expand').addEventListener('click', () => {
+      dlg.querySelector('.ep-modal-toggles').append(toggles);
+      dlg.showModal();
+      d3.select(box).call(zoom.transform, d3.zoomIdentity);
+      draw();
+    });
+    dlg.querySelector('.ep-modal-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // a click on the backdrop
+    dlg.addEventListener('close', () => { home.insertBefore(toggles, homeNext); hideTip(box); root.querySelector('#ep-rw-expand').focus(); });
+    window.addEventListener('resize', () => draw());
+    return M;
+  })();
+
+  // Table of the latest months behind the wholesale/retail chart, one column per series in its own unit,
+  // with a CSV of every month. Shows 12 months to start; "Show 12 more" adds a year at a time.
+  const RW_COLS = [
+    { name: 'Wholesale electricity', head: 'Wholesale electricity', unit: 'WPM37 index, 2021 = 100', fmt: d3.format(',.1f') },
+    { name: 'Retail electricity', head: 'Retail electricity', unit: 'CPM24 index, Dec 2023 = 100', fmt: d3.format(',.1f') },
+    { name: 'All items', head: 'All items (CPI)', unit: 'CPM24 index, Dec 2023 = 100', fmt: d3.format(',.1f') },
+    { name: 'Spot price (day-ahead)', head: 'Spot price (day-ahead)', unit: 'Ember, € per MWh', fmt: d3.format(',.2f') },
+  ];
+  const RW_STEP = 12;
+  let rwRows = RW_STEP, rwCsvUrl = null;
+  function renderRwTable(rows) {
+    const byMonth = d3.rollup(rows, (v) => Object.fromEntries(v.map((r) => [r.series, Number(r.value)])), (r) => r.month);
+    const months = [...byMonth.keys()].sort().reverse();
+    const ym = d3.timeParse('%Y-%m');
+    const table = root.querySelector('#ep-rw-table');
+    table.classList.remove('dash-skeleton');
+    const head = el('tr');
+    head.append(el('th', null, 'Month'));
+    for (const c of RW_COLS) { const th = el('th', null, c.head); th.append(el('span', 'ep-th-unit', c.unit)); head.append(th); }
+    const thead = el('thead'); thead.append(head);
+    const tbody = el('tbody');
+    for (const m of months.slice(0, rwRows)) {
+      const tr = el('tr');
+      tr.append(el('td', null, monthFmt(ym(m))));
+      for (const c of RW_COLS) {
+        const v = byMonth.get(m)[c.name];
+        tr.append(v == null || !isFinite(v) ? el('td', 'ep-na', '—') : el('td', null, c.fmt(v)));
+      }
+      tbody.append(tr);
+    }
+    table.replaceChildren(thead, tbody);
+    const shown = Math.min(rwRows, months.length);
+    root.querySelector('#ep-rw-count').textContent = `Showing ${shown} of ${months.length} months (${monthFmt(ym(months.at(-1)))} – ${monthFmt(ym(months[0]))}).`;
+    const more = root.querySelector('#ep-rw-more');
+    more.hidden = shown >= months.length;
+    more.textContent = `Show ${Math.min(RW_STEP, months.length - shown)} more`;
+    root.querySelector('#ep-rw-less').hidden = rwRows <= RW_STEP;
+    // Every month as CSV, oldest first, in the same columns (values as published, blank when missing).
+    const q = (t) => (/[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
+    const csv = [['month', ...RW_COLS.map((c) => `${c.head} (${c.unit})`)].map(q).join(',')]
+      .concat([...months].reverse().map((m) => [m, ...RW_COLS.map((c) => byMonth.get(m)[c.name] ?? '')].join(',')))
+      .join('\n') + '\n';
+    if (rwCsvUrl) URL.revokeObjectURL(rwCsvUrl);
+    rwCsvUrl = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const a = root.querySelector('#ep-rw-csv');
+    a.href = rwCsvUrl;
+    a.textContent = `Download all ${months.length} months (CSV)`;
+  }
+  root.querySelector('#ep-rw-more').addEventListener('click', () => { rwRows += RW_STEP; render(); });
+  root.querySelector('#ep-rw-less').addEventListener('click', () => { rwRows = RW_STEP; render(); root.querySelector('#retail-wholesale-data').scrollIntoView({ block: 'nearest' }); });
 
   function render() {
     const p = dash.params();
     const M = dash.data('monthlySeries');
     if (M.status === 'ok' && M.data[0]) { renderRetailWholesale(M.data[0], rwHidden(p)); renderLedeTiles(M.data[0]); }
+    const R = dash.data('monthly');
+    if (R.status === 'ok') renderRwTable(R.data);
+    else if (R.status === 'error' || R.status === 'missing') root.querySelector('#ep-rw-table').replaceChildren(el('caption', 'ep-fail', 'Failed to load'));
     else if (M.status === 'error' || M.status === 'missing') failLine(root.querySelector('#ep-rw'));
   }
 
@@ -943,7 +1129,7 @@ dash.calc('monthlySeries', {
 </script>
 
 
-<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-20.</p>
+<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-25.</p>
 </div>
 </body>
 </html>
