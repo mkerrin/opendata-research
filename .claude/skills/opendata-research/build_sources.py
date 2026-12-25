@@ -62,17 +62,51 @@ def read_rows(page: str) -> list[dict]:
     return out
 
 
+def load_folders(topic: Path) -> dict[str, tuple[dict, str]]:
+    """Each dataset folder's source.json, parsed and raw (the raw text is searched for a row's links)."""
+    folders = {}
+    for p in sorted(topic.glob("*/source.json")):
+        if not p.parent.name.startswith("dashboard-"):
+            raw = p.read_text(encoding="utf-8")
+            folders[p.parent.name] = (json.loads(raw), raw)
+    return folders
+
+
+def match_key(folders: dict, r: dict) -> str:
+    """The dataset folder a Sources row belongs to (its source.json names one of the row's Dataset links), or
+    "other:<label>" for a row that matches no folder."""
+    key = next((f for f, (_, raw) in folders.items() if any(f'"{h}"' in raw for h in r["hrefs"])), None)
+    return key or "other:" + re.sub(r"[^a-z0-9]+", "-", r["label"].lower()).strip("-")
+
+
+def anchor_for(folders: dict, key: str) -> str:
+    """The row id on sources.html: the same src-<source.json id> the dashboards use."""
+    if key.startswith("other:"):
+        return "src-" + key[6:]
+    return "src-" + (folders[key][0].get("id") or key)
+
+
+def board_sources(topic: Path, board: Path, folders: dict | None = None) -> list[dict]:
+    """One dashboard's sources, in its Sources table order: label (ID), title, its row id on the dashboard and on
+    sources.html. Used by build_summary.py for each dashboard's Sources list."""
+    folders = load_folders(topic) if folders is None else folders
+    page = board / "index.html"
+    out = []
+    for r in read_rows(page.read_text(encoding="utf-8")) if page.exists() else []:
+        key = match_key(folders, r)
+        sj = {} if key.startswith("other:") else folders[key][0]
+        title = sj.get("title") or bs.text(r["dataset"])
+        out.append(dict(label=r["label"], title=title, row=r["id"], anchor=anchor_for(folders, key)))
+    return out
+
+
 def common(rows: list[dict], k: str) -> str:
     return Counter(r[k] for r in rows).most_common(1)[0][0]
 
 
 def main() -> None:
     topic = Path(sys.argv[1]).resolve()
-    folders = {}
-    for p in sorted(topic.glob("*/source.json")):
-        if not p.parent.name.startswith("dashboard-"):
-            raw = p.read_text(encoding="utf-8")
-            folders[p.parent.name] = (json.loads(raw), raw)
+    folders = load_folders(topic)
 
     groups: dict[str, list[dict]] = {}
     boards = []
@@ -87,8 +121,7 @@ def main() -> None:
         rows = read_rows((d / "index.html").read_text(encoding="utf-8"))
         boards.append((d.name, len(rows)))
         for r in rows:
-            key = next((f for f, (_, raw) in folders.items() if any(f'"{h}"' in raw for h in r["hrefs"])), None)
-            key = key or "other:" + re.sub(r"[^a-z0-9]+", "-", r["label"].lower()).strip("-")
+            key = match_key(folders, r)
             groups.setdefault(key, []).append(dict(r, board=d.name, title=title))
 
     order = sorted(groups.items(), key=lambda kv: (-len({r["board"] for r in kv[1]}), common(kv[1], "label").lower()))
@@ -96,7 +129,7 @@ def main() -> None:
     for key, rows in order:
         folder = None if key.startswith("other:") else key
         sj = folders[folder][0] if folder else {}
-        anchor = "src-" + (sj.get("id") or folder if folder else key[6:])  # the same src-<source.json id> the dashboards use
+        anchor = anchor_for(folders, key)
         # Used in: each dashboard, linked to its own Sources row, then the sections that use the data.
         used = []
         for r in sorted(rows, key=lambda r: r["title"].lower()):

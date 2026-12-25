@@ -11,18 +11,29 @@ For each data/<topic>/dashboard-*/ folder it reads:
                    header are left out)
 and the topic's notes.org #+TITLE for the page heading.
 
-Data sources are left out on purpose, to keep the page short and readable: each dashboard lists them in its own
-Sources card. Dashboards are listed most recently saved first. A dashboard with no "summary" in its
+Data sources: each dashboard gets one short Sources list under its sections, each source's ID and title from its
+Sources table (via build_sources.py's board_sources, so the IDs and anchors match), linked to its row on sources.html
+when that page exists, otherwise to the dashboard's own Sources row. The full source tables, coverage and licences
+stay off this page (the user found them too much to read, 2026-12-09): they are on sources.html and each dashboard. Dashboards are listed most recently saved first. A dashboard with no "summary" in its
 dashboard.json is listed with a note asking for one, and the script prints which ones those are. A dashboard whose
 dashboard.json has "retired" (when and why, e.g. "2026-12-18: moved into dashboard-revenue") is left out: its folder is
 kept as a record, but it is no longer a dashboard of the topic.
 """
 
 import html
+import importlib.util
 import json
 import re
 import sys
 from pathlib import Path
+
+
+def load_build_sources():
+    """build_sources.py, loaded by path (it imports this module, so load it only when needed)."""
+    spec = importlib.util.spec_from_file_location("build_sources", Path(__file__).resolve().with_name("build_sources.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def text(fragment: str) -> str:
@@ -112,6 +123,9 @@ STYLE = """
   code { font:0.8125rem ui-monospace,SFMono-Regular,Menlo,monospace; }
   ol.sections { margin:0; padding-left:20px; columns:2; column-gap:28px; font-size:0.875rem; }
   ol.sections li { break-inside:avoid; margin:0 0 4px; }
+  ul.srcs { margin:0; padding-left:20px; font-size:0.875rem; }
+  ul.srcs li { margin:0 0 4px; }
+  ul.srcs .id { font:0.8125rem ui-monospace,SFMono-Regular,Menlo,monospace; }
   .sharing { font-size:0.75rem; color:var(--muted); margin:14px 0 0; }
   .sharing strong { color:var(--ink); font-weight:600; }
   .web { font-size:0.75rem; color:var(--muted); margin:10px 0 0; }
@@ -127,6 +141,8 @@ def main() -> None:
     topic = Path(sys.argv[1]).resolve()
     out_path = topic / "summary.html"
 
+    bsrc = load_build_sources()
+    folders = bsrc.load_folders(topic)
     boards = []
     for d in sorted(topic.glob("dashboard-*/")):
         if not (d / "dashboard.json").exists():
@@ -140,6 +156,7 @@ def main() -> None:
         sections = read_sections(page.read_text(encoding="utf-8")) if page.exists() else []
         sections = [s for s in sections if s["id"] != "sources" and s["tag"] != "header"]
         boards.append({"dir": d.name, "meta": meta, "sections": sections,
+                       "sources": bsrc.board_sources(topic, d, folders),
                        "standalone": (d / "standalone.html").exists()})
     boards.sort(key=lambda b: (b["meta"].get("saved_at") or "", b["meta"].get("page_version") or 0), reverse=True)
 
@@ -150,7 +167,7 @@ def main() -> None:
                    else f"{on_web} {'is' if on_web == 1 else 'are'} published on the web: see each card for its address.")
     if on_claude:
         status_line += f" {on_claude} {'is' if on_claude == 1 else 'are'} also published to claude.ai."
-    # Link the sources page (build_sources.py) when it exists; the sources themselves stay off this page.
+    # Link the sources page (build_sources.py) when it exists; each card lists only its sources' IDs and titles.
     has_sources = (topic / "sources.html").exists()
     if has_sources:
         status_line += ' Their data sources are listed together on <a href="sources.html">the data sources page</a>.'
@@ -166,7 +183,7 @@ def main() -> None:
 <main>
 <h1>{esc(title)}: dashboards</h1>
 <p class="lede">The {len(boards)} dashboard{"" if len(boards) == 1 else "s"} in this research topic: what each shows and
-its sections, most recently saved first. Each opens offline from its <code>standalone.html</code>. {status_line}</p>
+its sections and data sources, most recently saved first. Each opens offline from its <code>standalone.html</code>. {status_line}</p>
 <ul class="toc">"""]
     for b in boards:
         out.append(f'  <li><a href="#{esc(b["dir"])}">{esc(b["meta"].get("title"))}</a> '
@@ -196,6 +213,12 @@ its sections, most recently saved first. Each opens offline from its <code>stand
             for s in b["sections"]:
                 out.append(f'  <li><a href="{esc(d)}/standalone.html#{esc(s["id"])}">{esc(s["heading"])}</a></li>')
             out.append("</ol>")
+        if b["sources"]:
+            out.append('<h3>Sources</h3><ul class="srcs">')
+            for s in b["sources"]:
+                href = f'sources.html#{s["anchor"]}' if has_sources else f'{d}/standalone.html#{s["row"]}'
+                out.append(f'  <li><a class="id" href="{esc(href)}">{esc(s["label"])}</a> · {esc(s["title"])}</li>')
+            out.append("</ul>")
         out.append(f'<p class="web">{web_status(m)}</p>')
         out.append(f'<p class="sharing"><strong>Sharing:</strong> {esc(sharing(m.get("licence") or ""))}</p>')
         out.append("</section>")
@@ -203,8 +226,8 @@ its sections, most recently saved first. Each opens offline from its <code>stand
     sources_note = (' All of them, one row per dataset, are on <a href="sources.html">the data sources page</a>.'
                     if has_sources else "")
     out.append(f"""<p class="muted">Generated by <code>build_summary.py</code> (opendata-research skill) from each
-dashboard's <code>dashboard.json</code> and <code>index.html</code>. Each dashboard lists its data sources in its own
-Sources card.{sources_note}</p>
+dashboard's <code>dashboard.json</code> and <code>index.html</code>. Each dashboard's full source details (coverage,
+licence) are in its own Sources card.{sources_note}</p>
 </main>
 </body>
 </html>
@@ -214,7 +237,7 @@ Sources card.{sources_note}</p>
     for b in boards:
         note = "" if b["meta"].get("summary") else "  (no summary in dashboard.json)"
         pub = (b["meta"].get("published") or {}).get("url")
-        print(f"  {b['dir']}: {len(b['sections'])} sections{note}" + (f"  published: {pub}" if pub else ""))
+        print(f"  {b['dir']}: {len(b['sections'])} sections, {len(b['sources'])} sources{note}" + (f"  published: {pub}" if pub else ""))
 
 
 if __name__ == "__main__":

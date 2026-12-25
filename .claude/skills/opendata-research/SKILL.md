@@ -433,7 +433,7 @@ title, folder, page version, saved date, local or published, an **Open
 dashboard** link to `standalone.html`, the `summary` paragraph from
 `dashboard.json`, the list of sections (each heading linking into the page,
 read from the `<section>` ids and `<h2>`s of `index.html`; the header and
-the Sources card are left out) and one **Sharing** line taken from
+the Sources card are left out), a **Sources** list (below) and one **Sharing** line taken from
 `licence` ("Shareable, with credit to its sources" or "Personal use only").
 An **On the web** line says whether the dashboard is published on GitHub Pages
 (`dashboard.json` `published`, written by the `publish-dashboard` skill): the
@@ -443,11 +443,15 @@ The page heading is the `#+TITLE` of `notes.org`.
 A dashboard whose `dashboard.json` has `retired` (when and why) is left out;
 its folder is kept as a record (see the `save-dashboard` skill, "Retiring a dashboard").
 
-- **No data sources on this page.** The user found the per-section sources,
-  source tables and licence paragraphs too much to read (2026-12-09); each
-  dashboard's own Sources card has them. Don't add them back.
-  When `sources.html` (§4.2) exists, the opening paragraph and the footer
-  link to it; that link is the only mention of sources.
+- **Sources: one short list per dashboard, IDs and titles only.** Under the
+  sections, each source in the dashboard's Sources table gets one line: its ID
+  linked to its row on `sources.html` (§4.2; to the dashboard's own Sources row
+  if that page doesn't exist), then the dataset's `source.json` title. Asked for
+  2026-12-25. Keep it to that: the per-section sources, source tables, coverage
+  and licence paragraphs stay off this page (the user found them too much to
+  read, 2026-12-09); they are on `sources.html` and each dashboard's Sources card.
+  The IDs and anchors come from `build_sources.py`'s `board_sources`, so the two
+  pages always agree.
 - The script prints any dashboard with no `summary` in its `dashboard.json`.
   Write one (as in step 3) after checking what the page shows, rather than
   leaving the "No description yet" note.
