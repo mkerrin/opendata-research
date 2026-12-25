@@ -49,7 +49,7 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
    `dash/params` exists only online. Load the `dataviz` skill before
    choosing chart forms and colours.
    **Money values in billions: always 2 decimal places** (`€33.86bn`, not
-   `€33.9bn`), wherever the page shows them: the headline, tiles, tooltips,
+   `€33.9bn`), wherever the page shows them: tiles, tooltips,
    chart labels and tables. Format them with one helper (e.g.
    `const bn2 = (v) => '€' + v.toFixed(2) + 'bn'`), not a `toFixed` per call.
    Round only when formatting: a `dash.calc` returns full precision. Rounding
@@ -63,14 +63,19 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
      order of its sections**, written to the same rules as the `summary` in
      `dashboard.json`: no figures that go stale, no source names. Update it
      with the `summary` when sections are added, removed or reordered.
-   - Then the headline figures, if any, filled from the data (the lede).
+   - **No headline figures.** Don't fill the header with live numbers from
+     the data (a lede such as "Ireland used 144.6 TWh in 2025, −2.4% on the
+     year before…"): figures go in the highlight tiles of the section they
+     are about (step 5). The user had them removed from every energy
+     dashboard (2026-12-25). A short static note on what the data leaves
+     out (e.g. "Electricity is not included…") is fine.
    - Links to other dashboards go last, as short labelled lists, one
      `<p class="note">` per group (e.g. `<b>Related dashboards:</b>` and
      `<b>Department dashboards:</b>`), the links separated by ` · `, each
      named in a few words. Let the lists run the full width of the page
      (`max-width: 100%` on the header's `.note`, with the `<b>` label in the
-     text colour at medium weight); the description and lede above keep
-     their narrower reading width. Never a sentence that describes every linked
+     text colour at medium weight); the description above keeps
+     its narrower reading width. Never a sentence that describes every linked
      dashboard: the spending dashboard's header had grown into 300 words of
      links that said nothing about the page itself (fixed 2026-12-13).
 3. **Sources section at the bottom**: every report ends with a "Sources"
@@ -97,9 +102,7 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
        landing page (e.g. Central Statistics Office, *Consumer Price Index
        detailed sub-indices* → https://data.cso.ie/table/CPM24).
      - **Used in**: links back to every part of the page that uses this
-       source, one per line (`<br>` between them), in page order. Start with
-       `<a href="#overview">Headline</a>` when the headline or lede quotes a
-       figure from it, then one link per chart section whose "Sources:" line
+       source, one per line (`<br>` between them), in page order. Give one link per chart section whose "Sources:" line
        (below) names its ID, `<a href="#<section id>">`, with the section's
        default `<h2>` text as the link text (headings that script rewrites
        with the selectors still get their static default). Give the cell a
@@ -218,7 +221,7 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
    the section card whose chart it is about**, so it draws the eye to that
    chart (e.g. retail, wholesale and spot changes in the wholesale/retail
    card; Ireland's household price and EU rank in the household price card).
-   The page summary stays in the header as the lede.
+   The header carries no figures (step 2).
    - Markup: wrap the card's heading row (heading and selectors),
      description and "Sources:" line in
      `<div class="…-card-top"><div class="…-card-main">…</div>` followed by
@@ -240,8 +243,8 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
    - One to three tiles a card, or one per line of the chart when the tiles
      are that chart's latest values (e.g. one per bedroom size). A tile follows its card's selectors (e.g. the
      business tile follows Business size) and is drawn in the same render as
-     the chart. A figure with no chart of its own belongs in the lede, not a
-     tile.
+     the chart. A figure with no chart of its own gets no tile (and, with no
+     lede in the header, is left out or put in that section's description).
    Example: `tileEl` and the `…-card-tiles` boxes in
    any current dashboard's `index.html` (`ls data/*/dashboard-*/index.html`).
 6. **`dashboard.json`**: see the format below, with `"artifact_url": null`

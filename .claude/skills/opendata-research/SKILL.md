@@ -377,14 +377,14 @@ data/<topic>/dashboard-<name>/
    **Money in billions to 2 decimal places** (`€33.86bn`), rounded only when
    formatted, never in a calc (`save-dashboard` skill, step 2).
    **Header**: the title, one sentence on what the page shows in section
-   order (no stale figures, no source names), any live headline figures,
-   and links to other dashboards as short labelled lists, never a long
+   order (no stale figures, no source names), no live headline figures
+   (they go in section tiles), and links to other dashboards as short labelled lists, never a long
    sentence (`save-dashboard` skill, step 2).
    **Sources**: the page ends with a Sources card: a table with one row per
    source (ID, dataset, used in, coverage and provenance, last updated,
    licence), each row anchored as `#src-<ID>`, where `<ID>` is the `id` in the
    dataset's `source.json`, and its Used in cell linking
-   back to the headline (`#overview`) and each section that uses the source,
+   back to each section that uses the source,
    and a "Sources: <ID>, ..." line of links
    under every chart section's description (`save-dashboard` skill, step 3).
    **Licence**: each row's Licence column gives that source's terms from its
