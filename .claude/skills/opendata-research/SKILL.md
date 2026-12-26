@@ -365,7 +365,9 @@ data/<topic>/dashboard-<name>/
    `describe_fields.py` first. Then a script next to the snapshots (e.g.
    `make_dashboard_data.py`) cuts the latest raw snapshot into the dataset
    file(s) and prints which snapshot it used. Keep files small: drop columns and rows the page
-   doesn't use, and drop suppressed (blank) values.
+   doesn't use, and drop suppressed (blank) values. The script has a docstring (how to run it,
+   sources, units, output columns), `assert`s that the data adds up before it writes, and a
+   printed summary; name it in each dataset's `built_by` (`save-dashboard` skill, step 1).
 2. **Page**: write `index.html` as a Dashboard page body (no `<html>`/`<head>`):
    `<style>`, markup with `data-source` marks, and `<script>` using
    `dash.data(id)`, `dash.calc`, `dash.onData`, `dash.colors`,
@@ -401,7 +403,7 @@ data/<topic>/dashboard-<name>/
    one long paragraph (`save-dashboard` skill, step 3).
 3. **`dashboard.json`**: as in the `save-dashboard` skill, with
    `"artifact_url": null` while it is local only. `title`, `attribution` and
-   each dataset's `local_file` and `derived_from` are required. Also write
+   each dataset's `local_file`, `derived_from` and `built_by` are required. Also write
    `licence` (one paragraph: each source's terms, and whether the page is
    shareable), end `attribution` with a short licence line so the
    standalone footer shows it, and add `source_change` (date, replaced,

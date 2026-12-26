@@ -38,7 +38,23 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
 1. **Data**: a script in `data/<topic>/` (e.g. `make_dashboard_data.py`)
    cuts the latest raw snapshot into the dataset file(s) and prints which
    snapshot it used. Keep files small: drop columns and rows the page
-   doesn't use, and drop suppressed (blank) values.
+   doesn't use, and drop suppressed (blank) values. Every such script has:
+   - **A docstring at the top** saying how to run it
+     (`python3 -I data/<topic>/make_<name>_data.py`), its sources and their
+     licences, the units and any conversion (e.g. 1 ktoe = 11.63 GWh), and
+     each output file with its columns, including how any derived column is
+     worked out.
+   - **Checks that stop it writing bad data**: `assert`s that the data adds
+     up (groups sum to their total, parts to the whole, within the source's
+     rounding), that nothing expected is missing, and, where a second table
+     publishes the same totals, that they agree. A check that fails stops the
+     script before it writes anything.
+   - **A short printed summary** of what it read (the snapshot), what it
+     checked (e.g. the largest gap found) and what it wrote (files and rows),
+     with a figure or two from the latest period to compare with the page.
+   - **A `built_by` entry** naming it in each dataset it writes, in
+     `dashboard.json` (step 3).
+   Example: `data/energy/make_energy_flow_data.py`.
 2. **Page**: write `index.html` as a Dashboard page body (no `<html>`/`<head>`):
    `<style>`, markup with `data-source` marks, and `<script>` using
    `dash.data(id)`, `dash.calc`, `dash.onData`, `dash.colors`,
@@ -321,14 +337,21 @@ no publishing approval.
          "title": "...", "description": "...",
          "source": { "...": "the artifact's dataset source, as stored" },
          "local_file": "gfq04_spending.csv",
-         "derived_from": "../cso-GFQ04/2026-10-18.csv"
+         "derived_from": "../cso-GFQ04/2026-10-18.csv",
+         "built_by": "../make_dashboard_data.py"
        }
      }
    }
    ```
    - The keys under `datasets` must be the ids the page passes to
      `dash.data(...)` and `dash.calc` inputs.
-   - `derived_from` points at the raw snapshot the data was cut from.
+   - `derived_from` points at the raw snapshot the data was cut from (a list
+     when there are several).
+   - `built_by` names the script that writes the file, relative to the
+     dashboard folder (`../make_<name>_data.py`); required for every dataset
+     cut by a script. Data typed in by hand says so instead (e.g. "written by
+     hand from the searches logged in ../notes.org"). The housing-supply
+     dashboards named their scripts only in descriptions until 2026-12-26.
    - `attribution` is the footer line of the standalone page: name the publisher, table and units.
    - `summary` is shown on the topic's `summary.html` (opendata-research skill, §4.1). For a dashboard
      saved from claude.ai, write it after looking at the page, then rebuild that summary.
