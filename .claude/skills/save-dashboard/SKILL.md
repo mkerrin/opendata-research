@@ -26,6 +26,7 @@ data/<topic>/
   dashboard-<name>/                # one folder per dashboard, kebab-case name
     index.html                     # the page (the same text that is, or would be, published)
     <dataset>.csv|tsv|json         # each dataset the page reads, cut from the raw snapshot
+    make_<name>_data.py            # the script that cuts them (kept with the page, to publish later)
     dashboard.json                 # title, link if published, datasets, provenance
     standalone.html                # built: offline copy, opens in any browser
 ```
@@ -35,12 +36,13 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
 
 ## Building a report locally (the default)
 
-1. **Data**: a script in `data/<topic>/` (e.g. `make_dashboard_data.py`)
-   cuts the latest raw snapshot into the dataset file(s) and prints which
+1. **Data**: a script in the dashboard's own folder
+   (`data/<topic>/dashboard-<name>/make_<name>_data.py`) cuts the latest raw snapshot into the
+   dataset file(s) beside it and prints which
    snapshot it used. Keep files small: drop columns and rows the page
    doesn't use, and drop suppressed (blank) values. Every such script has:
    - **A docstring at the top** saying how to run it
-     (`python3 -I data/<topic>/make_<name>_data.py`), its sources and their
+     (`python3 -I data/<topic>/dashboard-<name>/make_<name>_data.py`), its sources and their
      licences, the units and any conversion (e.g. 1 ktoe = 11.63 GWh), and
      each output file with its columns, including how any derived column is
      worked out.
@@ -54,6 +56,16 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
      with a figure or two from the latest period to compare with the page.
    - **A `built_by` entry** naming it in each dataset it writes, in
      `dashboard.json` (step 3).
+   - **Paths from the topic folder**: `HERE = Path(__file__).resolve().parent.parent`
+     is `data/<topic>/`, so it reads `HERE / "<source>-<id>"` and writes
+     `HERE / "dashboard-<name>"`. Only the standard library.
+   It lives with the page so it can be published with it later, to show how the
+   data was derived (the energy dashboards' scripts moved there on 2026-12-26;
+   other topics' scripts are still in `data/<topic>/` until next changed). A
+   script feeding several dashboards goes in the main one's folder, and the
+   others' `built_by` point there (`../dashboard-<main>/make_<name>_data.py`).
+   Helper scripts that are not a dashboard's data (downloads, refreshes,
+   extracts several dashboards read) stay in `data/<topic>/`.
    Example: `data/energy/make_energy_flow_data.py`.
 2. **Page**: write `index.html` as a Dashboard page body (no `<html>`/`<head>`):
    `<style>`, markup with `data-source` marks, and `<script>` using
@@ -348,7 +360,9 @@ no publishing approval.
    - `derived_from` points at the raw snapshot the data was cut from (a list
      when there are several).
    - `built_by` names the script that writes the file, relative to the
-     dashboard folder (`../make_<name>_data.py`); required for every dataset
+     dashboard folder (`make_<name>_data.py` when it is in the folder, as it
+     should be; `../make_<name>_data.py` for an older one still in the topic
+     folder); required for every dataset
      cut by a script. Data typed in by hand says so instead (e.g. "written by
      hand from the searches logged in ../notes.org"). The housing-supply
      dashboards named their scripts only in descriptions until 2026-12-26.

@@ -119,9 +119,10 @@ data/<topic>/                     # kebab-case topic, e.g. ferry-fares, school-p
   <source>-<id>/                  # e.g. cso-GFQ04, dgi-voted-public-expenditure
     source.json                   # where it came from (below)
     YYYY-MM-DD.csv                # one raw snapshot per download date, never edited
-  <analysis>.py                   # scripts that read snapshots
+  <analysis>.py                   # analysis, download and refresh scripts that read snapshots
   <outputs>.png / .csv            # derived outputs, named after the script
-  dashboard-<name>/               # local HTML reports and dashboards (§4), standalone.html offline
+  dashboard-<name>/               # local HTML reports and dashboards (§4), standalone.html offline,
+                                  #   with the make_<name>_data.py that cuts their data
   summary.html                    # built: one short page listing the topic's dashboards (§4.1)
 ```
 
@@ -353,7 +354,8 @@ without rewriting it:
 data/<topic>/dashboard-<name>/
   index.html        # the page, written against the dash API below
   <dataset>.csv     # each dataset the page reads, cut from the raw snapshot
-  dashboard.json    # title, attribution, datasets (local_file, derived_from)
+  make_<name>_data.py  # the script that cuts them (built_by)
+  dashboard.json    # title, attribution, datasets (local_file, derived_from, built_by)
   standalone.html   # built: d3 + data + runtime inlined, works offline
 ```
 
@@ -362,8 +364,8 @@ data/<topic>/dashboard-<name>/
    `notes.org`) to pick the dimensions, categories, statistics and periods
    the page needs, and the shared dimension ids to join tables on. Don't
    re-profile the raw CSV by hand. If a dataset has no `fields` yet, run
-   `describe_fields.py` first. Then a script next to the snapshots (e.g.
-   `make_dashboard_data.py`) cuts the latest raw snapshot into the dataset
+   `describe_fields.py` first. Then a script in the dashboard folder
+   (`dashboard-<name>/make_<name>_data.py`) cuts the latest raw snapshot into the dataset
    file(s) and prints which snapshot it used. Keep files small: drop columns and rows the page
    doesn't use, and drop suppressed (blank) values. The script has a docstring (how to run it,
    sources, units, output columns), `assert`s that the data adds up before it writes, and a

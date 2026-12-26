@@ -165,8 +165,8 @@ data/<topic>/                    # e.g. ferry-fares, school-places (each topic's
   cso-<MATRIX>/ | dgi-<name>/    # one folder per dataset
     source.json                  # provenance, snapshots (sha256, latest period), fields, measures
     YYYY-MM-DD.csv               # raw snapshot, never edited
-  make_*.py, *.py                # scripts that cut the latest snapshot into derived data
-  dashboard-<name>/              # index.html, data CSVs, dashboard.json, standalone.html (built)
+  *.py                           # download, refresh and analysis scripts (older topics: make_*.py data scripts too)
+  dashboard-<name>/              # index.html, data CSVs, make_<name>_data.py (cuts them), dashboard.json, standalone.html (built)
   summary.html                   # built by build_summary.py: the topic's dashboards at a glance
   sources.html                   # built by build_sources.py: every dashboard's data sources, one row per dataset
 ```
