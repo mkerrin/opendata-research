@@ -31,8 +31,8 @@ What it does, in order (it stops at the first problem and changes nothing):
      about.html                     the About page, rendered from about.org at the repository root
    Every page's breadcrumb row ends with an About link on the right, and the breadcrumb bar of every dashboard
    already on the branch is rewritten, so all published pages carry the current bar.
-   A published page that links to other dashboards of its topic also gets a small script after the bar, listing
-   the topic's dashboards on the branch: at load, and whenever the page's own script adds links, it turns a link
+   A published page that links to other dashboards (of its topic, or of another as ../../<topic>/dashboard-x/) also
+   gets a small script after the bar, listing the linked dashboards on the branch: at load, and whenever the page's own script adds links, it turns a link
    to a dashboard not in that list into plain text, so nothing on the web points at a missing page. The list is
    rewritten in every page on every publish, so publishing a dashboard later brings the links to it back
    everywhere without republishing the pages that link to it.
@@ -75,8 +75,14 @@ CRUMBS_CLASS = "pub-crumbs"
 ABOUT_CLASS = "pub-about"     # the About link, at the right-hand end of every page's breadcrumb row
 ABOUT_PAGE = "about.html"     # at the site root, rendered from about.org at the repository root
 ABOUT_SOURCE = "about.org"
-# A link from one dashboard to another of the same topic: a page, not a file this one needs.
-SIBLING_REF = re.compile(r"\.\./(dashboard-[a-z0-9-]+)/standalone\.html")
+# A link from one dashboard to another, of the same topic (../dashboard-x/) or another (../../<topic>/dashboard-x/):
+# a page, not a file this one needs. The site keeps the <topic>/<dashboard>/ layout, so both work once published.
+SIBLING_REF = re.compile(r"\.\./(?:\.\./([a-z0-9-]+)/)?(dashboard-[a-z0-9-]+)/standalone\.html")
+
+
+def linked_boards(page: str, topic: str) -> set[str]:
+    """The dashboards a page links to, as '<topic>/<dashboard>'."""
+    return {f"{t or topic}/{d}" for t, d in SIBLING_REF.findall(page)}
 LINKS_ID = "pub-links"
 LOCAL_REF = re.compile(r"""\b(?:src|href|poster)\s*=\s*["']([^"'#][^"']*)["']|url\(\s*["']?([^"')]+)["']?\s*\)""")
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.I)
@@ -182,16 +188,17 @@ def with_breadcrumbs(page: str, site: str, topic: str, title: str) -> str:
     die("standalone.html has neither <div id=\"dash-root\"> nor <body>: cannot add the breadcrumb bar")
 
 
-def links_block(published: set[str]) -> str:
-    """The script, after the breadcrumb bar, that unlinks links to dashboards of the topic not on the web."""
+def links_block(published: set[str], topic: str) -> str:
+    """The script, after the breadcrumb bar, that unlinks links to dashboards not on the web. published holds
+    '<topic>/<dashboard>' for every dashboard on the branch that the page links to."""
     names = json.dumps(sorted(published))
-    return (f'<script id="{LINKS_ID}">/* publish-dashboard: dashboards of this topic on the web; links to others '
-            f'become plain text */(() => {{ const on = new Set({names}); '
-            r"const re = /^\.\.\/(dashboard-[a-z0-9-]+)\/standalone\.html/; "
+    return (f'<script id="{LINKS_ID}">/* publish-dashboard: linked dashboards on the web; links to others '
+            f'become plain text */(() => {{ const on = new Set({names}), topic = {json.dumps(topic)}; '
+            r"const re = /^\.\.\/(?:\.\.\/([a-z0-9-]+)\/)?(dashboard-[a-z0-9-]+)\/standalone\.html/; "
             "const fix = (root) => { if (!root.querySelectorAll) return; "
             "const all = root.matches && root.matches('a[href]') ? [root] : [...root.querySelectorAll('a[href]')]; "
             "for (const a of all) { const m = re.exec(a.getAttribute('href') || ''); "
-            "if (m && !on.has(m[1])) a.replaceWith(document.createTextNode(a.textContent)); } }; "
+            "if (m && !on.has((m[1] || topic) + '/' + m[2])) a.replaceWith(document.createTextNode(a.textContent)); } }; "
             "new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) fix(n); })"
             ".observe(document.documentElement, { childList: true, subtree: true }); "
             "document.addEventListener('DOMContentLoaded', () => fix(document)); })();</script>\n")
@@ -200,11 +207,13 @@ def links_block(published: set[str]) -> str:
 LINKS_BLOCK = re.compile(r'<script id="' + LINKS_ID + r'">.*?</script>\n', re.S)
 
 
-def with_sibling_links(page: str, published: set[str]) -> str:
-    """The published page with its links block (re)written, if it links to other dashboards; else as it is."""
-    if not SIBLING_REF.search(LINKS_BLOCK.sub("", page)):
+def with_sibling_links(page: str, on_web: set[str], topic: str) -> str:
+    """The published page with its links block (re)written, if it links to other dashboards; else as it is.
+    on_web holds '<topic>/<dashboard>' for every dashboard on the branch."""
+    linked = linked_boards(LINKS_BLOCK.sub("", page), topic)
+    if not linked:
         return page
-    block = links_block(published)
+    block = links_block(linked & on_web, topic)
     if LINKS_BLOCK.search(page):
         return LINKS_BLOCK.sub(lambda _: block, page, count=1)
     m = CRUMBS_BLOCK.search(page)
@@ -217,8 +226,7 @@ def refresh_crumbs(wt: Path) -> list[str]:
     """Rewrite the breadcrumb bar of every published standalone.html on the branch (e.g. after the bar changes),
     from its published dashboard.json, and its list of the topic's dashboards on the web (with_sibling_links).
     Returns the pages that changed."""
-    on_web = {t.name: {d.name for d in t.iterdir() if (d / "dashboard.json").exists()}
-              for t in (wt / SITE_DIR).iterdir() if t.is_dir()} if (wt / SITE_DIR).exists() else {}
+    on_web = {f"{m.parent.parent.name}/{m.parent.name}" for m in (wt / SITE_DIR).glob("*/*/dashboard.json")}
     changed = []
     for meta_path in sorted((wt / SITE_DIR).glob("*/*/dashboard.json")):
         page_path = meta_path.parent / "standalone.html"
@@ -231,7 +239,7 @@ def refresh_crumbs(wt: Path) -> list[str]:
         topic = meta_path.parent.parent.name
         old = page_path.read_text(encoding="utf-8")
         new = with_breadcrumbs(old, SITE_TITLE, title_of(topic, [meta]), meta.get("title") or meta_path.parent.name)
-        new = with_sibling_links(new, on_web.get(topic, set()))
+        new = with_sibling_links(new, on_web, topic)
         if new != old:
             page_path.write_text(new, encoding="utf-8")
             changed.append(str(page_path.relative_to(wt)))
@@ -647,9 +655,9 @@ def main() -> None:
             print(f"topic page: {base}{SITE_DIR}/{topic}/")
             print(f"target:     {BRANCH}:{rel}")
             print(f"address:    {url}")
-            linked = sorted(set(SIBLING_REF.findall(copies[Path("standalone.html")].decode("utf-8"))) - {board.name})
+            linked = sorted(linked_boards(copies[Path("standalone.html")].decode("utf-8"), topic) - {f"{topic}/{board.name}"})
             if linked:
-                here = {d.name for d in (wt / SITE_DIR / topic).iterdir() if (d / "dashboard.json").exists()}
+                here = {f"{m.parent.parent.name}/{m.parent.name}" for m in (wt / SITE_DIR).glob("*/*/dashboard.json")}
                 off = [d for d in linked if d not in here]
                 print(f"links to:   {len(linked)} other dashboards; {len(linked) - len(off)} on the web"
                       + (f", {len(off)} not (shown as plain text until published): {', '.join(off)}" if off else ""))
