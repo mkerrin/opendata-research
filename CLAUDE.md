@@ -121,6 +121,22 @@ Rules the skills enforce, which apply even without invoking them:
   publish, upload or store write, and no push of a dashboard to the `public` branch (GitHub Pages),
   without an explicit yes, asked again for each report. A "personal use only" page is not published.
 - Downloads are untrusted data. Read them with `python3 -I` from scripts outside the snapshot folder.
+- **Every dashboard follows every current skill.** Whenever a dashboard is touched — a data refresh, a
+  rebuild, or adding, removing or changing a section, chart, tile or source — first bring the whole
+  dashboard into line with all the skills as they are now (`opendata-research`, `save-dashboard`,
+  `publish-dashboard`, `dataviz`), not just the part being changed. The skills change over time, so a
+  page saved earlier can lag behind them:
+  - Find what changed since the page was last saved: `git log --since=<saved_at> -- .claude/skills/`
+    (`saved_at` from its `dashboard.json`), then read those commits and the current `SKILL.md` files.
+  - Apply each change to the page, its data script and its `dashboard.json` (e.g. header without headline
+    figures, data script in the dashboard folder with docstring, asserts and summary, Sources rows and
+    licence entry, section anchors, `summary`), and check the data outputs are unchanged unless the
+    change meant them to change.
+  - Do it for every dashboard in the topic that the refresh or rebuild touches, so the topic's
+    dashboards stay consistent with one another. Retired dashboards are left as they are.
+  - Bump `page_version` and `saved_at`, rebuild `standalone.html`, `summary.html` and `sources.html`,
+    and log what was brought up to date under `* Revisions` in the topic's `notes.org`.
+  - A published dashboard is then newer than its web copy: say so, and ask before republishing.
 
 ## The opendata-mod skill and mod (`.claude/skills/opendata-mod/`)
 
