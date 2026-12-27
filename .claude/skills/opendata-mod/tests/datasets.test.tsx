@@ -318,38 +318,29 @@ test('a new topic shows the datasets tab again', async ($, on) => {
   await again.unmount()
 })
 
-test('a dashboard whose files were written this session is marked updated and listed first', async ($, on) => {
+test('a dashboard whose files were written this session is marked ● like a used dataset', async ($, on) => {
   const START = Date.UTC(2026, 11, 27, 9, 0)
   engine(on, SOURCE, BOARD_JSON, {
     startedAt: START,
-    files: [
-      file('dashboard.json', START + 60_000),
-      file('standalone.html', START + 120_000),
-      file('monthly.csv', START + 30_000),
-      file('index.html', START - 86_400_000),
-    ],
+    files: [file('dashboard.json', START + 60_000), file('index.html', START - 86_400_000)],
   })
 
+  // No tool call names the dashboard folder: only its files changed.
   await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
   const ui = await $.ui.mount(PANE)
-  expect(await ui.find({ type: 'Text', text: /· 1 dashboard \(1 updated\) · / })).toBeTruthy()
-  expect(await ui.find({ text: /Dashboards \(1, 1 ✎\)/ })).toBeTruthy()
   await ui.press({ key: 'tab-dashboards' })
-  expect(await ui.find({ type: 'Text', text: /✎ updated/ })).toBeTruthy()
-  // Newest first; index.html is older than the session, so not listed.
-  expect(await ui.find({ type: 'Text', text: /^updated this session, .+: standalone\.html, dashboard\.json, monthly\.csv$/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /^● Housing supply, monthly$/ })).toBeTruthy()
   await ui.unmount()
 })
 
-test('a dashboard with no file written this session is not marked updated', async ($, on) => {
+test('a dashboard with no file written this session is not marked', async ($, on) => {
   const START = Date.UTC(2026, 11, 27, 9, 0)
   engine(on, SOURCE, BOARD_JSON, { startedAt: START, files: [file('dashboard.json', START - 1), file('index.html', START - 5)] })
 
   await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
   const ui = await $.ui.mount(PANE)
-  expect(await ui.find({ type: 'Text', text: /updated\)/ })).toBeFalsy()
   await ui.press({ key: 'tab-dashboards' })
   expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
-  expect(await ui.find({ type: 'Text', text: /updated this session/ })).toBeFalsy()
+  expect(await ui.find({ type: 'Text', text: /●/ })).toBeFalsy()
   await ui.unmount()
 })
