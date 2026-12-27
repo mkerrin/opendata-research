@@ -126,8 +126,9 @@ Rules the skills enforce, which apply even without invoking them:
   dashboard into line with all the skills as they are now (`opendata-research`, `save-dashboard`,
   `publish-dashboard`, `dataviz`), not just the part being changed. The skills change over time, so a
   page saved earlier can lag behind them:
-  - Find what changed since the page was last saved: `git log --since=<saved_at> -- .claude/skills/`
-    (`saved_at` from its `dashboard.json`), then read those commits and the current `SKILL.md` files.
+  - Find what changed since the page was last saved: `git log --since="<saved_at> 00:00" -- .claude/skills/`
+    (`saved_at` from its `dashboard.json`; give the time, as a bare date means that date at the current time of
+    day and misses that morning's commits), then read those commits and the current `SKILL.md` files.
   - Apply each change to the page, its data script and its `dashboard.json` (e.g. header without headline
     figures, data script in the dashboard folder with docstring, asserts and summary, Sources rows and
     licence entry, section anchors, `summary`), and check the data outputs are unchanged unless the
