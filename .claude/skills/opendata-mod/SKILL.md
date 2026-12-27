@@ -54,6 +54,12 @@ snapshot and latest period. Skip `dashboard-*` folders there, and list the dashb
   listed only with the Retired filter ticked, dimmed, with a line saying when and why. The topic header counts
   them apart (`+1 retired`).
 - Folders a tool call named this session are marked ● and listed first (datasets open).
+- **Updated this session**: a dashboard with any file in its folder (page, data CSVs, `dashboard.json`,
+  `standalone.html`) modified since the session started is marked `✎ updated`, with a line giving the time and the
+  files, newest first, and listed before the others. It goes by the files' modification times, so a dashboard
+  rebuilt by a script counts even when no tool call named its folder. The topic header and the Dashboards tab
+  count them (`(2 updated)`, `Dashboards (8, 2 ✎)`). Publishing does not count: `publish_dashboard.py` keeps
+  `dashboard.json`'s modification time.
 - `source.json`, `dashboard.json` and `index.html` are read again after every tool call under
   the topic.
 

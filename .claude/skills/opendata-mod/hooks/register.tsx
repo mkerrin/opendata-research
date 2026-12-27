@@ -28,7 +28,7 @@ const datasets = atom(
 const dashboards = atom(
   { plugin: 'opendata-mod', key: 'dashboards' } as const,
   { topic: null, list: [] },
-  { shape: 'dashboards-1' },
+  { shape: 'dashboards-2' },
 )
 const tab = atom({ plugin: 'opendata-mod', key: 'tab' } as const, 'datasets' as PaneTab)
 const boardFilter = atom(
@@ -387,6 +387,43 @@ export const summariseDashboard = (
 const readIf = async ($: EngineInterface, path: string) =>
   (await $.fs.exists(path)) ? $.fs.read(path) : null
 
+let startedAt: number | null | undefined
+
+/** When this session started (ms since the epoch), or null when the engine can't say: then nothing is marked updated. */
+const sessionStart = async ($: EngineInterface): Promise<number | null> => {
+  if (startedAt === undefined) {
+    try {
+      const at = (await $.session.usage()).startedAt
+      startedAt = typeof at === 'number' && at > 0 ? at : null
+    } catch {
+      startedAt = null
+    }
+  }
+
+  return startedAt
+}
+
+type Entry = { name: string; kind: string; mtimeMs: number }
+
+/** The folder's files modified at or after `since`, newest first. */
+export const changedSince = (entries: readonly Entry[], since: number): Entry[] =>
+  entries
+    .filter(entry => entry.kind === 'file' && entry.mtimeMs >= since)
+    .sort((a, b) => b.mtimeMs - a.mtimeMs)
+
+/** 14:05 for today, else 2026-12-25 14:05, in local time. */
+const when = (ms: number) => {
+  const d = new Date(ms)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}`
+  const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  const today = new Date()
+  const isToday = d.toDateString() === today.toDateString()
+  return isToday ? time : `${day} ${time}`
+}
+
+const MAX_CHANGED_FILES = 4
+
 const loadDashboards = async (
   $: EngineInterface,
   name: string,
@@ -402,16 +439,22 @@ const loadDashboards = async (
     .map(entry => entry.name)
     .sort()
 
+  const started = await sessionStart($)
   const list = await Promise.all(
     folders.map(async folder => {
       const at = `${dir}/${folder}`
-      const [json, html, hasStandalone] = await Promise.all([
+      const [json, html, hasStandalone, entries] = await Promise.all([
         readIf($, `${at}/dashboard.json`).catch(() => null),
         readIf($, `${at}/index.html`).catch(() => null),
         $.fs.exists(`${at}/standalone.html`).catch(() => false),
+        started === null ? Promise.resolve([]) : $.fs.list(at).catch(() => []),
       ])
+      const board = summariseDashboard(folder, at, json, html, hasStandalone)
+      const changed = started === null ? [] : changedSince(entries, started)
 
-      return summariseDashboard(folder, at, json, html, hasStandalone)
+      return changed.length === 0
+        ? board
+        : { ...board, changedFiles: changed.map(f => f.name), changedAt: changed[0]?.mtimeMs }
     }),
   )
 
@@ -585,8 +628,10 @@ export const register: Register = on => {
 
     const boards = boardsLoaded.topic === current ? boardsLoaded.list : []
     const boardUsed = (b: Dashboard) => usedHere.includes(b.folder)
+    // Updated this session: a file in its folder was written since the session started, by any tool or script.
+    const boardChanged = (b: Dashboard) => b.changedFiles !== undefined && b.changedFiles.length > 0
     // Each dashboard is retired (kept as a record), public (on the web) or local only; the filters across the top
-    // of the Dashboards tab choose which are listed, those used this session first.
+    // of the Dashboards tab choose which are listed: those updated this session first, then those used.
     const kind = (b: Dashboard): keyof BoardFilter =>
       b.retired !== undefined ? 'retired' : b.publishedUrl !== undefined ? 'public' : 'local'
     const live = boards.filter(b => b.retired === undefined)
@@ -604,7 +649,13 @@ export const register: Register = on => {
         {`${filter[k] ? '☑' : '☐'} ${text} (${count(k)})`}
       </Button>
     )
-    const usedFirst = (bs: Dashboard[]) => [...bs.filter(boardUsed), ...bs.filter(b => !boardUsed(b))]
+    const changedCount = live.filter(boardChanged).length
+    const usedFirst = (bs: Dashboard[]) => {
+      const rank = (b: Dashboard) => (boardChanged(b) ? 0 : boardUsed(b) ? 1 : 2)
+      const order = (a: Dashboard, c: Dashboard) =>
+        rank(a) - rank(c) || (rank(a) === 0 ? (c.changedAt ?? 0) - (a.changedAt ?? 0) : 0)
+      return [...bs].sort(order)
+    }
     const datasetFolders = new Set(list.map(d => d.folder))
     const setTab = (to: PaneTab) => () => void update($, tab, () => to)
     const tabButton = (to: PaneTab, hotkey: string, text: string) => (
@@ -621,9 +672,17 @@ export const register: Register = on => {
 
     const boardCard = (b: Dashboard) => (
       <Box key={b.folder} flexDirection="column" marginTop={1}>
-        <Text bold={boardUsed(b)} dimColor={b.retired !== undefined} wrap="wrap">
+        <Text bold={boardUsed(b) || boardChanged(b)} dimColor={b.retired !== undefined} wrap="wrap">
           {boardUsed(b) ? '● ' : ''}{b.title}
+          {boardChanged(b) && <Text color="success">{'  ✎ updated'}</Text>}
         </Text>
+        {boardChanged(b) && (
+          <Text color="success" wrap="wrap">
+            {`updated this session${b.changedAt === undefined ? '' : `, ${when(b.changedAt)}`}: `}
+            {b.changedFiles!.slice(0, MAX_CHANGED_FILES).join(', ')}
+            {b.changedFiles!.length > MAX_CHANGED_FILES ? `, +${b.changedFiles!.length - MAX_CHANGED_FILES} more` : ''}
+          </Text>
+        )}
         {b.retired !== undefined && <Text color="warning" wrap="wrap">{`retired ${b.retired}`}</Text>}
         <Text dimColor wrap="wrap">
           {[
@@ -683,12 +742,12 @@ export const register: Register = on => {
           <Text dimColor size="caption">TOPIC</Text>
           <Text bold color="claude" size="heading" wrap="wrap">{topicTitle(current)}</Text>
           <Text dimColor wrap="wrap">
-            data/{current}/ · {list.length} dataset{list.length === 1 ? '' : 's'} · {live.length} dashboard{live.length === 1 ? '' : 's'}{retiredBoards.length > 0 ? ` (+${retiredBoards.length} retired)` : ''} · {list.filter(isUsed).length} used this session
+            data/{current}/ · {list.length} dataset{list.length === 1 ? '' : 's'} · {live.length} dashboard{live.length === 1 ? '' : 's'}{retiredBoards.length > 0 ? ` (+${retiredBoards.length} retired)` : ''}{changedCount > 0 ? ` (${changedCount} updated)` : ''} · {list.filter(isUsed).length} used this session
           </Text>
         </Box>
         <Box flexDirection="row" gap={1} marginTop={1}>
           {tabButton('datasets', '1', `Datasets (${list.length})`)}
-          {tabButton('dashboards', '2', `Dashboards (${boards.length})`)}
+          {tabButton('dashboards', '2', `Dashboards (${boards.length}${changedCount > 0 ? `, ${changedCount} ✎` : ''})`)}
         </Box>
         {shown === 'dashboards' && boards.length > 0 && (
           <Box flexDirection="row" gap={2}>

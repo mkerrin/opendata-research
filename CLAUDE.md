@@ -143,7 +143,9 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   date, on the web (`published`, from the `publish-dashboard` skill) or local, section ids, source
   dataset folders, and buttons that open `standalone.html`, the web copy and any claude.ai artifact in
   the default browser. A dashboard with `retired` in its `dashboard.json` is listed only with the Retired filter ticked, with when and why.
-  Folders a tool call named this session are marked ● and listed first.
+  Folders a tool call named this session are marked ● and listed first. A dashboard with a file in its folder
+  modified since the session started (however it was written) is marked `✎ updated`, with the time and the files,
+  and listed before the rest; the header and the Dashboards tab count them.
 - It re-reads `source.json` after every matching tool call, so a new snapshot or a
   `describe_fields.py` run shows up straight away. The pane depends on the `source.json` keys
   `describe_fields.py` and the `opendata-research` skill write (`snapshots[].latest_period`,

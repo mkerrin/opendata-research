@@ -62,7 +62,18 @@ const PANE = {
   },
 } as const
 
-const engine = (on: Parameters<TestBody>[1], source = SOURCE, boardJson = BOARD_JSON) => {
+type Entry = { name: string; kind: 'file' | 'dir'; size: number; mtimeMs: number; isLink: boolean }
+const file = (name: string, mtimeMs: number): Entry => ({ name, kind: 'file', size: 10, mtimeMs, isLink: false })
+
+const engine = (
+  on: Parameters<TestBody>[1],
+  source = SOURCE,
+  boardJson = BOARD_JSON,
+  board?: { startedAt: number; files: Entry[] },
+) => {
+  if (board !== undefined) {
+    on('session.usage', () => ({ value: { startedAt: board.startedAt, context: {}, rateLimits: {} } as never }))
+  }
   on('ui.status', () => ({ value: undefined }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('tool.call', () => ({ result: {} }))
@@ -77,8 +88,8 @@ const engine = (on: Parameters<TestBody>[1], source = SOURCE, boardJson = BOARD_
       `${BOARD}/standalone.html`,
     ].includes(e.path),
   }))
-  on('fs.list', () => ({
-    value: [
+  on('fs.list', (_, e) => ({
+    value: board !== undefined && e.path === BOARD ? board.files : [
       { name: 'cso-HSM14', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
       { name: 'cso-NOSRC', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
       { name: 'dashboard-monthly', kind: 'dir', size: 0, mtimeMs: 0, isLink: false },
@@ -305,4 +316,40 @@ test('a new topic shows the datasets tab again', async ($, on) => {
   const again = await $.ui.mount(PANE)
   expect(await again.find({ type: 'Text', text: /^Housing completions$/ })).toBeTruthy()
   await again.unmount()
+})
+
+test('a dashboard whose files were written this session is marked updated and listed first', async ($, on) => {
+  const START = Date.UTC(2026, 11, 27, 9, 0)
+  engine(on, SOURCE, BOARD_JSON, {
+    startedAt: START,
+    files: [
+      file('dashboard.json', START + 60_000),
+      file('standalone.html', START + 120_000),
+      file('monthly.csv', START + 30_000),
+      file('index.html', START - 86_400_000),
+    ],
+  })
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const ui = await $.ui.mount(PANE)
+  expect(await ui.find({ type: 'Text', text: /· 1 dashboard \(1 updated\) · / })).toBeTruthy()
+  expect(await ui.find({ text: /Dashboards \(1, 1 ✎\)/ })).toBeTruthy()
+  await ui.press({ key: 'tab-dashboards' })
+  expect(await ui.find({ type: 'Text', text: /✎ updated/ })).toBeTruthy()
+  // Newest first; index.html is older than the session, so not listed.
+  expect(await ui.find({ type: 'Text', text: /^updated this session, .+: standalone\.html, dashboard\.json, monthly\.csv$/ })).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a dashboard with no file written this session is not marked updated', async ($, on) => {
+  const START = Date.UTC(2026, 11, 27, 9, 0)
+  engine(on, SOURCE, BOARD_JSON, { startedAt: START, files: [file('dashboard.json', START - 1), file('index.html', START - 5)] })
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const ui = await $.ui.mount(PANE)
+  expect(await ui.find({ type: 'Text', text: /updated\)/ })).toBeFalsy()
+  await ui.press({ key: 'tab-dashboards' })
+  expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /updated this session/ })).toBeFalsy()
+  await ui.unmount()
 })

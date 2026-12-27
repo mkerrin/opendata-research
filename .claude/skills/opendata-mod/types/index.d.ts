@@ -71,6 +71,13 @@ export type Dashboard = {
   /** ids of the page's header and sections, in page order (index.html). */
   sections: string[]
   hasStandalone: boolean
+  /**
+   * Files in the folder modified since this session started (page, data, dashboard.json, standalone.html), newest
+   * first: the dashboard was updated this session, however the files were written. Absent when none were.
+   */
+  changedFiles?: string[]
+  /** Modification time (ms since the epoch) of the newest of `changedFiles`. */
+  changedAt?: number
   /** dashboard.json could not be read or parsed. */
   error?: string
 }
