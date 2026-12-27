@@ -1,0 +1,181 @@
+year,stage,sei05_gwh,flows_gwh
+1990,Primary energy supply including non energy,117823.5,117835.2
+1990,Non-energy consumption,7175.7,7175.7
+1990,Final energy consumption,84305.9,84294.2
+1990,Own use and distribution losses,3349.4,3349.4
+1990,Sum of all transformation input,59603.8,59603.8
+1991,Primary energy supply including non energy,120265.8,120254.2
+1991,Non-energy consumption,7419.9,7419.9
+1991,Final energy consumption,86620.2,86620.2
+1991,Own use and distribution losses,3442.5,3442.5
+1991,Sum of all transformation input,61011.0,61011.0
+1992,Primary energy supply including non energy,120184.4,120172.8
+1992,Non-energy consumption,7175.7,7164.1
+1992,Final energy consumption,85189.8,85201.4
+1992,Own use and distribution losses,3570.4,3570.4
+1992,Sum of all transformation input,65476.9,65476.9
+1993,Primary energy supply including non energy,122242.9,122242.9
+1993,Non-energy consumption,6477.9,6477.9
+1993,Final energy consumption,88283.3,88295.0
+1993,Own use and distribution losses,3489.0,3477.4
+1993,Sum of all transformation input,65488.5,65488.5
+1994,Primary energy supply including non energy,127895.1,127883.5
+1994,Non-energy consumption,7071.0,7071.0
+1994,Final energy consumption,91423.4,91435.1
+1994,Own use and distribution losses,3547.2,3547.2
+1994,Sum of all transformation input,71815.2,71815.2
+1995,Primary energy supply including non energy,129151.2,129162.8
+1995,Non-energy consumption,6094.1,6094.1
+1995,Final energy consumption,92795.8,92795.8
+1995,Own use and distribution losses,4024.0,4035.6
+1995,Sum of all transformation input,72838.7,72838.7
+1996,Primary energy supply including non energy,136780.4,136792.1
+1996,Non-energy consumption,6512.8,6512.8
+1996,Final energy consumption,96936.1,96947.7
+1996,Own use and distribution losses,4256.6,4256.6
+1996,Sum of all transformation input,74408.7,74408.7
+1997,Primary energy supply including non energy,144107.3,144107.3
+1997,Non-energy consumption,7989.8,7989.8
+1997,Final energy consumption,100553.0,100553.0
+1997,Own use and distribution losses,4245.0,4245.0
+1997,Sum of all transformation input,85829.4,85829.4
+1998,Primary energy supply including non energy,153364.8,153353.2
+1998,Non-energy consumption,7280.4,7268.8
+1998,Final energy consumption,108810.3,108821.9
+1998,Own use and distribution losses,4535.7,4535.7
+1998,Sum of all transformation input,90179.0,90179.0
+1999,Primary energy supply including non energy,161912.9,161936.1
+1999,Non-energy consumption,6989.6,6989.6
+1999,Final energy consumption,115648.7,115660.4
+1999,Own use and distribution losses,4419.4,4419.4
+1999,Sum of all transformation input,90807.0,90807.0
+2000,Primary energy supply including non energy,168286.1,168286.1
+2000,Non-energy consumption,7745.6,7757.2
+2000,Final energy consumption,125766.8,125755.2
+2000,Own use and distribution losses,4768.3,4768.3
+2000,Sum of all transformation input,97215.2,97215.2
+2001,Primary energy supply including non energy,176217.8,176217.8
+2001,Non-energy consumption,6443.0,6443.0
+2001,Final energy consumption,130977.1,130977.1
+2001,Own use and distribution losses,5152.1,5152.1
+2001,Sum of all transformation input,102541.7,102541.7
+2002,Primary energy supply including non energy,177508.7,177497.1
+2002,Non-energy consumption,6733.8,6722.1
+2002,Final energy consumption,131523.7,131523.7
+2002,Own use and distribution losses,5384.7,5384.7
+2002,Sum of all transformation input,98471.2,98471.2
+2003,Primary energy supply including non energy,172926.5,172903.2
+2003,Non-energy consumption,2523.7,2512.1
+2003,Final energy consumption,135268.5,135268.5
+2003,Own use and distribution losses,5477.7,5489.4
+2003,Sum of all transformation input,96598.8,96598.8
+2004,Primary energy supply including non energy,178974.1,178962.4
+2004,Non-energy consumption,2767.9,2767.9
+2004,Final energy consumption,138513.3,138501.7
+2004,Own use and distribution losses,5512.6,5524.2
+2004,Sum of all transformation input,92028.2,92028.2
+2005,Primary energy supply including non energy,189557.4,189534.1
+2005,Non-energy consumption,5361.4,5361.4
+2005,Final energy consumption,146386.8,146375.2
+2005,Own use and distribution losses,6129.0,6117.4
+2005,Sum of all transformation input,96936.1,96936.1
+2006,Primary energy supply including non energy,188813.1,188813.1
+2006,Non-energy consumption,4047.2,4047.2
+2006,Final energy consumption,150364.3,150387.5
+2006,Own use and distribution losses,6280.2,6291.8
+2006,Sum of all transformation input,95214.8,95214.8
+2007,Primary energy supply including non energy,189266.6,189266.6
+2007,Non-energy consumption,1256.0,1256.0
+2007,Final energy consumption,152504.2,152504.2
+2007,Own use and distribution losses,6047.6,6047.6
+2007,Sum of all transformation input,98110.7,98110.7
+2008,Primary energy supply including non energy,193313.9,193313.9
+2008,Non-energy consumption,3244.8,3244.8
+2008,Final energy consumption,153202.0,153225.2
+2008,Own use and distribution losses,6338.4,6338.4
+2008,Sum of all transformation input,96540.6,96540.6
+2009,Primary energy supply including non energy,175019.9,175019.9
+2009,Non-energy consumption,3058.7,3058.7
+2009,Final energy consumption,139141.3,139118.1
+2009,Own use and distribution losses,5849.9,5849.9
+2009,Sum of all transformation input,86515.6,86515.6
+2010,Primary energy supply including non energy,175008.2,174996.6
+2010,Non-energy consumption,3814.6,3814.6
+2010,Final energy consumption,138083.0,138083.0
+2010,Own use and distribution losses,5280.0,5291.7
+2010,Sum of all transformation input,90027.8,90027.8
+2011,Primary energy supply including non energy,163378.2,163366.6
+2011,Non-energy consumption,3442.5,3442.5
+2011,Final energy consumption,128744.1,128732.5
+2011,Own use and distribution losses,4803.2,4791.6
+2011,Sum of all transformation input,83945.3,83945.3
+2012,Primary energy supply including non energy,159458.9,159458.9
+2012,Non-energy consumption,3128.5,3128.5
+2012,Final energy consumption,124603.8,124615.5
+2012,Own use and distribution losses,4873.0,4861.3
+2012,Sum of all transformation input,87457.6,87457.6
+2013,Primary energy supply including non energy,158295.9,158307.6
+2013,Non-energy consumption,3349.4,3349.4
+2013,Final energy consumption,126755.4,126755.4
+2013,Own use and distribution losses,4710.2,4710.2
+2013,Sum of all transformation input,80421.5,80421.5
+2014,Primary energy supply including non energy,156411.9,156411.9
+2014,Non-energy consumption,2337.6,2337.6
+2014,Final energy consumption,126360.0,126360.0
+2014,Own use and distribution losses,4652.0,4652.0
+2014,Sum of all transformation input,78095.5,78095.5
+2015,Primary energy supply including non energy,164238.9,164250.5
+2015,Non-energy consumption,2407.4,2407.4
+2015,Final energy consumption,132582.0,132593.6
+2015,Own use and distribution losses,5082.3,5082.3
+2015,Sum of all transformation input,86445.8,86445.8
+2016,Primary energy supply including non energy,171914.7,171903.0
+2016,Non-energy consumption,3070.3,3070.3
+2016,Final energy consumption,137071.2,137059.6
+2016,Own use and distribution losses,4721.8,4721.8
+2016,Sum of all transformation input,89853.4,89853.4
+2017,Primary energy supply including non energy,170344.6,170344.6
+2017,Non-energy consumption,2791.2,2791.2
+2017,Final energy consumption,138094.6,138106.2
+2017,Own use and distribution losses,4896.2,4907.9
+2017,Sum of all transformation input,87097.1,87097.1
+2018,Primary energy supply including non energy,173938.3,173938.3
+2018,Non-energy consumption,2698.2,2698.2
+2018,Final energy consumption,144421.3,144456.2
+2018,Own use and distribution losses,5093.9,5093.9
+2018,Sum of all transformation input,82235.7,82235.7
+2019,Primary energy supply including non energy,172705.5,172693.9
+2019,Non-energy consumption,2779.6,2779.6
+2019,Final energy consumption,144386.5,144351.6
+2019,Own use and distribution losses,4919.5,4919.5
+2019,Sum of all transformation input,75432.2,75432.2
+2020,Primary energy supply including non energy,158295.9,158295.9
+2020,Non-energy consumption,2686.5,2686.5
+2020,Final energy consumption,130616.5,130628.2
+2020,Own use and distribution losses,5163.7,5163.7
+2020,Sum of all transformation input,76106.7,76106.7
+2021,Primary energy supply including non energy,165076.2,165087.9
+2021,Non-energy consumption,4396.1,4396.1
+2021,Final energy consumption,133547.3,133570.6
+2021,Own use and distribution losses,5338.2,5338.2
+2021,Sum of all transformation input,82003.1,82003.1
+2022,Primary energy supply including non energy,169449.1,169449.1
+2022,Non-energy consumption,2651.6,2651.6
+2022,Final energy consumption,139478.6,139478.6
+2022,Own use and distribution losses,5559.1,5570.8
+2022,Sum of all transformation input,81468.2,81468.2
+2023,Primary energy supply including non energy,166448.6,166448.6
+2023,Non-energy consumption,2733.1,2733.1
+2023,Final energy consumption,140432.2,140432.2
+2023,Own use and distribution losses,5268.4,5268.4
+2023,Sum of all transformation input,71117.5,71117.5
+2024,Primary energy supply including non energy,168925.8,168937.4
+2024,Non-energy consumption,2174.8,2174.8
+2024,Final energy consumption,143758.4,143758.4
+2024,Own use and distribution losses,4779.9,4779.9
+2024,Sum of all transformation input,61313.4,61313.4
+2025,Primary energy supply including non energy,165413.5,165425.1
+2025,Non-energy consumption,2267.9,2267.9
+2025,Final energy consumption,144549.3,144537.6
+2025,Own use and distribution losses,5187.0,5187.0
+2025,Sum of all transformation input,70652.2,70652.2

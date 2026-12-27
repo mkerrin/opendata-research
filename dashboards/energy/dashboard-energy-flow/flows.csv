@@ -1,0 +1,1736 @@
+year,source,target,gwh
+1990,Imports (net),Oil,53788.8
+1990,Balancing items,Oil,104.7
+1990,Oil,Electricity generation,3977.5
+1990,Oil,Own use and other losses,1802.7
+1990,Oil,Non-energy use,2163.2
+1990,Oil,Transport,23457.7
+1990,Oil,Homes,4512.4
+1990,Oil,Industry,8536.4
+1990,Oil,Commercial and public services,6617.5
+1990,Oil,Agriculture and fisheries,2826.1
+1990,Indigenous production,Natural gas,21829.5
+1990,Natural gas,Electricity generation,9804.1
+1990,Natural gas,Own use and other losses,383.8
+1990,Natural gas,Non-energy use,5012.5
+1990,Natural gas,Homes,1360.7
+1990,Natural gas,Industry,4163.5
+1990,Natural gas,Commercial and public services,1093.2
+1990,Natural gas,Balancing items ,11.6
+1990,Indigenous production,Renewables,1953.8
+1990,Renewables,Electricity generation,697.8
+1990,Renewables,Homes,523.4
+1990,Renewables,Industry,732.7
+1990,Indigenous production,Coal,186.1
+1990,Imports (net),Coal,24062.5
+1990,Balancing items,Coal,34.9
+1990,Coal,Electricity generation,14479.4
+1990,Coal,Homes,7280.4
+1990,Coal,Industry,2512.1
+1990,Coal,Commercial and public services,11.6
+1990,Indigenous production,Peat,16409.9
+1990,Balancing items,Peat,11.6
+1990,Peat,Net exports and stock build,395.4
+1990,Peat,Electricity generation,7024.5
+1990,Peat,Own use and other losses,197.7
+1990,Peat,Homes,8431.8
+1990,Peat,Commercial and public services,372.2
+1990,Electricity generation,Electricity,14211.9
+1990,Balancing items,Electricity,11.6
+1990,Electricity,Own use and other losses,2360.9
+1990,Electricity,Transport,11.6
+1990,Electricity,Homes,4140.3
+1990,Electricity,Industry,4489.2
+1990,Electricity,Commercial and public services,2791.2
+1990,Electricity,Agriculture and fisheries,430.3
+1990,Electricity generation,Generation losses,21771.4
+1991,Imports (net),Oil,57324.3
+1991,Oil,Electricity generation,6571.0
+1991,Oil,Own use and other losses,721.1
+1991,Oil,Non-energy use,2209.7
+1991,Oil,Transport,24016.0
+1991,Oil,Homes,4314.7
+1991,Oil,Industry,9385.4
+1991,Oil,Commercial and public services,6477.9
+1991,Oil,Agriculture and fisheries,2954.0
+1991,Oil,Balancing items ,674.5
+1991,Indigenous production,Natural gas,22364.5
+1991,Balancing items,Natural gas,11.6
+1991,Natural gas,Electricity generation,9199.3
+1991,Natural gas,Own use and other losses,383.8
+1991,Natural gas,Non-energy use,5210.2
+1991,Natural gas,Homes,1872.4
+1991,Natural gas,Industry,4384.5
+1991,Natural gas,Commercial and public services,1325.8
+1991,Indigenous production,Renewables,1953.8
+1991,Renewables,Electricity generation,744.3
+1991,Renewables,Homes,465.2
+1991,Renewables,Industry,744.3
+1991,Indigenous production,Coal,11.6
+1991,Imports (net),Coal,23760.1
+1991,Balancing items,Coal,1128.1
+1991,Coal,Electricity generation,14246.8
+1991,Coal,Homes,8129.4
+1991,Coal,Industry,2523.7
+1991,Indigenous production,Peat,13956.0
+1991,Imports (net),Peat,883.9
+1991,Balancing items,Peat,127.9
+1991,Peat,Electricity generation,7210.6
+1991,Peat,Own use and other losses,186.1
+1991,Peat,Homes,7233.9
+1991,Peat,Commercial and public services,337.3
+1991,Electricity generation,Electricity,14909.7
+1991,Balancing items,Electricity,11.6
+1991,Electricity,Own use and other losses,2465.6
+1991,Electricity,Transport,11.6
+1991,Electricity,Homes,4349.6
+1991,Electricity,Industry,4628.7
+1991,Electricity,Commercial and public services,3023.8
+1991,Electricity,Agriculture and fisheries,441.9
+1991,Electricity generation,Generation losses,23062.3
+1992,Imports (net),Oil,59382.8
+1992,Oil,Electricity generation,6745.4
+1992,Oil,Own use and other losses,709.4
+1992,Oil,Non-energy use,2093.4
+1992,Oil,Transport,25097.5
+1992,Oil,Homes,4326.4
+1992,Oil,Industry,10048.3
+1992,Oil,Commercial and public services,6187.2
+1992,Oil,Agriculture and fisheries,3023.8
+1992,Oil,Balancing items ,1151.4
+1992,Indigenous production,Natural gas,22120.3
+1992,Balancing items,Natural gas,11.6
+1992,Natural gas,Electricity generation,8897.0
+1992,Natural gas,Own use and other losses,383.8
+1992,Natural gas,Non-energy use,5070.7
+1992,Natural gas,Homes,2174.8
+1992,Natural gas,Industry,4058.9
+1992,Natural gas,Commercial and public services,1546.8
+1992,Indigenous production,Renewables,1884.1
+1992,Renewables,Electricity generation,825.7
+1992,Renewables,Homes,372.2
+1992,Renewables,Industry,686.2
+1992,Indigenous production,Coal,11.6
+1992,Imports (net),Coal,21806.2
+1992,Balancing items,Coal,1221.2
+1992,Coal,Electricity generation,16235.5
+1992,Coal,Homes,5535.9
+1992,Coal,Industry,1267.7
+1992,Indigenous production,Peat,11874.2
+1992,Imports (net),Peat,3093.6
+1992,Balancing items,Peat,186.1
+1992,Peat,Electricity generation,7385.1
+1992,Peat,Own use and other losses,104.7
+1992,Peat,Homes,7501.4
+1992,Peat,Commercial and public services,162.8
+1992,Electricity generation,Electricity,15770.3
+1992,Balancing items,Electricity,11.6
+1992,Electricity,Own use and other losses,2570.2
+1992,Electricity,Transport,11.6
+1992,Electricity,Homes,4605.5
+1992,Electricity,Industry,4884.6
+1992,Electricity,Commercial and public services,3244.8
+1992,Electricity,Agriculture and fisheries,465.2
+1992,Electricity generation,Generation losses,24318.3
+1993,Imports (net),Oil,59487.5
+1993,Oil,Electricity generation,6640.7
+1993,Oil,Own use and other losses,732.7
+1993,Oil,Non-energy use,1698.0
+1993,Oil,Transport,26725.7
+1993,Oil,Homes,4675.3
+1993,Oil,Industry,10083.2
+1993,Oil,Commercial and public services,5826.6
+1993,Oil,Agriculture and fisheries,3070.3
+1993,Oil,Balancing items ,34.9
+1993,Indigenous production,Natural gas,25132.4
+1993,Balancing items,Natural gas,11.6
+1993,Natural gas,Electricity generation,11188.1
+1993,Natural gas,Own use and other losses,279.1
+1993,Natural gas,Non-energy use,4779.9
+1993,Natural gas,Homes,2523.7
+1993,Natural gas,Industry,4535.7
+1993,Natural gas,Commercial and public services,1837.5
+1993,Indigenous production,Renewables,1872.4
+1993,Renewables,Electricity generation,779.2
+1993,Renewables,Homes,383.8
+1993,Renewables,Industry,697.8
+1993,Renewables,Balancing items ,11.6
+1993,Indigenous production,Coal,11.6
+1993,Imports (net),Coal,21573.7
+1993,Balancing items,Coal,1337.5
+1993,Coal,Electricity generation,15828.4
+1993,Coal,Homes,5535.9
+1993,Coal,Industry,1558.4
+1993,Indigenous production,Peat,13188.4
+1993,Imports (net),Peat,976.9
+1993,Balancing items,Peat,151.2
+1993,Peat,Electricity generation,6664.0
+1993,Peat,Own use and other losses,372.2
+1993,Peat,Homes,7117.6
+1993,Peat,Commercial and public services,162.8
+1993,Electricity generation,Electricity,16130.8
+1993,Balancing items,Electricity,34.9
+1993,Electricity,Own use and other losses,2605.1
+1993,Electricity,Transport,23.3
+1993,Electricity,Homes,4686.9
+1993,Electricity,Industry,5059.1
+1993,Electricity,Commercial and public services,3314.6
+1993,Electricity,Agriculture and fisheries,476.8
+1993,Electricity generation,Generation losses,24969.6
+1994,Imports (net),Oil,66093.3
+1994,Oil,Electricity generation,7617.7
+1994,Oil,Own use and other losses,1267.7
+1994,Oil,Non-energy use,1732.9
+1994,Oil,Transport,27016.5
+1994,Oil,Homes,6396.5
+1994,Oil,Industry,12455.7
+1994,Oil,Commercial and public services,6105.8
+1994,Oil,Agriculture and fisheries,3454.1
+1994,Oil,Balancing items ,46.5
+1994,Indigenous production,Natural gas,25562.7
+1994,Natural gas,Electricity generation,10990.4
+1994,Natural gas,Own use and other losses,244.2
+1994,Natural gas,Non-energy use,5338.2
+1994,Natural gas,Homes,2779.6
+1994,Natural gas,Industry,4186.8
+1994,Natural gas,Commercial and public services,2023.6
+1994,Indigenous production,Renewables,2023.6
+1994,Balancing items,Renewables,11.6
+1994,Renewables,Electricity generation,942.0
+1994,Renewables,Homes,372.2
+1994,Renewables,Industry,721.1
+1994,Indigenous production,Coal,11.6
+1994,Imports (net),Coal,20143.2
+1994,Balancing items,Coal,686.2
+1994,Coal,Electricity generation,16305.3
+1994,Coal,Homes,3930.9
+1994,Coal,Industry,604.8
+1994,Indigenous production,Peat,13863.0
+1994,Imports (net),Peat,186.1
+1994,Balancing items,Peat,209.3
+1994,Peat,Electricity generation,6803.6
+1994,Peat,Own use and other losses,221.0
+1994,Peat,Homes,7105.9
+1994,Peat,Commercial and public services,127.9
+1994,Electricity generation,Electricity,16805.4
+1994,Balancing items,Electricity,23.3
+1994,Electricity,Own use and other losses,2674.9
+1994,Electricity,Transport,23.3
+1994,Electricity,Homes,4826.5
+1994,Electricity,Industry,5373.1
+1994,Electricity,Commercial and public services,3442.5
+1994,Electricity,Agriculture and fisheries,488.5
+1994,Electricity generation,Generation losses,25853.5
+1995,Imports (net),Oil,65732.8
+1995,Balancing items,Oil,337.3
+1995,Oil,Electricity generation,7268.8
+1995,Oil,Own use and other losses,837.4
+1995,Oil,Non-energy use,1174.6
+1995,Oil,Transport,27563.1
+1995,Oil,Homes,7222.2
+1995,Oil,Industry,12130.1
+1995,Oil,Commercial and public services,5826.6
+1995,Oil,Agriculture and fisheries,4047.2
+1995,Indigenous production,Natural gas,26202.4
+1995,Imports (net),Natural gas,1000.2
+1995,Balancing items,Natural gas,11.6
+1995,Natural gas,Electricity generation,12362.7
+1995,Natural gas,Own use and other losses,651.3
+1995,Natural gas,Non-energy use,4919.5
+1995,Natural gas,Homes,2930.8
+1995,Natural gas,Industry,4291.5
+1995,Natural gas,Commercial and public services,2058.5
+1995,Indigenous production,Renewables,1802.7
+1995,Renewables,Electricity generation,732.7
+1995,Renewables,Homes,348.9
+1995,Renewables,Industry,721.1
+1995,Indigenous production,Coal,11.6
+1995,Imports (net),Coal,20654.9
+1995,Balancing items,Coal,453.6
+1995,Coal,Electricity generation,17433.4
+1995,Coal,Homes,2861.0
+1995,Coal,Industry,825.7
+1995,Indigenous production,Peat,19736.1
+1995,Balancing items,Peat,174.5
+1995,Peat,Net exports and stock build,5966.2
+1995,Peat,Electricity generation,6675.6
+1995,Peat,Own use and other losses,151.2
+1995,Peat,Homes,7047.8
+1995,Peat,Commercial and public services,69.8
+1995,Electricity generation,Electricity,17584.6
+1995,Balancing items,Electricity,34.9
+1995,Electricity,Net exports and stock build,11.6
+1995,Electricity,Own use and other losses,2756.3
+1995,Electricity,Transport,23.3
+1995,Electricity,Homes,4954.4
+1995,Electricity,Industry,5768.5
+1995,Electricity,Commercial and public services,3605.3
+1995,Electricity,Agriculture and fisheries,500.1
+1995,Electricity generation,Generation losses,26888.6
+1996,Imports (net),Oil,69431.1
+1996,Oil,Electricity generation,7315.3
+1996,Oil,Own use and other losses,639.7
+1996,Oil,Non-energy use,1849.2
+1996,Oil,Transport,30866.0
+1996,Oil,Homes,8338.7
+1996,Oil,Industry,10874.1
+1996,Oil,Commercial and public services,4966.0
+1996,Oil,Agriculture and fisheries,3291.3
+1996,Oil,Balancing items ,1290.9
+1996,Indigenous production,Natural gas,25260.4
+1996,Imports (net),Natural gas,5640.6
+1996,Natural gas,Electricity generation,15398.1
+1996,Natural gas,Own use and other losses,697.8
+1996,Natural gas,Non-energy use,4663.6
+1996,Natural gas,Homes,3523.9
+1996,Natural gas,Industry,4338.0
+1996,Natural gas,Commercial and public services,2279.5
+1996,Indigenous production,Renewables,1965.5
+1996,Renewables,Electricity generation,814.1
+1996,Renewables,Homes,314.0
+1996,Renewables,Industry,825.7
+1996,Renewables,Balancing items ,11.6
+1996,Imports (net),Coal,22294.7
+1996,Balancing items,Coal,697.8
+1996,Coal,Electricity generation,17328.7
+1996,Coal,Homes,4279.8
+1996,Coal,Industry,1384.0
+1996,Indigenous production,Peat,13990.9
+1996,Balancing items,Peat,314.0
+1996,Peat,Net exports and stock build,1663.1
+1996,Peat,Electricity generation,6710.5
+1996,Peat,Own use and other losses,127.9
+1996,Peat,Homes,5628.9
+1996,Peat,Commercial and public services,174.5
+1996,Electricity generation,Electricity,18887.1
+1996,Balancing items,Electricity,46.5
+1996,Electricity,Net exports and stock build,127.9
+1996,Electricity,Own use and other losses,2942.4
+1996,Electricity,Transport,23.3
+1996,Electricity,Homes,5221.9
+1996,Electricity,Industry,6187.2
+1996,Electricity,Commercial and public services,3907.7
+1996,Electricity,Agriculture and fisheries,523.4
+1996,Electricity generation,Generation losses,28679.6
+1997,Imports (net),Oil,76723.1
+1997,Oil,Electricity generation,9548.2
+1997,Oil,Own use and other losses,1104.9
+1997,Oil,Non-energy use,2558.6
+1997,Oil,Transport,33087.4
+1997,Oil,Homes,9338.9
+1997,Oil,Industry,12269.7
+1997,Oil,Commercial and public services,4779.9
+1997,Oil,Agriculture and fisheries,3314.6
+1997,Oil,Balancing items ,721.1
+1997,Indigenous production,Natural gas,22213.3
+1997,Imports (net),Natural gas,10083.2
+1997,Balancing items,Natural gas,23.3
+1997,Natural gas,Electricity generation,16189.0
+1997,Natural gas,Own use and other losses,546.6
+1997,Natural gas,Non-energy use,5431.2
+1997,Natural gas,Homes,3326.2
+1997,Natural gas,Industry,4419.4
+1997,Natural gas,Commercial and public services,2407.4
+1997,Indigenous production,Renewables,2105.0
+1997,Renewables,Electricity generation,988.6
+1997,Renewables,Homes,279.1
+1997,Renewables,Industry,837.4
+1997,Imports (net),Coal,20934.0
+1997,Balancing items,Coal,127.9
+1997,Coal,Electricity generation,16782.1
+1997,Coal,Homes,3233.1
+1997,Coal,Industry,1046.7
+1997,Indigenous production,Peat,8908.6
+1997,Imports (net),Peat,3151.7
+1997,Balancing items,Peat,46.5
+1997,Peat,Electricity generation,6524.4
+1997,Peat,Own use and other losses,93.0
+1997,Peat,Homes,5373.1
+1997,Peat,Commercial and public services,116.3
+1997,Electricity generation,Electricity,19689.6
+1997,Balancing items,Electricity,23.3
+1997,Electricity,Net exports and stock build,11.6
+1997,Electricity,Own use and other losses,2977.3
+1997,Electricity,Transport,23.3
+1997,Electricity,Homes,5326.5
+1997,Electricity,Industry,6617.5
+1997,Electricity,Commercial and public services,4210.1
+1997,Electricity,Agriculture and fisheries,546.6
+1997,Electricity generation,Generation losses,30342.7
+1998,Imports (net),Oil,84724.6
+1998,Oil,Electricity generation,12967.5
+1998,Oil,Non-energy use,1919.0
+1998,Oil,Transport,38274.3
+1998,Oil,Homes,10339.1
+1998,Oil,Industry,12048.7
+1998,Oil,Commercial and public services,4407.8
+1998,Oil,Agriculture and fisheries,3349.4
+1998,Oil,Balancing items ,1418.9
+1998,Indigenous production,Natural gas,16398.3
+1998,Imports (net),Natural gas,16258.7
+1998,Balancing items,Natural gas,11.6
+1998,Natural gas,Electricity generation,15712.1
+1998,Natural gas,Own use and other losses,372.2
+1998,Natural gas,Non-energy use,5349.8
+1998,Natural gas,Homes,3942.6
+1998,Natural gas,Industry,4663.6
+1998,Natural gas,Commercial and public services,2628.4
+1998,Indigenous production,Renewables,2686.5
+1998,Renewables,Electricity generation,1325.8
+1998,Renewables,Homes,290.8
+1998,Renewables,Industry,1070.0
+1998,Imports (net),Coal,21701.6
+1998,Coal,Electricity generation,17049.6
+1998,Coal,Homes,3721.6
+1998,Coal,Industry,907.1
+1998,Coal,Balancing items ,23.3
+1998,Indigenous production,Peat,9559.9
+1998,Imports (net),Peat,1942.2
+1998,Balancing items,Peat,267.5
+1998,Peat,Electricity generation,6140.6
+1998,Peat,Own use and other losses,151.2
+1998,Peat,Homes,5396.3
+1998,Peat,Commercial and public services,81.4
+1998,Imports (net),Electricity,81.4
+1998,Electricity generation,Electricity,20864.2
+1998,Balancing items,Electricity,58.2
+1998,Electricity,Own use and other losses,3302.9
+1998,Electricity,Transport,23.3
+1998,Electricity,Homes,5512.6
+1998,Electricity,Industry,7082.7
+1998,Electricity,Commercial and public services,4500.8
+1998,Electricity,Agriculture and fisheries,581.5
+1998,Electricity generation,Generation losses,32331.4
+1999,Imports (net),Oil,95610.2
+1999,Oil,Electricity generation,16293.6
+1999,Oil,Own use and other losses,569.9
+1999,Oil,Non-energy use,2221.3
+1999,Oil,Transport,42635.6
+1999,Oil,Homes,12420.8
+1999,Oil,Industry,12839.5
+1999,Oil,Commercial and public services,4489.2
+1999,Oil,Agriculture and fisheries,3454.1
+1999,Oil,Balancing items ,686.2
+1999,Indigenous production,Natural gas,12862.8
+1999,Imports (net),Natural gas,22062.1
+1999,Natural gas,Electricity generation,17584.6
+1999,Natural gas,Own use and other losses,500.1
+1999,Natural gas,Non-energy use,4768.3
+1999,Natural gas,Homes,4500.8
+1999,Natural gas,Industry,4710.2
+1999,Natural gas,Commercial and public services,2861.0
+1999,Indigenous production,Renewables,2581.9
+1999,Renewables,Electricity generation,1302.6
+1999,Renewables,Homes,209.3
+1999,Renewables,Industry,1070.0
+1999,Imports (net),Coal,18468.4
+1999,Balancing items,Coal,81.4
+1999,Coal,Electricity generation,14746.8
+1999,Coal,Homes,3058.7
+1999,Coal,Industry,744.3
+1999,Indigenous production,Peat,13200.1
+1999,Balancing items,Peat,11.6
+1999,Peat,Net exports and stock build,3093.6
+1999,Peat,Electricity generation,6140.6
+1999,Peat,Own use and other losses,162.8
+1999,Peat,Homes,3768.1
+1999,Peat,Commercial and public services,46.5
+1999,Imports (net),Electricity,244.2
+1999,Electricity generation,Electricity,21771.4
+1999,Balancing items,Electricity,46.5
+1999,Electricity,Own use and other losses,3209.9
+1999,Electricity,Transport,23.3
+1999,Electricity,Homes,6012.7
+1999,Electricity,Industry,7268.8
+1999,Electricity,Commercial and public services,5012.5
+1999,Electricity,Agriculture and fisheries,535.0
+1999,Electricity generation,Generation losses,34296.9
+2000,Imports (net),Oil,94993.8
+2000,Balancing items,Oil,3372.7
+2000,Oil,Electricity generation,12083.6
+2000,Oil,Own use and other losses,1035.1
+2000,Oil,Non-energy use,3291.3
+2000,Oil,Transport,47694.6
+2000,Oil,Homes,12362.7
+2000,Oil,Industry,14037.4
+2000,Oil,Commercial and public services,4314.7
+2000,Oil,Agriculture and fisheries,3547.2
+2000,Indigenous production,Natural gas,11164.8
+2000,Imports (net),Natural gas,28877.3
+2000,Balancing items,Natural gas,11.6
+2000,Natural gas,Electricity generation,21271.3
+2000,Natural gas,Own use and other losses,325.6
+2000,Natural gas,Non-energy use,4465.9
+2000,Natural gas,Homes,5105.6
+2000,Natural gas,Industry,5477.7
+2000,Natural gas,Commercial and public services,3407.6
+2000,Indigenous production,Renewables,2733.1
+2000,Renewables,Electricity generation,1372.3
+2000,Renewables,Homes,197.7
+2000,Renewables,Industry,1163.0
+2000,Imports (net),Coal,21085.2
+2000,Balancing items,Coal,197.7
+2000,Coal,Electricity generation,16642.5
+2000,Coal,Homes,3326.2
+2000,Coal,Industry,1314.2
+2000,Indigenous production,Peat,11223.0
+2000,Balancing items,Peat,11.6
+2000,Peat,Net exports and stock build,1884.1
+2000,Peat,Electricity generation,5710.3
+2000,Peat,Own use and other losses,116.3
+2000,Peat,Homes,3477.4
+2000,Peat,Commercial and public services,46.5
+2000,Imports (net),Electricity,93.0
+2000,Electricity generation,Electricity,23678.7
+2000,Balancing items,Electricity,93.0
+2000,Electricity,Own use and other losses,3582.0
+2000,Electricity,Transport,23.3
+2000,Electricity,Homes,6373.2
+2000,Electricity,Industry,7722.3
+2000,Electricity,Commercial and public services,5594.0
+2000,Electricity,Agriculture and fisheries,569.9
+2000,Electricity generation,Generation losses,33401.4
+2001,Imports (net),Oil,100111.0
+2001,Balancing items,Oil,2721.4
+2001,Oil,Electricity generation,14339.8
+2001,Oil,Own use and other losses,1221.2
+2001,Oil,Non-energy use,1186.3
+2001,Oil,Transport,50985.9
+2001,Oil,Homes,13816.4
+2001,Oil,Industry,13502.4
+2001,Oil,Commercial and public services,4198.4
+2001,Oil,Agriculture and fisheries,3582.0
+2001,Indigenous production,Natural gas,7675.8
+2001,Imports (net),Natural gas,34087.5
+2001,Natural gas,Electricity generation,21573.7
+2001,Natural gas,Own use and other losses,546.6
+2001,Natural gas,Non-energy use,5256.8
+2001,Natural gas,Homes,5605.7
+2001,Natural gas,Industry,5442.8
+2001,Natural gas,Commercial and public services,3337.8
+2001,Indigenous production,Renewables,2721.4
+2001,Renewables,Electricity generation,1209.5
+2001,Renewables,Homes,197.7
+2001,Renewables,Industry,1314.2
+2001,Imports (net),Coal,21829.5
+2001,Balancing items,Coal,383.8
+2001,Coal,Electricity generation,17642.7
+2001,Coal,Homes,3070.3
+2001,Coal,Industry,1500.3
+2001,Indigenous production,Peat,10269.3
+2001,Balancing items,Peat,11.6
+2001,Peat,Net exports and stock build,232.6
+2001,Peat,Electricity generation,6396.5
+2001,Peat,Own use and other losses,255.9
+2001,Peat,Homes,3349.4
+2001,Peat,Commercial and public services,46.5
+2001,Electricity generation,Electricity,24632.3
+2001,Balancing items,Electricity,93.0
+2001,Electricity,Net exports and stock build,244.2
+2001,Electricity,Own use and other losses,3454.1
+2001,Electricity,Transport,23.3
+2001,Electricity,Homes,6733.8
+2001,Electricity,Industry,7652.5
+2001,Electricity,Commercial and public services,6012.7
+2001,Electricity,Agriculture and fisheries,604.8
+2001,Electricity generation,Generation losses,36529.8
+2002,Imports (net),Oil,100459.9
+2002,Balancing items,Oil,814.1
+2002,Oil,Electricity generation,10443.7
+2002,Oil,Own use and other losses,1674.7
+2002,Oil,Non-energy use,2628.4
+2002,Oil,Transport,52311.7
+2002,Oil,Homes,14142.1
+2002,Oil,Industry,12525.5
+2002,Oil,Commercial and public services,4012.4
+2002,Oil,Agriculture and fisheries,3535.5
+2002,Indigenous production,Natural gas,7896.8
+2002,Imports (net),Natural gas,34971.4
+2002,Natural gas,Electricity generation,24062.5
+2002,Natural gas,Own use and other losses,546.6
+2002,Natural gas,Non-energy use,4093.8
+2002,Natural gas,Homes,5535.9
+2002,Natural gas,Industry,5245.1
+2002,Natural gas,Commercial and public services,3175.0
+2002,Natural gas,Balancing items ,209.3
+2002,Indigenous production,Renewables,3035.4
+2002,Renewables,Electricity generation,1523.5
+2002,Renewables,Homes,197.7
+2002,Renewables,Industry,1314.2
+2002,Imports (net),Coal,20317.6
+2002,Balancing items,Coal,1104.9
+2002,Coal,Electricity generation,17072.8
+2002,Coal,Homes,2930.8
+2002,Coal,Industry,1418.9
+2002,Indigenous production,Peat,7047.8
+2002,Imports (net),Peat,3268.0
+2002,Peat,Electricity generation,6443.0
+2002,Peat,Own use and other losses,209.3
+2002,Peat,Homes,3372.7
+2002,Peat,Commercial and public services,34.9
+2002,Peat,Balancing items ,255.9
+2002,Imports (net),Electricity,500.1
+2002,Electricity generation,Electricity,24841.7
+2002,Balancing items,Electricity,23.3
+2002,Electricity,Own use and other losses,3593.7
+2002,Electricity,Transport,23.3
+2002,Electricity,Homes,6582.6
+2002,Electricity,Industry,7873.5
+2002,Electricity,Commercial and public services,6687.2
+2002,Electricity,Agriculture and fisheries,604.8
+2002,Electricity generation,Generation losses,34703.9
+2003,Imports (net),Oil,96796.5
+2003,Balancing items,Oil,2477.2
+2003,Oil,Electricity generation,7059.4
+2003,Oil,Own use and other losses,2128.3
+2003,Oil,Non-energy use,2512.1
+2003,Oil,Transport,52870.0
+2003,Oil,Homes,15060.9
+2003,Oil,Industry,12130.1
+2003,Oil,Commercial and public services,3803.0
+2003,Oil,Agriculture and fisheries,3710.0
+2003,Indigenous production,Natural gas,6338.4
+2003,Imports (net),Natural gas,36215.8
+2003,Balancing items,Natural gas,325.6
+2003,Natural gas,Electricity generation,27411.9
+2003,Natural gas,Own use and other losses,569.9
+2003,Natural gas,Homes,6268.6
+2003,Natural gas,Industry,5396.3
+2003,Natural gas,Commercial and public services,3233.1
+2003,Indigenous production,Renewables,2744.7
+2003,Renewables,Electricity generation,1256.0
+2003,Renewables,Homes,197.7
+2003,Renewables,Industry,1256.0
+2003,Renewables,Commercial and public services,34.9
+2003,Imports (net),Coal,20294.4
+2003,Balancing items,Coal,267.5
+2003,Coal,Electricity generation,15433.0
+2003,Coal,Homes,2779.6
+2003,Coal,Industry,2035.3
+2003,Coal,Commercial and public services,314.0
+2003,Indigenous production,Peat,12281.3
+2003,Balancing items,Peat,151.2
+2003,Peat,Net exports and stock build,2930.8
+2003,Peat,Electricity generation,5942.9
+2003,Peat,Own use and other losses,407.1
+2003,Peat,Homes,3140.1
+2003,Peat,Commercial and public services,11.6
+2003,Imports (net),Electricity,1163.0
+2003,Electricity generation,Electricity,24864.9
+2003,Balancing items,Electricity,558.2
+2003,Electricity,Own use and other losses,3558.8
+2003,Electricity,Transport,23.3
+2003,Electricity,Homes,6966.4
+2003,Electricity,Industry,8036.3
+2003,Electricity,Commercial and public services,7396.7
+2003,Electricity,Agriculture and fisheries,604.8
+2003,Electricity generation,Generation losses,32238.4
+2004,Imports (net),Oil,103902.4
+2004,Oil,Electricity generation,8943.5
+2004,Oil,Own use and other losses,1744.5
+2004,Oil,Non-energy use,2767.9
+2004,Oil,Transport,55126.2
+2004,Oil,Homes,15409.8
+2004,Oil,Industry,11955.6
+2004,Oil,Commercial and public services,3489.0
+2004,Oil,Agriculture and fisheries,3651.8
+2004,Oil,Balancing items ,814.1
+2004,Indigenous production,Natural gas,8024.7
+2004,Imports (net),Natural gas,34459.7
+2004,Balancing items,Natural gas,58.2
+2004,Natural gas,Electricity generation,26190.8
+2004,Natural gas,Own use and other losses,616.4
+2004,Natural gas,Homes,6989.6
+2004,Natural gas,Industry,5501.0
+2004,Natural gas,Commercial and public services,3244.8
+2004,Indigenous production,Renewables,3302.9
+2004,Renewables,Electricity generation,1570.1
+2004,Renewables,Homes,197.7
+2004,Renewables,Industry,1500.3
+2004,Renewables,Commercial and public services,34.9
+2004,Imports (net),Coal,20922.4
+2004,Balancing items,Coal,209.3
+2004,Coal,Electricity generation,15875.0
+2004,Coal,Homes,2686.5
+2004,Coal,Industry,2256.2
+2004,Coal,Commercial and public services,314.0
+2004,Indigenous production,Peat,10536.8
+2004,Balancing items,Peat,546.6
+2004,Peat,Net exports and stock build,3756.5
+2004,Peat,Electricity generation,3919.3
+2004,Peat,Own use and other losses,314.0
+2004,Peat,Homes,3093.6
+2004,Imports (net),Electricity,1570.1
+2004,Electricity generation,Electricity,25202.2
+2004,Electricity,Own use and other losses,3570.4
+2004,Electricity,Transport,46.5
+2004,Electricity,Homes,7350.2
+2004,Electricity,Industry,7536.2
+2004,Electricity,Commercial and public services,7513.0
+2004,Electricity,Agriculture and fisheries,604.8
+2004,Electricity,Balancing items ,151.2
+2004,Electricity generation,Generation losses,31296.3
+2005,Imports (net),Oil,111589.9
+2005,Balancing items,Oil,686.2
+2005,Oil,Electricity generation,9222.6
+2005,Oil,Own use and other losses,2360.9
+2005,Oil,Non-energy use,5361.4
+2005,Oil,Transport,59033.9
+2005,Oil,Homes,16619.3
+2005,Oil,Industry,12258.0
+2005,Oil,Commercial and public services,3605.3
+2005,Oil,Agriculture and fisheries,3814.6
+2005,Indigenous production,Natural gas,5675.4
+2005,Imports (net),Natural gas,35064.5
+2005,Natural gas,Electricity generation,23771.7
+2005,Natural gas,Own use and other losses,1046.7
+2005,Natural gas,Transport,23.3
+2005,Natural gas,Homes,7059.4
+2005,Natural gas,Industry,5582.4
+2005,Natural gas,Commercial and public services,3256.4
+2005,Indigenous production,Renewables,4303.1
+2005,Renewables,Electricity generation,2093.4
+2005,Renewables,Transport,11.6
+2005,Renewables,Homes,232.6
+2005,Renewables,Industry,1895.7
+2005,Renewables,Commercial and public services,34.9
+2005,Renewables,Balancing items ,34.9
+2005,Imports (net),Coal,21655.1
+2005,Balancing items,Coal,314.0
+2005,Coal,Electricity generation,16549.5
+2005,Coal,Homes,2861.0
+2005,Coal,Industry,2244.6
+2005,Coal,Commercial and public services,314.0
+2005,Indigenous production,Peat,9827.4
+2005,Peat,Net exports and stock build,628.0
+2005,Peat,Electricity generation,5768.5
+2005,Peat,Own use and other losses,244.2
+2005,Peat,Homes,3175.0
+2005,Peat,Balancing items ,11.6
+2005,Imports (net),Electricity,2046.9
+2005,Electricity generation,Electricity,25620.9
+2005,Balancing items,Electricity,244.2
+2005,Electricity,Own use and other losses,3558.8
+2005,Electricity,Transport,58.2
+2005,Electricity,Homes,7513.0
+2005,Electricity,Industry,7757.2
+2005,Electricity,Commercial and public services,8385.2
+2005,Electricity,Agriculture and fisheries,639.7
+2005,Electricity generation,Generation losses,31784.8
+2006,Imports (net),Oil,108263.7
+2006,Balancing items,Oil,1011.8
+2006,Oil,Electricity generation,7978.2
+2006,Oil,Own use and other losses,244.2
+2006,Oil,Non-energy use,4047.2
+2006,Oil,Transport,63127.6
+2006,Oil,Homes,16258.7
+2006,Oil,Industry,10711.2
+2006,Oil,Commercial and public services,3291.3
+2006,Oil,Agriculture and fisheries,3616.9
+2006,Indigenous production,Natural gas,5024.2
+2006,Imports (net),Natural gas,41135.3
+2006,Natural gas,Electricity generation,28051.6
+2006,Natural gas,Own use and other losses,1011.8
+2006,Natural gas,Transport,23.3
+2006,Natural gas,Homes,7350.2
+2006,Natural gas,Industry,6175.5
+2006,Natural gas,Commercial and public services,3547.2
+2006,Indigenous production,Renewables,4977.6
+2006,Imports (net),Renewables,23.3
+2006,Balancing items,Renewables,11.6
+2006,Renewables,Electricity generation,2721.4
+2006,Renewables,Transport,34.9
+2006,Renewables,Homes,255.9
+2006,Renewables,Industry,1907.3
+2006,Renewables,Commercial and public services,93.0
+2006,Imports (net),Coal,18782.5
+2006,Balancing items,Coal,174.5
+2006,Coal,Electricity generation,14153.7
+2006,Coal,Homes,2547.0
+2006,Coal,Industry,1942.2
+2006,Coal,Commercial and public services,314.0
+2006,Indigenous production,Peat,9606.4
+2006,Balancing items,Peat,116.3
+2006,Peat,Net exports and stock build,779.2
+2006,Peat,Electricity generation,5373.1
+2006,Peat,Own use and other losses,267.5
+2006,Peat,Homes,3302.9
+2006,Imports (net),Electricity,1779.4
+2006,Electricity generation,Electricity,27121.2
+2006,Balancing items,Electricity,814.1
+2006,Electricity,Own use and other losses,3826.3
+2006,Electricity,Transport,58.2
+2006,Electricity,Homes,8082.9
+2006,Electricity,Industry,7896.8
+2006,Electricity,Commercial and public services,9234.2
+2006,Electricity,Agriculture and fisheries,616.4
+2006,Electricity generation,Generation losses,31156.8
+2007,Imports (net),Oil,105658.6
+2007,Balancing items,Oil,2302.7
+2007,Oil,Electricity generation,4628.7
+2007,Oil,Own use and other losses,2698.2
+2007,Oil,Non-energy use,1256.0
+2007,Oil,Transport,66163.1
+2007,Oil,Homes,16351.8
+2007,Oil,Industry,10362.3
+2007,Oil,Commercial and public services,3070.3
+2007,Oil,Agriculture and fisheries,3430.9
+2007,Indigenous production,Natural gas,3744.9
+2007,Imports (net),Natural gas,45740.8
+2007,Balancing items,Natural gas,139.6
+2007,Natural gas,Electricity generation,31831.3
+2007,Natural gas,Own use and other losses,907.1
+2007,Natural gas,Transport,11.6
+2007,Natural gas,Homes,6896.6
+2007,Natural gas,Industry,6361.6
+2007,Natural gas,Commercial and public services,3616.9
+2007,Indigenous production,Renewables,5454.5
+2007,Imports (net),Renewables,221.0
+2007,Renewables,Electricity generation,3128.5
+2007,Renewables,Transport,255.9
+2007,Renewables,Homes,360.5
+2007,Renewables,Industry,1779.4
+2007,Renewables,Commercial and public services,139.6
+2007,Renewables,Balancing items ,11.6
+2007,Imports (net),Coal,18398.7
+2007,Coal,Electricity generation,13630.4
+2007,Coal,Homes,2419.0
+2007,Coal,Industry,1953.8
+2007,Coal,Commercial and public services,314.0
+2007,Coal,Balancing items ,81.4
+2007,Indigenous production,Peat,7478.1
+2007,Imports (net),Peat,1244.4
+2007,Peat,Electricity generation,5314.9
+2007,Peat,Own use and other losses,244.2
+2007,Peat,Homes,3151.7
+2007,Peat,Industry,11.6
+2007,Imports (net),Electricity,1325.8
+2007,Electricity generation,Electricity,28365.6
+2007,Electricity,Own use and other losses,3826.3
+2007,Electricity,Transport,46.5
+2007,Electricity,Homes,8059.6
+2007,Electricity,Industry,7582.8
+2007,Electricity,Commercial and public services,9606.4
+2007,Electricity,Agriculture and fisheries,558.2
+2007,Electricity,Balancing items ,11.6
+2007,Electricity generation,Generation losses,30168.2
+2008,Imports (net),Oil,107054.2
+2008,Oil,Electricity generation,4140.3
+2008,Oil,Own use and other losses,1035.1
+2008,Oil,Non-energy use,3244.8
+2008,Oil,Transport,62615.9
+2008,Oil,Homes,18201.0
+2008,Oil,Industry,9955.3
+2008,Oil,Commercial and public services,3186.6
+2008,Oil,Agriculture and fisheries,3605.3
+2008,Oil,Balancing items ,1070.0
+2008,Indigenous production,Natural gas,4279.8
+2008,Imports (net),Natural gas,48334.3
+2008,Natural gas,Electricity generation,32691.9
+2008,Natural gas,Own use and other losses,1011.8
+2008,Natural gas,Transport,11.6
+2008,Natural gas,Homes,7780.5
+2008,Natural gas,Industry,6617.5
+2008,Natural gas,Commercial and public services,3710.0
+2008,Natural gas,Balancing items ,790.8
+2008,Indigenous production,Renewables,6326.7
+2008,Imports (net),Renewables,511.7
+2008,Renewables,Electricity generation,3965.8
+2008,Renewables,Transport,651.3
+2008,Renewables,Homes,372.2
+2008,Renewables,Industry,1616.6
+2008,Renewables,Commercial and public services,232.6
+2008,Imports (net),Coal,16212.2
+2008,Balancing items,Coal,34.9
+2008,Coal,Electricity generation,11525.3
+2008,Coal,Homes,2674.9
+2008,Coal,Industry,1732.9
+2008,Coal,Commercial and public services,314.0
+2008,Indigenous production,Peat,7675.8
+2008,Imports (net),Peat,2465.6
+2008,Balancing items,Peat,116.3
+2008,Peat,Electricity generation,6722.1
+2008,Peat,Own use and other losses,267.5
+2008,Peat,Homes,3256.4
+2008,Peat,Industry,11.6
+2008,Imports (net),Electricity,453.6
+2008,Electricity generation,Electricity,29912.4
+2008,Balancing items,Electricity,209.3
+2008,Electricity,Own use and other losses,3896.1
+2008,Electricity,Transport,58.2
+2008,Electricity,Homes,8524.8
+2008,Electricity,Industry,7385.1
+2008,Electricity,Commercial and public services,10153.0
+2008,Electricity,Agriculture and fisheries,558.2
+2008,Electricity generation,Generation losses,29133.2
+2009,Imports (net),Oil,93063.3
+2009,Balancing items,Oil,81.4
+2009,Oil,Electricity generation,2500.5
+2009,Oil,Own use and other losses,1604.9
+2009,Oil,Non-energy use,3058.7
+2009,Oil,Transport,55614.7
+2009,Oil,Homes,17666.0
+2009,Oil,Industry,7152.5
+2009,Oil,Commercial and public services,2453.9
+2009,Oil,Agriculture and fisheries,3093.6
+2009,Indigenous production,Natural gas,2965.7
+2009,Imports (net),Natural gas,46985.2
+2009,Balancing items,Natural gas,81.4
+2009,Natural gas,Electricity generation,32087.2
+2009,Natural gas,Own use and other losses,953.7
+2009,Natural gas,Transport,11.6
+2009,Natural gas,Homes,7268.8
+2009,Natural gas,Industry,6256.9
+2009,Natural gas,Commercial and public services,3454.1
+2009,Indigenous production,Renewables,7187.3
+2009,Imports (net),Renewables,686.2
+2009,Renewables,Electricity generation,4570.6
+2009,Renewables,Transport,895.5
+2009,Renewables,Homes,476.8
+2009,Renewables,Industry,1628.2
+2009,Renewables,Commercial and public services,267.5
+2009,Renewables,Balancing items ,34.9
+2009,Imports (net),Coal,13165.2
+2009,Balancing items,Coal,127.9
+2009,Coal,Electricity generation,9013.2
+2009,Coal,Homes,3093.6
+2009,Coal,Industry,1174.6
+2009,Coal,Commercial and public services,11.6
+2009,Indigenous production,Peat,6722.1
+2009,Imports (net),Peat,3326.2
+2009,Balancing items,Peat,23.3
+2009,Peat,Electricity generation,6594.2
+2009,Peat,Own use and other losses,302.4
+2009,Peat,Homes,3163.4
+2009,Peat,Industry,11.6
+2009,Indigenous production,Non-renewable waste,151.2
+2009,Non-renewable waste,Industry,151.2
+2009,Imports (net),Electricity,767.6
+2009,Electricity generation,Electricity,27970.2
+2009,Balancing items,Electricity,221.0
+2009,Electricity,Own use and other losses,3686.7
+2009,Electricity,Transport,46.5
+2009,Electricity,Homes,8117.7
+2009,Electricity,Industry,6640.7
+2009,Electricity,Commercial and public services,9908.8
+2009,Electricity,Agriculture and fisheries,558.2
+2009,Electricity generation,Generation losses,26795.5
+2010,Imports (net),Oil,88643.9
+2010,Balancing items,Oil,523.4
+2010,Oil,Electricity generation,1604.9
+2010,Oil,Own use and other losses,476.8
+2010,Oil,Non-energy use,3814.6
+2010,Oil,Transport,52346.6
+2010,Oil,Homes,18642.9
+2010,Oil,Industry,6838.4
+2010,Oil,Commercial and public services,2570.2
+2010,Oil,Agriculture and fisheries,2872.6
+2010,Indigenous production,Natural gas,2756.3
+2010,Imports (net),Natural gas,52044.2
+2010,Balancing items,Natural gas,139.6
+2010,Natural gas,Electricity generation,35192.4
+2010,Natural gas,Own use and other losses,1256.0
+2010,Natural gas,Transport,23.3
+2010,Natural gas,Homes,8257.3
+2010,Natural gas,Industry,6326.7
+2010,Natural gas,Commercial and public services,3884.4
+2010,Indigenous production,Renewables,6943.1
+2010,Imports (net),Renewables,942.0
+2010,Balancing items,Renewables,11.6
+2010,Renewables,Electricity generation,4291.5
+2010,Renewables,Transport,1081.6
+2010,Renewables,Homes,511.7
+2010,Renewables,Industry,1767.8
+2010,Renewables,Commercial and public services,244.2
+2010,Imports (net),Coal,14200.2
+2010,Balancing items,Coal,151.2
+2010,Coal,Electricity generation,10094.8
+2010,Coal,Homes,2942.4
+2010,Coal,Industry,1302.6
+2010,Coal,Commercial and public services,11.6
+2010,Indigenous production,Peat,11757.9
+2010,Balancing items,Peat,23.3
+2010,Peat,Net exports and stock build,2861.0
+2010,Peat,Electricity generation,5710.3
+2010,Peat,Own use and other losses,255.9
+2010,Peat,Homes,2954.0
+2010,Indigenous production,Non-renewable waste,104.7
+2010,Non-renewable waste,Industry,104.7
+2010,Imports (net),Electricity,465.2
+2010,Electricity generation,Electricity,28179.5
+2010,Balancing items,Electricity,93.0
+2010,Electricity,Own use and other losses,3337.8
+2010,Electricity,Transport,46.5
+2010,Electricity,Homes,8548.1
+2010,Electricity,Industry,6594.2
+2010,Electricity,Commercial and public services,9652.9
+2010,Electricity,Agriculture and fisheries,558.2
+2010,Electricity generation,Generation losses,28714.5
+2011,Imports (net),Oil,82363.7
+2011,Oil,Electricity generation,639.7
+2011,Oil,Own use and other losses,1221.2
+2011,Oil,Non-energy use,3442.5
+2011,Oil,Transport,50253.2
+2011,Oil,Homes,16049.4
+2011,Oil,Industry,4768.3
+2011,Oil,Commercial and public services,2384.2
+2011,Oil,Agriculture and fisheries,2709.8
+2011,Oil,Balancing items ,895.5
+2011,Indigenous production,Natural gas,2291.1
+2011,Imports (net),Natural gas,45938.5
+2011,Natural gas,Electricity generation,29086.6
+2011,Natural gas,Own use and other losses,1500.3
+2011,Natural gas,Transport,46.5
+2011,Natural gas,Homes,6617.5
+2011,Natural gas,Industry,7315.3
+2011,Natural gas,Commercial and public services,3500.6
+2011,Natural gas,Balancing items ,162.8
+2011,Indigenous production,Renewables,8582.9
+2011,Imports (net),Renewables,1023.4
+2011,Renewables,Electricity generation,6001.1
+2011,Renewables,Transport,1128.1
+2011,Renewables,Homes,488.5
+2011,Renewables,Industry,1651.5
+2011,Renewables,Commercial and public services,302.4
+2011,Renewables,Balancing items ,34.9
+2011,Imports (net),Coal,14095.6
+2011,Balancing items,Coal,209.3
+2011,Coal,Electricity generation,10618.2
+2011,Coal,Homes,2523.7
+2011,Coal,Industry,1139.7
+2011,Coal,Commercial and public services,23.3
+2011,Indigenous production,Peat,9001.6
+2011,Balancing items,Peat,162.8
+2011,Peat,Net exports and stock build,581.5
+2011,Peat,Electricity generation,5582.4
+2011,Peat,Own use and other losses,197.7
+2011,Peat,Homes,2802.8
+2011,Indigenous production,Non-renewable waste,162.8
+2011,Non-renewable waste,Industry,162.8
+2011,Imports (net),Electricity,488.5
+2011,Electricity generation,Electricity,27156.1
+2011,Balancing items,Electricity,255.9
+2011,Electricity,Own use and other losses,3035.4
+2011,Electricity,Transport,46.5
+2011,Electricity,Homes,8280.6
+2011,Electricity,Industry,6070.9
+2011,Electricity,Commercial and public services,9908.8
+2011,Electricity,Agriculture and fisheries,558.2
+2011,Electricity generation,Generation losses,24771.9
+2012,Imports (net),Oil,75618.3
+2012,Balancing items,Oil,441.9
+2012,Oil,Electricity generation,651.3
+2012,Oil,Own use and other losses,1465.4
+2012,Oil,Non-energy use,3128.5
+2012,Oil,Transport,47496.9
+2012,Oil,Homes,13990.9
+2012,Oil,Industry,4431.0
+2012,Oil,Commercial and public services,2267.9
+2012,Oil,Agriculture and fisheries,2628.4
+2012,Indigenous production,Natural gas,2105.0
+2012,Imports (net),Natural gas,44891.8
+2012,Natural gas,Electricity generation,26446.6
+2012,Natural gas,Own use and other losses,1535.2
+2012,Natural gas,Transport,46.5
+2012,Natural gas,Homes,6989.6
+2012,Natural gas,Industry,7861.9
+2012,Natural gas,Commercial and public services,3954.2
+2012,Natural gas,Balancing items ,162.8
+2012,Indigenous production,Renewables,8664.4
+2012,Imports (net),Renewables,895.5
+2012,Balancing items,Renewables,34.9
+2012,Renewables,Electricity generation,6117.4
+2012,Renewables,Transport,988.6
+2012,Renewables,Homes,569.9
+2012,Renewables,Industry,1570.1
+2012,Renewables,Commercial and public services,348.9
+2012,Imports (net),Coal,17142.6
+2012,Balancing items,Coal,162.8
+2012,Coal,Electricity generation,13490.8
+2012,Coal,Homes,2802.8
+2012,Coal,Industry,1000.2
+2012,Coal,Commercial and public services,11.6
+2012,Indigenous production,Peat,3733.2
+2012,Imports (net),Peat,5454.5
+2012,Balancing items,Peat,23.3
+2012,Peat,Electricity generation,6477.9
+2012,Peat,Own use and other losses,221.0
+2012,Peat,Homes,2500.5
+2012,Peat,Industry,11.6
+2012,Indigenous production,Non-renewable waste,535.0
+2012,Non-renewable waste,Electricity generation,209.3
+2012,Non-renewable waste,Industry,314.0
+2012,Non-renewable waste,Balancing items ,11.6
+2012,Imports (net),Electricity,418.7
+2012,Electricity generation,Electricity,27144.4
+2012,Balancing items,Electricity,511.7
+2012,Electricity,Own use and other losses,3244.8
+2012,Electricity,Transport,46.5
+2012,Electricity,Homes,8117.7
+2012,Electricity,Industry,6245.3
+2012,Electricity,Commercial and public services,9862.2
+2012,Electricity,Agriculture and fisheries,558.2
+2012,Electricity generation,Generation losses,26248.9
+2013,Imports (net),Oil,76385.8
+2013,Balancing items,Oil,127.9
+2013,Oil,Electricity generation,511.7
+2013,Oil,Own use and other losses,511.7
+2013,Oil,Non-energy use,3349.4
+2013,Oil,Transport,49299.6
+2013,Oil,Homes,12734.9
+2013,Oil,Industry,5035.8
+2013,Oil,Commercial and public services,2733.1
+2013,Oil,Agriculture and fisheries,2337.6
+2013,Indigenous production,Natural gas,1907.3
+2013,Imports (net),Natural gas,43019.4
+2013,Natural gas,Electricity generation,24434.6
+2013,Natural gas,Own use and other losses,1546.8
+2013,Natural gas,Transport,34.9
+2013,Natural gas,Homes,7047.8
+2013,Natural gas,Industry,8048.0
+2013,Natural gas,Commercial and public services,3791.4
+2013,Natural gas,Balancing items ,23.3
+2013,Indigenous production,Renewables,9013.2
+2013,Imports (net),Renewables,1314.2
+2013,Balancing items,Renewables,46.5
+2013,Renewables,Electricity generation,6524.4
+2013,Renewables,Transport,1186.3
+2013,Renewables,Homes,593.1
+2013,Renewables,Industry,1639.8
+2013,Renewables,Commercial and public services,430.3
+2013,Imports (net),Coal,15084.1
+2013,Balancing items,Coal,174.5
+2013,Coal,Electricity generation,11281.1
+2013,Coal,Homes,3116.8
+2013,Coal,Industry,860.6
+2013,Indigenous production,Peat,15433.0
+2013,Balancing items,Peat,69.8
+2013,Peat,Net exports and stock build,6803.6
+2013,Peat,Electricity generation,5896.4
+2013,Peat,Own use and other losses,255.9
+2013,Peat,Homes,2535.3
+2013,Peat,Industry,11.6
+2013,Indigenous production,Non-renewable waste,709.4
+2013,Balancing items,Non-renewable waste,11.6
+2013,Non-renewable waste,Electricity generation,267.5
+2013,Non-renewable waste,Industry,453.6
+2013,Imports (net),Electricity,2244.6
+2013,Electricity generation,Electricity,25574.4
+2013,Balancing items,Electricity,302.4
+2013,Electricity,Own use and other losses,3256.4
+2013,Electricity,Transport,46.5
+2013,Electricity,Homes,7943.3
+2013,Electricity,Industry,6466.3
+2013,Electricity,Commercial and public services,9850.6
+2013,Electricity,Agriculture and fisheries,558.2
+2013,Electricity generation,Generation losses,23341.4
+2014,Imports (net),Oil,74897.2
+2014,Oil,Electricity generation,697.8
+2014,Oil,Own use and other losses,209.3
+2014,Oil,Non-energy use,2337.6
+2014,Oil,Transport,51160.4
+2014,Oil,Homes,11502.1
+2014,Oil,Industry,4361.2
+2014,Oil,Commercial and public services,2500.5
+2014,Oil,Agriculture and fisheries,2105.0
+2014,Oil,Balancing items ,23.3
+2014,Indigenous production,Natural gas,1535.2
+2014,Imports (net),Natural gas,41856.4
+2014,Natural gas,Electricity generation,22992.5
+2014,Natural gas,Own use and other losses,1523.5
+2014,Natural gas,Transport,34.9
+2014,Natural gas,Homes,6233.7
+2014,Natural gas,Industry,8792.3
+2014,Natural gas,Commercial and public services,3744.9
+2014,Natural gas,Balancing items ,69.8
+2014,Indigenous production,Renewables,10246.0
+2014,Imports (net),Renewables,1511.9
+2014,Balancing items,Renewables,81.4
+2014,Renewables,Electricity generation,7419.9
+2014,Renewables,Transport,1349.1
+2014,Renewables,Homes,593.1
+2014,Renewables,Industry,2000.4
+2014,Renewables,Commercial and public services,476.8
+2014,Imports (net),Coal,14409.6
+2014,Balancing items,Coal,395.4
+2014,Coal,Electricity generation,10932.2
+2014,Coal,Homes,2744.7
+2014,Coal,Industry,1128.1
+2014,Indigenous production,Peat,11420.7
+2014,Peat,Net exports and stock build,2384.2
+2014,Peat,Electricity generation,6396.5
+2014,Peat,Own use and other losses,209.3
+2014,Peat,Homes,2326.0
+2014,Peat,Industry,11.6
+2014,Peat,Balancing items ,93.0
+2014,Indigenous production,Non-renewable waste,767.6
+2014,Balancing items,Non-renewable waste,11.6
+2014,Non-renewable waste,Electricity generation,290.8
+2014,Non-renewable waste,Industry,488.5
+2014,Imports (net),Electricity,2151.6
+2014,Electricity generation,Electricity,25888.4
+2014,Balancing items,Electricity,46.5
+2014,Electricity,Own use and other losses,3279.7
+2014,Electricity,Transport,34.9
+2014,Electricity,Homes,7699.1
+2014,Electricity,Industry,6536.1
+2014,Electricity,Commercial and public services,9978.5
+2014,Electricity,Agriculture and fisheries,558.2
+2014,Electricity generation,Generation losses,22841.3
+2015,Imports (net),Oil,79793.4
+2015,Oil,Electricity generation,1000.2
+2015,Oil,Own use and other losses,895.5
+2015,Oil,Non-energy use,2407.4
+2015,Oil,Transport,54091.1
+2015,Oil,Homes,12630.2
+2015,Oil,Industry,4035.6
+2015,Oil,Commercial and public services,2628.4
+2015,Oil,Agriculture and fisheries,2012.0
+2015,Oil,Balancing items ,93.0
+2015,Indigenous production,Natural gas,1314.2
+2015,Imports (net),Natural gas,42519.3
+2015,Natural gas,Electricity generation,22120.3
+2015,Natural gas,Own use and other losses,1349.1
+2015,Natural gas,Transport,46.5
+2015,Natural gas,Homes,6454.7
+2015,Natural gas,Industry,9408.7
+2015,Natural gas,Commercial and public services,4012.4
+2015,Natural gas,Balancing items ,441.9
+2015,Indigenous production,Renewables,11885.9
+2015,Imports (net),Renewables,1453.8
+2015,Balancing items,Renewables,151.2
+2015,Renewables,Electricity generation,8827.2
+2015,Renewables,Transport,1488.6
+2015,Renewables,Homes,721.1
+2015,Renewables,Industry,2081.8
+2015,Renewables,Commercial and public services,372.2
+2015,Imports (net),Coal,16886.8
+2015,Balancing items,Coal,162.8
+2015,Coal,Electricity generation,13095.4
+2015,Coal,Homes,2872.6
+2015,Coal,Industry,1081.6
+2015,Indigenous production,Peat,8943.5
+2015,Balancing items,Peat,23.3
+2015,Peat,Net exports and stock build,23.3
+2015,Peat,Electricity generation,6443.0
+2015,Peat,Own use and other losses,151.2
+2015,Peat,Homes,2337.6
+2015,Peat,Industry,11.6
+2015,Indigenous production,Non-renewable waste,802.5
+2015,Non-renewable waste,Electricity generation,290.8
+2015,Non-renewable waste,Industry,511.7
+2015,Imports (net),Electricity,674.5
+2015,Electricity generation,Electricity,28202.8
+2015,Balancing items,Electricity,244.2
+2015,Electricity,Own use and other losses,3326.2
+2015,Electricity,Transport,46.5
+2015,Electricity,Homes,7885.1
+2015,Electricity,Industry,6617.5
+2015,Electricity,Commercial and public services,10688.0
+2015,Electricity,Agriculture and fisheries,558.2
+2015,Electricity generation,Generation losses,23574.0
+2016,Imports (net),Oil,83852.3
+2016,Oil,Electricity generation,790.8
+2016,Oil,Own use and other losses,779.2
+2016,Oil,Non-energy use,3070.3
+2016,Oil,Transport,56114.8
+2016,Oil,Homes,13514.1
+2016,Oil,Industry,4140.3
+2016,Oil,Commercial and public services,2488.8
+2016,Oil,Agriculture and fisheries,2070.1
+2016,Oil,Balancing items ,883.9
+2016,Indigenous production,Natural gas,28993.6
+2016,Imports (net),Natural gas,20445.5
+2016,Natural gas,Electricity generation,27295.6
+2016,Natural gas,Own use and other losses,1221.2
+2016,Natural gas,Transport,244.2
+2016,Natural gas,Homes,6547.7
+2016,Natural gas,Industry,10071.6
+2016,Natural gas,Commercial and public services,3942.6
+2016,Natural gas,Balancing items ,116.3
+2016,Indigenous production,Renewables,11792.8
+2016,Imports (net),Renewables,1511.9
+2016,Balancing items,Renewables,174.5
+2016,Renewables,Electricity generation,8803.9
+2016,Renewables,Transport,1372.3
+2016,Renewables,Homes,767.6
+2016,Renewables,Industry,2046.9
+2016,Renewables,Commercial and public services,488.5
+2016,Imports (net),Coal,16700.7
+2016,Balancing items,Coal,209.3
+2016,Coal,Electricity generation,12827.9
+2016,Coal,Homes,2988.9
+2016,Coal,Industry,1081.6
+2016,Coal,Commercial and public services,11.6
+2016,Indigenous production,Peat,7896.8
+2016,Imports (net),Peat,639.7
+2016,Balancing items,Peat,23.3
+2016,Peat,Electricity generation,6070.9
+2016,Peat,Own use and other losses,186.1
+2016,Peat,Homes,2291.1
+2016,Peat,Industry,11.6
+2016,Indigenous production,Non-renewable waste,779.2
+2016,Non-renewable waste,Electricity generation,290.8
+2016,Non-renewable waste,Industry,488.5
+2016,Electricity generation,Electricity,30319.4
+2016,Balancing items,Electricity,186.1
+2016,Electricity,Net exports and stock build,709.4
+2016,Electricity,Own use and other losses,3419.2
+2016,Electricity,Transport,46.5
+2016,Electricity,Homes,7873.5
+2016,Electricity,Industry,6850.1
+2016,Electricity,Commercial and public services,11048.5
+2016,Electricity,Agriculture and fisheries,558.2
+2016,Electricity generation,Generation losses,25760.5
+2017,Imports (net),Oil,82584.6
+2017,Balancing items,Oil,267.5
+2017,Oil,Electricity generation,395.4
+2017,Oil,Own use and other losses,849.0
+2017,Oil,Non-energy use,2791.2
+2017,Oil,Transport,57219.6
+2017,Oil,Homes,12641.8
+2017,Oil,Industry,4396.1
+2017,Oil,Commercial and public services,2372.5
+2017,Oil,Agriculture and fisheries,2186.4
+2017,Indigenous production,Natural gas,33192.0
+2017,Imports (net),Natural gas,16991.4
+2017,Balancing items,Natural gas,302.4
+2017,Natural gas,Electricity generation,28249.3
+2017,Natural gas,Own use and other losses,1104.9
+2017,Natural gas,Transport,232.6
+2017,Natural gas,Homes,6466.3
+2017,Natural gas,Industry,10653.1
+2017,Natural gas,Commercial and public services,3779.8
+2017,Indigenous production,Renewables,13769.9
+2017,Imports (net),Renewables,1895.7
+2017,Balancing items,Renewables,69.8
+2017,Renewables,Electricity generation,10420.5
+2017,Renewables,Transport,1872.4
+2017,Renewables,Homes,709.4
+2017,Renewables,Industry,2244.6
+2017,Renewables,Commercial and public services,488.5
+2017,Imports (net),Coal,13188.4
+2017,Balancing items,Coal,232.6
+2017,Coal,Electricity generation,10083.2
+2017,Coal,Homes,2279.5
+2017,Coal,Industry,1046.7
+2017,Coal,Commercial and public services,11.6
+2017,Indigenous production,Peat,8652.7
+2017,Peat,Net exports and stock build,569.9
+2017,Peat,Electricity generation,5675.4
+2017,Peat,Own use and other losses,209.3
+2017,Peat,Homes,2186.4
+2017,Peat,Industry,11.6
+2017,Indigenous production,Non-renewable waste,1314.2
+2017,Non-renewable waste,Electricity generation,651.3
+2017,Non-renewable waste,Industry,662.9
+2017,Electricity generation,Electricity,30784.6
+2017,Electricity,Net exports and stock build,674.5
+2017,Electricity,Own use and other losses,3396.0
+2017,Electricity,Transport,58.2
+2017,Electricity,Homes,7954.9
+2017,Electricity,Industry,6826.8
+2017,Electricity,Commercial and public services,11246.2
+2017,Electricity,Agriculture and fisheries,558.2
+2017,Electricity,Balancing items ,69.8
+2017,Electricity generation,Generation losses,24690.5
+2018,Imports (net),Oil,85887.6
+2018,Oil,Electricity generation,407.1
+2018,Oil,Own use and other losses,814.1
+2018,Oil,Non-energy use,2698.2
+2018,Oil,Transport,58743.1
+2018,Oil,Homes,13618.7
+2018,Oil,Industry,4593.9
+2018,Oil,Commercial and public services,2616.8
+2018,Oil,Agriculture and fisheries,2349.3
+2018,Oil,Balancing items ,46.5
+2018,Indigenous production,Natural gas,32005.8
+2018,Imports (net),Natural gas,20096.6
+2018,Balancing items,Natural gas,500.1
+2018,Natural gas,Electricity generation,28679.6
+2018,Natural gas,Own use and other losses,1151.4
+2018,Natural gas,Transport,267.5
+2018,Natural gas,Homes,7024.5
+2018,Natural gas,Industry,11374.1
+2018,Natural gas,Commercial and public services,4105.4
+2018,Indigenous production,Renewables,15584.2
+2018,Imports (net),Renewables,1732.9
+2018,Balancing items,Renewables,34.9
+2018,Renewables,Electricity generation,12002.2
+2018,Renewables,Transport,1802.7
+2018,Renewables,Homes,756.0
+2018,Renewables,Industry,2326.0
+2018,Renewables,Commercial and public services,465.2
+2018,Imports (net),Coal,8990.0
+2018,Balancing items,Coal,290.8
+2018,Coal,Electricity generation,5687.1
+2018,Coal,Homes,2523.7
+2018,Coal,Industry,1058.3
+2018,Coal,Commercial and public services,11.6
+2018,Indigenous production,Peat,9490.1
+2018,Peat,Net exports and stock build,1511.9
+2018,Peat,Electricity generation,5501.0
+2018,Peat,Own use and other losses,151.2
+2018,Peat,Homes,2291.1
+2018,Peat,Industry,11.6
+2018,Peat,Balancing items ,23.3
+2018,Indigenous production,Non-renewable waste,1686.4
+2018,Balancing items,Non-renewable waste,11.6
+2018,Non-renewable waste,Electricity generation,1058.3
+2018,Non-renewable waste,Industry,639.7
+2018,Electricity generation,Electricity,31028.8
+2018,Balancing items,Electricity,430.3
+2018,Electricity,Net exports and stock build,23.3
+2018,Electricity,Own use and other losses,3558.8
+2018,Electricity,Transport,69.8
+2018,Electricity,Homes,8164.3
+2018,Electricity,Industry,6466.3
+2018,Electricity,Commercial and public services,12618.6
+2018,Electricity,Agriculture and fisheries,558.2
+2018,Electricity generation,Generation losses,22306.3
+2019,Imports (net),Oil,86259.7
+2019,Oil,Electricity generation,918.8
+2019,Oil,Own use and other losses,767.6
+2019,Oil,Non-energy use,2779.6
+2019,Oil,Transport,58871.1
+2019,Oil,Homes,13386.1
+2019,Oil,Industry,4593.9
+2019,Oil,Commercial and public services,2430.7
+2019,Oil,Agriculture and fisheries,2384.2
+2019,Oil,Balancing items ,127.9
+2019,Indigenous production,Natural gas,24969.6
+2019,Imports (net),Natural gas,28191.1
+2019,Balancing items,Natural gas,383.8
+2019,Natural gas,Electricity generation,29389.0
+2019,Natural gas,Own use and other losses,1279.3
+2019,Natural gas,Transport,197.7
+2019,Natural gas,Homes,6873.3
+2019,Natural gas,Industry,11595.1
+2019,Natural gas,Commercial and public services,4210.1
+2019,Indigenous production,Renewables,17235.7
+2019,Imports (net),Renewables,2012.0
+2019,Renewables,Electricity generation,13595.5
+2019,Renewables,Transport,2198.1
+2019,Renewables,Homes,756.0
+2019,Renewables,Industry,2233.0
+2019,Renewables,Commercial and public services,465.2
+2019,Imports (net),Coal,4384.5
+2019,Balancing items,Coal,302.4
+2019,Coal,Electricity generation,1721.2
+2019,Coal,Homes,2163.2
+2019,Coal,Industry,802.5
+2019,Indigenous production,Peat,4547.3
+2019,Imports (net),Peat,2767.9
+2019,Peat,Electricity generation,5059.1
+2019,Peat,Own use and other losses,127.9
+2019,Peat,Homes,2128.3
+2019,Indigenous production,Non-renewable waste,1686.4
+2019,Balancing items,Non-renewable waste,11.6
+2019,Non-renewable waste,Electricity generation,1035.1
+2019,Non-renewable waste,Industry,662.9
+2019,Imports (net),Electricity,639.7
+2019,Electricity generation,Electricity,30877.7
+2019,Balancing items,Electricity,383.8
+2019,Electricity,Own use and other losses,3500.6
+2019,Electricity,Transport,81.4
+2019,Electricity,Homes,8106.1
+2019,Electricity,Industry,6559.3
+2019,Electricity,Commercial and public services,13107.0
+2019,Electricity,Agriculture and fisheries,546.6
+2019,Electricity generation,Generation losses,20841.0
+2020,Imports (net),Oil,72454.9
+2020,Oil,Electricity generation,1244.4
+2020,Oil,Own use and other losses,697.8
+2020,Oil,Non-energy use,2686.5
+2020,Oil,Transport,43205.5
+2020,Oil,Homes,15619.1
+2020,Oil,Industry,4314.7
+2020,Oil,Commercial and public services,2151.6
+2020,Oil,Agriculture and fisheries,2477.2
+2020,Oil,Balancing items ,58.2
+2020,Indigenous production,Natural gas,19375.6
+2020,Imports (net),Natural gas,33843.3
+2020,Balancing items,Natural gas,662.9
+2020,Natural gas,Electricity generation,29912.4
+2020,Natural gas,Own use and other losses,1209.5
+2020,Natural gas,Transport,186.1
+2020,Natural gas,Homes,6861.7
+2020,Natural gas,Industry,12048.7
+2020,Natural gas,Commercial and public services,3663.5
+2020,Indigenous production,Renewables,19049.9
+2020,Imports (net),Renewables,2046.9
+2020,Renewables,Electricity generation,15479.5
+2020,Renewables,Transport,2046.9
+2020,Renewables,Homes,814.1
+2020,Renewables,Industry,2233.0
+2020,Renewables,Commercial and public services,511.7
+2020,Renewables,Balancing items ,11.6
+2020,Imports (net),Coal,5105.6
+2020,Balancing items,Coal,209.3
+2020,Coal,Electricity generation,2267.9
+2020,Coal,Homes,2267.9
+2020,Coal,Industry,779.2
+2020,Indigenous production,Peat,1488.6
+2020,Imports (net),Peat,3372.7
+2020,Peat,Electricity generation,2488.8
+2020,Peat,Own use and other losses,151.2
+2020,Peat,Homes,2198.1
+2020,Peat,Balancing items ,23.3
+2020,Indigenous production,Non-renewable waste,1709.6
+2020,Non-renewable waste,Electricity generation,1081.6
+2020,Non-renewable waste,Industry,628.0
+2020,Electricity generation,Electricity,32157.0
+2020,Balancing items,Electricity,255.9
+2020,Electricity,Net exports and stock build,151.2
+2020,Electricity,Own use and other losses,3640.2
+2020,Electricity,Transport,93.0
+2020,Electricity,Homes,8687.6
+2020,Electricity,Industry,6536.1
+2020,Electricity,Commercial and public services,12734.9
+2020,Electricity,Agriculture and fisheries,569.9
+2020,Electricity generation,Generation losses,20317.6
+2021,Imports (net),Oil,78107.1
+2021,Balancing items,Oil,500.1
+2021,Oil,Electricity generation,4175.2
+2021,Oil,Own use and other losses,523.4
+2021,Oil,Non-energy use,4396.1
+2021,Oil,Transport,46299.0
+2021,Oil,Homes,13990.9
+2021,Oil,Industry,4465.9
+2021,Oil,Commercial and public services,2314.4
+2021,Oil,Agriculture and fisheries,2442.3
+2021,Indigenous production,Natural gas,14630.5
+2021,Imports (net),Natural gas,36355.4
+2021,Natural gas,Electricity generation,27284.0
+2021,Natural gas,Own use and other losses,1023.4
+2021,Natural gas,Transport,197.7
+2021,Natural gas,Homes,6919.9
+2021,Natural gas,Industry,11641.6
+2021,Natural gas,Commercial and public services,3896.1
+2021,Natural gas,Balancing items ,23.3
+2021,Indigenous production,Renewables,17526.4
+2021,Imports (net),Renewables,1616.6
+2021,Balancing items,Renewables,58.2
+2021,Renewables,Electricity generation,13537.3
+2021,Renewables,Transport,2105.0
+2021,Renewables,Homes,895.5
+2021,Renewables,Industry,2105.0
+2021,Renewables,Commercial and public services,558.2
+2021,Imports (net),Coal,10513.5
+2021,Balancing items,Coal,407.1
+2021,Coal,Electricity generation,7827.0
+2021,Coal,Homes,2163.2
+2021,Coal,Industry,930.4
+2021,Indigenous production,Peat,1488.6
+2021,Imports (net),Peat,1593.3
+2021,Peat,Electricity generation,825.7
+2021,Peat,Own use and other losses,151.2
+2021,Peat,Homes,2093.4
+2021,Peat,Balancing items ,11.6
+2021,Indigenous production,Non-renewable waste,1663.1
+2021,Non-renewable waste,Electricity generation,1035.1
+2021,Non-renewable waste,Industry,628.0
+2021,Imports (net),Electricity,1593.3
+2021,Electricity generation,Electricity,31726.6
+2021,Balancing items,Electricity,348.9
+2021,Electricity,Own use and other losses,3744.9
+2021,Electricity,Transport,151.2
+2021,Electricity,Homes,8745.8
+2021,Electricity,Industry,6722.1
+2021,Electricity,Commercial and public services,13746.7
+2021,Electricity,Agriculture and fisheries,558.2
+2021,Electricity generation,Generation losses,22957.6
+2022,Imports (net),Oil,83014.9
+2022,Balancing items,Oil,453.6
+2022,Oil,Electricity generation,2977.3
+2022,Oil,Own use and other losses,825.7
+2022,Oil,Non-energy use,2651.6
+2022,Oil,Transport,55475.1
+2022,Oil,Homes,11653.3
+2022,Oil,Industry,4605.5
+2022,Oil,Commercial and public services,2198.1
+2022,Oil,Agriculture and fisheries,3082.0
+2022,Indigenous production,Natural gas,13549.0
+2022,Imports (net),Natural gas,38448.8
+2022,Balancing items,Natural gas,58.2
+2022,Natural gas,Electricity generation,30214.7
+2022,Natural gas,Own use and other losses,825.7
+2022,Natural gas,Transport,209.3
+2022,Natural gas,Homes,6280.2
+2022,Natural gas,Industry,10699.6
+2022,Natural gas,Commercial and public services,3826.3
+2022,Indigenous production,Renewables,19666.3
+2022,Imports (net),Renewables,1872.4
+2022,Renewables,Electricity generation,15072.5
+2022,Renewables,Transport,2663.3
+2022,Renewables,Homes,1011.8
+2022,Renewables,Industry,2151.6
+2022,Renewables,Commercial and public services,593.1
+2022,Renewables,Balancing items ,46.5
+2022,Imports (net),Coal,8338.7
+2022,Balancing items,Coal,372.2
+2022,Coal,Electricity generation,6559.3
+2022,Coal,Homes,1442.1
+2022,Coal,Industry,709.4
+2022,Indigenous production,Peat,1488.6
+2022,Imports (net),Peat,1093.2
+2022,Balancing items,Peat,46.5
+2022,Peat,Electricity generation,639.7
+2022,Peat,Own use and other losses,116.3
+2022,Peat,Homes,1872.4
+2022,Indigenous production,Non-renewable waste,1721.2
+2022,Non-renewable waste,Electricity generation,1046.7
+2022,Non-renewable waste,Industry,674.5
+2022,Imports (net),Electricity,255.9
+2022,Electricity generation,Electricity,33796.8
+2022,Electricity,Own use and other losses,3721.6
+2022,Electricity,Transport,221.0
+2022,Electricity,Homes,8210.8
+2022,Electricity,Industry,6594.2
+2022,Electricity,Commercial and public services,14758.5
+2022,Electricity,Agriculture and fisheries,546.6
+2022,Electricity generation,Generation losses,22713.4
+2023,Imports (net),Oil,82794.0
+2023,Oil,Electricity generation,651.3
+2023,Oil,Own use and other losses,430.3
+2023,Oil,Non-energy use,2733.1
+2023,Oil,Transport,57091.7
+2023,Oil,Homes,11653.3
+2023,Oil,Industry,4431.0
+2023,Oil,Commercial and public services,2198.1
+2023,Oil,Agriculture and fisheries,2733.1
+2023,Oil,Balancing items ,872.3
+2023,Indigenous production,Natural gas,10874.1
+2023,Imports (net),Natural gas,37390.5
+2023,Balancing items,Natural gas,46.5
+2023,Natural gas,Electricity generation,28167.9
+2023,Natural gas,Own use and other losses,872.3
+2023,Natural gas,Transport,197.7
+2023,Natural gas,Homes,5408.0
+2023,Natural gas,Industry,10025.1
+2023,Natural gas,Commercial and public services,3640.2
+2023,Indigenous production,Renewables,20236.2
+2023,Imports (net),Renewables,2814.5
+2023,Balancing items,Renewables,151.2
+2023,Renewables,Electricity generation,15886.6
+2023,Renewables,Transport,3279.7
+2023,Renewables,Homes,1186.3
+2023,Renewables,Industry,2186.4
+2023,Renewables,Commercial and public services,662.9
+2023,Imports (net),Coal,5024.2
+2023,Balancing items,Coal,314.0
+2023,Coal,Electricity generation,3663.5
+2023,Coal,Homes,1151.4
+2023,Coal,Industry,523.4
+2023,Indigenous production,Peat,1488.6
+2023,Imports (net),Peat,604.8
+2023,Peat,Electricity generation,418.7
+2023,Peat,Own use and other losses,46.5
+2023,Peat,Homes,1628.2
+2023,Indigenous production,Non-renewable waste,1942.2
+2023,Balancing items,Non-renewable waste,11.6
+2023,Non-renewable waste,Electricity generation,1081.6
+2023,Non-renewable waste,Industry,872.3
+2023,Imports (net),Electricity,3279.7
+2023,Electricity generation,Electricity,31552.2
+2023,Balancing items,Electricity,337.3
+2023,Electricity,Own use and other losses,3605.3
+2023,Electricity,Transport,325.6
+2023,Electricity,Homes,8106.1
+2023,Electricity,Industry,6803.6
+2023,Electricity,Commercial and public services,15840.1
+2023,Electricity,Agriculture and fisheries,488.5
+2023,Electricity generation,Generation losses,18317.2
+2024,Imports (net),Oil,83294.1
+2024,Oil,Electricity generation,1744.5
+2024,Oil,Own use and other losses,930.4
+2024,Oil,Non-energy use,2174.8
+2024,Oil,Transport,56359.0
+2024,Oil,Homes,12653.4
+2024,Oil,Industry,3954.2
+2024,Oil,Commercial and public services,2186.4
+2024,Oil,Agriculture and fisheries,2965.7
+2024,Oil,Balancing items ,325.6
+2024,Indigenous production,Natural gas,10199.5
+2024,Imports (net),Natural gas,39507.1
+2024,Balancing items,Natural gas,34.9
+2024,Natural gas,Electricity generation,28156.2
+2024,Natural gas,Own use and other losses,953.7
+2024,Natural gas,Transport,209.3
+2024,Natural gas,Homes,5582.4
+2024,Natural gas,Industry,11304.4
+2024,Natural gas,Commercial and public services,3535.5
+2024,Indigenous production,Renewables,20759.6
+2024,Imports (net),Renewables,3547.2
+2024,Balancing items,Renewables,267.5
+2024,Renewables,Electricity generation,16409.9
+2024,Renewables,Transport,3849.5
+2024,Renewables,Homes,1407.2
+2024,Renewables,Industry,2186.4
+2024,Renewables,Commercial and public services,721.1
+2024,Imports (net),Coal,3279.7
+2024,Balancing items,Coal,255.9
+2024,Coal,Electricity generation,1872.4
+2024,Coal,Homes,1221.2
+2024,Coal,Industry,441.9
+2024,Indigenous production,Peat,1488.6
+2024,Peat,Homes,1488.6
+2024,Indigenous production,Non-renewable waste,1802.7
+2024,Non-renewable waste,Electricity generation,965.3
+2024,Non-renewable waste,Industry,837.4
+2024,Imports (net),Electricity,5059.1
+2024,Electricity generation,Electricity,31133.5
+2024,Balancing items,Electricity,221.0
+2024,Electricity,Own use and other losses,3558.8
+2024,Electricity,Transport,430.3
+2024,Electricity,Homes,8362.0
+2024,Electricity,Industry,6850.1
+2024,Electricity,Commercial and public services,16712.3
+2024,Electricity,Agriculture and fisheries,500.1
+2024,Electricity generation,Generation losses,18014.9
+2025,Imports (net),Oil,79339.9
+2025,Balancing items,Oil,2326.0
+2025,Oil,Electricity generation,1302.6
+2025,Oil,Own use and other losses,500.1
+2025,Oil,Non-energy use,2267.9
+2025,Oil,Transport,56463.7
+2025,Oil,Homes,12048.7
+2025,Oil,Industry,3721.6
+2025,Oil,Commercial and public services,2116.7
+2025,Oil,Agriculture and fisheries,3244.8
+2025,Indigenous production,Natural gas,8629.5
+2025,Imports (net),Natural gas,40053.7
+2025,Natural gas,Electricity generation,27725.9
+2025,Natural gas,Own use and other losses,1011.8
+2025,Natural gas,Transport,209.3
+2025,Natural gas,Homes,5291.7
+2025,Natural gas,Industry,11013.6
+2025,Natural gas,Commercial and public services,3430.9
+2025,Indigenous production,Renewables,22120.3
+2025,Imports (net),Renewables,4024.0
+2025,Balancing items,Renewables,372.2
+2025,Renewables,Electricity generation,17340.3
+2025,Renewables,Transport,4431.0
+2025,Renewables,Homes,1651.5
+2025,Renewables,Industry,2360.9
+2025,Renewables,Commercial and public services,732.7
+2025,Imports (net),Coal,1814.3
+2025,Balancing items,Coal,244.2
+2025,Coal,Electricity generation,686.2
+2025,Coal,Homes,1046.7
+2025,Coal,Industry,325.6
+2025,Indigenous production,Peat,1488.6
+2025,Peat,Homes,1488.6
+2025,Indigenous production,Non-renewable waste,1825.9
+2025,Non-renewable waste,Electricity generation,930.4
+2025,Non-renewable waste,Industry,895.5
+2025,Imports (net),Electricity,6129.0
+2025,Electricity generation,Electricity,31389.4
+2025,Balancing items,Electricity,232.6
+2025,Electricity,Own use and other losses,3686.7
+2025,Electricity,Transport,569.9
+2025,Electricity,Homes,8455.0
+2025,Electricity,Industry,6978.0
+2025,Electricity,Commercial and public services,17538.0
+2025,Electricity,Agriculture and fisheries,523.4
+2025,Electricity generation,Generation losses,16596.0
