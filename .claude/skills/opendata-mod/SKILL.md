@@ -33,24 +33,26 @@ snapshot and latest period. Skip `dashboard-*` folders there, and list the dashb
 ## The pane
 
 - `/datasets` opens it. It also opens by itself when the topic changes.
-- Three tabs, under the topic header: **Datasets** (the default, hotkey `1`), **Dashboards**
-  (hotkey `2`) and **Retired** (hotkey `3`). The pane goes back to Datasets when the topic changes.
+- Two tabs, under the topic header: **Datasets** (the default, hotkey `1`) and **Dashboards**
+  (hotkey `2`). The pane goes back to Datasets when the topic changes.
 - **Datasets**: each dataset folder under the topic, except `dashboard-*`, read from its
   `source.json`. The pane shows the dataset's title, source, latest period, upstream update,
   latest snapshot, publisher, units, licence (name on the summary line; one line with name, checked date and credit,
   requirements and restrictions when open), notes, fields, measures, and a button that opens the
   dataset's source page (`landing_page`) in the browser. Press `c` to collapse all and
   `e` to expand all.
-- **Dashboards**: each `dashboard-*` folder that is not retired, read from its `dashboard.json` and `index.html`:
+- **Dashboards**: each `dashboard-*` folder, read from its `dashboard.json` and `index.html`. Three filters across
+  the top choose which are listed, each a tick box with its count: **Local only** (`l`), **Public** (on the web,
+  `p`) and **Retired** (`r`); local and public are ticked at first, retired not. Each dashboard shows its
   title, folder, page version, saved date, on the web (with its page version, and a note when the
   local page is newer), local only or published to claude.ai (or its `artifact_status`),
   the section ids (`#overview`, ...), the dataset folders its data is derived from (a `?` marks
   one with no folder under the topic), a button that opens `standalone.html` in the default
   browser (`xdg-open`, or `open` on macOS), and buttons that open the web copy and the claude.ai artifact in the browser. A missing
   `standalone.html` is flagged.
-- **Retired**: the dashboards with `retired` in their `dashboard.json` (kept as records, see the
-  `save-dashboard` skill), shown the same way with a line saying when and why. They are not on the
-  Dashboards tab, and the topic header counts them apart (`+1 retired`).
+- **Retired** dashboards (`retired` in their `dashboard.json`, kept as records, see the `save-dashboard` skill) are
+  listed only with the Retired filter ticked, dimmed, with a line saying when and why. The topic header counts
+  them apart (`+1 retired`).
 - Folders a tool call named this session are marked ● and listed first (datasets open).
 - `source.json`, `dashboard.json` and `index.html` are read again after every tool call under
   the topic.

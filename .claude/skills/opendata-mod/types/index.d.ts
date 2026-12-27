@@ -79,7 +79,10 @@ export type Dashboard = {
 export type TopicDashboards = { topic: Topic; list: Dashboard[] }
 
 /** Which tab of the pane is shown. */
-export type PaneTab = 'datasets' | 'dashboards' | 'retired'
+export type PaneTab = 'datasets' | 'dashboards'
+
+/** Which dashboards the Dashboards tab lists: local only, on the web (public), retired. */
+export type BoardFilter = { local: boolean; public: boolean; retired: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
@@ -89,6 +92,8 @@ declare module 'claude-code' {
       dashboards: Shaped<TopicDashboards>
       /** The pane's tab; back to datasets when the topic changes. */
       tab: PaneTab
+      /** The Dashboards tab's filters; local and public on, retired off, at first. */
+      boardFilter: Shaped<BoardFilter>
       /** Dataset folders touched this session, per topic. */
       used: Shaped<Record<string, string[]>>
       /** `<topic>/<folder>` whose open/closed state the person flipped. */

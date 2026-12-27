@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type {
+  BoardFilter,
   Dashboard,
   Dataset,
   FieldSummary,
@@ -30,6 +31,11 @@ const dashboards = atom(
   { shape: 'dashboards-1' },
 )
 const tab = atom({ plugin: 'opendata-mod', key: 'tab' } as const, 'datasets' as PaneTab)
+const boardFilter = atom(
+  { plugin: 'opendata-mod', key: 'boardFilter' } as const,
+  { local: true, public: true, retired: false } as BoardFilter,
+  { shape: 'board-filter-1' },
+)
 const used = atom({ plugin: 'opendata-mod', key: 'used' } as const, {}, {
   shape: 'used-1',
 })
@@ -536,7 +542,9 @@ export const register: Register = on => {
     const loaded = await read($, datasets)
     const usedHere = current === null ? [] : ((await read($, used))[current] ?? [])
     const flipped = await read($, toggled)
-    const shown = await read($, tab)
+    // An earlier version had a Retired tab: anything but dashboards shows datasets.
+    const shown: PaneTab = (await read($, tab)) === 'dashboards' ? 'dashboards' : 'datasets'
+    const filter = await read($, boardFilter)
     const boardsLoaded = await read($, dashboards)
 
     if (current === null) {
@@ -577,9 +585,25 @@ export const register: Register = on => {
 
     const boards = boardsLoaded.topic === current ? boardsLoaded.list : []
     const boardUsed = (b: Dashboard) => usedHere.includes(b.folder)
-    // Retired dashboards (kept as records) have a tab of their own; each tab lists those used this session first.
+    // Each dashboard is retired (kept as a record), public (on the web) or local only; the filters across the top
+    // of the Dashboards tab choose which are listed, those used this session first.
+    const kind = (b: Dashboard): keyof BoardFilter =>
+      b.retired !== undefined ? 'retired' : b.publishedUrl !== undefined ? 'public' : 'local'
     const live = boards.filter(b => b.retired === undefined)
     const retiredBoards = boards.filter(b => b.retired !== undefined)
+    const count = (k: keyof BoardFilter) => boards.filter(b => kind(b) === k).length
+    const listed = boards.filter(b => filter[kind(b)])
+    const filterButton = (k: keyof BoardFilter, hotkey: string, text: string) => (
+      <Button
+        key={`filter-${k}`}
+        plain
+        hotkey={hotkey}
+        dimColor={!filter[k]}
+        onPress={() => void update($, boardFilter, f => ({ ...f, [k]: !f[k] }))}
+      >
+        {`${filter[k] ? '☑' : '☐'} ${text} (${count(k)})`}
+      </Button>
+    )
     const usedFirst = (bs: Dashboard[]) => [...bs.filter(boardUsed), ...bs.filter(b => !boardUsed(b))]
     const datasetFolders = new Set(list.map(d => d.folder))
     const setTab = (to: PaneTab) => () => void update($, tab, () => to)
@@ -664,21 +688,22 @@ export const register: Register = on => {
         </Box>
         <Box flexDirection="row" gap={1} marginTop={1}>
           {tabButton('datasets', '1', `Datasets (${list.length})`)}
-          {tabButton('dashboards', '2', `Dashboards (${live.length})`)}
-          {tabButton('retired', '3', `Retired (${retiredBoards.length})`)}
+          {tabButton('dashboards', '2', `Dashboards (${boards.length})`)}
         </Box>
-        {shown === 'dashboards' && live.length === 0 && (
-          <Text dimColor>
-            {retiredBoards.length > 0
-              ? `No dashboards under data/${current}/ except retired ones (tab 3).`
-              : `No dashboard-*/ folders under data/${current}/.`}
-          </Text>
+        {shown === 'dashboards' && boards.length > 0 && (
+          <Box flexDirection="row" gap={2}>
+            {filterButton('local', 'l', 'Local only')}
+            {filterButton('public', 'p', 'Public')}
+            {filterButton('retired', 'r', 'Retired')}
+          </Box>
         )}
-        {shown === 'dashboards' && usedFirst(live).map(boardCard)}
-        {shown === 'retired' && retiredBoards.length === 0 && (
-          <Text dimColor>No retired dashboards under data/{current}/.</Text>
+        {shown === 'dashboards' && boards.length === 0 && (
+          <Text dimColor>No dashboard-*/ folders under data/{current}/.</Text>
         )}
-        {shown === 'retired' && usedFirst(retiredBoards).map(boardCard)}
+        {shown === 'dashboards' && boards.length > 0 && listed.length === 0 && (
+          <Text dimColor>No dashboards match the filters: tick Local only, Public or Retired.</Text>
+        )}
+        {shown === 'dashboards' && usedFirst(listed).map(boardCard)}
         {shown === 'datasets' && list.length > 0 && (
           <Box flexDirection="row" gap={2}>
             <Button key="collapse-all" plain hotkey="c" dimColor={!anyOpen} onPress={setAll(false)}>

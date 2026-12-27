@@ -237,7 +237,7 @@ test('a dashboard published on the web shows its address, opens it, and flags a 
   await ui.unmount()
 })
 
-test('a retired dashboard is on the retired tab, with when and why, and not on the dashboards tab', async ($, on) => {
+test('a retired dashboard is hidden until the Retired filter is ticked, then shows when and why', async ($, on) => {
   engine(on, SOURCE, JSON.stringify({
     ...JSON.parse(BOARD_JSON),
     retired: '2026-12-18: its charts moved into dashboard-revenue',
@@ -246,12 +246,32 @@ test('a retired dashboard is on the retired tab, with when and why, and not on t
   await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
   const ui = await $.ui.mount(PANE)
   expect(await ui.find({ type: 'Text', text: /1 dataset · 0 dashboards \(\+1 retired\) · / })).toBeTruthy()
+  expect(await ui.find({ key: 'tab-retired' })).toBeFalsy()
   await ui.press({ key: 'tab-dashboards' })
-  expect(await ui.find({ type: 'Text', text: /except retired ones \(tab 3\)/ })).toBeTruthy()
+  expect(await ui.find({ text: /☐ Retired \(1\)/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /No dashboards match the filters/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /Housing supply, monthly/ })).toBeFalsy()
-  await ui.press({ key: 'tab-retired' })
+  await ui.press({ key: 'filter-retired' })
+  expect(await ui.find({ text: /☑ Retired \(1\)/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /^retired 2026-12-18: its charts moved into dashboard-revenue$/ })).toBeTruthy()
+  await ui.unmount()
+})
+
+test('the Local only and Public filters hide and show dashboards by where they are', async ($, on) => {
+  engine(on)
+
+  await $.tool.call({ tool: 'Read', file_path: `${TOPIC}/notes.org` })
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'tab-dashboards' })
+  expect(await ui.find({ text: /☑ Local only \(1\)/ })).toBeTruthy()
+  expect(await ui.find({ text: /☑ Public \(0\)/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
+  await ui.press({ key: 'filter-local' })
+  expect(await ui.find({ text: /☐ Local only \(1\)/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /Housing supply, monthly/ })).toBeFalsy()
+  await ui.press({ key: 'filter-local' })
+  expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
   await ui.unmount()
 })
 
