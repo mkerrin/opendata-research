@@ -85,6 +85,9 @@ export type Dashboard = {
 /** The dashboards of one topic. */
 export type TopicDashboards = { topic: Topic; list: Dashboard[] }
 
+/** Per topic, per dashboard folder: when it was last published this session (ms since the epoch). */
+export type ClearedAt = { [topic: string]: { [folder: string]: number } }
+
 /** Which tab of the pane is shown. */
 export type PaneTab = 'datasets' | 'dashboards'
 
@@ -105,6 +108,11 @@ declare module 'claude-code' {
       used: Shaped<Record<string, string[]>>
       /** `<topic>/<folder>` whose open/closed state the person flipped. */
       toggled: Shaped<string[]>
+      /**
+       * When each dashboard was last published this session (ms since the epoch), per topic and folder:
+       * only files modified after it mark the dashboard changed again.
+       */
+      cleared: Shaped<ClearedAt>
     }
   }
 }

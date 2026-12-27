@@ -55,7 +55,9 @@ snapshot and latest period. Skip `dashboard-*` folders there, and list the dashb
   them apart (`+1 retired`).
 - Folders a tool call named this session are marked ● and listed first (datasets open). A dashboard is
   marked the same way when a file in its folder was modified since the session started, even by a script that
-  named no path a tool call could see.
+  named no path a tool call could see. Publishing it with `publish_dashboard.py` (not `--dry-run`) clears the
+  mark once its `dashboard.json` records the local page version as published; a file changed after that marks it
+  again.
 - `source.json`, `dashboard.json` and `index.html` are read again after every tool call under
   the topic.
 

@@ -144,7 +144,9 @@ folder: no `--plugin-dir` (passing one too would load it twice). Saving its file
   dataset folders, and buttons that open `standalone.html`, the web copy and any claude.ai artifact in
   the default browser. A dashboard with `retired` in its `dashboard.json` is listed only with the Retired filter ticked, with when and why.
   Folders a tool call named this session are marked ● and listed first; so is a dashboard with a file in its
-  folder modified since the session started, however it was written.
+  folder modified since the session started, however it was written. Publishing a dashboard
+  (`publish_dashboard.py`, not `--dry-run`, once its `published` block holds the page version) clears its mark
+  until a file in its folder changes again.
 - It re-reads `source.json` after every matching tool call, so a new snapshot or a
   `describe_fields.py` run shows up straight away. The pane depends on the `source.json` keys
   `describe_fields.py` and the `opendata-research` skill write (`snapshots[].latest_period`,

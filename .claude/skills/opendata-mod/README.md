@@ -40,7 +40,9 @@ well loads it twice. Saving a file in the mod reloads it.
   open. The others start closed. Click a dataset to open or close it. Press `c` to collapse
   all and `e` to expand all.
 - **Changed dashboards:** a dashboard with a file in its folder modified since the session started (by a tool
-  call or a script) is marked ● and listed first, like a used dataset.
+  call or a script) is marked ● and listed first, like a used dataset. Publishing it clears the mark: after a
+  `publish_dashboard.py` call (not `--dry-run`) whose `dashboard.json` now records the local page version as
+  published, only files modified after the publish mark it again.
 - **Live updates:** `source.json`, `dashboard.json` and `index.html` files are read again after every tool call under the topic,
   so a new snapshot or a `describe_fields.py` run shows straight away.
 

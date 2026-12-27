@@ -42,6 +42,9 @@ const used = atom({ plugin: 'opendata-mod', key: 'used' } as const, {}, {
 const toggled = atom({ plugin: 'opendata-mod', key: 'toggled' } as const, [], {
   shape: 'toggled-1',
 })
+const cleared = atom({ plugin: 'opendata-mod', key: 'cleared' } as const, {}, {
+  shape: 'cleared-1',
+})
 
 // data/<topic>/... at the workspace root: relative (data/x/) or absolute under
 // the root found from the session's folder (<root>/data/x/), whatever the
@@ -405,6 +408,20 @@ const sessionStart = async ($: EngineInterface): Promise<number | null> => {
 
 type Entry = { name: string; kind: string; mtimeMs: number }
 
+/**
+ * The dashboards a shell command publishes with publish-dashboard's script, as `{ topic, folder }`: each
+ * `publish_dashboard.py [...]data/<topic>/dashboard-<name>` run that is not a `--dry-run`. Commands
+ * chained with `&&`, `;`, `|` or new lines are read one by one.
+ */
+export const publishedBoards = (command: string): { topic: string; folder: string }[] =>
+  command
+    .split(/&&|\|\||;|\||\n/)
+    .filter(part => /publish_dashboard\.py/.test(part) && !/--dry-run\b/.test(part))
+    .flatMap(part => {
+      const m = part.match(/publish_dashboard\.py\s+(?:\S*\/)?data\/([^/\s]+)\/(dashboard-[^/\s'"]+)/)
+      return m?.[1] !== undefined && m[2] !== undefined ? [{ topic: m[1], folder: m[2] }] : []
+    })
+
 /** The folder's files modified at or after `since`, newest first. */
 export const changedSince = (entries: readonly Entry[], since: number): Entry[] =>
   entries
@@ -427,6 +444,7 @@ const loadDashboards = async (
     .sort()
 
   const started = await sessionStart($)
+  const clearedHere = (await read($, cleared))[name] ?? {}
   const list = await Promise.all(
     folders.map(async folder => {
       const at = `${dir}/${folder}`
@@ -437,7 +455,9 @@ const loadDashboards = async (
         started === null ? Promise.resolve([]) : $.fs.list(at).catch(() => []),
       ])
       const board = summariseDashboard(folder, at, json, html, hasStandalone)
-      const changed = started === null ? [] : changedSince(entries, started)
+      // A publish this session clears the mark: only files written after it count.
+      const since = started === null ? null : Math.max(started, clearedHere[folder] ?? 0)
+      const changed = since === null ? [] : changedSince(entries, since)
 
       return changed.length === 0
         ? board
@@ -460,6 +480,44 @@ const openInBrowser = async ($: EngineInterface, path: string) => {
   }
 
   $.ui.toast(`Could not open ${path} in a browser`)
+}
+
+/**
+ * After a publish command: each dashboard whose dashboard.json now records the local page version as
+ * published loses its ● mark. Its folder leaves the session's used list, and only files modified after
+ * the publish started mark it changed again (the script keeps dashboard.json's modification time).
+ */
+const clearPublished = async ($: EngineInterface, name: string, folders: string[], at: number) => {
+  const dir = await topicDir($, name)
+
+  if (dir === null) {
+    return
+  }
+
+  const done: string[] = []
+
+  for (const folder of folders) {
+    const json = await readIf($, `${dir}/${folder}/dashboard.json`).catch(() => null)
+    const board = summariseDashboard(folder, `${dir}/${folder}`, json, null, false)
+
+    if (board.publishedVersion !== undefined && board.publishedVersion === board.pageVersion) {
+      done.push(folder)
+    }
+  }
+
+  if (done.length === 0) {
+    return
+  }
+
+  await update($, cleared, map => ({
+    ...map,
+    [name]: { ...(map[name] ?? {}), ...Object.fromEntries(done.map(f => [f, at])) },
+  }))
+  await update($, used, map => {
+    const had = map[name] ?? []
+    const kept = had.filter(f => !done.includes(f))
+    return kept.length === had.length ? map : { ...map, [name]: kept }
+  })
 }
 
 const refresh = async ($: EngineInterface, name: string) => {
@@ -554,7 +612,15 @@ export const register: Register = on => {
     }
 
     // The call may have written a snapshot or a source.json: read again after.
+    const startedCall = await $.clock.now().catch(() => Date.now())
     const result = await next(e)
+    const command = (e as unknown as Record<string, unknown>).command
+    const published = typeof command === 'string' ? publishedBoards(command).filter(b => b.topic === found.topic) : []
+
+    if (published.length > 0) {
+      await clearPublished($, found.topic, published.map(b => b.folder), startedCall)
+    }
+
     await refresh($, found.topic)
 
     return result

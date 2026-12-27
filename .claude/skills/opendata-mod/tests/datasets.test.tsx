@@ -1,4 +1,5 @@
 import { expect, test } from 'claude-code/testing'
+import { publishedBoards } from '../hooks/register'
 import type { TestBody } from 'claude-code/testing'
 
 // A made-up checkout: the mod must not care where the workspace lives or what
@@ -67,16 +68,23 @@ const file = (name: string, mtimeMs: number): Entry => ({ name, kind: 'file', si
 
 const engine = (
   on: Parameters<TestBody>[1],
-  source = SOURCE,
-  boardJson = BOARD_JSON,
-  board?: { startedAt: number; files: Entry[] },
+  source: string | (() => string) = SOURCE,
+  boardJson: string | (() => string) = BOARD_JSON,
+  board?: { startedAt: number; files: Entry[]; now?: number; onTool?: () => void },
 ) => {
   if (board !== undefined) {
     on('session.usage', () => ({ value: { startedAt: board.startedAt, context: {}, rateLimits: {} } as never }))
+    if (board.now !== undefined) {
+      const now = board.now
+      on('clock.now', () => ({ value: now }))
+    }
   }
   on('ui.status', () => ({ value: undefined }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
-  on('tool.call', () => ({ result: {} }))
+  on('tool.call', () => {
+    board?.onTool?.()
+    return { result: {} }
+  })
   on('session.cwd', () => ({ value: ROOT }))
   on('fs.exists', (_, e) => ({
     value: [
@@ -97,7 +105,9 @@ const engine = (
     ],
   }))
   on('fs.read', (_, e) => ({
-    value: e.path.endsWith('dashboard.json') ? boardJson : e.path.endsWith('index.html') ? BOARD_HTML : source,
+    value: e.path.endsWith('dashboard.json')
+      ? (typeof boardJson === 'function' ? boardJson() : boardJson)
+      : e.path.endsWith('index.html') ? BOARD_HTML : typeof source === 'function' ? source() : source,
   }))
 }
 
@@ -343,4 +353,65 @@ test('a dashboard with no file written this session is not marked', async ($, on
   expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /●/ })).toBeFalsy()
   await ui.unmount()
+})
+
+// publish_dashboard.py keeps dashboard.json's modification time and adds a published block holding the page version.
+const PUBLISHED_JSON = JSON.stringify({
+  ...JSON.parse(BOARD_JSON),
+  published: { url: 'https://example.org/dashboards/housing-supply/dashboard-monthly/standalone.html', published_at: '2026-12-27', page_version: 10 },
+})
+const PUBLISH = `python3 -I .claude/skills/publish-dashboard/publish_dashboard.py data/housing-supply/dashboard-monthly`
+
+const publishRun = async (
+  $: Parameters<TestBody>[0],
+  on: Parameters<TestBody>[1],
+  files: Entry[],
+  command: string,
+  after: string,
+) => {
+  const START = Date.UTC(2026, 11, 27, 9, 0)
+  let json = BOARD_JSON
+  // The tool call is the publish: it writes the published block.
+  engine(on, SOURCE, () => json, { startedAt: START, files, now: START + 120_000, onTool: () => { json = after } })
+  // @ts-ignore TS2589: the tool-call union is too deep for tsc here; runs fine
+  await $.tool.call({ tool: 'Bash', command })
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'tab-dashboards' })
+  return ui
+}
+
+const START_ = Date.UTC(2026, 11, 27, 9, 0)
+
+test('publishing a dashboard removes its changed mark', async ($, on) => {
+  // Rebuilt this session (one minute in), then published (two minutes in).
+  const ui = await publishRun($, on, [file('standalone.html', START_ + 60_000)], PUBLISH, PUBLISHED_JSON)
+  expect(await ui.find({ type: 'Text', text: /^Housing supply, monthly$/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Text', text: /●/ })).toBeFalsy()
+  await ui.unmount()
+})
+
+test('a file changed after the publish marks the dashboard again', async ($, on) => {
+  const ui = await publishRun($, on, [file('index.html', START_ + 180_000)], PUBLISH, PUBLISHED_JSON)
+  expect(await ui.find({ type: 'Text', text: /^● Housing supply, monthly$/ })).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a dry run keeps the mark', async ($, on) => {
+  const dry = await publishRun($, on, [file('standalone.html', START_ + 60_000)], `${PUBLISH} --dry-run`, PUBLISHED_JSON)
+  expect(await dry.find({ type: 'Text', text: /^● Housing supply, monthly$/ })).toBeTruthy()
+  await dry.unmount()
+})
+
+test('a publish that failed keeps the mark', async ($, on) => {
+  const ui = await publishRun($, on, [file('standalone.html', START_ + 60_000)], PUBLISH, BOARD_JSON)
+  expect(await ui.find({ type: 'Text', text: /^● Housing supply, monthly$/ })).toBeTruthy()
+  await ui.unmount()
+})
+
+test('publishedBoards reads each publish in a command, skipping dry runs', async () => {
+  expect(publishedBoards(`${PUBLISH} && python3 -I x/publish_dashboard.py /w/data/energy/dashboard-oil --dry-run`))
+    .toEqual([{ topic: 'housing-supply', folder: 'dashboard-monthly' }])
+  expect(publishedBoards('cd /w && python3 -I .claude/skills/publish-dashboard/publish_dashboard.py /w/data/energy/dashboard-oil/; echo ok'))
+    .toEqual([{ topic: 'energy', folder: 'dashboard-oil' }])
+  expect(publishedBoards('python3 -I publish_dashboard.py --site')).toEqual([])
 })
