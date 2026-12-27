@@ -1,0 +1,54 @@
+{
+  "title": "Fuel consumption in detail",
+  "summary": "Every fuel Ireland's final energy users take in, in the full fuel detail behind the energy balance, from 1990: a sector-by-fuel grid for a chosen year (sectors, or sectors with their sub-sectors, as energy or as each row's share), one sector or sub-sector's energy over time stacked by fuel, or any sub-sectors ticked and added together, the same sectors broken down by fuel in a chosen year or the 3 or 5 years before or around it, with a chosen fuel at the bottom, one fuel split by the sectors that use it, small multiples of the newer renewables (heat pumps' ambient heat, biodiesel, bioethanol, solar thermal, biogas and renewable waste), each opening in a larger window, and road transport by vehicle type and fuel. Clicking a cell, fuel, panel or bar follows it in the other charts.",
+  "artifact_url": null,
+  "page_version": 1,
+  "saved_at": "2026-12-25",
+  "attribution": "Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here.",
+  "datasets": {
+    "fuel_use": {
+      "title": "Final energy use by sector, sub-sector and detailed fuel",
+      "description": "Long table (year, sector, sub, fuel, gwh), 1990-2025, cut by make_sei06_data.py. 7 sectors (Industry, Transport, Homes, Commercial services, Public services, Agriculture, Fisheries); sub is '' for the sector's own row, else industry's 14 sub-sectors, transport's 10 modes or the 10 services activities (from 2009; 'Not split before 2009' earlier). Fuels are SEI06's most detailed fuels (no sum rows; the duplicate Geothermal row left out), plus 'All fuels', SEI06's own row total. Sector and sub-sector rows are both as published: sub-sectors add to a little more than their sector because SEI06 rounds small values up, so sum one level only. ktoe x 11.63 = GWh. Zero rows dropped.",
+      "local_file": "fuel_use.csv",
+      "derived_from": "../cso-SEI06/2026-12-25.csv",
+      "built_by": "make_sei06_data.py"
+    }
+  },
+  "licence": "SEI06 Fuel Consumption (ktoe): CC BY 4.0 (data.gov.ie record sei06-fuel-consumption-ktoe). Source: SEAI. Changes: ktoe converted to TWh, sum rows and the duplicate Geothermal row left out, fuels renamed, road fuels grouped in one chart. The page is shareable, with credit to SEAI.",
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/energy/dashboard-fuel-consumption/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/energy/dashboard-fuel-consumption/",
+    "published_at": "2026-12-27",
+    "page_version": 1,
+    "topic_title": "Energy",
+    "sections": [
+      {
+        "id": "sector-fuel",
+        "heading": "Sectors by fuel"
+      },
+      {
+        "id": "sector-fuel-trend",
+        "heading": "One sector by fuel"
+      },
+      {
+        "id": "sector-fuels",
+        "heading": "Fuels used by the chosen sectors"
+      },
+      {
+        "id": "one-fuel",
+        "heading": "One fuel, every sector"
+      },
+      {
+        "id": "new-renewables",
+        "heading": "The newer renewables"
+      },
+      {
+        "id": "road",
+        "heading": "Road transport by vehicle and fuel"
+      }
+    ]
+  }
+}
