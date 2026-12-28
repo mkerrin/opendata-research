@@ -1,8 +1,9 @@
-"""Snapshots of each dashboard's first chart, for build_summary.py to show on a topic's summary.html.
+"""Snapshots of each dashboard's first chart, for a topic's summary.html (build_summary.py) and its page on the web
+(publish_dashboard.py).
 
-The chart is the first non-table [data-source] element inside a <section> of the dashboard's standalone.html, taken as
-the page opens (its default choices), with the legend or scale drawn directly above it and without the card's text,
-buttons and tiles. Each is taken twice, in the light and dark colours, as WebP.
+The chart is the first [data-source] element that is not a table or a single figure ([data-field]) inside a <section>
+of the dashboard's standalone.html, taken as the page opens (its default choices), with the legend or scale drawn above
+it and without the card's text, buttons and tiles. Each is taken twice, in the light and dark colours, as WebP.
 
 It drives an installed Chrome or Chromium over its debugging pipe (standard library only), with the network cut off:
 standalone.html needs none. Set CHROME to the browser's path if it isn't found. The images are embedded in summary.html,
@@ -30,22 +31,24 @@ BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-brows
 
 # Is the first chart drawn? Drawn means it has an svg, canvas or other content and has lost its loading class.
 READY = """(() => {
-  const c = document.querySelector('section [data-source]:not(table)');
+  const c = document.querySelector('section [data-source]:not(table):not([data-field])');
   return !!c && c.childElementCount > 0 && !c.classList.contains('dash-skeleton');
 })()"""
 
 # How far the chart is wider than the room it has (0 when it fits), and its markup, to see when it stops changing.
 OVERFLOW = """(() => {
-  const c = document.querySelector('section [data-source]:not(table)');
+  const c = document.querySelector('section [data-source]:not(table):not([data-field])');
   return Math.max(0, ...[c, ...c.querySelectorAll('div')].map(e => e.scrollWidth - e.clientWidth));
 })()"""
-MARKUP = "document.querySelector('section [data-source]:not(table)').outerHTML"
+MARKUP = "document.querySelector('section [data-source]:not(table):not([data-field])').outerHTML"
 
 # Leave only the chart and its legend showing, and return the box to photograph.
 ISOLATE = """(() => {
-  const c = document.querySelector('section [data-source]:not(table)'), sec = c.closest('section');
+  const c = document.querySelector('section [data-source]:not(table):not([data-field])'), sec = c.closest('section');
   const keep = [c];
-  for (let e = c.previousElementSibling; e && /legend|scale/.test(e.className); e = e.previousElementSibling) keep.unshift(e);
+  for (let e = c.previousElementSibling; e && /legend|scale|chart-tools/.test(e.className); e = e.previousElementSibling)
+    if (/chart-tools/.test(e.className)) e.style.display = 'none';  // a row of buttons between the legend and the chart
+    else keep.unshift(e);
   const bg = getComputedStyle(sec).backgroundColor;
   document.documentElement.style.background = document.body.style.background = bg;
   for (const e of document.querySelectorAll('body *'))
@@ -190,9 +193,10 @@ def previous(summary: Path) -> dict:
     return out
 
 
-def previews(topic: Path, dirs: list[str], summary: Path) -> dict:
+def previews(topic: Path, dirs: list[str], summary: Path, clean=lambda page: page) -> dict:
     """{dashboard folder: {dir, key, section, heading, width, height, light, dark}}, retaking only what changed.
-    A dashboard whose chart can't be taken is left out, with the reason printed."""
+    A dashboard whose chart can't be taken is left out, with the reason printed. clean(bytes) drops the parts of a page
+    that don't affect its chart from the key (publish_dashboard.py: the breadcrumb bar and links script)."""
     old, out, browser = previous(summary), {}, None
     exe = os.environ.get("CHROME") or next((p for p in map(shutil.which, BROWSERS) if p), None)
     try:
@@ -201,7 +205,7 @@ def previews(topic: Path, dirs: list[str], summary: Path) -> dict:
             if not page.exists():
                 print(f"  {d}: no chart snapshot (no standalone.html)")
                 continue
-            key = hashlib.sha256(SETTINGS.encode() + page.read_bytes()).hexdigest()[:16]
+            key = hashlib.sha256(SETTINGS.encode() + clean(page.read_bytes())).hexdigest()[:16]
             if old.get(d, {}).get("key") == key:
                 out[d] = old[d]
                 continue

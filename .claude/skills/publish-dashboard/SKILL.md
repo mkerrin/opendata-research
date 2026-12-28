@@ -45,7 +45,9 @@ link to:
 
 - `dashboards/<topic>/index.html`, the **topic page**: a breadcrumb back to the home page, `<topic title>: dashboards`
   (the topic's `notes.org` `#+TITLE`), a contents list, then a card for each published dashboard of the topic,
-  latest published first: title, page version, date published, an "Open dashboard" link, its `summary`, its
+  latest published first: title, page version, date published, an "Open dashboard" link, its `summary` with
+  a snapshot of its first chart beside it (taken from the published page by `opendata-research/chart_previews.py`,
+  which needs Chrome; only changed pages are retaken), its
   numbered section links and a sharing line from its licence.
 - `index.html`, the **home page**: the site title (`SITE_TITLE` in the script, also the first breadcrumb), a short
   introduction linking the repository, a contents list of topics, then a card per topic linking its topic page and

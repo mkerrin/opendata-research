@@ -25,7 +25,9 @@ What it does, in order (it stops at the first problem and changes nothing):
    styles as the opendata-research skill's summary.html (build_summary.py supplies the CSS):
      dashboards/<topic>/index.html  every published dashboard of each topic as a card: title, summary, page
                                     version, date published, section links and sharing, with a breadcrumb
-                                    back to the home page
+                                    back to the home page. Beside each summary is a snapshot of the dashboard's
+                                    first chart, taken from the published page by the opendata-research skill's
+                                    chart_previews.py (needs Chrome or Chromium; only changed pages are retaken)
      index.html                     the home page: each topic as a card (linked to its topic page) listing its
                                     dashboards with their summaries
      about.html                     the About page, rendered from about.org at the repository root
@@ -259,6 +261,7 @@ def _summary_module():
 
 summary = _summary_module()
 esc = summary.esc
+charts = summary.load_sibling("chart_previews")
 
 INDEX_STYLE = summary.STYLE + """
   .crumbs { display:flex; flex-wrap:wrap; gap:4px 8px; color:var(--muted); font-size:13px; margin:0 0 18px; }
@@ -437,8 +440,14 @@ def plural(n: int, word: str) -> str:
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
-def topic_index(topic: str, boards: list[dict]) -> str:
-    """dashboards/<topic>/index.html: one card per published dashboard, as summary.html lays out a topic."""
+def without_bars(page: bytes) -> bytes:
+    """A published page without its breadcrumb bar and links script, which change without the charts changing."""
+    return LINKS_BLOCK.sub("", CRUMBS_BLOCK.sub("", page.decode("utf-8"))).encode("utf-8")
+
+
+def topic_index(topic: str, boards: list[dict], previews: dict) -> str:
+    """dashboards/<topic>/index.html: one card per published dashboard, as summary.html lays out a topic, with each
+    one's first chart (previews, from chart_previews.py) beside its summary."""
     title = title_of(topic, boards)
     out = [crumbs("../../", [f'<a href="../../">{esc(SITE_TITLE)}</a>'], title),
            f"<h1>{esc(title)}: dashboards</h1>",
@@ -459,8 +468,11 @@ def topic_index(topic: str, boards: list[dict]) -> str:
                    f'<span>page version {esc(pub.get("page_version", m.get("page_version")))}</span>'
                    f'<span>published {esc(published_at(m))}</span>'
                    f'<span><a class="open" href="{esc(link)}">Open dashboard</a></span></div>')
-        if m.get("summary"):
-            out.append(f'<p>{esc(m["summary"])}</p>')
+        text = f'<p>{esc(m["summary"])}</p>' if m.get("summary") else ""
+        if d in previews:
+            out += ['<div class="intro">', text or "<p></p>", charts.figure(previews[d], esc), "</div>"]
+        elif text:
+            out.append(text)
         sections = pub.get("sections") or []
         if sections:
             out.append('<h3>Sections</h3><ol class="sections">')
@@ -509,7 +521,9 @@ def write_indexes(wt: Path, repo_name: str) -> list[str]:
     topics = published_boards(wt)
     written = []
     for topic, boards in topics.items():
-        (wt / SITE_DIR / topic / "index.html").write_text(topic_index(topic, boards), encoding="utf-8")
+        folder = wt / SITE_DIR / topic
+        previews = charts.previews(folder, [m["_folder"] for m in boards], folder / "index.html", without_bars)
+        (folder / "index.html").write_text(topic_index(topic, boards, previews), encoding="utf-8")
         written.append(f"{SITE_DIR}/{topic}/index.html")
     (wt / "index.html").write_text(home_index(topics, repo_name), encoding="utf-8")
     written.append("index.html")
