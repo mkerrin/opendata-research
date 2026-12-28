@@ -144,7 +144,7 @@ STYLE = """
   .meta { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:0.75rem; margin:4px 0 12px; }
   .open { font-weight:600; color:var(--ink); }
   code { font:0.8125rem ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .preview { margin:16px 0 0; }
+  .preview { margin:16px 0 0; max-width:520px; }
   .preview a { display:block; }
   .preview img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius); }
   .preview figcaption { font-size:0.75rem; color:var(--muted); margin-top:6px; }
