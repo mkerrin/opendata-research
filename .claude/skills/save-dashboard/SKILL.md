@@ -85,6 +85,21 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
    €33.86bn (fixed 2026-12-20). Percentages, € million values and axis ticks
    keep their own formats. Apply it to an older page when that page is next
    changed.
+   **Units on every y-axis**: every chart with a numeric y-axis shows its unit
+   on the axis (`GWh`, `million litres`, `% of energy`, `€ billion`,
+   `Index, 2015 = 100`), even when the heading or the tick labels give it too.
+   - Put it above the top tick, left-aligned with the tick labels, in the same
+     caption size and muted colour, and leave room in the top margin (about
+     26px) so it doesn't touch the top tick or the legend.
+   - Draw it in the page's shared y-axis helper, with the unit as an argument,
+     so no chart can miss it. It follows the chart's selectors (energy or
+     volume, TWh or % of total), in the same render as the ticks.
+   - It applies to small multiples and to charts opened in a larger window.
+     Horizontal bars have categories on the y-axis: give the unit on their
+     value axis or bar labels instead.
+   - Check it for every selector setting. Example: `yAxis` in
+     `data/energy/dashboard-transport-fuel-monthly/index.html`. Asked for
+     2026-12-28; apply it to an older page when that page is next changed.
    **Header** (`<header id="overview">`): keep it to a few lines that say
    what is on the page.
    - The `<h1>`, then **one plain sentence on what the page shows, in the
@@ -278,7 +293,8 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
 6. **`dashboard.json`**: see the format below, with `"artifact_url": null`
    while it is local only.
 7. **Build** `standalone.html`, **check it renders** (including that every
-   section heading has its `#` link and every tile sits in its card), and
+   section heading has its `#` link, every tile sits in its card and every
+   numeric y-axis shows its unit), and
    **log it**: steps 4–6 under "Saving a claude.ai Dashboard artifact" below.
 8. **Ask about publishing** (guard below), but only after the local copy is
    built and checked.
