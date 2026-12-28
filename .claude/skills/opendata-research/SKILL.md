@@ -435,7 +435,7 @@ python3 -I .claude/skills/opendata-research/build_summary.py data/<topic>
 For each `dashboard-*/` folder, most recently saved first, it shows the
 title, folder, page version, saved date, local or published, an **Open
 dashboard** link to `standalone.html`, the `summary` paragraph from
-`dashboard.json`, the list of sections (each heading linking into the page,
+`dashboard.json`, a **snapshot of its first chart** (below), the list of sections (each heading linking into the page,
 read from the `<section>` ids and `<h2>`s of `index.html`; the header and
 the Sources card are left out), a **Sources** list (below) and one **Sharing** line taken from
 `licence` ("Shareable, with credit to its sources" or "Personal use only").
@@ -449,6 +449,12 @@ links): use it to say what the topic covers, e.g. which publisher's collection.
 A dashboard whose `dashboard.json` has `retired` (when and why) is left out;
 its folder is kept as a record (see the `save-dashboard` skill, "Retiring a dashboard").
 
+- **First chart: one snapshot per dashboard.** `chart_previews.py` opens `standalone.html` in the installed
+  Chrome or Chromium (offline, headless) and photographs the first `[data-source]` chart in a `<section>`, as
+  the page opens, with its legend, in light and dark colours. The images are embedded in `summary.html`, and
+  link to the chart's section. A rebuild only retakes dashboards whose `standalone.html` changed, so build
+  that first. One that can't be taken is left out, and the script prints why: without a browser, set
+  `CHROME` to its path. Asked for 2026-12-28.
 - **Sources: one short list per dashboard, IDs and titles only.** Under the
   sections, each source in the dashboard's Sources table gets one line: its ID
   linked to its row on `sources.html` (§4.2; to the dashboard's own Sources row
