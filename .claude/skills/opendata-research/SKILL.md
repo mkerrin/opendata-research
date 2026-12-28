@@ -452,7 +452,7 @@ its folder is kept as a record (see the `save-dashboard` skill, "Retiring a dash
 - **First chart: one snapshot per dashboard.** `chart_previews.py` opens `standalone.html` in the installed
   Chrome or Chromium (offline, headless) and photographs the first `[data-source]` chart in a `<section>`, as
   the page opens, with its legend, in light and dark colours. The images are embedded in `summary.html`, and
-  link to the chart's section. A rebuild only retakes dashboards whose `standalone.html` changed, so build
+  link to the chart's section. Each sits small, to the right of the description. A rebuild only retakes dashboards whose `standalone.html` changed, so build
   that first. One that can't be taken is left out, and the script prints why: without a browser, set
   `CHROME` to its path. Asked for 2026-12-28.
 - **Sources: one short list per dashboard, IDs and titles only.** Under the

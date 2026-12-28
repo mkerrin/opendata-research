@@ -13,7 +13,7 @@ and the topic's notes.org #+TITLE for the page heading, and any #+SUMMARY_NOTE: 
 paragraph under the opening one (org links [[url][text]] and bare https:// addresses become links), e.g. to say which
 publisher's collection the topic covers.
 
-First chart: under its description each dashboard shows a snapshot of its first chart, taken from standalone.html by
+First chart: to the right of its description (below it on a narrow screen) each dashboard shows a snapshot of its first chart, taken from standalone.html by
 chart_previews.py (needs Chrome or Chromium) and embedded in this page; only dashboards that changed are retaken.
 
 Data sources: each dashboard gets one short Sources list under its sections, each source's ID and title from its
@@ -144,7 +144,9 @@ STYLE = """
   .meta { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--muted); font-size:0.75rem; margin:4px 0 12px; }
   .open { font-weight:600; color:var(--ink); }
   code { font:0.8125rem ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .preview { margin:16px 0 0; max-width:520px; }
+  .intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:12px 28px; align-items:start; }
+  .intro > p { margin:0; max-width:75ch; }
+  .preview { margin:4px 0 0; max-width:520px; }
   .preview a { display:block; }
   .preview img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius); }
   .preview figcaption { font-size:0.75rem; color:var(--muted); margin-top:6px; }
@@ -158,7 +160,7 @@ STYLE = """
   .web { font-size:0.75rem; color:var(--muted); margin:10px 0 0; }
   .web .url { word-break:break-all; }
   .stale { color:var(--warn); }
-  @media (max-width:700px) { ol.sections { columns:1; } }
+  @media (max-width:700px) { ol.sections { columns:1; } .intro { grid-template-columns:minmax(0,1fr); } }
 """
 
 
@@ -236,10 +238,13 @@ first chart, sections and data sources, most recently saved first. Each opens of
                    + (f'<span><a class="open" href="{esc(d)}/standalone.html">Open dashboard</a></span>'
                       if b["standalone"] else "<span>no standalone.html: build it first</span>")
                    + "</div>")
+        if d in previews:  # the description with the first chart on its right
+            out.append('<div class="intro">')
         out.append(f'<p>{esc(m["summary"])}</p>' if m.get("summary") else
                    '<p class="muted">No description yet: add a "summary" to its dashboard.json.</p>')
         if d in previews:
             out.append(charts.figure(previews[d], esc))
+            out.append("</div>")
         if b["sections"]:
             out.append('<h3>Sections</h3><ol class="sections">')
             for s in b["sections"]:
