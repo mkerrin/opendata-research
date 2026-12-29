@@ -1204,7 +1204,7 @@ A400,Other Household activities,Other household,home
 <div id="dash-root">
 <style>.pub-crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 0 16px;font:0.8125rem/1.4 var(--font-anthropic-sans,system-ui,sans-serif);color:var(--color-fg-muted,#6b6a66)}.pub-crumbs a{color:inherit;text-decoration:underline;text-underline-offset:2px}.pub-crumbs a:hover{color:var(--color-fg,inherit)}.pub-crumbs [aria-current]{color:var(--color-fg,inherit)}.pub-crumbs .pub-about{margin-left:auto}</style>
 <nav class="pub-crumbs" aria-label="Breadcrumb"><a href="../../../">opendata research</a> <span aria-hidden="true">›</span> <a href="../">Carbon emissions</a> <span aria-hidden="true">›</span> <span aria-current="page">Ireland&#x27;s Greenhouse Gas Emissions by Industry and Gas</span><a class="pub-about" href="../../../about.html">About</a></nav>
-<script id="pub-links">/* publish-dashboard: linked dashboards on the web; links to others become plain text */(() => { const on = new Set(["carbon-emissions/dashboard-emissions-by-sector"]), topic = "carbon-emissions"; const re = /^\.\.\/(?:\.\.\/([a-z0-9-]+)\/)?(dashboard-[a-z0-9-]+)\/standalone\.html/; const fix = (root) => { if (!root.querySelectorAll) return; const all = root.matches && root.matches('a[href]') ? [root] : [...root.querySelectorAll('a[href]')]; for (const a of all) { const m = re.exec(a.getAttribute('href') || ''); if (m && !on.has((m[1] || topic) + '/' + m[2])) a.replaceWith(document.createTextNode(a.textContent)); } }; new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) fix(n); }).observe(document.documentElement, { childList: true, subtree: true }); document.addEventListener('DOMContentLoaded', () => fix(document)); })();</script>
+<script id="pub-links">/* publish-dashboard: linked dashboards on the web; links to others become plain text */(() => { const on = new Set(["carbon-emissions/dashboard-emissions-by-sector", "energy/dashboard-transport-fuel-monthly"]), topic = "carbon-emissions"; const re = /^\.\.\/(?:\.\.\/([a-z0-9-]+)\/)?(dashboard-[a-z0-9-]+)\/standalone\.html/; const fix = (root) => { if (!root.querySelectorAll) return; const all = root.matches && root.matches('a[href]') ? [root] : [...root.querySelectorAll('a[href]')]; for (const a of all) { const m = re.exec(a.getAttribute('href') || ''); if (m && !on.has((m[1] || topic) + '/' + m[2])) a.replaceWith(document.createTextNode(a.textContent)); } }; new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) fix(n); }).observe(document.documentElement, { childList: true, subtree: true }); document.addEventListener('DOMContentLoaded', () => fix(document)); })();</script>
 
 
 <style>
@@ -1312,13 +1312,23 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 .ei-seg button:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: -2px; }
 .ei-card .ei-note b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .ei-chosen { font-weight: var(--cds-font-weight-medium); text-decoration: underline; }
+.ei-seg button:disabled { opacity: .5; cursor: default; }
+/* Tick-box chooser, the same as Choose sub-sectors on the energy balance page. */
+.ei-chooser { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; margin-top: var(--cds-gap-xs); }
+.ei-choose { position: relative; font-size: var(--cds-font-size-caption); }
+.ei-choose summary { cursor: pointer; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); color: var(--color-fg); list-style-position: inside; }
+.ei-choose summary:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: 1px; }
+.ei-choose-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: min(28rem, 80vw); max-height: 22rem; overflow-y: auto; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); box-shadow: 0 4px 16px rgb(0 0 0 / 0.15); }
+.ei-choose-list label { display: flex; gap: 6px; align-items: baseline; padding: 1px 0 1px 1.25rem; color: var(--color-fg); cursor: pointer; }
+.ei-choose-list label.ei-choose-h { align-items: center; margin: var(--cds-gap-xs) 0 2px; padding-left: 0; font-weight: var(--cds-font-weight-medium); }
+.ei-choose-list label span { margin-left: auto; color: var(--color-fg-muted); font-weight: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
 </style>
 
 <div class="ei">
   <header class="ei-head" id="overview">
     <h1>Ireland's greenhouse gas emissions by industry and gas</h1>
-    <p class="ei-lede">Emissions of Irish businesses and households, including what Irish airlines and ships emit abroad: the yearly total by broad group, one year's groups in detail, the largest emitters split by gas, the gases of any emitter you pick, in one year and as a trend, and a table of every industry. Click a column to choose a year for the whole page; click it again to go back to the latest.</p>
-    <p class="ei-note"><b>Related dashboards:</b> <a href="../dashboard-emissions-by-sector/standalone.html">National emissions by sector</a> · <a href="../dashboard-transport-emissions/standalone.html">Transport fuel emissions by month</a></p>
+    <p class="ei-lede">Emissions of Irish businesses and households, including what Irish airlines and ships emit abroad: the yearly total by broad group, one year's groups in detail, the largest emitters, overall or in one group, split by gas, the gases of any emitters you pick, in one year and as a trend, and a table of every industry. Click a column to choose a year for the whole page; click it again to go back to the latest.</p>
+    <p class="ei-note"><b>Related dashboards:</b> <a href="../dashboard-emissions-by-sector/standalone.html">National emissions by sector</a> · <a href="../../energy/dashboard-transport-fuel-monthly/standalone.html?m=kt">Transport fuel emissions by month</a></p>
   </header>
 
   <section class="ei-card" id="by-group">
@@ -1349,7 +1359,7 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <label class="ei-label">Years <select id="ei-years" aria-label="Years shown">
             <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option><option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
         </div>
-        <p class="ei-note">Each broad group's emissions in the chosen year, in Mt CO2e, largest first, with its share of the total. <b>Years</b> adds the 3 or 5 years before it, or either side of it, as bars side by side: the chosen year solid, the others lighter, and each group's change from the first year shown to the last. The scale is the same for every year, so bars can be compared as you change it. Year and Years also set the <a href="#largest">largest emitters</a> below.</p>
+        <p class="ei-note">Each broad group's emissions in the chosen year, in Mt CO2e, largest first, with its share of the total. <b>Years</b> adds the 3 or 5 years before it, or either side of it, as bars side by side: the chosen year solid, the others lighter, and each group's change from the first year shown to the last. The scale is the same for every year, so bars can be compared as you change it. Click a group to limit the <a href="#largest">largest emitters</a> below to it and tick its emitters in <a href="#gases">their gases</a>, and again to undo both; Year and Years set that chart too.</p>
         <p class="ei-note ei-src-line">Sources: <a href="#src-EAA17">EAA17</a></p>
       </div>
       <div class="ei-card-tiles" id="ei-tiles-year-detail" aria-label="Highlights"></div>
@@ -1360,10 +1370,11 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   <section class="ei-card" id="largest">
     <div class="ei-card-head">
       <h2 id="ei-largest-title">Largest emitters, by gas</h2>
+      <label class="ei-label">Group <select id="ei-lgroup" aria-label="Broad group shown in largest emitters"></select></label>
       <label class="ei-label">Years <select id="ei-lyears" aria-label="Years shown in largest emitters">
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option><option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
-    <p class="ei-note">The 15 largest of the table's industries and household activities in the chosen year, in Mt CO2e, split by gas. The figure with each bar is its emissions and its share of the total. <b>Years</b> adds the 3 or 5 years before it, or either side of it, as one bar a year, earliest first: the chosen year solid, the others lighter, and the figure becomes the change from the first year shown to the last. It is the same setting as in the <a href="#year-detail">card above</a>. The scale is the same for every year. Click an industry to see <a href="#gases">its gases below</a>.</p>
+    <p class="ei-note">The 15 largest of the table's industries and household activities in the chosen year, in Mt CO2e, split by gas. <b>Group</b> limits them to one broad group and ticks its emitters in the <a href="#gases">gases below</a>, as does clicking the group in the <a href="#year-detail">card above</a>. The figure with each bar is its emissions and its share of the total, all groups together. <b>Years</b> adds the 3 or 5 years before it, or either side of it, as one bar a year, earliest first: the chosen year solid, the others lighter, and the figure becomes the change from the first year shown to the last. It is the same setting as in the card above. The scale fits the group and is the same for every year. Click an industry to see <a href="#gases">its gases below</a>.</p>
     <p class="ei-note ei-src-line">Sources: <a href="#src-EAA17">EAA17</a></p>
     <div class="ei-legend" id="ei-largest-legend"></div>
     <div class="ei-legend" id="ei-largest-years"></div>
@@ -1374,12 +1385,19 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="ei-card-top">
       <div class="ei-card-main">
         <div class="ei-card-head">
-          <h2 id="ei-gases-title">One emitter's gases</h2>
-          <label class="ei-label">Emitter <select id="ei-emitter" aria-label="Emitter: industry, household activity or group"></select></label>
-          <label class="ei-label">Years <select id="ei-gyears" aria-label="Years shown in one emitter's gases">
+          <h2 id="ei-gases-title">Chosen emitters' gases</h2>
+          <label class="ei-label">Years <select id="ei-gyears" aria-label="Years shown in chosen emitters' gases">
             <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option><option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
         </div>
-        <p class="ei-note">What the emitter you choose gave off in the chosen year, one column per gas, with each gas's share of that emitter's total. Choose it here, or click it in the <a href="#largest">chart above</a>. <b>Years</b> adds the years around it, with each gas's change from the first year shown to the last. The axis fits the emitter and is in kt CO2e (thousand tonnes) for small ones, and stays the same from year to year. Gases are compared by their warming effect, not their weight.</p>
+        <div class="ei-chooser">
+          <details class="ei-choose" id="ei-choose"><summary>Choose emitters</summary><div class="ei-choose-list" id="ei-choose-list"></div></details>
+          <div class="ei-seg" role="group" aria-label="Emitters shown">
+            <button type="button" id="ei-every" aria-pressed="true">Everything</button>
+            <button type="button" id="ei-only" aria-pressed="false">Only chosen (<span id="ei-n">0</span>)</button>
+          </div>
+          <div class="ei-seg" id="ei-unpick" hidden><button type="button" id="ei-none" title="Clear the emitters chosen">✕ Clear chosen</button></div>
+        </div>
+        <p class="ei-note">What the emitters you choose gave off in the chosen year, added together, one column per gas, with each gas's share of their total. Tick one or more under <b>Choose emitters</b> (a group's own box ticks everything in it), or click one in the <a href="#largest">chart above</a>. Choosing a broad group in the cards above ticks its emitters here; you can then add or remove any. <b>Everything</b> shows all emitters again and keeps your ticks; <b>Only chosen</b> goes back to them. <b>Years</b> adds the years around it, with each gas's change from the first year shown to the last. The axis fits the choice and is in kt CO2e (thousand tonnes) for small ones, and stays the same from year to year. Gases are compared by their warming effect, not their weight.</p>
         <p class="ei-note ei-src-line">Sources: <a href="#src-EAA17">EAA17</a></p>
       </div>
       <div class="ei-card-tiles" id="ei-tiles-gases" aria-label="Highlights"></div>
@@ -1393,7 +1411,7 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="ei-explore-title">Pick an industry</h2>
       <label class="ei-label">Industry <select id="ei-pick" aria-label="Industry or group"></select></label>
     </div>
-    <p class="ei-note">Yearly emissions by gas for everything, a broad group or one industry: the same choice as in the <a href="#gases">card above</a>. The axis fits the choice and is in kt CO2e (thousand tonnes) for small emitters, so compare heights only within one chart. Click a column to choose a year, and again to unselect it.</p>
+    <p class="ei-note">Yearly emissions by gas for everything, a broad group, one industry, or the emitters ticked in the <a href="#gases">card above</a>: the two cards share one choice. The axis fits the choice and is in kt CO2e (thousand tonnes) for small emitters, so compare heights only within one chart. Click a column to choose a year, and again to unselect it.</p>
     <p class="ei-note ei-src-line">Sources: <a href="#src-EAA17">EAA17</a></p>
     <div class="ei-legend" id="ei-explore-legend"></div>
     <div class="ei-chart dash-skeleton" id="ei-explore" data-source="cats"></div>
@@ -1419,7 +1437,7 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="ei-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-EAA17"><td><a class="ei-src-id" href="#src-EAA17">EAA17</a></td><td>Central Statistics Office, Air Emissions Accounts, <a href="https://data.cso.ie/table/EAA17">Greenhouse Gas Emissions</a></td><td class="ei-src-used"><a href="#by-group">Total emissions by broad group</a><br><a href="#year-detail">One year by broad group</a><br><a href="#largest">Largest emitters, by gas</a><br><a href="#gases">One emitter's gases</a><br><a href="#explore">Pick an industry</a><br><a href="#table">Every industry</a></td><td>Greenhouse gas emissions in thousand tonnes of CO2 equivalent, yearly, 2009 to 2024, for Irish-resident businesses and households, by 62 industries (NACE Rev. 2) and 3 household activities, and by gas. F-gases are HFCs, PFCs, SF6 and NF3 added together here. Groups and totals are sums of the industries, which match the published totals within 0.1 thousand tonnes. Three categories that are zero in every year are left out. Downloaded 2026-12-28 from the CSO PxStat API.</td><td class="ei-src-date">2026-06-23</td><td class="ei-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ei-src-sub">Copyright Government of Ireland. Credit the CSO and state changes (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">CSO copyright policy</a>).</span></td></tr>
+          <tr id="src-EAA17"><td><a class="ei-src-id" href="#src-EAA17">EAA17</a></td><td>Central Statistics Office, Air Emissions Accounts, <a href="https://data.cso.ie/table/EAA17">Greenhouse Gas Emissions</a></td><td class="ei-src-used"><a href="#by-group">Total emissions by broad group</a><br><a href="#year-detail">One year by broad group</a><br><a href="#largest">Largest emitters, by gas</a><br><a href="#gases">Chosen emitters' gases</a><br><a href="#explore">Pick an industry</a><br><a href="#table">Every industry</a></td><td>Greenhouse gas emissions in thousand tonnes of CO2 equivalent, yearly, 2009 to 2024, for Irish-resident businesses and households, by 62 industries (NACE Rev. 2) and 3 household activities, and by gas. F-gases are HFCs, PFCs, SF6 and NF3 added together here. Groups and totals are sums of the industries, which match the published totals within 0.1 thousand tonnes. Three categories that are zero in every year are left out. Downloaded 2026-12-28 from the CSO PxStat API.</td><td class="ei-src-date">2026-06-23</td><td class="ei-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ei-src-sub">Copyright Government of Ireland. Credit the CSO and state changes (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">CSO copyright policy</a>).</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1432,7 +1450,7 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <li><b>Transport counts under whoever runs the vehicle.</b> A shop's own vans are in retail, and private cars are in households. “Other transport” is haulage, buses, rail, shipping, warehousing and post.</li>
           <li><b>Shipping jumps in 2014,</b> from 0.19 to 2.88 Mt, which lifts “Other transport”. The CSO's 2024 release does not explain it, so it may be a change of method and not a real rise. Compare years on either side of it with care.</li>
         </ul>
-        <p class="ei-notes-h"><a href="#gases">One emitter's gases</a>, <a href="#explore">Pick an industry</a> and <a href="#table">Every industry</a></p>
+        <p class="ei-notes-h"><a href="#gases">Chosen emitters' gases</a>, <a href="#explore">Pick an industry</a> and <a href="#table">Every industry</a></p>
         <ul class="ei-notes">
           <li><b>Industry names are shortened in the charts and the picker.</b> The table gives the CSO's full names.</li>
           <li><b>Electricity counts where it is generated,</b> under electricity and gas supply, not under the industries and homes that use it.</li>
@@ -1503,14 +1521,32 @@ dash.calc('cats', {
   const swatch = (c) => { const s = el('i', 'ei-sw'); s.style.background = c; return s; };
   const root = document.querySelector('.ei');
   const $ = (id) => root.querySelector('#' + id);
-  const pick = $('ei-pick'), yearSel = $('ei-year'), yearsSel = $('ei-years'), lyearsSel = $('ei-lyears'), gyearsSel = $('ei-gyears'), emitter = $('ei-emitter');
+  const pick = $('ei-pick'), yearSel = $('ei-year'), yearsSel = $('ei-years'), lyearsSel = $('ei-lyears'), lgroup = $('ei-lgroup'), gyearsSel = $('ei-gyears'), chooser = $('ei-choose');
   yearSel.addEventListener('change', () => dash.setParams({ y: yearSel.value }));  // the menu sets, never clears
   // The Years menus of #year-detail, #largest and #gases are one setting: changing one changes all.
   for (const m of [yearsSel, lyearsSel, gyearsSel]) m.addEventListener('change', () => dash.setParams({ yrs: m.value }));
   $('ei-u-mt').addEventListener('click', () => dash.setParams({ u: '' }));
   $('ei-u-pct').addEventListener('click', () => dash.setParams({ u: 'pct' }));
-  // So are the emitter menus of #gases and #explore.
-  for (const m of [emitter, pick]) m.addEventListener('change', () => dash.setParams({ industry: m.value }));
+  // The broad group #largest is limited to: its Group menu, or a click on the group in #year-detail.
+  lgroup.append(new Option('All groups', ''), ...GROUPS.map((g) => new Option(g.name, g.key)));
+  // Choosing a group also ticks its emitters for #gases and #explore; clearing it clears the ticks.
+  const setGroup = (key) => dash.setParams({ grp: key, industry: key && 'g-' + key, every: '' });
+  lgroup.addEventListener('change', () => setGroup(lgroup.value));
+  const theGroup = () => GROUPS.find((g) => g.key === dash.params().grp) ?? null;
+  // The emitters of #gases and #explore are one choice too: industry holds the ticked codes joined by ~ (or g-<group>), and
+  // every = '1' shows everything while keeping the ticks. The #explore menu chooses one emitter or group.
+  const setPick = (codes) => dash.setParams({ industry: [...codes].sort().join('~'), every: '' });
+  pick.addEventListener('change', () => { if (pick.value !== '~') dash.setParams({ industry: pick.value === 'all' ? '' : pick.value, every: '' }); });
+  $('ei-every').addEventListener('click', () => dash.setParams({ every: '1' }));
+  $('ei-only').addEventListener('click', () => dash.setParams({ every: '' }));
+  $('ei-none').addEventListener('click', () => setPick([]));
+  // The list opens at the first ticked emitter.
+  chooser.addEventListener('toggle', () => {
+    const list = $('ei-choose-list'), hit = chooser.open && list.querySelector('input:checked, input:indeterminate');
+    if (hit) list.scrollTop += hit.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
+  });
+  document.addEventListener('click', (ev) => { if (chooser.open && !chooser.contains(ev.target)) chooser.open = false; });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && chooser.open) { chooser.open = false; chooser.querySelector('summary').focus(); } });
 
   function tooltip(box, items, px, py, W, H) {
     let tip = box.querySelector('.ei-tip');
@@ -1676,7 +1712,9 @@ dash.calc('cats', {
       .attr('role', 'img').attr('aria-label', `Emissions by broad group, ${multi ? `${first.year} to ${end.year}` : row.year}, Mt CO2e`);
     axisUnit(svg, 'Mt CO2e');
     const shareOf = (s) => share(row[s.key] / row.total);
-    const hover = (sel_, s, px) => sel_.attr('fill', 'transparent')
+    const on = theGroup(), nameClass = (s) => (s === on ? 'ei-end ei-chosen' : 'ei-end');
+    const hover = (sel_, s, px) => sel_.attr('class', 'ei-ghit').attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('click', () => setGroup(s === on ? '' : s.key))
       .on('pointermove', (event) => {
         const items = [el('div', 'ei-tip-q', `${s.name} · ${row.year}`), tipRow(swatch(color(s)), 'Emissions', `${mt(row[s.key])} Mt CO2e`), tipRow(null, 'Share of total', shareOf(s))];
         if (prev) items.push(tipRow(null, `Change on ${prev.year}`, `${signed(row[s.key] - prev[s.key])} Mt · ${pct(row[s.key] / prev[s.key] - 1)}`));
@@ -1684,6 +1722,7 @@ dash.calc('cats', {
           span.forEach((q, i) => items.push(tipRow(null, String(q.year), `${mt(q[s.key])} · ${d3.format('.1%')(q[s.key] / q.total)}`, i ? '' : 'ei-tip-total')));
           items.push(tipRow(null, `Change ${first.year} to ${end.year}`, `${signed(end[s.key] - first[s.key])} Mt · ${change(s)}`));
         }
+        items.push(tipRow(null, s === on ? 'Click to show every group below' : 'Click to choose its emitters below', ''));
         const [mx, my] = d3.pointer(event, box);
         tooltip(box, items, px ?? mx, my, W, box.clientHeight);
       })
@@ -1692,7 +1731,7 @@ dash.calc('cats', {
       const x = d3.scaleLinear([0, max], [0, W]);
       bars.forEach((s, i) => {
         const cy = 24 + i * rh + rh / 2, ty = 24 + i * rh + 13;
-        svg.append('text').attr('class', 'ei-end').attr('x', 0).attr('y', ty).attr('dy', '0.32em').text(s.name);
+        svg.append('text').attr('class', nameClass(s)).attr('x', 0).attr('y', ty).attr('dy', '0.32em').text(s.name);
         svg.append('text').attr('class', 'ei-end').attr('x', W).attr('y', ty).attr('dy', '0.32em').attr('text-anchor', 'end').text(multi ? change(s) : `${mt(row[s.key])} (${shareOf(s)})`);
         span.forEach((q, j) => svg.append('rect').attr('x', 0).attr('width', x(q[s.key])).attr('y', ty + 11 + j * 9).attr('height', multi ? 8 : 14).attr('rx', multi ? 1 : 2).attr('fill', color(s)).attr('opacity', shade(q)));
         hover(svg.append('rect').attr('x', 0).attr('width', W).attr('y', cy - rh / 2).attr('height', rh), s);
@@ -1712,8 +1751,10 @@ dash.calc('cats', {
         const x0 = xi(q.year), w = xi.bandwidth(), y1 = y(q[s.key]), k = Math.min(multi ? 2 : 4, y0 - y1, w / 2);
         svg.append('path').attr('fill', color(s)).attr('opacity', shade(q)).attr('d', `M${x0},${y0}V${y1 + k}Q${x0},${y1} ${x0 + k},${y1}H${x0 + w - k}Q${x0 + w},${y1} ${x0 + w},${y1 + k}V${y0}Z`);
       }
-      svg.append('text').attr('class', 'ei-end').attr('x', cx).attr('y', top1 - 7).attr('text-anchor', 'middle').attr('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('paint-order', 'stroke').text(multi ? change(s) : `${mt(row[s.key])} (${shareOf(s)})`);
-      (wrap ? twoLines(s.name) : [s.name]).forEach((t, i) => svg.append('text').attr('x', cx).attr('y', H - mb + 18 + i * 14).attr('text-anchor', 'middle').text(t));
+      svg.append('text').attr('class', 'ei-end').attr('x', cx).attr('y', top1 - (s === on ? 10 : 7)).attr('text-anchor', 'middle').attr('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('paint-order', 'stroke').text(multi ? change(s) : `${mt(row[s.key])} (${shareOf(s)})`);
+      if (s === on) svg.append('rect').attr('class', 'ei-picked').attr('x', x(s.key) - 3).attr('width', x.bandwidth() + 6).attr('y', top1 - 3).attr('height', y0 - top1 + 6)
+        .attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('rx', 3);
+      (wrap ? twoLines(s.name) : [s.name]).forEach((t, i) => svg.append('text').attr('class', s === on ? 'ei-end ei-chosen' : null).attr('x', cx).attr('y', H - mb + 18 + i * 14).attr('text-anchor', 'middle').text(t));
       hover(svg.append('rect').attr('x', cx - x.step() / 2).attr('width', x.step()).attr('y', 0).attr('height', H), s, cx);
     }
   }
@@ -1727,37 +1768,44 @@ dash.calc('cats', {
     const totals = byGroup(D.data), { row, mode, span } = state(totals);
     const year = row.year, years = span.map((q) => q.year), n = years.length, multi = n > 1, now = D.data.filter((r) => r.year === year);
     const all = d3.sum(now, (r) => r.total);
-    const rows = now.sort((a, b) => b.total - a.total).slice(0, 15);
+    const grp = theGroup(), inGroup = (r) => !grp || r.group === grp.key;
+    const rows = now.filter((r) => inGroup(r) && r.total > 0).sort((a, b) => b.total - a.total).slice(0, 15);
+    lgroup.value = grp ? grp.key : '';
     lyearsSel.value = mode;
     const period = multi ? `${years[0]} to ${years[n - 1]}` : String(year);
-    $('ei-largest-title').textContent = `Largest emitters, by gas, ${period}`;
+    $('ei-largest-title').textContent = `${grp ? `${grp.name}: largest emitters` : 'Largest emitters'}, by gas, ${period}`;
     // The chosen year is solid and the others lighter, the earliest lightest, as in #year-detail.
     const others = years.filter((q) => q !== year);
     const shade = (q) => (q === year ? 1 : 0.25 + 0.55 * (others.length < 2 ? 1 : others.indexOf(q) / (others.length - 1)));
     if (multi) yearsKey.append(...years.map((q) => { const sp = el('span'), k = swatch('var(--color-fg-muted)'); k.style.opacity = shade(q); sp.append(k, q === year ? el('b', null, q) : String(q)); return sp; }));
     const at = new Map(D.data.map((q) => [`${q.code} ${q.year}`, q])), sum = new Map(totals.map((q) => [q.year, q.total]));
-    const W = box.clientWidth, narrow = W < 800, max = d3.max(D.data, (q) => q.total);  // over every year, so the scale stays put
+    const W = box.clientWidth, narrow = W < 800, max = d3.max(D.data, (q) => (inGroup(q) ? q.total : 0));  // over every year, so the scale stays put
+    const amount = (kt0) => (kt0 > 0 && kt0 < 5 ? '<0.01' : mt(kt0 / 1000)), part = (f) => (f > 0 && f < 0.0005 ? '<0.1%' : share(f));
     const items = rows.map((q) => {
       const series = years.map((yr) => at.get(`${q.code} ${yr}`)), first = series[0], end = series[n - 1];
       return { r: q, series, first, end, top: d3.max(series, (v) => v.total), change: !first.total ? '—' : end.total / first.total >= 11 ? d3.format('+,.0%')(end.total / first.total - 1) : pct(end.total / first.total - 1) };
     });
     const h = n > 1 ? 7 : 12, rh = n * h + (n - 1) + 30, H = narrow ? 24 + rows.length * rh + 4 : 460;
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
-      .attr('role', 'img').attr('aria-label', `Largest emitters in ${year} by gas, ${multi ? `${period}, ` : ''}Mt CO2e`);
+      .attr('role', 'img').attr('aria-label', `Largest emitters${grp ? ` in ${grp.name}` : ''} in ${year} by gas, ${multi ? `${period}, ` : ''}Mt CO2e`);
     axisUnit(svg, 'Mt CO2e');
-    const isOn = (q) => dash.params().industry === q.code, nameClass = (q) => (isOn(q) ? 'ei-end ei-chosen' : 'ei-end');  // the emitter chosen for #gases
+    const { ticked, every } = ticks(D), isOn = (q) => !every && ticked.has(q.code), sole = (q) => isOn(q) && ticked.size === 1;
+    // With the whole group ticked no name is marked. Unselecting a single industry goes back to the whole group.
+    const mine = grp ? now.filter(inGroup).map((q) => q.code) : [], back = mine.length > 1 ? mine : [];
+    const whole = grp && ticked.size === mine.length && mine.every((c) => ticked.has(c)), nameClass = (q) => (isOn(q) && !whole ? 'ei-end ei-chosen' : 'ei-end');  // the emitters chosen for #gases
     const hover = (sel_, { r, series, first, end, change }, px) => sel_.attr('class', 'ei-over').attr('fill', 'transparent').style('cursor', 'pointer')
-      .on('click', () => dash.setParams({ industry: isOn(r) ? '' : r.code }))
+      .on('click', () => setPick(sole(r) ? back : [r.code]))
       .on('pointermove', (event) => {
         const [mx, my] = d3.pointer(event, box);
         const tips = [el('div', 'ei-tip-q', `${r.label} · ${year} · Mt CO2e`)];
-        for (const g of GASES) tips.push(tipRow(swatch(color(g)), g.name, `${mt(r[g.key] / 1000)} · ${share(r[g.key] / r.total)}`));
-        tips.push(tipRow(null, 'Total', mt(r.total / 1000), 'ei-tip-total'));
+        for (const g of GASES) tips.push(tipRow(swatch(color(g)), g.name, `${amount(r[g.key])} · ${part(r[g.key] / r.total)}`));
+        tips.push(tipRow(null, 'Total', amount(r.total), 'ei-tip-total'), tipRow(null, 'Share of all emissions', part(r.total / all)));
+        if (grp) tips.push(tipRow(null, `Share of ${grp.name}`, part(r.total / row[grp.key])));
         if (multi) {
-          series.forEach((q, k) => tips.push(tipRow(null, String(q.year), `${mt(q.total / 1000)} · ${share(q.total / sum.get(q.year))}`, k ? '' : 'ei-tip-total')));
+          series.forEach((q, k) => tips.push(tipRow(null, String(q.year), `${amount(q.total)} · ${part(q.total / sum.get(q.year))}`, k ? '' : 'ei-tip-total')));
           tips.push(tipRow(null, `Change ${years[0]} to ${years[n - 1]}`, `${signed((end.total - first.total) / 1000)} Mt · ${change}`));
         }
-        tips.push(tipRow(null, isOn(r) ? 'Click to unselect it' : 'Click to see its gases below', ''));
+        tips.push(tipRow(null, sole(r) ? (back.length ? `Click to go back to all of ${grp.name}` : 'Click to unselect it') : 'Click to see its gases below', ''));
         tooltip(box, tips, px ?? mx, my, W, H);
       })
       .on('pointerleave', () => hideTip(box));
@@ -1776,7 +1824,7 @@ dash.calc('cats', {
         const y0 = 24 + i * rh;
         svg.append('text').attr('class', nameClass(it.r)).attr('x', 0).attr('y', y0 + 13).attr('dy', '0.32em').text(it.r.label);
         svg.append('text').attr('class', 'ei-end').attr('x', W).attr('y', y0 + 13).attr('dy', '0.32em').attr('text-anchor', 'end')
-          .text(multi ? it.change : `${mt(it.r.total / 1000)} (${share(it.r.total / all)})`);
+          .text(multi ? it.change : `${amount(it.r.total)} (${part(it.r.total / all)})`);
         it.series.forEach((q, k) => gases(q, x, (a, b) => svg.append('rect').attr('x', a).attr('width', Math.max(0.5, b - a - 1)).attr('y', y0 + 24 + k * (h + 1)).attr('height', h)));
         hover(svg.append('rect').attr('x', 0).attr('width', W).attr('y', y0).attr('height', rh), it);
       });
@@ -1784,7 +1832,11 @@ dash.calc('cats', {
     }
     // Columns, one group per industry; the names slant under the axis and the figure stands on the tallest column.
     const ml = 34, mb = 116, base = H - mb;
-    const y = d3.scaleLinear([0, max], [base, 26 + 30]).nice(5), x = d3.scaleBand(items.map((it) => it.r.code), [ml, W]).padding(multi ? 0.16 : 0.3);
+    const y = d3.scaleLinear([0, max], [base, 26 + 30]).nice(5);
+    // The columns start further right when a slanted name would otherwise run off the left edge.
+    const measure = (t0) => { const t = svg.append('text').attr('class', 'ei-end').text(t0), w = t.node().getComputedTextLength(); t.remove(); return w; };
+    const step0 = Math.min(130, (W - ml) / items.length), x0s = d3.max(items, (it, i) => measure(it.r.label) * 0.78 - (i + 0.5) * step0);
+    const left = Math.max(ml, x0s), x = d3.scaleBand(items.map((it) => it.r.code), [left, Math.min(W, left + items.length * 130)]).padding(multi ? 0.16 : 0.3);
     for (const t of y.ticks(5)) {
       svg.append('line').attr('x1', ml).attr('x2', W).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', t ? 'var(--cds-chart-grid)' : 'var(--cds-chart-axis)');
       svg.append('text').attr('x', ml - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t / 1000);
@@ -1793,7 +1845,7 @@ dash.calc('cats', {
       const x0 = x(it.r.code), cx = x0 + x.bandwidth() / 2, ty = y(it.top) - 7;
       const xi = d3.scaleBand(years, [x0, x0 + x.bandwidth()]).paddingInner(multi ? 0.12 : 0);
       for (const q of it.series) gases(q, y, (a, b) => svg.append('rect').attr('x', xi(q.year)).attr('width', xi.bandwidth()).attr('y', a - b > 1.5 ? b + 1 : b).attr('height', a - b > 1.5 ? a - b - 1 : a - b));
-      const lines = multi ? [it.change] : [mt(it.r.total / 1000), share(it.r.total / all)];
+      const lines = multi ? [it.change] : [amount(it.r.total), part(it.r.total / all)];
       lines.forEach((line, k) => svg.append('text').attr('class', k ? null : 'ei-end').attr('x', cx).attr('y', ty - (lines.length - 1 - k) * 14).attr('text-anchor', 'middle')
         .attr('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('paint-order', 'stroke').text(line));
       svg.append('text').attr('class', nameClass(it.r)).attr('transform', `translate(${cx + 4},${base + 14}) rotate(-40)`).attr('text-anchor', 'end').text(it.r.label);
@@ -1801,26 +1853,60 @@ dash.calc('cats', {
     }
   }
 
-  // The emitter chosen in #gases, #explore or by a click in #largest: fills both menus and gives its name and its yearly
-  // rows by gas. Everything, unless one is chosen.
+  // The codes ticked for #gases and #explore, and whether everything is shown instead.
+  function ticks(D) {
+    const p = dash.params(), want = new Set(String(p.industry ?? '').split('~'));
+    const ticked = new Set(D.data.filter((r) => want.has(r.code) || want.has('g-' + r.group)).map((r) => r.code));
+    return { ticked, every: !ticked.size || p.every === '1' };
+  }
+  // The chosen emitters' name and yearly rows by gas, everything unless some are chosen; also sets the #explore menu.
   function chosen(D) {
-    const year = d3.max(D.data, (r) => r.year), now = D.data.filter((r) => r.year === year);
-    const want = dash.params().industry ?? 'all';
-    for (const m of [emitter, pick]) {
-      if (!m.options.length) {
-        const optg = (label, opts) => { const g = el('optgroup'); g.label = label; g.append(...opts); return g; };
-        const multi = GROUPS.filter((g) => now.filter((r) => r.group === g.key).length > 1);
-        m.append(new Option('Everything', 'all'), optg('Broad groups', multi.map((g) => new Option(g.name + ' (all)', 'g-' + g.key))));
-        for (const g of GROUPS) m.append(optg(g.name, now.filter((r) => r.group === g.key).sort((a, b) => b.total - a.total).map((r) => new Option(r.label, r.code))));
-      }
-      m.value = [...m.options].some((o) => o.value === want) ? want : 'all';
+    const year = d3.max(D.data, (r) => r.year), now = D.data.filter((r) => r.year === year), { ticked, every } = ticks(D);
+    if (!pick.options.length) {
+      const optg = (label, opts) => { const g = el('optgroup'); g.label = label; g.append(...opts); return g; };
+      const multi = GROUPS.filter((g) => now.filter((r) => r.group === g.key).length > 1);
+      pick.append(new Option('Everything', 'all'), optg('Broad groups', multi.map((g) => new Option(g.name + ' (all)', 'g-' + g.key))));
+      for (const g of GROUPS) pick.append(optg(g.name, now.filter((r) => r.group === g.key).sort((a, b) => b.total - a.total).map((r) => new Option(r.label, r.code))));
     }
-    const v = pick.value;
-    const data = v === 'all' ? D.data : v.startsWith('g-') ? D.data.filter((r) => 'g-' + r.group === v) : D.data.filter((r) => r.code === v);
-    return { v, rows: byGas(data), name: pick.selectedOptions[0].text };
+    // One emitter or one whole group goes by its own name; any other mix is an extra line in the menu.
+    const whole = GROUPS.find((g) => { const c = now.filter((r) => r.group === g.key); return c.length === ticked.size && c.every((r) => ticked.has(r.code)); });
+    const v = every || ticked.size === now.length ? 'all' : ticked.size === 1 ? [...ticked][0] : whole ? 'g-' + whole.key : '~';
+    pick.querySelector('option[value="~"]')?.remove();
+    if (v === '~') pick.options[0].after(new Option(`Chosen emitters (${ticked.size})`, '~'));
+    pick.value = v;
+    return { v, rows: byGas(v === 'all' ? D.data : D.data.filter((r) => ticked.has(r.code))), name: pick.selectedOptions[0].text };
   }
 
-  // The chosen emitter's gases in the chosen year, or the years around it: one column, or group of columns, per gas.
+  // The tick-box list of emitters under their broad groups, largest first in the chosen year.
+  function renderChooser(D, year) {
+    const { ticked, every } = ticks(D), n = ticked.size, list = $('ei-choose-list');
+    $('ei-n').textContent = n;
+    $('ei-only').disabled = !n;
+    $('ei-every').setAttribute('aria-pressed', String(every));
+    $('ei-only').setAttribute('aria-pressed', String(!every));
+    $('ei-unpick').hidden = !n;
+    chooser.querySelector('summary').textContent = n ? `Choose emitters (${n} chosen)` : 'Choose emitters';
+    const scroll = list.scrollTop, focus = list.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+    const amount = (v) => (v <= 0 ? 'none' : (v < 5 ? '<0.01' : mt(v / 1000)) + ' Mt');
+    const line = (key, text, value, codes, cls) => {
+      const lab = el('label', cls), cb = el('input'), k = codes.filter((c) => ticked.has(c)).length;
+      cb.type = 'checkbox'; cb.dataset.key = key;
+      cb.checked = k === codes.length; cb.indeterminate = k > 0 && k < codes.length;  // part-chosen shows as a dash
+      if (codes.length > 1) cb.setAttribute('aria-label', `All of ${text}`);
+      cb.addEventListener('change', () => { const p = new Set(ticked); for (const c of codes) { if (k === codes.length) p.delete(c); else p.add(c); } setPick(p); });
+      lab.append(cb, text, el('span', null, amount(value)));
+      return lab;
+    };
+    list.replaceChildren(...GROUPS.flatMap((g) => {
+      const mine = D.data.filter((r) => r.year === year && r.group === g.key).sort((a, b) => b.total - a.total);
+      const head = line('g-' + g.key, g.name, d3.sum(mine, (r) => r.total), mine.map((r) => r.code), 'ei-choose-h');
+      return mine.length === 1 ? [head] : [head, ...mine.map((r) => line(r.code, r.label, r.total, [r.code]))];
+    }));
+    list.scrollTop = scroll;
+    if (focus) list.querySelector(`[data-key="${focus}"]`)?.focus({ preventScroll: true });
+  }
+
+  // The chosen emitters' gases in the chosen year, or the years around it: one column, or group of columns, per gas.
   function renderGases(D) {
     const box = $('ei-gases'), tiles = $('ei-tiles-gases'), yearsKey = $('ei-gases-years');
     yearsKey.replaceChildren();
@@ -1828,6 +1914,7 @@ dash.calc('cats', {
     const { v, rows, name } = chosen(D), { row, prev, mode, span } = state(rows);
     const all = state(byGroup(D.data)).row.total, multi = span.length > 1, first = span[0], end = span.at(-1);
     gyearsSel.value = mode;
+    renderChooser(D, row.year);
     const period = multi ? `${first.year} to ${end.year}` : String(row.year);
     $('ei-gases-title').textContent = `${name}: gases, ${period}`;
     const unit = d3.max(rows, (r) => r.total) >= 1000 ? MT : KT, least = unit === MT ? 5 : 0.05;  // least: kt that shows as more than zero
@@ -1835,9 +1922,9 @@ dash.calc('cats', {
     const part = (q, g) => { const f = q.total ? q[g.key] / q.total : 0; return f > 0 && f < 0.0005 ? '<0.1%' : share(f); };
     const change = (g) => { const f = first[g.key] ? end[g.key] / first[g.key] : NaN; return f >= 11 ? d3.format('+,.0%')(f - 1) : pct(f - 1); };
     const big = d3.greatest(GASES, (g) => row[g.key]), subs = [];
-    if (v !== 'all') subs.push([share(row.total / all), 'of all emissions']);
+    if (v !== 'all') subs.push([row.total > 0 && row.total / all < 0.0005 ? '<0.1%' : share(row.total / all), 'of all emissions']);
     if (prev) subs.push([pct(row.total / prev.total - 1), `on ${prev.year}`]);
-    tiles.replaceChildren(tileEl(`${name} · ${row.year}`, amount(row.total), unit.name, subs), tileEl(`Main gas · ${row.year}`, part(row, big), 'of its emissions', [[big.name, `${amount(row[big.key])} ${unit.name}`]]));
+    tiles.replaceChildren(tileEl(`${name} · ${row.year}`, amount(row.total), unit.name, subs), tileEl(`Main gas · ${row.year}`, part(row, big), v === '~' || v.startsWith('g-') || v === 'all' ? 'of their emissions' : 'of its emissions', [[big.name, `${amount(row[big.key])} ${unit.name}`]]));
     const others = span.filter((q) => q !== row);
     const shade = (q) => (q === row ? 1 : 0.25 + 0.55 * (others.length < 2 ? 1 : others.indexOf(q) / (others.length - 1)));
     if (multi) yearsKey.append(...span.map((q) => { const sp = el('span'), k = swatch('var(--color-fg-muted)'); k.style.opacity = shade(q); sp.append(k, q === row ? el('b', null, q.year) : String(q.year)); return sp; }));
