@@ -19707,6 +19707,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .pe-chart svg { display: block; overflow: visible; }
 .pe-chart svg text { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); fill: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
 .pe svg text.pe-end { fill: var(--color-fg); }
+.pe svg text.pe-yunit, .pe svg text.pe-xunit { font-size: var(--cds-font-size-caption); fill: var(--color-fg-muted); }
 .pe svg text.pe-hl { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .pe-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 2; }
 .pe-tip-q { color: var(--cds-text-secondary); margin-bottom: 2px; }
@@ -20148,7 +20149,7 @@ dash.calc('hicpSeries', {
     return measure === 'rate' ? v.at(-1)[1] : v.at(-1)[1] / 100 - 1;
   }
 
-  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref }) {
+  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref, unit }) {
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
     const W = box.clientWidth;
@@ -20157,7 +20158,8 @@ dash.calc('hicpSeries', {
     const measure = (s, cls) => { const t = svg.append('text').attr('class', cls || null).text(s); const w = t.node().getComputedTextLength(); t.remove(); return w; };
     const all = lines.flatMap((l) => l.values);
     const [lo, hi] = d3.extent(all, (d) => d[1]);
-    const y = d3.scaleLinear([Math.min(lo, ref), Math.max(hi, ref)], [H - 24, 10]).nice(5);
+    const y = d3.scaleLinear([Math.min(lo, ref), Math.max(hi, ref)], [H - 24, 32]).nice(5);
+    svg.append('text').attr('class', 'pe-yunit').attr('x', 0).attr('y', 12).text(unit);
     const yTicks = y.ticks(5);
     const ml = d3.max(yTicks, (t) => measure(yFmt(t))) + 10;
     const mr = W < 560 ? 12 : d3.max(lines, (l) => measure(l.name, 'pe-end')) + 16;
@@ -20182,7 +20184,7 @@ dash.calc('hicpSeries', {
       if (W >= 560) svg.append('text').attr('class', 'pe-end').attr('x', e.x + 8).attr('y', e.y).attr('dy', '0.32em').text(e.l.name);
     }
     const dates = [...new Set(all.map((d) => +d[0]))].sort((a, b) => a - b);
-    const rule = svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    const rule = svg.append('line').attr('y1', 32).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
     svg.append('rect').attr('x', ml - 6).attr('y', 0).attr('width', Math.max(0, W - mr - ml + 12)).attr('height', H - 24).attr('fill', 'transparent')
       .on('pointermove', (event) => {
         const [mx] = d3.pointer(event);
@@ -20219,8 +20221,8 @@ dash.calc('hicpSeries', {
     }[measure];
     toggleLegend(root.querySelector('#pe-trend-legend'), 'trend', lines.map((l) => ({ id: l.id, key: lineKey(l.color, l.dash), label: l.name })), render, { codes: xCodes });
     drawLines(root.querySelector('#pe-trend'), 'trend', lines, measure === 'rate'
-      ? { yFmt: (t) => d3.format('+d')(t).replace('-', '−') + '%', tipFmt: pp, tipDate: (d) => `${monthFmt(d)} · on a year earlier`, ref: 0 }
-      : { yFmt: (t) => d3.format(',.0f')(t), tipFmt: (v) => d3.format(',.1f')(v), tipDate: (d) => `${monthFmt(d)} · ${monthFmt(pMonth(start))} = 100`, ref: 100 });
+      ? { unit: '% on a year earlier', yFmt: (t) => d3.format('+d')(t).replace('-', '−') + '%', tipFmt: pp, tipDate: (d) => `${monthFmt(d)} · on a year earlier`, ref: 0 }
+      : { unit: `Index, ${monthFmt(pMonth(start))} = 100`, yFmt: (t) => d3.format(',.0f')(t), tipFmt: (v) => d3.format(',.1f')(v), tipDate: (d) => `${monthFmt(d)} · ${monthFmt(pMonth(start))} = 100`, ref: 100 });
   }
 
   function renderRanking(H, rankBy, start, end) {
@@ -20244,7 +20246,7 @@ dash.calc('hicpSeries', {
     const W = box.clientWidth;
     const bh = 18, gap = 4;
     const Ht = rows.length * (bh + gap) + 28;
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', Ht).attr('viewBox', `0 0 ${W} ${Ht}`);
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', Ht + 16).attr('viewBox', `0 0 ${W} ${Ht + 16}`);
     const measureText = (s) => { const t = svg.append('text').text(s); const w = t.node().getComputedTextLength(); t.remove(); return w; };
     const ml = d3.max(rows, (r) => measureText(NAMES[r.g])) + 12;
     const mr = d3.max(rows, (r) => measureText(fmt(r.v))) + 12;
@@ -20278,6 +20280,8 @@ dash.calc('hicpSeries', {
       svg.append('text').attr('class', 'pe-end').attr('x', xe + 4).attr('y', Ht - 30).text('EU-27');
     }
     svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', Ht - 24).attr('stroke', 'var(--cds-chart-axis)');
+    svg.append('text').attr('class', 'pe-xunit').attr('x', x.range()[1]).attr('y', Ht + 10).attr('text-anchor', 'end')
+      .text({ index: `% change, ${from} to ${to}`, real: '% change against all consumer prices', rate: '% on a year earlier' }[rankBy]);
 
     // Table: every country plus the averages, all three measures, in the chart's order.
     root.querySelector('#pe-rank-head').replaceChildren(...['Country', `Change since ${from}`, 'After general inflation', `Annual rate, ${to}`, 'Rank'].map((h) => el('th', null, h)));
@@ -20572,7 +20576,7 @@ dash.calc('compSeries', {
 
   // Time line chart: lines = [{ name, color, dash, values: [[Date, v]] }]; one y axis.
   // band (optional): { name, color, values: [[Date, lo, hi]] }, drawn as a tinted area behind the lines.
-  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref, yMin, band, mark }) {
+  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref, yMin, band, mark, unit }) {
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
     const W = box.clientWidth;
@@ -20581,7 +20585,8 @@ dash.calc('compSeries', {
     const measure = (s, cls) => { const t = svg.append('text').attr('class', cls || null).text(s); const w = t.node().getComputedTextLength(); t.remove(); return w; };
     const all = lines.flatMap((l) => l.values);
     const bandV = band?.values ?? [];
-    const y = d3.scaleLinear([Math.min(yMin ?? 0, d3.min(bandV, (d) => d[1]) ?? 0), Math.max(d3.max(all, (d) => d[1]), d3.max(bandV, (d) => d[2]) ?? -Infinity)], [H - 24, 10]).nice(5);
+    const y = d3.scaleLinear([Math.min(yMin ?? 0, d3.min(bandV, (d) => d[1]) ?? 0), Math.max(d3.max(all, (d) => d[1]), d3.max(bandV, (d) => d[2]) ?? -Infinity)], [H - 24, 32]).nice(5);
+    svg.append('text').attr('class', 'pe-yunit').attr('x', 0).attr('y', 12).text(unit);
     const yTicks = y.ticks(5);
     const ml = d3.max(yTicks, (t) => measure(yFmt(t))) + 10;
     const endText = (l) => l.name;
@@ -20602,8 +20607,8 @@ dash.calc('compSeries', {
     // The half-year chosen in a Period selector: a labelled vertical line, and a dot on each line there.
     if (mark) {
       const mx = x(mark.date);
-      svg.append('line').attr('x1', mx).attr('x2', mx).attr('y1', 14).attr('y2', H - 24).attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('opacity', 0.45);
-      svg.append('text').attr('class', 'pe-end').attr('x', mx).attr('y', 9).attr('text-anchor', mx > (W - mr) - 50 ? 'end' : 'middle').text(mark.label);
+      svg.append('line').attr('x1', mx).attr('x2', mx).attr('y1', 30).attr('y2', H - 24).attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('opacity', 0.45);
+      svg.append('text').attr('class', 'pe-end').attr('x', mx).attr('y', 26).attr('text-anchor', mx > (W - mr) - 50 ? 'end' : 'middle').text(mark.label);
     }
     const path = d3.line().x((d) => x(d[0])).y((d) => y(d[1]));
     const g = svg.append('g').attr('fill', 'none').attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
@@ -20622,7 +20627,7 @@ dash.calc('compSeries', {
       if (W >= 560) svg.append('text').attr('class', 'pe-end').attr('x', e.x + 8).attr('y', e.y).attr('dy', '0.32em').text(endText(e.l));
     }
     const dates = [...new Set(all.map((d) => +d[0]))].sort((a, b) => a - b);
-    const rule = svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    const rule = svg.append('line').attr('y1', 32).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
     svg.append('rect').attr('x', ml - 6).attr('y', 0).attr('width', Math.max(0, W - mr - ml + 12)).attr('height', H - 24).attr('fill', 'transparent')
       .on('pointermove', (event) => {
         const [mx] = d3.pointer(event);
@@ -20684,7 +20689,7 @@ dash.calc('compSeries', {
       + (sp.has ? sp.note : '')
       + ` The tile shows ${period === latest ? 'the latest half-year' : half(period)}, marked on the chart (set by the Period selector). Hover to read each half-year; click a legend entry to hide or show it, or add up to five more countries.`;
     toggleLegend(root.querySelector('#pe-ie-legend'), 'ie', [...lines.map((l) => ({ id: l.id, key: lineKey(l.color, l.dash), label: l.name })), ...(sp.has ? [{ id: 'band', key: bandKey(sp.band.color), label: 'Mean ± 1 standard deviation' }] : [])], renderLevels, { codes: xCodes });
-    drawLines(root.querySelector('#pe-ie'), 'ie', lines, { yFmt: (t) => '€' + d3.format('.2f')(t), tipFmt: eur, tipDate: (d) => `${d.getFullYear()} ${d.getMonth() < 6 ? 'Jan–Jun' : 'Jul–Dec'} · € per kWh`, band: sp.has ? sp.band : null, mark: { date: halfDate(period), label: half(period) } });
+    drawLines(root.querySelector('#pe-ie'), 'ie', lines, { unit: '€ per kWh', yFmt: (t) => '€' + d3.format('.2f')(t), tipFmt: eur, tipDate: (d) => `${d.getFullYear()} ${d.getMonth() < 6 ? 'Jan–Jun' : 'Jul–Dec'} · € per kWh`, band: sp.has ? sp.band : null, mark: { date: halfDate(period), label: half(period) } });
     // Tile: Ireland's price, EU rank and the EU-27 average in the chosen half-year, with the chosen taxes.
     const at = (g) => T[g]?.find((d) => d[0] === period)?.[1];
     const rank = Object.keys(T).filter((g) => g !== 'EU27_2020').map((g) => [g, at(g)]).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
@@ -20708,7 +20713,7 @@ dash.calc('compSeries', {
     root.querySelector('#pe-biz-note').textContent = `What businesses using ${bandShort(band)} pay per kWh, excluding VAT and other taxes they can reclaim (non-recoverable levies are included). Larger users pay less per kWh.${sp.has && hasIE ? sp.note : ''} The table compares every size band in ${period === latest ? 'the latest half-year' : half(period)}, marked on the chart (set by the Period selector). Hover to read each half-year; click a legend entry to hide or show it, or add up to five more countries.`;
     toggleLegend(root.querySelector('#pe-biz-legend'), 'biz', [...lines.map((l) => ({ id: l.id, key: lineKey(l.color, l.dash), label: l.name })), ...(sp.has && hasIE ? [{ id: 'band', key: bandKey(sp.band.color), label: 'Mean ± 1 standard deviation' }] : [])], renderLevels, { codes: xCodes });
     if (!hasIE) { box.classList.remove('dash-skeleton'); box.replaceChildren(el('div', 'pe-fail', 'No data for Ireland in this band')); }
-    else drawLines(box, 'biz', lines, { yFmt: (t) => '€' + d3.format('.2f')(t), tipFmt: eur, tipDate: (d) => `${d.getFullYear()} ${d.getMonth() < 6 ? 'Jan–Jun' : 'Jul–Dec'} · € per kWh excl. VAT`, band: sp.has ? sp.band : null, mark: { date: halfDate(period), label: half(period) } });
+    else drawLines(box, 'biz', lines, { unit: '€ per kWh excl. VAT', yFmt: (t) => '€' + d3.format('.2f')(t), tipFmt: eur, tipDate: (d) => `${d.getFullYear()} ${d.getMonth() < 6 ? 'Jan–Jun' : 'Jul–Dec'} · € per kWh excl. VAT`, band: sp.has ? sp.band : null, mark: { date: halfDate(period), label: half(period) } });
 
     // Table: every band in the chosen half-year (default the latest), Ireland vs EU-27 and rank.
     const lp = period;
@@ -20732,7 +20737,7 @@ dash.calc('compSeries', {
     return ps;
   }
 
-  function renderRanking(T, { key, title, note, period, latest }) {
+  function renderRanking(T, { key, title, note, period, latest, unit }) {
     const lp = period;
     const rows = Object.entries(T).map(([g, v]) => ({ g, v: v.find((d) => d[0] === lp)?.[1] })).filter((r) => r.v != null && r.g !== 'EU27_2020').sort((a, b) => b.v - a.v);
     const euAvg = T.EU27_2020?.find((d) => d[0] === lp)?.[1];
@@ -20764,7 +20769,7 @@ dash.calc('compSeries', {
     const W = box.clientWidth;
     const bh = 18, gap = 4, pt = 20; // pt: strip above the bars for the -1 SD / Mean / +1 SD labels
     const H = pt + rows.length * (bh + gap) + 28;
-    const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', H + 16).attr('viewBox', `0 0 ${W} ${H + 16}`);
     const measure = (s) => { const t = svg.append('text').text(s); const w = t.node().getComputedTextLength(); t.remove(); return w; };
     const ml = d3.max(rows, (r) => measure(NAMES[r.g])) + 12;
     const mr = measure('€0.000') + 12;
@@ -20806,6 +20811,7 @@ dash.calc('compSeries', {
       svg.append('text').attr('class', 'pe-end').attr('x', x(euAvg) + 4).attr('y', H - 30).text('EU-27');
     }
     svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', pt).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-axis)');
+    svg.append('text').attr('class', 'pe-xunit').attr('x', x.range()[1]).attr('y', H + 10).attr('text-anchor', 'end').text(unit);
   }
 
   // The third (tax) component keeps one colour slot whichever consumer type is shown.
@@ -20814,7 +20820,7 @@ dash.calc('compSeries', {
     return { [keys[0]]: c[0], [keys[1]]: c[1], [keys[2]]: c[3] };
   }
 
-  function stackBars(box, rows, domain, keys, selYear) {
+  function stackBars(box, rows, domain, keys, selYear, unit) {
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
     const col = compColors(keys);
@@ -20822,7 +20828,8 @@ dash.calc('compSeries', {
     const H = 260;
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
     const series = d3.stack().keys(keys).value((r, k) => r[k] ?? 0).offset(d3.stackOffsetDiverging)(rows);
-    const y = d3.scaleLinear(domain, [H - 24, 10]).nice(5);
+    const y = d3.scaleLinear(domain, [H - 24, 32]).nice(5);
+    svg.append('text').attr('class', 'pe-yunit').attr('x', 0).attr('y', 12).text(unit);
     const ml = 44;
     const x = d3.scaleBand(rows.map((r) => r.year), [ml, W - 4]).padding(0.25);
     for (const t of y.ticks(5)) {
@@ -20832,7 +20839,7 @@ dash.calc('compSeries', {
     // The year chosen in the Year selector: a light band behind its bar and a bold label.
     if (selYear && x(selYear) != null) {
       const pad = x.step() * x.padding() / 2;
-      svg.append('rect').attr('x', x(selYear) - pad).attr('y', 4).attr('width', x.bandwidth() + 2 * pad).attr('height', H - 28)
+      svg.append('rect').attr('x', x(selYear) - pad).attr('y', 24).attr('width', x.bandwidth() + 2 * pad).attr('height', H - 48)
         .attr('rx', 3).attr('fill', 'var(--color-fg)').attr('opacity', 0.07);
     }
     for (const r of rows) {
@@ -20856,7 +20863,7 @@ dash.calc('compSeries', {
     }
   }
 
-  function renderComponents(C, keys, { title, note, year, who, cmp }) {
+  function renderComponents(C, keys, { title, note, year, who, cmp, unit }) {
     const cName = NAMES[cmp], cShort = cmp === 'EU27_2020' ? 'EU-27' : NAMES[cmp];
     root.querySelector('#pe-comp-cmp-h').textContent = cName;
     const col = compColors(keys);
@@ -20866,8 +20873,8 @@ dash.calc('compSeries', {
     const all = [...C.IE, ...C[cmp]];
     const lo = Math.min(0, d3.min(all, (r) => d3.sum(keys, (k) => Math.min(0, r[k] ?? 0))));
     const hi = d3.max(all, (r) => d3.sum(keys, (k) => Math.max(0, r[k] ?? 0)));
-    stackBars(root.querySelector('#pe-comp-ie'), C.IE, [lo, hi], keys, year);
-    stackBars(root.querySelector('#pe-comp-eu'), C[cmp], [lo, hi], keys, year);
+    stackBars(root.querySelector('#pe-comp-ie'), C.IE, [lo, hi], keys, year, unit);
+    stackBars(root.querySelector('#pe-comp-eu'), C[cmp], [lo, hi], keys, year, unit);
     // Table: the chosen year (default the latest), Ireland vs the comparison, and Ireland in the first year shown.
     const ly = year, fy = C.IE[0].year;
     const ie = C.IE.find((r) => r.year === ly), eu = C[cmp].find((r) => r.year === ly), ie0 = C.IE[0];
@@ -20908,9 +20915,9 @@ dash.calc('compSeries', {
     if (ok(B)) renderBusiness(B.data[0], band, bp.period, bp.latest); else if (bad(B)) failLine(root.querySelector('#pe-biz'));
     const taxName = TAXES.find((t) => t.key === tax).name.toLowerCase();
     const pick = (sel, T, want) => { const ps = fillPeriods(sel, T); const v = ps.includes(want) ? want : ps[0]; sel.value = v; return { period: v, latest: ps[0] }; };
-    if (ok(E)) renderRanking(E.data[0][tax], { ...pick(selHHP, E.data[0][tax], p.hhp), key: 'hh', title: 'EU household electricity prices', note: `households using 2,500 to 4,999 kWh a year, ${taxName} (also set by the Taxes selector in the household price section)` });
+    if (ok(E)) renderRanking(E.data[0][tax], { ...pick(selHHP, E.data[0][tax], p.hhp), key: 'hh', unit: '€ per kWh', title: 'EU household electricity prices', note: `households using 2,500 to 4,999 kWh a year, ${taxName} (also set by the Taxes selector in the household price section)` });
     else if (bad(E)) failLine(root.querySelector('#pe-rank-hh'));
-    if (ok(B) && B.data[0][band]?.IE?.length) renderRanking(B.data[0][band], { ...pick(selBizP, B.data[0][band], p.bizp), key: 'biz', title: 'EU business electricity prices', note: `businesses using ${bandShort(band)}, excluding VAT (also set by the Business size selector in the business price section)` });
+    if (ok(B) && B.data[0][band]?.IE?.length) renderRanking(B.data[0][band], { ...pick(selBizP, B.data[0][band], p.bizp), key: 'biz', unit: '€ per kWh excl. VAT', title: 'EU business electricity prices', note: `businesses using ${bandShort(band)}, excluding VAT (also set by the Business size selector in the business price section)` });
     else if (ok(B)) { const bx = root.querySelector('#pe-rank-biz'); bx.classList.remove('dash-skeleton'); bx.replaceChildren(el('div', 'pe-fail', 'No data for Ireland in this band')); }
     else if (bad(B)) failLine(root.querySelector('#pe-rank-biz'));
     const cwho = p.cwho === 'business' ? 'business' : 'households';
@@ -20930,12 +20937,12 @@ dash.calc('compSeries', {
     };
     if (cwho === 'business' && ok(BC) && BC.data[0][band]?.IE?.length && BC.data[0][band]?.EU27_2020?.length) {
       renderComponents(BC.data[0][band], BIZ_COMPONENTS, { ...pickYear(BC.data[0][band]),
-        title: `What a business pays for · € per kWh, ${bandShort(band)}`,
+        title: `What a business pays for · € per kWh, ${bandShort(band)}`, unit: '€ per kWh excl. VAT',
         note: `Average business price excluding VAT, for ${bandShort(band)} (set by the Business size selector above), split into energy and supply (generation, supplier costs and margin), network charges (transmission and distribution), and the taxes and levies a business cannot reclaim. The bar below zero in 2023 is the PSO levy refund: high 2022 wholesale prices meant renewable generators paid back more than their support, and the regulator (CRU) passed the surplus back to customers for October 2022 to September 2023 (see the separate PSO levy dashboard).`,
       });
     } else if (cwho === 'households' && ok(C)) {
       renderComponents(C.data[0], COMPONENTS, { ...pickYear(C.data[0]),
-        title: 'What a household pays for · € per kWh',
+        title: 'What a household pays for · € per kWh', unit: '€ per kWh',
         note: 'Average household price (band DC, 2,500 to 4,999 kWh a year) split into energy and supply (generation, supplier costs and margin), network charges (transmission and distribution), and taxes and levies after credits. Bars below zero are years when government credits exceeded all taxes.',
       });
     } else if (bad(C) || bad(BC) || cwho === 'business') root.querySelectorAll('#components .pe-chart').forEach(failLine);
@@ -20946,7 +20953,7 @@ dash.calc('compSeries', {
 })();
 </script>
 
-<p class="sa-foot">Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit. Data: hicp.csv, eu_prices.csv, components.csv, business_prices.csv, business_components.csv. Built 2026-12-27.</p>
+<p class="sa-foot">Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit. Data: hicp.csv, eu_prices.csv, components.csv, business_prices.csv, business_components.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
