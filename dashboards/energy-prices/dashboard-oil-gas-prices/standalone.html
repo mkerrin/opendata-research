@@ -123772,7 +123772,9 @@ function empty(el, text) {
   p.textContent = text;
   el.appendChild(p);
 }
-function yAxis(svg, y, W, m, fmt) {
+function yAxis(svg, y, W, m, fmt, unit) {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)')
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -123882,13 +123884,13 @@ function state() {
 // A line chart over ordered x keys. series: [{name, color, vals (aligned to xs, null = gap), dash}]
 function lineChart(el, xs, series, o) {
   el.textContent = ''; el.classList.remove('dash-skeleton');
-  const W = Math.max(320, el.clientWidth || 700), H = o.H || 300, m = { t: 10, r: 14, b: 24, l: 44 };
+  const W = Math.max(320, el.clientWidth || 700), H = o.H || 300, m = { t: 26, r: 14, b: 24, l: 44 };
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', o.label);
   const all = series.flatMap((s) => s.vals.filter((v) => v != null));
   const y = d3.scaleLinear([o.zero === false ? d3.min(all) * 0.95 : 0, d3.max(all) * 1.05], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, o.fmtY);
+  yAxis(svg, y, W, m, o.fmtY, o.unit);
   const x = d3.scalePoint(xs, [m.l + 4, W - m.r]);
   const ticks = xs.filter(o.tick);
   const every = Math.ceil(ticks.length / Math.max(3, Math.floor((W - m.l) / 52)));
@@ -123918,7 +123920,7 @@ function rankBars(el, rows, avg, o) {
   el.textContent = ''; el.classList.remove('dash-skeleton');
   if (!rows.length) { empty(el, o.none); return; }
   rows.sort((a, b) => b.total - a.total);
-  const W = Math.max(320, el.clientWidth || 700), rowH = 20, m = { t: 22, r: 64, b: 4, l: 96 };
+  const W = Math.max(320, el.clientWidth || 700), rowH = 20, m = { t: 38, r: 64, b: 4, l: 96 };
   const H = m.t + m.b + rows.length * rowH;
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
@@ -123928,6 +123930,7 @@ function rankBars(el, rows, avg, o) {
     svg.append('line').attr('x1', x(tk)).attr('x2', x(tk)).attr('y1', m.t - 4).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('x', x(tk)).attr('y', m.t - 8).attr('text-anchor', 'middle').attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text(o.fmtAxis(tk));
   }
+  svg.append('text').attr('class', 'gs-xunit').attr('x', m.l - 8).attr('y', m.t - 26).attr('text-anchor', 'end').attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text(o.unit);
   const t = tooltip(holder);
   rows.forEach((r, i) => {
     const cy = m.t + i * rowH + rowH / 2, ie = r.geo === 'IE', mk = (o.mark || {})[r.geo];
@@ -124143,7 +124146,7 @@ function renderWeekly(S) {
   const where = S.cc.length ? `Ireland and ${S.cc.length === 1 ? NAMES[S.cc[0]] : S.cc.length + ' countries'}` : 'Ireland';
   document.getElementById('wk-h').textContent = `Weekly ${what} in ${where}, ${share ? 'tax share' : S.wmode === 'x' ? 'without taxes' : 'with taxes'}, ${xs[0].slice(0, 4)} to ${dName(xs[xs.length - 1])}`;
   const lo = {
-    label: 'Weekly oil prices', fmtY: share ? (d) => d3.format('.0%')(d) : (d) => '€' + d3.format('.2f')(d),
+    label: 'Weekly oil prices', unit: share ? '% of price' : '€ per litre', fmtY: share ? (d) => d3.format('.0%')(d) : (d) => '€' + d3.format('.2f')(d),
     fmtTip: share ? (v) => d3.format('.1%')(v) : eurL, tick: (d) => d.slice(5, 10) <= '01-07', tickLabel: (d) => d.slice(0, 4), tipHead: (d) => `Week of ${dName(d)}`,
   };
   lineChart(el, xs, series, lo);
@@ -124173,7 +124176,7 @@ function renderOilEurope(S) {
   for (const [c, n] of [[dash.colors[PC[S.eprod]], 'Price before tax'], ['var(--cds-chart-grid-strong, #b9b6ae)', 'Taxes']]) { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = c; s.append(i, document.createTextNode(n)); lg.appendChild(s); }
   const s2 = document.createElement('span'); const i2 = document.createElement('i'); i2.className = 'line'; i2.style.background = 'var(--color-fg)'; s2.append(i2, document.createTextNode('EU average')); lg.appendChild(s2);
   document.getElementById('oe-h').textContent = `${S.eprod} prices across the EU, week of ${dName(S.eweek)}`;
-  const ro = { mark: Object.fromEntries(S.cc.map((g) => [g, ccColor(S, g)])), label: 'Oil prices by country', none: 'No prices for this week.', fmtAxis: (d) => '€' + d3.format('.2f')(d), fmtVal: eurL };
+  const ro = { mark: Object.fromEntries(S.cc.map((g) => [g, ccColor(S, g)])), label: 'Oil prices by country', unit: '€ per litre', none: 'No prices for this week.', fmtAxis: (d) => '€' + d3.format('.2f')(d), fmtVal: eurL };
   rankBars(document.getElementById('oe-plot'), rows.map((r) => ({ ...r })), eu, ro);
   const wb = M.ieWeeks.filter((d) => d <= yearBack(S.eweek)).pop();
   setDetail('oe-plot', {
@@ -124221,7 +124224,7 @@ function renderGas(S0, sector, pre) {
   document.getElementById(pre + '-h').textContent = `Gas prices for ${S.sector.toLowerCase()}, band ${S.band}, ${TAXN[S.tax]}`;
   const el = document.getElementById(pre + '-plot');
   if (!xs.length) { empty(el, 'No prices for this band and tax level.'); return; }
-  const lo = { label: 'Gas prices', dots: true, fmtY: (d) => d3.format('.0f')(d * 100) + 'c', fmtTip: (v) => cent(v) + ' a kWh', tick: (p) => p.endsWith('S1'), tickLabel: (p) => p.slice(0, 4), tipHead: pName };
+  const lo = { label: 'Gas prices', unit: 'cent per kWh', dots: true, fmtY: (d) => d3.format('.0f')(d * 100) + 'c', fmtTip: (v) => cent(v) + ' a kWh', tick: (p) => p.endsWith('S1'), tickLabel: (p) => p.slice(0, 4), tipHead: pName };
   lineChart(el, xs, series, lo);
   setDetail(pre + '-plot', {
     title: document.getElementById(pre + '-h').textContent, legend: pre + '-legend',
@@ -124247,7 +124250,7 @@ function renderGasEurope(S) {
     .map((r) => ({ geo: r.geo, total: r.v, parts: [{ v: r.v, color: r.geo === 'IE' ? dash.colors[0] : dash.colors[6], name: 'Price' }] }));
   const eu = gasSeries(S, 'EU27_2020').get(per);
   document.getElementById('ge-h').textContent = `Gas prices across the EU, ${S.sector.toLowerCase()} band ${S.band}, ${per ? pName(per) : ''}`;
-  const ro = { mark: Object.fromEntries(S.cc.map((g) => [g, ccColor(S, g)])), label: 'Gas prices by country', none: 'No prices for this band and half-year.', fmtAxis: (d) => d3.format('.0f')(d * 100) + 'c', fmtVal: cent };
+  const ro = { mark: Object.fromEntries(S.cc.map((g) => [g, ccColor(S, g)])), label: 'Gas prices by country', unit: 'cent per kWh', none: 'No prices for this band and half-year.', fmtAxis: (d) => d3.format('.0f')(d * 100) + 'c', fmtVal: cent };
   rankBars(document.getElementById('ge-plot'), rows.map((r) => ({ ...r })), eu, ro);
   const prevP = per ? `${+per.slice(0, 4) - 1}${per.slice(4)}` : null;
   setDetail('ge-plot', {
@@ -124288,13 +124291,13 @@ function renderParts(S) {
   if (!years.length) { el0.textContent = ''; el0.classList.remove('dash-skeleton'); empty(el0, 'No price components for this band.'); delete DETAIL['gp-plot']; return; }
   const draw = (el, H) => {
   el.textContent = ''; el.classList.remove('dash-skeleton');
-  const W = Math.max(320, el.clientWidth || 700), m = { t: 10, r: 10, b: 38, l: 44 };
+  const W = Math.max(320, el.clientWidth || 700), m = { t: 26, r: 10, b: 38, l: 44 };
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', 'Gas price components');
   const sum = (d, f) => parts.reduce((s, p) => s + f(d[p.key] || 0), 0);
   const all = areas.flatMap((a) => [...a.data.values()]);
   const y = d3.scaleLinear([Math.min(0, d3.min(all, (d) => sum(d, (v) => Math.min(0, v)))), d3.max(all, (d) => sum(d, (v) => Math.max(0, v))) * 1.05], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, (d) => d3.format('.0f')(d * 100) + 'c');
+  yAxis(svg, y, W, m, (d) => d3.format('.0f')(d * 100) + 'c', 'cent per kWh');
   const x = d3.scaleBand(years, [m.l, W - m.r]).padding(0.18);
   const xi = d3.scaleBand(areas.map((a) => a.g), [0, x.bandwidth()]).padding(0.12);
   svg.append('g').selectAll('text').data(years).join('text').attr('x', (d) => x(d) + x.bandwidth() / 2).attr('y', H - 4).attr('text-anchor', 'middle').attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text((d) => d);
@@ -124405,7 +124408,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: European Commission, Weekly Oil Bulletin price history, weekly to 2026-12-21 (https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en); Eurostat nrg_pc_202, nrg_pc_203 (gas prices, half-yearly to 2026-S1), nrg_pc_202_c, nrg_pc_203_c (gas price components, 2017-2025). Licence: Commission and Eurostat reuse with acknowledgement; units converted and components derived here, Eurostat is not responsible for the changed data. Data: oil.csv, gas.csv, gas_parts.csv. Built 2026-12-27.</p>
+<p class="sa-foot">Source: European Commission, Weekly Oil Bulletin price history, weekly to 2026-12-21 (https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en); Eurostat nrg_pc_202, nrg_pc_203 (gas prices, half-yearly to 2026-S1), nrg_pc_202_c, nrg_pc_203_c (gas price components, 2017-2025). Licence: Commission and Eurostat reuse with acknowledgement; units converted and components derived here, Eurostat is not responsible for the changed data. Data: oil.csv, gas.csv, gas_parts.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
