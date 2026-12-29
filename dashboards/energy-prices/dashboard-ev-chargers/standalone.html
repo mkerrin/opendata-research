@@ -1370,8 +1370,8 @@ Porsche Sales & Marketplace GmbH,IE-911,IE,Porsche Sales & Marketplace Porsche C
 </script>
 <script type="text/plain" class="dash-data" data-id="meta" data-format="csv">key,value
 cso_period,2025 (end of December 2025)
-tii_downloaded,2026-12-27
-tii_updated,2026-12-27
+tii_downloaded,2026-12-29
+tii_updated,2026-12-29
 tariffs_downloaded,2026-12-25
 tariffs_updated,2026-12-22
 </script>
@@ -1768,7 +1768,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="ev-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-dxp-ocpi"><td><a class="ev-src-id" href="#src-dxp-ocpi">tii-dxp</a></td><td>Transport Infrastructure Ireland, <a href="https://www.zevi.ie/data-exchange-platform-dxp-api-service">Data Exchange Platform (DXP) OCPI API</a>, static data (<a href="https://dxp.tii.ie/ocpi/static">dxp.tii.ie/ocpi/static</a>)</td><td class="ev-src-used"><a href="#operator-prices">What every operator charges without an account</a><br><a href="#all-operators">All public charging in Ireland, by county and operator</a><br><a href="#map">Where the chargers are</a></td><td>Ireland's national feed of public EV charging data under the EU's Alternative Fuels Infrastructure Regulation: every location of each charge point operator that shares data with TII (13 operators), with its coordinates, address, charging points (EVSEs), connectors, AC or DC, and maximum power. 1,286 locations, all in Ireland. Grouped here into one row per location, with its charging points, DC charging points, fast charging points (AC above 22 kW or DC of 50 kW and above, the CSO's definition) and most powerful connector, and placed in a county by its coordinates (tailte-counties). EZO, InstaVolt and Blink give no power for their connectors. Weev codes its locations as Great Britain, but all of them are in Ireland. Each connector's tariff id links it to its price (tii-dxp-tariffs). Availability is not used. Downloaded 2026-12-27.</td><td class="ev-src-date">2026-12-27<span class="ev-src-sub">a live feed; the newest location update in the download</span></td><td class="ev-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a><span class="ev-src-sub">Transport Infrastructure Ireland; credit TII. TII may amend the terms in line with AFIR and the ITS Regulations</span></td></tr>
+          <tr id="src-dxp-ocpi"><td><a class="ev-src-id" href="#src-dxp-ocpi">tii-dxp</a></td><td>Transport Infrastructure Ireland, <a href="https://www.zevi.ie/data-exchange-platform-dxp-api-service">Data Exchange Platform (DXP) OCPI API</a>, static data (<a href="https://dxp.tii.ie/ocpi/static">dxp.tii.ie/ocpi/static</a>)</td><td class="ev-src-used"><a href="#operator-prices">What every operator charges without an account</a><br><a href="#all-operators">All public charging in Ireland, by county and operator</a><br><a href="#map">Where the chargers are</a></td><td>Ireland's national feed of public EV charging data under the EU's Alternative Fuels Infrastructure Regulation: every location of each charge point operator that shares data with TII (13 operators), with its coordinates, address, charging points (EVSEs), connectors, AC or DC, and maximum power. 1,286 locations, all in Ireland. Grouped here into one row per location, with its charging points, DC charging points, fast charging points (AC above 22 kW or DC of 50 kW and above, the CSO's definition) and most powerful connector, and placed in a county by its coordinates (tailte-counties). EZO, InstaVolt and Blink give no power for their connectors. Weev codes its locations as Great Britain, but all of them are in Ireland. Each connector's tariff id links it to its price (tii-dxp-tariffs). Availability is not used. Downloaded 2026-12-29.</td><td class="ev-src-date">2026-12-29<span class="ev-src-sub">a live feed; the newest location update in the download</span></td><td class="ev-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a><span class="ev-src-sub">Transport Infrastructure Ireland; credit TII. TII may amend the terms in line with AFIR and the ITS Regulations</span></td></tr>
           <tr id="src-dxp-ocpi-tariffs"><td><a class="ev-src-id" href="#src-dxp-ocpi-tariffs">tii-dxp-tariffs</a></td><td>Transport Infrastructure Ireland, <a href="https://www.zevi.ie/data-exchange-platform-dxp-api-service">Data Exchange Platform (DXP) OCPI API</a>, tariffs (<a href="https://dxp.tii.ie/ocpi/tariffs">dxp.tii.ie/ocpi/tariffs</a>)</td><td class="ev-src-used"><a href="#operator-prices">What every operator charges without an account</a><br><a href="#map">Where the chargers are</a></td><td>The ad-hoc price (paying at the charger or in an app without an account or membership) of every tariff the 13 operators in TII's feed publish: 145 tariffs, each linked to the connectors that use it. Read here as the price per kWh and any flat fee per session that can apply when a session starts, in euro including VAT: where a tariff gives a VAT rate its price is net and the VAT is added here (InstaVolt, Weev, Q-Park); where it gives none the price is taken as including VAT, except ESB's: since December 2026 they are its website prices less 9% VAT (€0.66 and €0.78 for €0.72 and €0.85), so 9% is added back here. Time-of-day and day-of-week variants give each tariff's lowest and highest price; parts of a tariff whose date range has ended are dropped. Overstay, idle and per-hour charges after the start are left out. Member plans (such as ESB's Charge Lite and Charge Smart) are not in the feed. Downloaded 2026-12-25.</td><td class="ev-src-date">2026-12-22<span class="ev-src-sub">a live feed; the newest tariff update in the download</span></td><td class="ev-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a><span class="ev-src-sub">Transport Infrastructure Ireland; credit TII. The same DXP terms as tii-dxp</span></td></tr>
           <tr id="src-counties-national-statutory-boundaries-2019-generalised-20m"><td><a class="ev-src-id" href="#src-counties-national-statutory-boundaries-2019-generalised-20m">tailte-counties</a></td><td>Tailte Éireann, <a href="https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019-generalised-20m">Counties – National Statutory Boundaries – 2019 – Generalised 20m</a></td><td class="ev-src-used"><a href="#all-operators">All public charging in Ireland, by county and operator</a></td><td>County outlines, used only to place each of TII's charging locations in a county by its latitude and longitude (converted to Irish Transverse Mercator). A few locations just off the generalised coastline go to the nearest county within 2 km. Not drawn on the page. Downloaded 2026-10-23 for the population topic.</td><td class="ev-src-date">2024-02-12</td><td class="ev-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ev-src-sub">© Tailte Éireann; credit Tailte Éireann (licence stated on the <a href="https://data-osi.opendata.arcgis.com/datasets/osi::counties-national-statutory-boundaries-2019-generalised-20m">ArcGIS item</a>). Generalised boundaries, for reference only</span></td></tr>
           <tr id="src-nrg_pc_204"><td><a class="ev-src-id" href="#src-nrg_pc_204">nrg_pc_204</a></td><td>Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table">Electricity prices for household consumers, bi-annual data</a></td><td class="ev-src-used"><a href="#operator-prices">What every operator charges without an account</a></td><td>Ireland's average household electricity price, euro per kWh, for a household using 2,500–4,999 kWh a year (band DC), with all taxes and levies, net of the government energy credits, half-yearly from January 2021 to June 2026. Used only as the home price to compare with. Downloaded 2026-10-31.</td><td class="ev-src-date">2026-10-19</td><td class="ev-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="ev-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. Ireland only here, so no commercial-reuse limits apply</span></td></tr>
@@ -1878,7 +1878,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     const box = root.querySelector('#ev-op');
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
-    const W = box.clientWidth, bh = 18, gap = 10, top = 20, Ht = top + O.length * (bh + gap) + 24;
+    const W = box.clientWidth, bh = 18, gap = 10, top = 20, yb = top + O.length * (bh + gap), Ht = yb + 42;
     box.style.minHeight = Ht + 'px';
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', Ht).attr('viewBox', `0 0 ${W} ${Ht}`);
     const mText = (t, cls) => { const tx = svg.append('text').attr('class', cls || null).text(t); const w = tx.node().getComputedTextLength(); tx.remove(); return w; };
@@ -1886,11 +1886,8 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     const ml = d3.max(O, (o) => mText(o.name)) + 12;
     const mr = d3.max(O, (o) => mText(label(o), 'ev-end')) + 12;
     const x = d3.scaleLinear([0, d3.max([homeV, ...O.map((o) => o.hi)])], [ml, W - mr]).nice();
-    for (const tk of x.ticks(W < 560 ? 3 : 6)) {
-      svg.append('line').attr('x1', x(tk)).attr('x2', x(tk)).attr('y1', top).attr('y2', Ht - 24).attr('stroke', 'var(--cds-chart-grid)');
-      svg.append('text').attr('x', x(tk)).attr('y', Ht - 6).attr('text-anchor', 'middle').text('€' + d3.format('.2f')(tk));
-    }
-    svg.append('line').attr('x1', x(homeV)).attr('x2', x(homeV)).attr('y1', top - 4).attr('y2', Ht - 24).attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3');
+    xAxis(svg, x, top, yb, W < 560 ? 3 : 6, (tk) => '€' + d3.format('.2f')(tk), '€ per kWh');
+    svg.append('line').attr('x1', x(homeV)).attr('x2', x(homeV)).attr('y1', top - 4).attr('y2', yb).attr('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.5).attr('stroke-dasharray', '4 3');
     svg.append('text').attr('x', x(homeV)).attr('y', top - 8).attr('text-anchor', 'middle').text(`Home ${eur(homeV)}`);
     O.forEach((o, i) => {
       const yy = top + i * (bh + gap), cy = yy + bh / 2;
@@ -1913,7 +1910,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         })
         .on('pointerleave', () => hideTip(box));
     });
-    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', Ht - 24).attr('stroke', 'var(--cds-chart-axis)');
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', yb).attr('stroke', 'var(--cds-chart-axis)');
 
     root.querySelector('#ev-op-vs-home').textContent = `Typical against the home price, ${half(homeP)}`;
     root.querySelector('#ev-op-table tbody').replaceChildren(...O.map((o) => {
@@ -1946,6 +1943,15 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   const half = (p) => { const [y, s] = p.split('-S'); return `${s === '1' ? 'Jan–Jun' : 'Jul–Dec'} ${y}`; };
   const pDay = d3.timeParse('%Y-%m-%d');
   const longDay = d3.timeFormat('%-d %B %Y');
+  // Value (x) axis of a horizontal bar chart: grid lines from y0 to yb, tick labels below,
+  // and the axis unit on its own line under them, right-aligned with the axis end (leave 42px under yb).
+  function xAxis(svg, x, y0, yb, n, fmt, unit) {
+    for (const tk of x.ticks(n)) {
+      svg.append('line').attr('x1', x(tk)).attr('x2', x(tk)).attr('y1', y0).attr('y2', yb).attr('stroke', 'var(--cds-chart-grid)');
+      svg.append('text').attr('x', x(tk)).attr('y', yb + 18).attr('text-anchor', 'middle').text(fmt(tk));
+    }
+    svg.append('text').attr('class', 'ev-xunit').attr('x', x.range()[1]).attr('y', yb + 36).attr('text-anchor', 'end').text(unit);
+  }
 
   const root = document.querySelector('.ev');
   const selType = root.querySelector('#ev-type');
@@ -2003,7 +2009,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     const box = root.querySelector('#ev-all');
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
-    const W = box.clientWidth, bh = 16, gap = 4, Ht = rows.length * (bh + gap) + 28;
+    const W = box.clientWidth, bh = 16, gap = 4, yb = rows.length * (bh + gap) + 4, Ht = yb + 42;
     box.style.minHeight = Ht + 'px';
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', Ht).attr('viewBox', `0 0 ${W} ${Ht}`);
     const mText = (s, cls) => { const tx = svg.append('text').attr('class', cls || null).text(s); const w = tx.node().getComputedTextLength(); tx.remove(); return w; };
@@ -2011,10 +2017,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     const ml = d3.max(rows, (r) => mText(r.county)) + 12;
     const mr = d3.max(rows, (r) => mText(lab(r), 'ev-end')) + 12;
     const x = d3.scaleLinear([0, d3.max(rows, (r) => r.locations)], [ml, W - mr]).nice();
-    for (const tk of x.ticks(W < 560 ? 3 : 6)) {
-      svg.append('line').attr('x1', x(tk)).attr('x2', x(tk)).attr('y1', 0).attr('y2', Ht - 24).attr('stroke', 'var(--cds-chart-grid)');
-      svg.append('text').attr('x', x(tk)).attr('y', Ht - 6).attr('text-anchor', 'middle').text(d3.format(',')(tk));
-    }
+    xAxis(svg, x, 0, yb, W < 560 ? 3 : 6, d3.format(','), 'charging locations');
     rows.forEach((r, i) => {
       const yy = i * (bh + gap);
       const lastK = r.by.findLastIndex((n) => n > 0);
@@ -2039,7 +2042,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         })
         .on('pointerleave', () => hideTip(box));
     });
-    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', Ht - 24).attr('stroke', 'var(--cds-chart-axis)');
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', yb).attr('stroke', 'var(--cds-chart-axis)');
     const line = (r, hl) => {
       const tr = el('tr', hl ? 'ev-row-hl' : null);
       tr.append(el('td', 'ev-l', r.county), ...[d3.format(',')(r.locations), d3.format(',')(r.esb), pc(r.esb / r.locations), d3.format(',')(r.evses), d3.format(',')(r.fast), d3.format(',')(r.unknown), r.cso == null ? '—' : d3.format(',')(r.cso)].map((v) => el('td', null, v)));
@@ -2194,7 +2197,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 })();
 </script>
 
-<p class="sa-foot">Source: Transport Infrastructure Ireland, Data Exchange Platform (DXP) OCPI static and tariffs feeds, all participating operators&#x27; public charging locations and prices without an account, downloaded 2026-12-27 (https://www.zevi.ie/data-exchange-platform-dxp-api-service), CC BY 4.0; Tailte Éireann county boundaries 2019 (CC BY 4.0); CSO PCIEV03, public EV charging locations and points by county, end 2025 (https://data.cso.ie/table/PCIEV03), CC BY 4.0; Eurostat nrg_pc_204, household electricity prices, Ireland, band DC, EUR/kWh (https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), © European Union, modified here. Licence: shareable with credit. Data: tii_locations.csv, home.csv, meta.csv, cso_counties.csv, tii_tariffs.csv. Built 2026-12-27.</p>
+<p class="sa-foot">Source: Transport Infrastructure Ireland, Data Exchange Platform (DXP) OCPI static and tariffs feeds, all participating operators&#x27; public charging locations and prices without an account, downloaded 2026-12-29 (https://www.zevi.ie/data-exchange-platform-dxp-api-service), CC BY 4.0; Tailte Éireann county boundaries 2019 (CC BY 4.0); CSO PCIEV03, public EV charging locations and points by county, end 2025 (https://data.cso.ie/table/PCIEV03), CC BY 4.0; Eurostat nrg_pc_204, household electricity prices, Ireland, band DC, EUR/kWh (https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), © European Union, modified here. Licence: shareable with credit. Data: tii_locations.csv, home.csv, meta.csv, cso_counties.csv, tii_tariffs.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
