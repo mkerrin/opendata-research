@@ -5765,26 +5765,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 <div class="gs">
   <header class="gs-head" id="overview">
     <h1>Ireland's energy balance</h1>
-    <p>All the energy Ireland's users take in, from 1990: by sector each year, one sector or sub-sector over time, the sectors in one year, its sub-sectors (industries, transport modes, services activities), the fuels they use, and data centres beside the largest industries. Click a bar or column to filter the charts below it, or a fuel to follow just that fuel.</p>
+    <p>All the energy Ireland's users take in, from 1990: all sectors, one sector or a sub-sector over time, the sectors in one year, its sub-sectors (industries, transport modes, services activities), the fuels they use, and data centres beside the largest industries. Click a bar or column to filter the charts below it, or a fuel to follow just that fuel.</p>
     <p class="note"><b>Related dashboards:</b> <a href="../dashboard-energy-in-ireland/standalone.html">energy in Ireland, 1990 to 2025</a>.</p>
   </header>
-
-  <section class="gs-card" id="all-years">
-    <div class="gs-card-top">
-      <div class="gs-card-main">
-    <div class="gs-cardhead">
-      <h2 id="ay-h">All energy use</h2>
-      <div class="gs-seg gs-fchip" hidden><button type="button" class="gs-fclear" title="Show every fuel">✕ <span class="gs-fname"></span> only</button></div>
-    </div>
-    <p class="note">Final energy each year, TWh, split by sector. Click a column to choose that year for the charts below.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI01">SEI01</a></p>
-      </div>
-      <div class="gs-card-tiles" aria-label="Highlights">
-        <div class="gs-hl gs-tile"><div class="lbl">Final energy, <span id="ayt-year">—</span></div><div class="val"><span id="ayt-total" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="ayt-chg">—</b> on the year before, <b id="ayt-peak">—</b> on its peak</div></div>
-      </div>
-    </div>
-    <div class="gs-chart dash-skeleton" id="ay-plot" data-source="energy_use"></div>
-  </section>
 
   <section class="gs-card" id="sector">
     <div class="gs-card-top">
@@ -5922,7 +5905,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="gs-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-SEI01"><td><a class="gs-src-id" href="#src-SEI01">SEI01</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI01">SEI01 Energy Balance</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei01-energy-balance">data.gov.ie</a></td><td class="gs-src-used"><a href="#all-years">All energy use</a><br><a href="#sector">One sector</a><br><a href="#sectors">Sectors</a><br><a href="#sub-sectors">Sub-sectors</a><br><a href="#fuels">Fuels</a><br><a href="#data-centres">Data centres and the largest industries</a></td><td>Ireland, annual, 1990 to 2025. Total final energy consumption: industry by 14 sub-sectors, transport by 10 modes, homes, commercial services by 6 activities and public services by 4 (activities from 2009), agriculture and fisheries; each by 19 fuels, grouped here into oil, natural gas, electricity, renewables, coal and peat, and waste and heat. SEAI publishes it in thousand tonnes of oil equivalent (ktoe), shown here as TWh (1 ktoe = 11.63 GWh). Cut by make_energy_use_data.py. Downloaded 2026-11-20.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei01-energy-balance">data.gov.ie record</a>)</span></td></tr>
+          <tr id="src-SEI01"><td><a class="gs-src-id" href="#src-SEI01">SEI01</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI01">SEI01 Energy Balance</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei01-energy-balance">data.gov.ie</a></td><td class="gs-src-used"><a href="#sector">One sector</a><br><a href="#sectors">Sectors</a><br><a href="#sub-sectors">Sub-sectors</a><br><a href="#fuels">Fuels</a><br><a href="#data-centres">Data centres and the largest industries</a></td><td>Ireland, annual, 1990 to 2025. Total final energy consumption: industry by 14 sub-sectors, transport by 10 modes, homes, commercial services by 6 activities and public services by 4 (activities from 2009), agriculture and fisheries; each by 19 fuels, grouped here into oil, natural gas, electricity, renewables, coal and peat, and waste and heat. SEAI publishes it in thousand tonnes of oil equivalent (ktoe), shown here as TWh (1 ktoe = 11.63 GWh). Cut by make_energy_use_data.py. Downloaded 2026-11-20.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei01-energy-balance">data.gov.ie record</a>)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -6026,7 +6009,10 @@ function empty(el, text) {
   p.textContent = text;
   el.appendChild(p);
 }
-function yAxis(svg, y, W, m, fmt) {
+// Tick labels and grid lines, with the axis unit above the top tick (m.t leaves room for it).
+function yAxis(svg, y, W, m, fmt, unit) {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)')
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -6103,19 +6089,19 @@ function fillCouncils(id, current, former, chosen) {
 }
 
 // Stacked columns, one per year, by division; clickable.
-function stackYears(el, rows, { series, fmt, axis, selected, onClick, H = 300, title }) {
+function stackYears(el, rows, { series, fmt, axis, unit = 'TWh', selected, onClick, H = 316, title }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const used = series.filter((s) => rows.some((r) => (r[s.key] || 0) > 0));
   const lg = document.createElement('div'); lg.className = 'gs-legend'; legend(lg, used); el.appendChild(lg);
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const W = Math.max(320, el.clientWidth || 700);
-  const m = { t: 10, r: 8, b: 24, l: 40 };
+  const m = { t: 26, r: 8, b: 24, l: 40 };
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title || '');
   const tot = (r) => d3.sum(used, (s) => Math.max(0, r[s.key] || 0));
   const y = d3.scaleLinear([0, d3.max(rows, tot) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   const x = d3.scaleBand(rows.map((r) => r.year), [m.l, W - m.r]).padding(0.18);
   const every = Math.ceil(rows.length / Math.max(4, Math.floor((W - m.l) / 46)));
   svg.append('g').selectAll('text').data(rows.filter((r, i) => (rows.length - 1 - i) % every === 0)).join('text')
@@ -6158,7 +6144,7 @@ function stackYears(el, rows, { series, fmt, axis, selected, onClick, H = 300, t
 // Vertical columns, one per item (divisions, services), parts stacked; clickable. Few wide columns get their names
 // flat under them; many get them at an angle, and the chart scrolls sideways rather than squeezing them.
 // With years, each item has vals (one per year, oldest first) drawn side by side in its colour, older years lighter.
-function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinity, flatMin = 100, maxLines = 3, years = null, current = null, chgFmt = chg, axis = (d) => d3.format(',')(d), vfmt = (d) => d3.format(',.1f')(d) }) {
+function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinity, flatMin = 100, maxLines = 3, years = null, current = null, chgFmt = chg, axis = (d) => d3.format(',')(d), unit = 'TWh', vfmt = (d) => d3.format(',.1f')(d) }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const isSel = (k) => (selected instanceof Set ? selected.has(k) : k === selected);
@@ -6175,8 +6161,8 @@ function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinit
   const narrow = avail < 640;
   const maxc = narrow ? 22 : 34;
   const flat = Math.min(maxStep, (avail - 60) / items.length) >= flatMin;
-  const H = Math.round((flat ? (narrow ? 300 : 340) + maxLines * 14 : (narrow ? 390 : 470)) * (el.closest('dialog') ? 1.35 : 1));  // taller in the expanded window
-  const m = { t: 18, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 130 : 190), l: 48 };  // room for a 34-character name at 50°
+  const H = Math.round((flat ? (narrow ? 316 : 356) + maxLines * 14 : (narrow ? 406 : 486)) * (el.closest('dialog') ? 1.35 : 1));  // taller in the expanded window
+  const m = { t: 34, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 130 : 190), l: 48 };  // room for a 34-character name at 50°
   const W = Math.max(avail, m.l + m.r + items.length * (years ? 10 + 5 * years.length : 18));
   const wrap = document.createElement('div'); wrap.className = 'gs-colwrap'; el.appendChild(wrap);
   const holder = document.createElement('div'); holder.style.position = 'relative';
@@ -6186,7 +6172,7 @@ function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinit
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', label);
   const top = (d) => (years ? d3.max(d.vals, (v) => Math.max(0, v)) || 0 : d.total);
   const y = d3.scaleLinear([0, d3.max(items, top) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   const x0 = flat || !items.length ? m.l : Math.max(m.l, Math.min(maxc, items[0].label.length) * 6.3 * Math.cos(Math.PI * 50 / 180) - 6);
   const x = d3.scaleBand(items.map((d) => d.key), [x0, Math.min(W - m.r, x0 + items.length * maxStep)]).padding(0.2);
   const t = tooltip(holder);
@@ -6375,24 +6361,6 @@ function chips(S) {
 }
 const fuelNote = (S) => (S.fuel ? ` · ${S.fuel} only` : '');
 
-function renderAllYears(M, S) {
-  const el = document.getElementById('ay-plot');
-  const series = SECTORS;
-  const key = (r) => r.s;
-  const rows = M.years.map((y) => {
-    const m = agg(M, y, byFuel(S), key), o = { year: y, label: `${y}${fuelNote(S)}` };
-    for (const s of series) o[s.key] = m.get(s.key) || 0;
-    return o;
-  });
-  document.getElementById('ay-h').textContent = `All energy use by sector${fuelNote(S)}, TWh`;
-  stackYears(el, rows, { series, fmt: tFmt, axis: (d) => d3.format(',')(d), selected: S.year, title: 'All energy use', onClick: (r) => dash.setParams({ y: r.year }) });
-  const tot = (y) => agg(M, y, byFuel(S), null);
-  const vals = M.years.map(tot), peak = d3.max(vals), peakY = M.years[vals.indexOf(peak)];
-  setText('ayt-year', S.year); setText('ayt-total', d3.format(',.1f')(tot(S.year)));
-  setText('ayt-chg', M.years.includes(String(+S.year - 1)) ? chg(tot(S.year), tot(String(+S.year - 1))) : '–');
-  setText('ayt-peak', peakY === S.year ? 'its peak year' : `${chg(tot(S.year), peak)} (${peakY})`);
-}
-
 function renderSectors(M, S) {
   const el = document.getElementById('sc-plot');
   fillOptions('sc-year', [...M.years].reverse(), S.year);
@@ -6522,7 +6490,7 @@ function renderSubs(M, S) {
   const selKey = S.sub ? S.sector + '|' + S.sub : null;
   stackCols(el, items, {
     selected: selKey, label: `Sub-sectors: ${what}, ${S.year}${P ? ', % of total' : ''}`, maxStep: yrs ? 150 : 110, flatMin: 100, maxLines: 4, years: yrs, current: S.year,
-    vfmt: P ? p1 : t2, axis: P ? pctAxis : (d) => d3.format(',')(d), chgFmt: P ? pp : chg,
+    vfmt: P ? p1 : t2, axis: P ? pctAxis : (d) => d3.format(',')(d), unit: P ? '% of total' : 'TWh', chgFmt: P ? pp : chg,
     onClick: (d) => {
       if (d.other) { dash.setParams({ sa: '1' }); return; }
       const [s, b] = d.key.split('|');
@@ -6576,8 +6544,8 @@ function renderFuels(M, S) {
   });
   stackCols(el, items, {
     selected: S.fuel || null, label: `Fuels of ${scopeName(S)}, ${S.year}${P ? ', % of its energy' : ''}`, maxStep: yrs ? 150 : 110, flatMin: 90, maxLines: 3, years: yrs, current: S.year,
-    vfmt: P ? p1 : t2, axis: P ? pctAxis : (d) => d3.format(',')(d), chgFmt: P ? pp : chg,
-    onClick: (d) => { dash.setParams({ f: d.key === S.fuel ? '' : d.key }); if (d.key !== S.fuel) scrollTo('all-years'); },
+    vfmt: P ? p1 : t2, axis: P ? pctAxis : (d) => d3.format(',')(d), unit: P ? '% of its energy' : 'TWh', chgFmt: P ? pp : chg,
+    onClick: (d) => { dash.setParams({ f: d.key === S.fuel ? '' : d.key }); if (d.key !== S.fuel) scrollTo('sector'); },
     tip: (t, d) => {
       tipHead(t, `${d.label}, ${S.year}`);
       tipRow(t, dash.colors[GROUP_OF[d.key].c], GROUP_OF[d.key].name, tFmt(d.raw));
@@ -6605,13 +6573,13 @@ function renderDataCentres(M, S) {
   const series = [ICT, ...top].map((name, i) => ({ name, c: i === 0 ? 3 : [0, 2, 4][i - 1],
     vals: yrs.map((y) => agg(M, y, (r) => (i === 0 ? r.s === 'Commercial services' : r.s === 'Industry') && r.b === name, null)) }));
   legend(document.getElementById('dc-legend'), series);
-  const W = Math.max(320, el.clientWidth || 700), H = 300, m = { t: 10, r: 12, b: 24, l: 40 };
+  const W = Math.max(320, el.clientWidth || 700), H = 316, m = { t: 26, r: 12, b: 24, l: 40 };
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', 'Data centres and the largest industries');
   const y = d3.scaleLinear([0, d3.max(series, (s) => d3.max(s.vals)) || 1], [H - m.b, m.t]).nice();
   const x = d3.scalePoint(yrs, [m.l + 6, W - m.r - 6]);
-  yAxis(svg, y, W, m, (d) => d3.format(',')(d));
+  yAxis(svg, y, W, m, (d) => d3.format(',')(d), 'TWh');
   const every = Math.ceil(yrs.length / Math.max(4, Math.floor((W - m.l) / 46)));
   svg.append('g').selectAll('text').data(yrs.filter((_, i) => (yrs.length - 1 - i) % every === 0)).join('text')
     .attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', 'middle')
@@ -6649,13 +6617,12 @@ function renderDataCentres(M, S) {
 
 function render() {
   const d = dash.data('energy_use');
-  const plots = ['ay-plot', 'sc-plot', 'se-plot', 'sb-plot', 'fu-plot', 'dc-plot'].map((id) => document.getElementById(id));
+  const plots = ['sc-plot', 'se-plot', 'sb-plot', 'fu-plot', 'dc-plot'].map((id) => document.getElementById(id));
   if (d.status === 'error') { for (const el of plots) { el.classList.remove('dash-skeleton'); fail(el); } return; }
   if (d.status !== 'ok' || !d.data.length) return;
   const M = model(d.data);
   const S = state(M);
   chips(S);
-  renderAllYears(M, S);
   renderSectors(M, S);
   renderSector(M, S);
   renderSubs(M, S);
@@ -6713,7 +6680,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01), total final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here. Data: energy_use.csv. Built 2026-12-26.</p>
+<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01), total final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here. Data: energy_use.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
