@@ -3,8 +3,8 @@
   "summary": "What the Irish government takes in and where it comes from: revenue by source (income tax, VAT, corporation tax, social contributions and others) with other taxes and other revenue item by item for any period, and each source's trend in euro or as a share of revenue. It also sets revenue against spending since 2000 with the surplus or deficit between them, follows revenue into spending types, and breaks spending down by type and by government department: each department's spending in any year since 1994, then one department's spending over time, charts of its programmes and of its subheads in the chosen year by pay, non-pay, pensions and capital (one programme's subheads alone on a click), and the open datasets that break its spending down further.",
   "artifact_url": "https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp",
   "artifact_type": "Dashboard (https://claude.ai/artifact/GZLZthZ2sQjn7T16skfdeF)",
-  "page_version": 55,
-  "saved_at": "2026-12-20",
+  "page_version": 57,
+  "saved_at": "2026-12-29",
   "attribution": "Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026.",
   "datasets": {
     "gfq04": {
@@ -22,35 +22,35 @@
       },
       "local_file": "gfq04_spending.csv",
       "derived_from": "../cso-GFQ04/2026-11-20.csv",
-      "built_by": "../make_spending_data.py"
+      "built_by": "make_spending_data.py"
     },
     "gfq03": {
       "title": "CSO GFQ03 government revenue",
       "description": "CSO table GFQ03, General Government detailed classification of revenue: total revenue (TR), total taxes, income tax, corporation tax, VAT, social contributions, sales, investment income and transfers per quarter, 2000Q1 to 2026Q2, in € million. Downloaded from the CSO PxStat API (ws.cso.ie) on 11 Dec 2026.",
       "local_file": "gfq03_revenue.csv",
       "derived_from": "../cso-GFQ03/2026-12-11.csv",
-      "built_by": "../make_spending_data.py"
+      "built_by": "make_spending_data.py"
     },
     "deptkind": {
       "title": "DPENDR voted spending by department and kind",
       "description": "Gross voted spending by year (1994-2026) and department group, split into pay, non-pay, pension and capital, plus appropriations-in-aid (AinA, negative), in € thousand. Cut from the DPENDR databank open-data file (data.gov.ie voted-public-expenditure), downloaded 11 Dec 2026.",
       "local_file": "dept_kind.csv",
       "derived_from": "../dgi-voted-public-expenditure/2026-12-11.csv",
-      "built_by": "../make_spending_data.py"
+      "built_by": "make_spending_data.py"
     },
     "voted": {
       "title": "Voted spending by department, programme and subhead",
       "description": "DPENDR voted expenditure by year (1994-2026), department (2026 name), vote, programme, subhead and kind (pay, non-pay, pension, capital, AinA), € thousand.",
       "local_file": "voted_departments.csv",
       "derived_from": "../dgi-voted-public-expenditure/2026-12-11.csv",
-      "built_by": "../make_departments_data.py"
+      "built_by": "make_departments_data.py"
     },
     "names": {
       "title": "Department names by year",
       "description": "The name each department had in each year, keyed by its 2026 name.",
       "local_file": "dept_names.csv",
       "derived_from": "../dgi-voted-public-expenditure/2026-12-11.csv",
-      "built_by": "../make_departments_data.py"
+      "built_by": "make_departments_data.py"
     },
     "catalogue": {
       "title": "Datasets with more detail on each department's spending",
@@ -70,8 +70,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/irish-public-spending/dashboard-gov-spending/",
-    "published_at": "2026-12-20",
-    "page_version": 55,
+    "published_at": "2026-12-29",
+    "page_version": 57,
     "topic_title": "Irish public spending",
     "sections": [
       {

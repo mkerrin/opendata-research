@@ -27668,6 +27668,7 @@ Taoiseach's Group,contract-notices-published-on-etenders,eTenders contract notic
 .gs-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
 .gs-card .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-md); max-width: 75ch; }
 .gs-cardhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm); }
+.gs-seg[hidden] { display: none; }
 .gs-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
 .gs-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg-muted); border: 0; padding: var(--cds-pad-xs) var(--cds-pad-sm); cursor: pointer; }
 .gs-seg button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
@@ -27680,8 +27681,9 @@ Taoiseach's Group,contract-notices-published-on-etenders,eTenders contract notic
 .gs-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .gs-legend i.line { height: 2px; width: 14px; border-radius: 1px; }
 .gs-legend i.band { opacity: .35; }
-.gs-pick { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.gs-pick select { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
+.gs-pick { min-width: 0; max-width: 100%; display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+@media (max-width: 560px) { .gs-pick { display: flex; align-items: baseline; gap: 4px; } .gs-pick select { min-width: 0; flex: 0 1 auto; } }
+.gs-pick select { max-width: 100%; font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
 .gs-card ul.gs-cardnotes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); padding-left: 1.2em; max-width: 75ch; line-height: 1.5; }
 .gs-card ul.gs-cardnotes li { margin-bottom: 2px; }
 .gs-card ul.gs-cardnotes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
@@ -27762,10 +27764,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 </style>
 
 <div class="gs">
-  <header class="gs-head" id="summary">
+  <header class="gs-head" id="overview">
     <h1>Irish government spending and revenue</h1>
     <p>What the government spends and takes in: spending against revenue since 2000, where revenue comes from and how each source has changed, how revenue flows into spending, what the money is spent on, each department's spending by pay, non-pay, pensions and capital, one department's spending over time, charts of its programmes and its subheads in the chosen year, and the open datasets with more detail on it.</p>
-    <p>Government spent €<span data-source="headline" data-row="0" data-field="total" class="dash-skeleton">—</span>bn in <span data-source="headline" data-row="0" data-field="quarter" class="dash-skeleton">—</span>, <span data-source="headline" data-row="0" data-field="yoy_pct" class="dash-skeleton">—</span> on the same quarter a year earlier. Social benefits and public sector pay made up <span data-source="headline" data-row="0" data-field="pay_social_share_pct" class="dash-skeleton">—</span> of it. Over the four quarters to <span data-source="headline" data-row="0" data-field="quarter" class="dash-skeleton">—</span> it took in €<span data-source="headline" data-row="0" data-field="rev_4q" class="dash-skeleton">—</span>bn and spent €<span data-source="headline" data-row="0" data-field="total_4q" class="dash-skeleton">—</span>bn, <span data-source="headline" data-row="0" data-field="balance_4q_phrase" class="dash-skeleton">—</span>.</p>
     <p class="note"><b>Related dashboards:</b> <a href="../dashboard-european-general-expenditure/standalone.html">spending by function</a> · <a href="../dashboard-gov-debt/standalone.html">debt and interest</a> · <a href="../dashboard-etenders/standalone.html">eTenders procurement</a>.</p>
   </header>
 
@@ -27873,9 +27874,17 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   </section>
 
   <section class="gs-card" id="mix-chart">
+    <div class="gs-card-top">
+      <div class="gs-card-main">
     <h2>Where the money goes</h2>
     <p class="note">Sum of the latest four quarters by type of spending, € billion. The jump in 2010–2011 is bank recapitalisation, recorded as capital transfers.</p>
     <p class="note gs-src-line">Sources: <a href="#src-GFQ04">GFQ04</a></p>
+      </div>
+      <div class="gs-card-tiles" aria-label="Highlights">
+        <div class="gs-hl gs-tile"><div class="lbl">Spending, last four quarters</div><div class="val">€<span data-source="headline" data-row="0" data-field="total_4q" class="dash-skeleton">—</span>bn</div><div class="sub"><b><span data-source="headline" data-row="0" data-field="yoy_4q_pct" class="dash-skeleton">—</span></b> on a year earlier; <span data-source="headline" data-row="0" data-field="quarter" class="dash-skeleton">—</span> alone <b><span data-source="headline" data-row="0" data-field="yoy_pct" class="dash-skeleton">—</span></b> on <span data-source="headline" data-row="0" data-field="year_before" class="dash-skeleton">—</span></div></div>
+        <div class="gs-hl gs-tile"><div class="lbl">Social benefits and public sector pay</div><div class="val">€<span data-source="headline" data-row="0" data-field="pay_social_4q" class="dash-skeleton">—</span>bn</div><div class="sub"><b><span data-source="headline" data-row="0" data-field="pay_social_share_pct" class="dash-skeleton">—</span></b> of spending; social benefits <b><span data-source="headline" data-row="0" data-field="social_share_pct" class="dash-skeleton">—</span></b></div></div>
+      </div>
+    </div>
     <div class="gs-chart dash-skeleton" id="mix-plot" data-source="rolling4q"></div>
   </section>
 
@@ -27960,10 +27969,17 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-card-main">
     <div class="gs-cardhead">
       <h2 id="pc-h">Programmes of the department</h2>
+      <label class="gs-pick">Years <select id="pc-years" aria-label="Years shown">
+        <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
+        <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
     <p class="note">Gross voted spending on each programme of the department chosen above, in the year chosen there, € million, split into pay, non-pay, staff pensions and capital. A programme is one of the department's main areas of work; its subheads are charted below. Hover a column for its vote and the change on the year before; click one to show only its subheads below, and click it again to show them all.</p>
+    <ul class="gs-cardnotes">
+      <li><b>Years</b> puts each column beside the 3 or 5 years before it, or either side of it with the chosen year in the centre: the chosen year is solid, the others lighter, earliest lightest, with the change from the first year to the last above each group. The choice also applies to the subheads below.</li>
+      <li><b>Lines are matched by name.</b> Departments, votes and programmes are often renamed or reorganised, so a line with no column in an earlier year may have been under another name then. The latest year is the allocation, earlier years are what was spent.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#src-voted-public-expenditure">DPENDR voted expenditure</a></p>
-    <p class="note" id="pc-sif" style="display: none"><b>Social Insurance Fund:</b> this data has the fund's spending as one line, from 2020, not split by scheme. Its spending on each scheme (the contributory State Pension, Jobseeker's Benefit, Illness Benefit, Invalidity Pension and the rest) is in the Department of Social Protection's <a href="https://www.gov.ie/en/department-of-social-protection/collections/annual-statistics-report-tables-2025/">Annual Statistics Report tables</a>: table A1 splits each programme into social assistance (this vote) and social insurance (the fund), and tables C1 to H1 list the schemes. <a href="https://www.whereyourmoneygoes.gov.ie/en/socialprotection/2025/">Where Your Money Goes</a> shows the vote and the fund together, by programme.</p>
+    <p class="note" id="pc-sif" style="display: none"><b>Social Insurance Fund:</b> this data has the fund's spending as one line, from 2020, not split by scheme. Its spending on each scheme (the contributory State Pension, Jobseeker's Benefit, Illness Benefit, Invalidity Pension and the rest) is in the Department of Social Protection's <a href="https://www.gov.ie/en/department-of-social-protection/collections/annual-statistics-report-tables-2025/">Annual Statistics Report tables</a>: table A1 splits each programme into social assistance (this vote) and social insurance (the fund), and tables C1 to H1 list the schemes. <a href="https://www.whereyourmoneygoes.gov.ie/en/socialprotection/2025/">Where Your Money Goes</a> shows the vote and the fund together, by programme. In 2021 the vote paid €2.6bn into the fund, so that money is in both columns for 2021.</p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-programmes" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest programme, <span id="pct-year">—</span></div><div class="val">€<span id="pct-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="pct-name">—</b>, <b id="pct-share">—</b> of the department, across <b id="pct-n">—</b> programmes</div></div>
@@ -27971,6 +27987,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     </div>
     <div class="gs-legend" id="pc-legend"></div>
     <div class="gs-chart dash-skeleton" id="pc-plot" data-source="voted" style="min-height: 0"></div>
+    <p class="note" id="pc-gaps" hidden></p>
   </section>
 
   <section class="gs-card" id="subheads">
@@ -27982,9 +27999,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="sb-top" aria-pressed="true">Top 20</button>
         <button type="button" id="sb-all" aria-pressed="false">All</button>
       </div>
+      <label class="gs-pick">Years <select id="sb-years" aria-label="Years shown">
+        <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
+        <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
       <div class="gs-seg" id="sb-filter" hidden><button type="button" id="sb-clear" title="Show the subheads of every programme">✕ <span id="sb-prog"></span></button></div>
     </div>
-    <p class="note">Gross voted spending on each subhead of the department chosen above, in the year chosen there, € million, split into pay, non-pay, staff pensions and capital. Subheads are the lines of the Estimates: a scheme, an agency's grant or an office's running costs. Click a programme above to show only its subheads. Hover a column for its programme and the change on the year before. With many subheads the chart scrolls sideways.</p>
+    <p class="note">Gross voted spending on each subhead of the department chosen above, in the year chosen there, € million, split into pay, non-pay, staff pensions and capital. Subheads are the lines of the Estimates: a scheme, an agency's grant or an office's running costs. Click a programme above to show only its subheads. Hover a column for its programme and the change on the year before. With many subheads the chart scrolls sideways. <b>Years</b> works as in the programmes chart above, and the choice applies to both.</p>
     <p class="note gs-src-line">Sources: <a href="#src-voted-public-expenditure">DPENDR voted expenditure</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-subheads" aria-label="Highlights">
@@ -27994,6 +28014,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     </div>
     <div class="gs-legend" id="sb-legend"></div>
     <div class="gs-chart dash-skeleton" id="sb-plot" data-source="voted" style="min-height: 0"></div>
+    <p class="note" id="sb-gaps" hidden></p>
   </section>
 
   <section class="gs-card" id="datasets">
@@ -28018,9 +28039,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="gs-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-GFQ04"><td><a class="gs-src-id" href="#src-GFQ04">GFQ04</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ04">General Government: detailed classification of expenditure</a></td><td class="gs-src-used"><a href="#summary">Headline</a><br><a href="#revenue-spending">Spending and revenue</a><br><a href="#flows">Where the money flows</a><br><a href="#mix-chart">Where the money goes</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government expenditure and its main ESA2010 items. From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-11-20.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="src-GFQ04"><td><a class="gs-src-id" href="#src-GFQ04">GFQ04</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ04">General Government: detailed classification of expenditure</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#flows">Where the money flows</a><br><a href="#mix-chart">Where the money goes</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government expenditure and its main ESA2010 items. From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-11-20.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-voted-public-expenditure"><td><a class="gs-src-id" href="#src-voted-public-expenditure">Voted expenditure</a></td><td>Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, <a href="https://data.gov.ie/dataset/voted-public-expenditure">voted public expenditure</a> (<a href="https://databank.per.gov.ie/OpenData/Open%20Data%20Estimates%20Expenditure%20Source.csv">databank file</a>)</td><td class="gs-src-used"><a href="#dept-flows">How each department's money is spent</a><br><a href="#departments">Spending by department</a><br><a href="#department">One department</a><br><a href="#programmes">Programmes of the department</a><br><a href="#subheads">Subheads of the department</a></td><td>Annual, € thousand, 1994 to 2026: gross voted spending and appropriations-in-aid by vote, department group, programme and subhead, split into pay, non-pay, pensions and capital. Past years are outturn; 2026 is the allocation. From the DPENDR databank: by department group under the name it had each year for the flows and the highlights (cut by make_spending_data.py); by department under its 2026 name, programme and subhead for the bars and one department, earlier names mapped to 2026 ones (cut by make_departments_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-07-07</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">credit the Department (licence from the <a href="https://data.gov.ie/dataset/voted-public-expenditure">data.gov.ie record</a>)</span></td></tr>
-          <tr id="src-GFQ03"><td><a class="gs-src-id" href="#src-GFQ03">GFQ03</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ03">General Government: detailed classification of revenue</a></td><td class="gs-src-used"><a href="#summary">Headline</a><br><a href="#revenue-spending">Spending and revenue</a><br><a href="#flows">Where the money flows</a><br><a href="#revenue-mix">Where the money comes from</a><br><a href="#revenue-trend">Revenue sources over time</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government revenue and its parts: income tax, corporation tax, VAT, other taxes, social contributions and other revenue (ESA2010). From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="src-GFQ03"><td><a class="gs-src-id" href="#src-GFQ03">GFQ03</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ03">General Government: detailed classification of revenue</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#flows">Where the money flows</a><br><a href="#revenue-mix">Where the money comes from</a><br><a href="#revenue-trend">Revenue sources over time</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government revenue and its parts: income tax, corporation tax, VAT, other taxes, social contributions and other revenue (ESA2010). From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-catalogue"><td><a class="gs-src-id" href="#src-catalogue">Dataset search</a></td><td>Searches of the <a href="https://data.gov.ie/">data.gov.ie</a> catalogue and <a href="https://data.cso.ie/">CSO PxStat</a>, one row per dataset found</td><td class="gs-src-used"><a href="#datasets">More detail on this department's spending</a></td><td>Titles, publishers, coverage, formats and licences as the catalogues give them, checked 2026-12-12. The data itself is not included; each row links to its record.</td><td class="gs-src-date">2026-12-12</td><td class="gs-src-lic">Each dataset's own<span class="gs-src-sub">see the Licence column; catalogue records are CC BY 4.0</span></td></tr>
         </tbody>
       </table>
@@ -28260,25 +28281,27 @@ dash.calc('headline', {
     const n = quarterly.length;
     const last = quarterly[n - 1];
     const prev = quarterly[n - 5];
-    const round = (x, d) => Math.round(x * 10 ** d) / 10 ** d;
+    // Unrounded: FMT formats each figure where it is shown.
+    const r4 = rolling4q[rolling4q.length - 1], p4 = rolling4q[rolling4q.length - 5];
     return [{
       quarter: last.quarter,
       year_before: prev.quarter,
       window_start: quarterly[n - 4].quarter,
-      total: round(last.total, 2),
-      total_year_before: round(prev.total, 2),
-      yoy_pct: round((last.total / prev.total - 1) * 100, 1),
-      total_4q: round(rolling4q[rolling4q.length - 1].total, 2),
-      social_share_pct: round((last.social_benefits / last.total) * 100, 1),
-      pay_social_share_pct: round(((last.social_benefits + last.public_pay) / last.total) * 100, 1),
-      ...balanceFields(balanceq, balance4q, last.quarter, round),
-      ...revenueFields(revenue4q, last.quarter, round),
+      total: last.total,
+      yoy_pct: (last.total / prev.total - 1) * 100,
+      total_4q: r4.total,
+      yoy_4q_pct: (r4.total / p4.total - 1) * 100,
+      pay_social_4q: r4.social_benefits + r4.public_pay,
+      social_share_pct: r4.social_benefits / r4.total * 100,
+      pay_social_share_pct: (r4.social_benefits + r4.public_pay) / r4.total * 100,
+      ...balanceFields(balanceq, balance4q, last.quarter),
+      ...revenueFields(revenue4q, last.quarter),
     }];
   },
 });
 
-// Revenue and the surplus/deficit for the headline and tiles, for the same latest quarter as spending.
-function balanceFields(balanceq, balance4q, quarter, round) {
+// Revenue and the surplus/deficit for the tiles, for the same latest quarter as spending.
+function balanceFields(balanceq, balance4q, quarter) {
   const q = balanceq.find((r) => r.quarter === quarter);
   const i = balance4q.findIndex((r) => r.quarter === quarter);
   if (!q || i < 4) return {};
@@ -28286,29 +28309,29 @@ function balanceFields(balanceq, balance4q, quarter, round) {
   const word = (v) => (v >= 0 ? 'Surplus' : 'Deficit');
   const phrase = (v) => `a ${word(v).toLowerCase()} of €${Math.abs(v).toFixed(2)}bn`;
   return {
-    rev_q: round(q.revenue, 2),
-    rev_4q: round(b4.revenue, 2),
-    taxes_4q: round(b4.taxes, 2),
+    rev_q: q.revenue,
+    rev_4q: b4.revenue,
+    taxes_4q: b4.taxes,
     balance_4q_word: word(b4.balance),
-    balance_4q_abs: round(Math.abs(b4.balance), 2),
+    balance_4q_abs: Math.abs(b4.balance),
     balance_4q_phrase: phrase(b4.balance),
     balance_4q_prev_phrase: `${phrase(p4.balance)} a year earlier`,
     balance_q_word: word(q.balance),
-    balance_q_abs: round(Math.abs(q.balance), 2),
+    balance_q_abs: Math.abs(q.balance),
   };
 }
 
 // Corporation and income tax over the four quarters to the latest quarter, and their share of revenue.
-function revenueFields(revenue4q, quarter, round) {
+function revenueFields(revenue4q, quarter) {
   const i = revenue4q.findIndex((r) => r.quarter === quarter);
   if (i < 0) return {};
   const r = revenue4q[i], p = revenue4q[i - 20];
   const pct = (a, b) => (a / b * 100).toFixed(1) + '%';
   return {
-    ct_4q: round(r.corporation_tax, 2),
+    ct_4q: r.corporation_tax,
     ct_share: pct(r.corporation_tax, r.total),
     ct_share_prev: p ? pct(p.corporation_tax, p.total) : 'n/a',
-    it_4q: round(r.income_tax, 2),
+    it_4q: r.income_tax,
     it_share: pct(r.income_tax, r.total),
   };
 }
@@ -28336,10 +28359,10 @@ const bn2 = (v) => '€' + v.toFixed(2) + 'bn';
 const num2 = (v) => v.toFixed(2);
 const pctSigned = (v) => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
 const FMT = {
-  total: num2, total_year_before: num2, total_4q: num2,
-  top_bn: num2, capital: num2,
+  total: num2, total_4q: num2, pay_social_4q: num2,
+  gross: num2, net: num2, top_bn: num2, capital: num2,
   rev_q: num2, rev_4q: num2, ct_4q: num2, it_4q: num2, taxes_4q: num2, balance_4q_abs: num2, balance_q_abs: num2,
-  yoy_pct: pctSigned,
+  yoy_pct: pctSigned, yoy_4q_pct: pctSigned,
   social_share_pct: (v) => v.toFixed(1) + '%',
   pay_social_share_pct: (v) => v.toFixed(1) + '%',
 };
@@ -28362,7 +28385,10 @@ function setUp(el, height) {
   return { W, svg };
 }
 
-function yAxis(svg, y, W, m, fmt = (d) => '€' + d + 'bn') {
+// Tick labels and grid lines, with the axis unit above the top tick (m.t leaves room for it).
+function yAxis(svg, y, W, m, fmt = (d) => '€' + d + 'bn', unit) {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)')
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -28464,10 +28490,10 @@ function drawBalance(el, rows) {
   const W = Math.max(280, el.clientWidth || 600);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)');
-  const m = { t: 12, r: 70, b: 26, l: 40 };
+  const m = { t: 26, r: 70, b: 26, l: 40 };
   rows = rows.map((r) => ({ ...r, date: parseQ(r.quarter) }));
   const y = d3.scaleLinear([0, d3.max(rows, (d) => Math.max(d.revenue, d.spending))], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m);
+  yAxis(svg, y, W, m, undefined, '€ billion');
   const x = d3.scaleUtc(d3.extent(rows, (d) => d.date), [m.l, W - m.r]);
   xAxis(svg, x, W, H, m);
   const top = (d) => y(Math.max(d.revenue, d.spending));
@@ -28528,11 +28554,11 @@ function drawMix(el, rows, series = SERIES, mark = null) {
   const W = Math.max(280, el.clientWidth || 600);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)');
-  const m = { t: 12, r: 12, b: 26, l: 40 };
+  const m = { t: 26, r: 12, b: 26, l: 40 };
   rows = rows.map((r) => ({ ...r, date: parseQ(r.quarter) }));
   const stack = d3.stack().keys(series.map((s) => s.key))(rows);
   const y = d3.scaleLinear([0, d3.max(rows, (d) => d.total)], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m);
+  yAxis(svg, y, W, m, undefined, '€ billion');
   const x = d3.scaleUtc(d3.extent(rows, (d) => d.date), [m.l, W - m.r]);
   xAxis(svg, x, W, H, m);
   svg.append('g').selectAll('path').data(stack).join('path')
@@ -28887,7 +28913,7 @@ function currentDept(L) {
 }
 
 // Vertical stacked columns by year (one department), clickable.
-function stackYears(el, rows, series, { fmt, axis, selected, onClick, H = 300, title }) {
+function stackYears(el, rows, series, { fmt, axis, unit, selected, onClick, H = 300, title }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const used = series.filter((s) => rows.some((r) => (r[s.key] || 0) > 0));
@@ -28905,12 +28931,12 @@ function stackYears(el, rows, series, { fmt, axis, selected, onClick, H = 300, t
   holder.style.position = 'relative';
   el.appendChild(holder);
   const W = Math.max(320, el.clientWidth || 700);
-  const m = { t: 10, r: 8, b: 24, l: 40 };
+  const m = { t: 26, r: 8, b: 24, l: 40 };
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title || '');
   const tot = (r) => d3.sum(used, (s) => Math.max(0, r[s.key] || 0));
   const y = d3.scaleLinear([0, d3.max(rows, tot) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   const x = d3.scaleBand(rows.map((r) => r.year), [m.l, W - m.r]).padding(0.18);
   const every = Math.ceil(rows.length / Math.max(4, Math.floor((W - m.l) / 46)));
   svg.append('g').selectAll('text').data(rows.filter((r, i) => (rows.length - 1 - i) % every === 0)).join('text')
@@ -28952,17 +28978,32 @@ function stackYears(el, rows, series, { fmt, axis, selected, onClick, H = 300, t
 
 // Vertical stacked columns by kind, one per item (subheads), clickable. Labels run diagonally under the columns;
 // when there are too many columns for the card, the chart scrolls sideways instead of squeezing them.
-function stackCols(el, items, { selected, onClick, tip, label, short, maxStep = Infinity, flatMin = 100, maxLines = 3 }) {
+// With years, each item has vals (its row in each year, oldest first, or null) drawn side by side, other years lighter.
+function stackCols(el, items, { selected, onClick, tip, label, short, maxStep = Infinity, flatMin = 100, maxLines = 3, years = null, current = null, yearName = (y) => y }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
+  // The chosen year solid; the other years lighter, the earliest lightest.
+  const others = years ? years.filter((yr) => yr !== current) : [];
+  const shade = (i) => (years[i] === current ? 1 : 0.25 + 0.45 * (others.length < 2 ? 1 : others.indexOf(years[i]) / (others.length - 1)));
+  if (years) {
+    const lg = document.createElement('div'); lg.className = 'gs-legend';
+    years.forEach((yr, i) => {
+      const sp = document.createElement('span'), k = document.createElement('i');
+      k.style.background = 'var(--color-fg-muted)'; k.style.opacity = shade(i);
+      if (yr === current) sp.style.fontWeight = 'var(--cds-font-weight-medium)';
+      sp.append(k, document.createTextNode(yearName(yr))); lg.appendChild(sp);
+    });
+    el.appendChild(lg);
+  }
   const avail = Math.max(320, el.clientWidth || 700);
   const narrow = avail < 640;
   const maxc = narrow ? 22 : 34;
   // Few, wide columns get their names flat under them, wrapped onto up to three lines; many get them at an angle.
   const flat = Math.min(maxStep, (avail - 60) / items.length) >= flatMin;
   const H = flat ? (narrow ? 300 : 340) + maxLines * 14 : (narrow ? 380 : 440);
-  const m = { t: 18, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 120 : 165), l: 48 };
-  const W = Math.max(avail, m.l + m.r + items.length * 18);
+  const m = { t: 34, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 120 : 165), l: 48 };
+  const W = Math.max(avail, m.l + m.r + items.length * (years ? 10 + 5 * years.length : 18));
+  const top = (d) => (years ? d3.max(d.vals, (v) => (v ? v.total : 0)) || 0 : d.r.total);
   const wrap = document.createElement('div');
   wrap.className = 'gs-colwrap';
   el.appendChild(wrap);
@@ -28972,8 +29013,8 @@ function stackCols(el, items, { selected, onClick, tip, label, short, maxStep = 
   wrap.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', label);
-  const y = d3.scaleLinear([0, d3.max(items, (d) => d.r.total) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, (d) => '€' + d3.format(',')(d) + 'm');
+  const y = d3.scaleLinear([0, d3.max(items, top) || 1], [H - m.b, m.t]).nice();
+  yAxis(svg, y, W, m, (d) => '€' + d3.format(',')(d) + 'm', '€ million');
   // Angled names hang down-left from their column: start the columns far enough right for the first one to fit.
   const x0 = flat || !items.length ? m.l : Math.max(m.l, Math.min(maxc, items[0].label.length) * 6.3 * Math.cos(Math.PI * 50 / 180) - 6);
   const x = d3.scaleBand(items.map((d) => d.key), [x0, Math.min(W - m.r, x0 + items.length * maxStep)]).padding(0.2);
@@ -28993,18 +29034,29 @@ function stackCols(el, items, { selected, onClick, tip, label, short, maxStep = 
     const cx = x(d.key) + x.bandwidth() / 2;
     let y0 = 0;
     const g = svg.append('g').attr('opacity', selected && d.key !== selected ? 0.55 : 1);
-    for (const k of DEPT_KINDS) {
-      const v = Math.max(0, d.r[k.key] || 0);
-      if (!v) continue;
-      const h = y(y0) - y(y0 + v);
-      g.append('rect').attr('x', x(d.key)).attr('width', x.bandwidth()).attr('y', y(y0 + v))
-        .attr('height', Math.max(0.5, h - (h > 2 ? 1 : 0))).attr('fill', dash.colors[k.c]);
-      y0 += v;
-    }
+    const column = (row, cx0, w, op) => {
+      y0 = 0;
+      for (const k of DEPT_KINDS) {
+        const v = Math.max(0, row[k.key] || 0);
+        if (!v) continue;
+        const h = y(y0) - y(y0 + v);
+        g.append('rect').attr('x', cx0).attr('width', w).attr('y', y(y0 + v))
+          .attr('height', Math.max(0.5, h - (h > 2 ? 1 : 0))).attr('fill', dash.colors[k.c]).attr('fill-opacity', op);
+        y0 += v;
+      }
+    };
+    if (years) {
+      const xi = d3.scaleBand(years, [x(d.key), x(d.key) + x.bandwidth()]).paddingInner(0.12);
+      d.vals.forEach((v, i) => { if (v) column(v, xi(years[i]), xi.bandwidth(), shade(i)); });
+      y0 = top(d);
+    } else column(d.r, x(d.key), x.bandwidth(), 1);
     if (d.key === selected) svg.append('rect').attr('x', x(d.key) - 2).attr('width', x.bandwidth() + 4).attr('y', y(y0) - 2)
       .attr('height', y(0) - y(y0) + 4).attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('rx', 2);
-    if (showVals) svg.append('text').attr('x', cx).attr('y', y(y0) - 4).attr('text-anchor', 'middle')
-      .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)').text(short(d.r.total));
+    // Above the column: its amount, or with years the change from the first year to the last when both have a figure.
+    const a = years && d.vals[0], z = years && d.vals[years.length - 1];
+    const above = !years ? short(d.r.total) : !d.partial && a && z && a.total >= 0.05 && years.length > 1 ? chg(z.total, a.total) : '';
+    if (showVals && above) svg.append('text').attr('x', cx).attr('y', y(y0) - 4).attr('text-anchor', 'middle')
+      .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)').text(above);
     if (flat) {
       const tx = svg.append('text').attr('x', cx).attr('y', H - m.b + 16).attr('text-anchor', 'middle')
         .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)')
@@ -29124,7 +29176,7 @@ function renderDepartment() {
   const year = dyears.includes(params().py) ? params().py : latest;
   const lab = (y) => yearLabel(y, latest);
   stackYears(plot, mine.map((r) => ({ ...r, label: `${nm.status === 'ok' ? nameThen(nm.data, dept, r.year) : dept}, ${lab(r.year)}` })), DEPT_KINDS, {
-    fmt: (v) => '€' + v.toFixed(2) + 'bn', selected: year, title: `${dept}: gross voted spending by kind`,
+    fmt: (v) => '€' + v.toFixed(2) + 'bn', unit: '€ billion', selected: year, title: `${dept}: gross voted spending by kind`,
     onClick: (r) => setLinked({ py: r.year }),
   });
   fillOptions('dp-year', [...dyears].reverse(), year, lab);
@@ -29137,6 +29189,67 @@ function renderDepartment() {
   const Y = mine.find((r) => r.year === year), P = mine.find((r) => +r.year === +year - 1), A = mine.find((r) => +r.year === +year - 10);
   setText('dt-year', lab(year)); setText('dt-gross', Y.total.toFixed(2)); setText('dt-change', P ? chg(Y.total, P.total) : '–');
   setText('dt-ago', A ? A.total.toFixed(2) : '–'); setText('dt-ago-y', A ? A.year : '–');
+}
+
+// Years shown in #programmes and #subheads, one choice for both (param tr). b3/b5: the chosen year and the 3 or 5
+// before; c3/c5: 3 or 5 either side. Clipped to the years the department has.
+const MODES = ['b3', 'c3', 'b5', 'c5'];
+function trendYears(dyears, year) {
+  const mode = MODES.includes(params().tr) ? params().tr : '';
+  for (const id of ['pc-years', 'sb-years']) document.getElementById(id).value = mode;
+  if (!mode) return null;
+  const ys = [...dyears].sort(), i = ys.indexOf(year), n = +mode[1];
+  return ys.slice(Math.max(0, i - n), mode[0] === 'c' ? i + n + 1 : i + 1);
+}
+// The department's lines in each of the years, summed over kinds: year -> key -> row. fields: name first, vote last.
+function deptLines(data, dept, years, fields) {
+  const out = new Map(years.map((y) => [y, new Map()]));
+  for (const r of data) {
+    if (r.department !== dept || r.kind === 'AinA' || !out.has(r.year)) continue;
+    const m = out.get(r.year), k = fields.map((f) => r[f]).join('|');
+    if (!m.has(k)) m.set(k, { key: k, ...Object.fromEntries(fields.map((f) => [f, r[f]])) });
+    const o = m.get(k); o[r.kind] = (o[r.kind] || 0) + Number(r.eur_k) / 1000;
+  }
+  for (const m of out.values()) for (const o of m.values()) o.total = d3.sum(DEPT_KINDS, (k) => Math.max(0, o[k.key] || 0));
+  return out;
+}
+// Find each line of one year in another: same name, programme and vote; else the same without the vote (votes are often
+// renamed); else, for subheads, the same name alone. Past the first step a line counts only if it is the sole candidate
+// in both years, so repeated names ("Salaries, wages and allowances") are left as gaps, never guessed.
+const plain = (t) => t.toLowerCase().replace(/&/g, 'and').normalize('NFD').replace(/[^a-z0-9]+/g, '');
+function matchLines(cur, old, fields) {
+  const found = new Map(), used = new Set();
+  const step = (fs, sole) => {
+    const id = (o) => fs.map((f) => plain(o[f])).join('|');
+    const group = (rows) => d3.group(rows, id);
+    const C = group([...cur.values()].filter((o) => sole === 'all' || !found.has(o.key))), O = group([...old.values()].filter((o) => sole === 'all' || !used.has(o.key)));
+    for (const [k, cs] of C) {
+      const os = O.get(k);
+      if (os && cs.length === 1 && os.length === 1 && !found.has(cs[0].key) && !used.has(os[0].key)) { found.set(cs[0].key, os[0]); used.add(os[0].key); }
+    }
+  };
+  step(fields);
+  step(fields.slice(0, -1));
+  if (fields.length > 2) step(fields.slice(0, 1), 'all');
+  return found;
+}
+const linesByYear = (data, dept, year, years, fields) => {
+  const prevY = String(+year - 1), all = deptLines(data, dept, [...new Set([year, prevY, ...(years || [])])], fields), cur = all.get(year);
+  const match = new Map([...all].map(([y, m]) => [y, y === year ? new Map([...m]) : matchLines(cur, m, fields)]));
+  return { cur, prev: match.get(prevY), vals: (key) => years.map((y) => match.get(y).get(key) || null) };
+};
+const spanOf = (yrs) => (yrs.length > 1 ? `${yrs[0]} to ${yrs[yrs.length - 1]}` : yrs[0]);
+function trendTip(t, years, vals, fm, partial = false) {
+  years.forEach((yr, i) => tipRow(t, null, yr, vals[i] && vals[i].total >= 0.05 ? fm(vals[i].total) : 'none by this name'));
+  if (partial) { tipRow(t, null, 'Other years', 'only those matched by name'); return; }
+  const i = vals.findIndex((v) => v && v.total >= 0.05), z = vals[vals.length - 1];
+  if (i >= 0 && i < vals.length - 1 && z) tipRow(t, null, `Change ${years[i]} to ${years[years.length - 1]}`, chg(z.total, vals[i].total));
+}
+// Under the chart: how much of the chosen year has no line by that name in the first year shown.
+function gapNote(id, items, years, year, what) {
+  const p = document.getElementById(id), gone = years && years[0] !== year ? items.filter((d) => !d.vals[0]) : [];
+  p.hidden = !gone.length;
+  if (gone.length) p.textContent = `${gone.length} of these ${items.length} ${what} (${(d3.sum(gone, (d) => d.r.total) / d3.sum(items, (d) => d.r.total) * 100).toFixed(0)}% of the ${year} spending shown) ${gone.length === 1 ? 'has' : 'have'} no line that can be matched by name in ${years[0]}: new, renamed or reorganised since, or not in the data for that year.`;
 }
 
 let pcSel = null;
@@ -29152,23 +29265,14 @@ function renderProgrammes() {
   document.getElementById('pc-sif').style.display = dept === 'Social Protection' ? '' : 'none';
   const dyears = dy.data.filter((r) => r.department === dept && r.total > 0).map((r) => r.year);
   const year = dyears.includes(params().py) ? params().py : latest;
-  const prevY = String(+year - 1), lab = yearLabel(year, latest);
-  const by = new Map(), prev = new Map();
-  for (const r of vd.data) {
-    if (r.department !== dept || r.kind === 'AinA' || (r.year !== year && r.year !== prevY)) continue;
-    const k = r.programme + '|' + r.vote, v = Number(r.eur_k) / 1000;
-    if (r.year === prevY) { prev.set(k, (prev.get(k) || 0) + v); continue; }
-    let o = by.get(k);
-    if (!o) by.set(k, (o = { programme: r.programme, vote: r.vote, total: 0 }));
-    o[r.kind] = (o[r.kind] || 0) + v;
-  }
-  const all = [...by.values()];
-  for (const o of all) o.total = d3.sum(DEPT_KINDS, (k) => Math.max(0, o[k.key] || 0));
+  const prevY = String(+year - 1), lab = yearLabel(year, latest), yrs = trendYears(dyears, year);
+  const { cur, prev, vals } = linesByYear(vd.data, dept, year, yrs, ['programme', 'vote']);
+  const all = [...cur.values()];
   const rows = all.filter((o) => o.total >= 0.05).sort((a, b) => b.total - a.total);
   const deptTot = d3.sum(rows, (o) => o.total);
   const votes = new Set(rows.map((o) => o.vote));
   const name = nm.status === 'ok' ? nameThen(nm.data, dept, year) : dept;
-  document.getElementById('pc-h').textContent = `Programmes: ${name}, ${lab}`;
+  document.getElementById('pc-h').textContent = `Programmes: ${name}, ${yrs ? spanOf(yrs) : lab}`;
   const leg = document.getElementById('pc-legend');
   if (!leg.childElementCount) for (const k of DEPT_KINDS) {
     const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = dash.colors[k.c];
@@ -29178,7 +29282,10 @@ function renderProgrammes() {
   const fm = (v) => '€' + d3.format(',.1f')(v) + 'm';
   // A group with several votes (e.g. Justice) can repeat a programme name: add the vote to tell them apart.
   const dup = new Set(rows.map((o) => o.programme).filter((p, i, a) => a.indexOf(p) !== i));
-  stackCols(el, rows.map((o) => ({ key: o.programme + '|' + o.vote, label: dup.has(o.programme) ? `${o.programme} (${o.vote})` : o.programme, o, r: o })), {
+  const items = rows.map((o) => ({ key: o.key, label: dup.has(o.programme) ? `${o.programme} (${o.vote})` : o.programme, o, r: o, vals: yrs && vals(o.key) }));
+  gapNote('pc-gaps', items, yrs, year, 'programmes');
+  stackCols(el, items, {
+    years: yrs, current: year, yearName: (y) => yearLabel(y, latest),
     selected: pcSel, maxStep: 140, flatMin: 64, maxLines: 4, label: `${name}, ${year}: gross voted spending by programme, € million`,
     short: (v) => (v >= 1000 ? '€' + (v / 1000).toFixed(2) + 'bn' : '€' + Math.round(v) + 'm'),
     onClick: (d) => {
@@ -29195,7 +29302,8 @@ function renderProgrammes() {
       tipRow(t, null, 'Gross', fm(d.r.total));
       tipRow(t, null, 'Share of department', pct(d.r.total));
       const p = prev.get(d.key);
-      tipRow(t, null, `Change on ${prevY}`, p && Math.abs(p) > 0.05 ? chg(d.r.total, p) : 'no programme that year');
+      tipRow(t, null, `Change on ${prevY}`, p && p.total > 0.05 ? chg(d.r.total, p.total) : 'no programme by this name');
+      if (yrs) trendTip(t, yrs, d.vals, fm);
     },
   });
   setText('pct-year', lab);
@@ -29216,18 +29324,9 @@ function renderSubheads() {
   const dept = currentDept(L);
   const dyears = dy.data.filter((r) => r.department === dept && r.total > 0).map((r) => r.year);
   const year = dyears.includes(params().py) ? params().py : latest;
-  const prevY = String(+year - 1), lab = yearLabel(year, latest);
-  const by = new Map(), prev = new Map();
-  for (const r of vd.data) {
-    if (r.department !== dept || r.kind === 'AinA' || (r.year !== year && r.year !== prevY)) continue;
-    const k = r.subhead + '|' + r.programme + '|' + r.vote, v = Number(r.eur_k) / 1000;
-    if (r.year === prevY) { prev.set(k, (prev.get(k) || 0) + v); continue; }
-    let o = by.get(k);
-    if (!o) by.set(k, (o = { subhead: r.subhead, programme: r.programme, vote: r.vote, total: 0 }));
-    o[r.kind] = (o[r.kind] || 0) + v;
-  }
-  const rows = [...by.values()];
-  for (const o of rows) o.total = d3.sum(DEPT_KINDS, (k) => Math.max(0, o[k.key] || 0));
+  const prevY = String(+year - 1), lab = yearLabel(year, latest), yrs = trendYears(dyears, year);
+  const { cur, prev, vals } = linesByYear(vd.data, dept, year, yrs, ['subhead', 'programme', 'vote']);
+  const rows = [...cur.values()];
   let all = rows.filter((o) => o.total >= 0.05).sort((a, b) => b.total - a.total);
   // A programme clicked in #programmes shows only its subheads (forgotten when that programme has none this year).
   const inProg = (o) => o.programme + '|' + o.vote === pcSel;
@@ -29236,7 +29335,7 @@ function renderSubheads() {
   if (prog) all = all.filter(inProg);
   const deptTot = d3.sum(all, (o) => o.total);
   const name = nm.status === 'ok' ? nameThen(nm.data, dept, year) : dept;
-  document.getElementById('sb-h').textContent = prog ? `Subheads: ${prog}, ${lab}` : `Subheads: ${name}, ${lab}`;
+  document.getElementById('sb-h').textContent = `Subheads: ${prog || name}, ${yrs ? spanOf(yrs) : lab}`;
   document.getElementById('sb-filter').hidden = !prog;
   document.getElementById('sb-prog').textContent = prog || '';
   const of = prog ? 'programme' : 'department';
@@ -29249,16 +29348,22 @@ function renderSubheads() {
   }
   const N = 20;
   let shown = sbAll ? all : all.slice(0, N);
-  const items = shown.map((o) => ({ key: o.subhead + '|' + o.programme + '|' + o.vote, label: o.subhead, o, r: o }));
+  const items = shown.map((o) => ({ key: o.key, label: o.subhead, o, r: o, vals: yrs && vals(o.key) }));
   if (!sbAll && all.length > N) {
-    const rest = all.slice(N), r = { total: d3.sum(rest, (o) => o.total) };
-    for (const k of DEPT_KINDS) r[k.key] = d3.sum(rest, (o) => Math.max(0, o[k.key] || 0));
-    items.push({ key: '', label: `Other ${rest.length} subheads`, other: rest.length, r });
+    const rest = all.slice(N);
+    const sum = (os) => ({ total: d3.sum(os, (o) => o.total), ...Object.fromEntries(DEPT_KINDS.map((k) => [k.key, d3.sum(os, (o) => Math.max(0, o[k.key] || 0))])) });
+    // In other years: the same subheads, where they can be matched.
+    const past = yrs && rest.map((o) => vals(o.key));
+    items.push({ key: '', label: `Other ${rest.length} subheads`, other: rest.length, r: sum(rest),
+      partial: !!yrs && past.some((v) => v.some((o) => !o)),
+      vals: yrs && yrs.map((_, i) => { const os = past.map((v) => v[i]).filter(Boolean); return os.length ? sum(os) : null; }) });
   }
   document.getElementById('sb-all').textContent = `All ${all.length}`;
   document.getElementById('sb-all').parentNode.hidden = all.length <= N;
   const pct = (v) => (deptTot ? (v / deptTot * 100).toFixed(1) + '%' : '–');
+  gapNote('sb-gaps', items.filter((d) => !d.other), yrs, year, 'subheads');
   stackCols(el, items, {
+    years: yrs, current: year, yearName: (y) => yearLabel(y, latest),
     selected: sbSel, label: `${prog || name}, ${year}: gross voted spending by subhead, € million`,
     short: (v) => (v >= 1000 ? '€' + (v / 1000).toFixed(2) + 'bn' : '€' + Math.round(v) + 'm'),
     onClick: (d) => {
@@ -29274,7 +29379,8 @@ function renderSubheads() {
       tipRow(t, null, 'Gross', '€' + d3.format(',.1f')(d.r.total) + 'm');
       tipRow(t, null, `Share of ${of}`, pct(d.r.total));
       const p = d.other ? null : prev.get(d.key);
-      if (!d.other) tipRow(t, null, `Change on ${prevY}`, p && Math.abs(p) > 0.05 ? chg(d.r.total, p) : 'no line that year');
+      if (!d.other) tipRow(t, null, `Change on ${prevY}`, p && p.total > 0.05 ? chg(d.r.total, p.total) : 'no line by this name');
+      if (yrs) trendTip(t, yrs, d.vals, (v) => '€' + d3.format(',.1f')(v) + 'm', d.partial);
       if (d.other) tipRow(t, null, 'Click', 'to show them all');
     },
   });
@@ -29352,20 +29458,11 @@ function drawTrend(el, rows) {
   const W = Math.max(280, el.clientWidth || 600);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)');
-  const m = { t: 12, r: 150, b: 26, l: 40 };
+  const m = { t: 26, r: 176, b: 26, l: 40 };
   rows = rows.map((r) => ({ ...r, date: parseQ(r.quarter) }));
   const ymax = d3.max(rows, (d) => d3.max(shown, (s) => val(d, s.key))) || 1;
   const y = d3.scaleLinear([0, ymax], [H - m.b, m.t]).nice();
-  if (share) {
-    y.ticks(5).forEach((t) => {
-      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t))
-        .attr('stroke', 'var(--cds-chart-grid)').attr('stroke-width', 1);
-      svg.append('text').attr('x', m.l - 6).attr('y', y(t)).attr('text-anchor', 'end').attr('dominant-baseline', 'middle')
-        .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text(t + '%');
-    });
-  } else {
-    yAxis(svg, y, W, m);
-  }
+  yAxis(svg, y, W, m, share ? (d) => d + '%' : undefined, share ? '% of revenue' : '€ billion');
   const x = d3.scaleUtc(d3.extent(rows, (d) => d.date), [m.l, W - m.r]);
   xAxis(svg, x, W, H, m);
   for (const s of shown) {
@@ -29577,6 +29674,7 @@ const setLinked = linkPeriods([[["rq", "rev-period"], ["fq", "flow-period"]], [[
 document.getElementById('dsk-year').addEventListener('change', (ev) => setLinked({ dy: ev.target.value }));
 document.getElementById('dept-year').addEventListener('change', (ev) => setLinked({ dy: ev.target.value }));
 document.getElementById('dp-dept').addEventListener('change', (ev) => { sbSel = null; pcSel = null; setLinked({ dd: ev.target.value, py: null }); });
+for (const id of ['pc-years', 'sb-years']) document.getElementById(id).addEventListener('change', (ev) => dash.setParams({ tr: ev.target.value }));
 document.getElementById('dp-year').addEventListener('change', (ev) => setLinked({ py: ev.target.value }));
 document.getElementById('ds-all').addEventListener('change', renderDatasets);
 document.getElementById('sb-top').addEventListener('click', () => { sbAll = false; setSbMode(); });
@@ -29590,7 +29688,7 @@ document.getElementById('rev-period').addEventListener('change', (ev) => setLink
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026. Data: gfq04_spending.csv, gfq03_revenue.csv, dept_kind.csv, voted_departments.csv, dept_names.csv, datasets_catalogue.csv. Built 2026-12-20. Online version: <a href="https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp">claude.ai artifact</a>.</p>
+<p class="sa-foot">Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026. Data: gfq04_spending.csv, gfq03_revenue.csv, dept_kind.csv, voted_departments.csv, dept_names.csv, datasets_catalogue.csv. Built 2026-12-29. Online version: <a href="https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp">claude.ai artifact</a>.</p>
 </div>
 </body>
 </html>
