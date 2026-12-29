@@ -419,10 +419,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 </style>
 
 <div class="gs">
-  <header class="gs-head" id="summary">
+  <header class="gs-head" id="overview">
     <h1>Irish government debt and interest</h1>
     <p>Government debt at the end of each quarter, gross and net, then as a share of GDP, and the interest paid on it.</p>
-    <p>Government debt was €<span data-source="debthl" data-row="0" data-field="gross" class="dash-skeleton">—</span>bn at the end of <span data-source="debthl" data-row="0" data-field="quarter" class="dash-skeleton">—</span>, <span data-source="debthl" data-row="0" data-field="pct_gdp" class="dash-skeleton">—</span> of GDP, against a peak of €<span data-source="debthl" data-row="0" data-field="gross_peak" class="dash-skeleton">—</span>bn in <span data-source="debthl" data-row="0" data-field="gross_peak_q" class="dash-skeleton">—</span>. Over the last four quarters it paid €<span data-source="debthl" data-row="0" data-field="interest" class="dash-skeleton">—</span>bn in interest, an average rate of <span data-source="debthl" data-row="0" data-field="rate" class="dash-skeleton">—</span>.</p>
     <p class="note"><b>Related dashboards:</b> <a href="../dashboard-gov-spending/standalone.html">spending and revenue</a> · <a href="../dashboard-european-general-expenditure/standalone.html">spending by function</a>.</p>
   </header>
 
@@ -439,11 +438,47 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <div class="val">€<span class="dash-skeleton" data-source="debthl" data-row="0" data-field="gross">—</span>bn</div>
           <div class="sub">Peak €<span data-source="debthl" data-row="0" data-field="gross_peak" class="dash-skeleton">—</span>bn in <span data-source="debthl" data-row="0" data-field="gross_peak_q" class="dash-skeleton">—</span>; net debt €<span data-source="debthl" data-row="0" data-field="net" class="dash-skeleton">—</span>bn</div>
         </div>
+      </div>
+    </div>
+    <div class="gs-cardhead">
+      <div>
+        <h3 class="gs-detail-h">Gross and net debt</h3>
+        <p class="note">Gross and net debt at the end of each quarter, € billion.</p>
+      </div>
+    </div>
+    <div class="gs-chart dash-skeleton" id="debt-plot" data-source="debt"></div>
+    <div class="gs-card-top gs-subhead">
+      <div class="gs-card-main">
+    <div class="gs-cardhead">
+      <div>
+        <h3 class="gs-detail-h">Debt as a share of GDP</h3>
+        <p class="note">Gross debt as a % of GDP over the four quarters to each quarter end. Irish GDP is inflated by multinationals' profits and assets: it jumped about 25% in 2015, which cut the ratio from 101% to 74% that year with little change in the debt. Against modified national income (GNI*), the Department of Finance's preferred measure, the ratio is much higher; the CSO does not publish that quarterly.</p>
+      </div>
+    </div>
+      </div>
+      <div class="gs-card-tiles" id="gs-tiles-debt-gdp" aria-label="Highlights">
         <div class="gs-hl gs-tile">
           <div class="lbl">Debt as a share of GDP</div>
           <div class="val"><span class="dash-skeleton" data-source="debthl" data-row="0" data-field="pct_gdp">—</span></div>
           <div class="sub">Peak <span data-source="debthl" data-row="0" data-field="pct_peak" class="dash-skeleton">—</span> in <span data-source="debthl" data-row="0" data-field="pct_peak_q" class="dash-skeleton">—</span>; GDP overstates Ireland's economy</div>
         </div>
+      </div>
+    </div>
+    <div class="gs-chart dash-skeleton" id="debt-gdp-plot" data-source="debt" style="min-height: 0"></div>
+    <div class="gs-card-top gs-subhead">
+      <div class="gs-card-main">
+    <div class="gs-cardhead">
+      <div>
+        <h3 class="gs-detail-h">Interest on the debt</h3>
+        <p class="note" id="int-note">Interest paid by government over the latest four quarters, € billion.</p>
+      </div>
+      <div class="gs-seg" role="group" aria-label="Interest measure">
+        <button type="button" id="int-bn" aria-pressed="true">Interest paid</button>
+        <button type="button" id="int-rate" aria-pressed="false">Average rate</button>
+      </div>
+    </div>
+      </div>
+      <div class="gs-card-tiles" id="gs-tiles-interest" aria-label="Highlights">
         <div class="gs-hl gs-tile">
           <div class="lbl">Interest paid, last four quarters</div>
           <div class="val">€<span class="dash-skeleton" data-source="debthl" data-row="0" data-field="interest">—</span>bn</div>
@@ -456,30 +491,6 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         </div>
       </div>
     </div>
-    <div class="gs-cardhead">
-      <div>
-        <h3 class="gs-detail-h">Gross and net debt</h3>
-        <p class="note">Gross and net debt at the end of each quarter, € billion.</p>
-      </div>
-    </div>
-    <div class="gs-chart dash-skeleton" id="debt-plot" data-source="debt"></div>
-    <div class="gs-cardhead gs-subhead">
-      <div>
-        <h3 class="gs-detail-h">Debt as a share of GDP</h3>
-        <p class="note">Gross debt as a % of GDP over the four quarters to each quarter end. Irish GDP is inflated by multinationals' profits and assets: it jumped about 25% in 2015, which cut the ratio from 101% to 74% that year with little change in the debt. Against modified national income (GNI*), the Department of Finance's preferred measure, the ratio is much higher; the CSO does not publish that quarterly.</p>
-      </div>
-    </div>
-    <div class="gs-chart dash-skeleton" id="debt-gdp-plot" data-source="debt" style="min-height: 0"></div>
-    <div class="gs-cardhead gs-subhead">
-      <div>
-        <h3 class="gs-detail-h">Interest on the debt</h3>
-        <p class="note" id="int-note">Interest paid by government over the latest four quarters, € billion.</p>
-      </div>
-      <div class="gs-seg" role="group" aria-label="Interest measure">
-        <button type="button" id="int-bn" aria-pressed="true">Interest paid</button>
-        <button type="button" id="int-rate" aria-pressed="false">Average rate</button>
-      </div>
-    </div>
     <div class="gs-chart dash-skeleton" id="int-plot" data-source="debt" style="min-height: 240px"></div>
   </section>
 
@@ -489,8 +500,8 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="gs-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-GFQ13"><td><a class="gs-src-id" href="#src-GFQ13">GFQ13</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ13">General Government gross and net debt</a></td><td class="gs-src-used"><a href="#summary">Headline</a><br><a href="#debt">Debt and interest</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: general government gross debt (EDP face value) and net debt at the end of each quarter (ESA2010). From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
-          <tr id="src-GFQ12"><td><a class="gs-src-id" href="#src-GFQ12">GFQ12</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ12">Gross general government debt as a percentage of annualised GDP</a></td><td class="gs-src-used"><a href="#summary">Headline</a><br><a href="#debt">Debt and interest</a></td><td>Quarterly, %, 2000Q1 to 2026Q2: gross general government debt (ESA2010) as a percentage of GDP over the four quarters to each quarter end. From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="src-GFQ13"><td><a class="gs-src-id" href="#src-GFQ13">GFQ13</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ13">General Government gross and net debt</a></td><td class="gs-src-used"><a href="#debt">Debt and interest</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: general government gross debt (EDP face value) and net debt at the end of each quarter (ESA2010). From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="src-GFQ12"><td><a class="gs-src-id" href="#src-GFQ12">GFQ12</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ12">Gross general government debt as a percentage of annualised GDP</a></td><td class="gs-src-used"><a href="#debt">Debt and interest</a></td><td>Quarterly, %, 2000Q1 to 2026Q2: gross general government debt (ESA2010) as a percentage of GDP over the four quarters to each quarter end. From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-GFQ04"><td><a class="gs-src-id" href="#src-GFQ04">GFQ04</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ04">General Government: detailed classification of expenditure</a></td><td class="gs-src-used"><a href="#debt">Debt and interest</a> (interest paid)</td><td>Quarterly, € million, 2000Q1 to 2026Q2: general government expenditure by ESA2010 item; only interest paid (D41) is used here. From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-11-20.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
         </tbody>
       </table>
@@ -614,7 +625,10 @@ function setUp(el, height) {
   return { W, svg };
 }
 
-function yAxis(svg, y, W, m, fmt = (d) => '€' + d + 'bn') {
+// Tick labels and grid lines, with the axis unit above the top tick (m.t leaves room for it).
+function yAxis(svg, y, W, m, fmt = (d) => '€' + d + 'bn', unit) {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)')
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -701,7 +715,7 @@ const FMT = {
 };
 
 // Lines with end labels and a hover tooltip. series: [{key, name, color}]; fmt formats values and the y axis.
-function drawLines(el, rows, series, { fmt = bn2, axis, when = (d) => d.quarter, H = 300, legend = true, from, left } = {}) {
+function drawLines(el, rows, series, { fmt = bn2, axis, unit, when = (d) => d.quarter, H = 300, legend = true, from, left } = {}) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   if (legend && series.length > 1) {
@@ -723,10 +737,10 @@ function drawLines(el, rows, series, { fmt = bn2, axis, when = (d) => d.quarter,
   const W = Math.max(280, el.clientWidth || 600);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)');
-  const m = { t: 12, r: 150, b: 26, l: 40 };
+  const m = { t: 26, r: 150, b: 26, l: 40 };
   rows = rows.filter((r) => series.every((s) => r[s.key] != null)).map((r) => ({ ...r, date: parseQ(r.quarter) }));
   const y = d3.scaleLinear([0, d3.max(rows, (d) => d3.max(series, (s) => d[s.key]))], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   if (left) m.l = Math.max(m.l, left);  // line up with a chart above
   const ext = d3.extent(rows, (d) => d.date);
   const x = d3.scaleUtc([from ? parseQ(from) : ext[0], ext[1]], [m.l, W - m.r]);
@@ -792,15 +806,15 @@ function render() {
     drawLines(debtEl, dd.data, [
       { key: 'gross', name: 'Gross debt', color: dash.colors[0] },
       { key: 'net', name: 'Net debt', color: dash.colors[1] },
-    ], { when: (d) => 'End of ' + d.quarter, H: 320, left: 52 });
+    ], { unit: '€ billion', when: (d) => 'End of ' + d.quarter, H: 320, left: 52 });
     // Same colour as gross debt in the € chart above: this is gross debt, scaled by GDP.
     drawLines(gdpEl, dd.data, [{ key: 'pct_gdp', name: 'Gross debt', color: dash.colors[0] }],
-      { fmt: (v) => v.toFixed(1) + '%', axis: (d) => d + '%', when: (d) => 'End of ' + d.quarter, H: 260, left: 52 });
+      { fmt: (v) => v.toFixed(1) + '%', axis: (d) => d + '%', unit: '% of GDP', when: (d) => 'End of ' + d.quarter, H: 260, left: 52 });
     drawLines(intEl, dd.data, intMode === 'bn'
       ? [{ key: 'interest', name: 'Interest paid', color: dash.colors[0] }]
       : [{ key: 'rate', name: 'Average rate', color: dash.colors[0] }], intMode === 'bn'
-      ? { when: (d) => 'Four quarters to ' + d.quarter, H: 240, from: dd.data[0].quarter, left: 52 }
-      : { fmt: (v) => v.toFixed(2) + '%', axis: (d) => d + '%', when: (d) => 'Four quarters to ' + d.quarter, H: 240, from: dd.data[0].quarter, left: 52 });
+      ? { unit: '€ billion', when: (d) => 'Four quarters to ' + d.quarter, H: 240, from: dd.data[0].quarter, left: 52 }
+      : { fmt: (v) => v.toFixed(2) + '%', axis: (d) => d + '%', unit: '% a year', when: (d) => 'Four quarters to ' + d.quarter, H: 240, from: dd.data[0].quarter, left: 52 });
   } else {
     for (const e of [debtEl, gdpEl, intEl]) {
       if (dd.status === 'error') { e.classList.remove('dash-skeleton'); fail(e); }
@@ -815,7 +829,7 @@ document.getElementById('int-rate').addEventListener('click', () => setIntMode('
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: CSO tables GFQ13 (General Government gross and net debt), GFQ12 (gross debt as % of GDP) and GFQ04 (interest paid), € million (https://data.cso.ie/table/GFQ13, https://data.cso.ie/table/GFQ12, https://data.cso.ie/table/GFQ04). Licence: CSO data, CC BY 4.0. Data: gfq13_debt.csv, gfq04_interest.csv. Built 2026-12-20.</p>
+<p class="sa-foot">Source: CSO tables GFQ13 (General Government gross and net debt), GFQ12 (gross debt as % of GDP) and GFQ04 (interest paid), € million (https://data.cso.ie/table/GFQ13, https://data.cso.ie/table/GFQ12, https://data.cso.ie/table/GFQ04). Licence: CSO data, CC BY 4.0. Data: gfq13_debt.csv, gfq04_interest.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
