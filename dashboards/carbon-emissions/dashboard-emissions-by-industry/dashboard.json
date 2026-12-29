@@ -1,0 +1,61 @@
+{
+  "title": "Ireland's Greenhouse Gas Emissions by Industry and Gas",
+  "summary": "Greenhouse gas emissions of Irish businesses and households, by industry and by gas, including what Irish airlines and ships emit abroad. It shows the yearly total by broad group, any one year broken down by group, on its own or beside the years around it, the largest emitters split by gas, also for one year or several, the gases of any emitter you pick, in one year and as a trend, and a table of every industry.",
+  "artifact_url": null,
+  "page_version": 7,
+  "saved_at": "2026-12-29",
+  "attribution": "Source: Central Statistics Office, Air Emissions Accounts, table EAA17, Greenhouse Gas Emissions by NACE Rev. 2 sector, thousand tonnes of CO2 equivalent (https://data.cso.ie/table/EAA17). Licence: CC BY 4.0.",
+  "datasets": {
+    "emissions": {
+      "title": "Greenhouse gas emissions by industry, gas and year",
+      "description": "kt CO2e per year, 2009 to 2024, for 62 industries and 3 household activities: CO2, methane, nitrous oxide and F-gases, and CO2 from biomass (outside the total), from CSO EAA17 as downloaded on 2026-12-28.",
+      "local_file": "emissions_by_industry.csv",
+      "derived_from": "../cso-EAA17/2026-12-28.csv",
+      "built_by": "make_emissions_by_industry_data.py"
+    },
+    "industries": {
+      "title": "Industry names and groups",
+      "description": "The published name of each category, with the short label and broad group used on the page.",
+      "local_file": "industries.csv",
+      "derived_from": "../cso-EAA17/2026-12-28.csv",
+      "built_by": "make_emissions_by_industry_data.py"
+    }
+  },
+  "licence": "EAA17: CSO, CC BY 4.0, copyright Government of Ireland; the CSO logo is not used. Changes: industries grouped and given short names, fluorinated gases summed, thousand tonnes shown as million tonnes in charts, shares and changes worked out. Shareable with this credit. Checked 2026-12-28.",
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/carbon-emissions/dashboard-emissions-by-industry/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/carbon-emissions/dashboard-emissions-by-industry/",
+    "published_at": "2026-12-29",
+    "page_version": 7,
+    "topic_title": "Carbon emissions",
+    "sections": [
+      {
+        "id": "by-group",
+        "heading": "Total emissions by broad group"
+      },
+      {
+        "id": "year-detail",
+        "heading": "One year by broad group"
+      },
+      {
+        "id": "largest",
+        "heading": "Largest emitters, by gas"
+      },
+      {
+        "id": "gases",
+        "heading": "One emitter's gases"
+      },
+      {
+        "id": "explore",
+        "heading": "Pick an industry"
+      },
+      {
+        "id": "table",
+        "heading": "Every industry"
+      }
+    ]
+  }
+}
