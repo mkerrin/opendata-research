@@ -841,7 +841,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="mo-3y" aria-pressed="true">Last 3 years</button><button type="button" id="mo-all" aria-pressed="false">All, from 2016</button>
       </div>
     </div>
-    <p class="note">Each month's fuel use by road and air transport, by fuel: energy in GWh (SEAI publishes terajoules; 1 GWh = 3.6 TJ), volume in million litres, or greenhouse gas emissions in kt CO2 equivalent. Diesel and petrol are the fossil fuels alone; the biodiesel and bioethanol blended into them are shown separately. The Measure buttons change every chart on the page. Hover a column to read a month.</p>
+    <p class="note">Each month's fuel use by road and air transport, by fuel: energy in GWh (SEAI publishes terajoules; 1 GWh = 3.6 TJ), volume in million litres, or greenhouse gas emissions in kt CO2 equivalent. Diesel and petrol are the fossil fuels alone; the biodiesel and bioethanol blended into them are shown separately. The Measure buttons change every chart on the page. One column a month, named under the chart where there is room, with the year below. Hover a column to read a month.</p>
     <p class="note gs-src-line">Sources: <a href="#src-SEI07">SEI07</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-monthly" aria-label="Highlights"></div>
@@ -1021,7 +1021,10 @@ function fail(el) {
   d.textContent = 'Failed to load';
   el.appendChild(d);
 }
-function yAxis(svg, y, W, m, fmt) {
+// Tick labels and grid lines, with the axis unit above the top tick (m.t leaves room for it).
+function yAxis(svg, y, W, m, fmt, unit) {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)')
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -1100,24 +1103,34 @@ function stackMonths(el, months, M, meas) {
   el.classList.remove('dash-skeleton');
   const lg = document.createElement('div'); lg.className = 'gs-legend'; legend(lg, [...FUELS].reverse()); el.appendChild(lg);
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
-  const W = Math.max(320, el.clientWidth || 700), H = 320;
-  const m = { t: 10, r: 8, b: 24, l: 40 };
+  const W = Math.max(320, el.clientWidth || 700), H = 354;
+  const m = { t: 26, r: 8, b: 42, l: 40 };
   const U = MEAS[meas].unit;
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `Fuel use each month, ${U}`);
   const tot = (k) => M.total(k, meas);
   const y = d3.scaleLinear([0, d3.max(months, tot) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, (d) => d3.format(',')(d));
+  yAxis(svg, y, W, m, (d) => d3.format(',')(d), U);
   const x = d3.scaleBand(months, [m.l, W - m.r]).padding(months.length > 60 ? 0.12 : 0.2);
-  // Year labels under each January (or the first month shown), thinned on narrow screens.
+  // Month names under the columns, as many as fit (every month, or every 2nd, 3rd, 4th or 6th counted from January),
+  // with the year on a second line where each year starts.
+  const step = [1, 2, 3, 4, 6].find((n) => n * x.step() >= 26);
+  if (step) svg.append('g').attr('class', 'gs-xmonths').selectAll('text').data(months.filter((k) => (+k.slice(5) - 1) % step === 0)).join('text')
+    .attr('x', (k) => x(k) + x.bandwidth() / 2).attr('y', H - 24).attr('text-anchor', 'middle')
+    .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text((k) => MON3[+k.slice(5) - 1]);
   const starts = months.filter((k, i) => i === 0 || k.endsWith('-01'));
-  const every = Math.ceil(starts.length / Math.max(3, Math.floor((W - m.l) / 52)));
-  svg.append('g').selectAll('text').data(starts.filter((_, i) => (starts.length - 1 - i) % every === 0)).join('text')
-    .attr('x', (k) => x(k)).attr('y', H - 6).attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)')
-    .text((k) => (months.length <= 40 && !k.endsWith('-01') ? mShort(k) : k.slice(0, 4)));
-  svg.append('g').selectAll('line').data(starts.slice(1)).join('line')
-    .attr('x1', (k) => x(k) - x.step() * x.paddingInner() / 2).attr('x2', (k) => x(k) - x.step() * x.paddingInner() / 2)
-    .attr('y1', H - m.b).attr('y2', H - m.b + 5).attr('stroke', 'var(--cds-chart-axis)');
+  const every = Math.ceil(34 / (12 * x.step()));
+  const left = (k) => x(k) - x.step() * x.paddingInner() / 2;
+  // A first year with too few months shown to fit its name goes without one.
+  const named = starts.filter((k, i) => (starts.length - 1 - i) % every === 0 && (i > 0 || starts.length < 2 || x(starts[1]) - x(k) >= 34));
+  svg.append('g').attr('class', 'gs-xyears').selectAll('text').data(named).join('text')
+    .attr('x', (k) => Math.min(left(k) + 4, W - 28)).attr('y', H - 6).attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)')
+    .text((k) => k.slice(0, 4));
+  // A tick at each new year, and a divider beside its name (below the month names, so it never crosses one).
+  const ticks = (y1, y2, color) => svg.append('g').selectAll('line').data(starts.slice(1)).join('line').attr('x1', left).attr('x2', left)
+    .attr('y1', y1).attr('y2', y2).attr('stroke', color);
+  ticks(H - m.b, H - m.b + 5, 'var(--cds-chart-axis)');
+  if (step) ticks(H - 18, H - 3, 'var(--cds-chart-axis)');
   const t = tooltip(holder);
   for (const k of months) {
     let y0 = 0;
@@ -1145,18 +1158,18 @@ function stackMonths(el, months, M, meas) {
 }
 
 // Lines over a shared x (months, or Jan-Dec), with a crosshair tooltip and end labels for the series that ask for one.
-function lines(el, { keys, series, axis, fmt, head, tickKeys, tickText, title, H = 300, endLabels = true, tipOrder }) {
+function lines(el, { keys, series, axis, unit, fmt, head, tickKeys, tickText, title, H = 314, endLabels = true, tipOrder }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const W = Math.max(320, el.clientWidth || 700);
   const labelled = endLabels ? series.filter((s) => s.label) : [];
-  const m = { t: 12, r: labelled.length ? (W < 560 ? 70 : 96) : 12, b: 24, l: 40 };
+  const m = { t: 26, r: labelled.length ? (W < 560 ? 70 : 96) : 12, b: 24, l: 40 };
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title);
   const vmax = d3.max(series, (s) => d3.max(s.vals, (v) => v ?? 0)) || 1;
   const y = d3.scaleLinear([0, vmax], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   const x = d3.scalePoint(keys, [m.l + 4, W - m.r - 4]);
   svg.append('g').selectAll('text').data(tickKeys).join('text')
     .attr('x', (k) => x(k)).attr('y', H - 6).attr('text-anchor', 'middle')
@@ -1327,7 +1340,7 @@ function renderSameMonth(M, S) {
     { name: `${years[0]} to ${String(+py - 1)}`, color: 'var(--cds-chart-muted)', line: true },
   ]);
   lines(document.getElementById('sm-plot'), {
-    keys, series, axis: (d) => d3.format(',')(d), fmt: num, title: `${fname}, each month by year, ${U}`,
+    keys, series, axis: (d) => d3.format(',')(d), unit: U, fmt: num, title: `${fname}, each month by year, ${U}`,
     head: (mm) => `${fname}, ${MON[+mm - 1]}, ${U}`, tickKeys: keys, tickText: (mm) => MON3[+mm - 1],
     tipOrder: (list) => [...list].sort((a, b) => b.year.localeCompare(a.year)),
   });
@@ -1351,7 +1364,7 @@ function renderRolling(M, S) {
   const W = document.getElementById('ro-plot').clientWidth || 700;
   const every = Math.ceil(years.length / Math.max(3, Math.floor(W / 70)));
   lines(document.getElementById('ro-plot'), {
-    keys, series, axis: (d) => d3.format(',')(d), fmt: (v) => num(v), title: `12-month rolling totals, ${ME.big}`,
+    keys, series, axis: (d) => d3.format(',')(d), unit: ME.big, fmt: (v) => num(v), title: `12-month rolling totals, ${ME.big}`,
     head: (k) => `12 months to ${mLabel(k)}, ${ME.big}`, tickKeys: years.filter((_, i) => (years.length - 1 - i) % every === 0),
     tickText: (k) => `Dec ${k.slice(0, 4)}`, tipOrder: (list, i) => [...list].sort((a, b) => b.vals[i] - a.vals[i]),
   });
@@ -1383,9 +1396,9 @@ function renderBlend(M, S) {
   const W = document.getElementById('bl-plot').clientWidth || 700;
   const every = Math.ceil(years.length / Math.max(3, Math.floor(W / 60)));
   lines(document.getElementById('bl-plot'), {
-    keys, series, axis: (d) => d + '%', fmt: p1, title: 'Biofuel share of road fuel energy',
+    keys, series, axis: (d) => d + '%', unit: '% of energy', fmt: p1, title: 'Biofuel share of road fuel energy',
     head: (k) => (R ? `12 months to ${mLabel(k)}` : mLabel(k)), tickKeys: years.filter((_, i) => (years.length - 1 - i) % every === 0),
-    tickText: (k) => k.slice(0, 4), H: 260,
+    tickText: (k) => k.slice(0, 4), H: 274,
   });
   const k = M.latest, n = M.months.length - 1, first = M.months[0];
   const tile = (bio, fos, label) => ({
@@ -1425,7 +1438,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI07 Monthly Fuel Consumption for Transport (https://data.cso.ie/table/SEI07), road diesel, petrol, biodiesel, bioethanol and aviation jet kerosene, monthly from January 2016; energy in TJ shown as GWh, volume in kilolitres shown as million litres, emissions in kt CO2eq. Licence: CC BY 4.0; units converted and totals, changes and blend shares worked out here. Data: transport_fuel.csv. Built 2026-12-27.</p>
+<p class="sa-foot">Source: SEAI, SEI07 Monthly Fuel Consumption for Transport (https://data.cso.ie/table/SEI07), road diesel, petrol, biodiesel, bioethanol and aviation jet kerosene, monthly from January 2016; energy in TJ shown as GWh, volume in kilolitres shown as million litres, emissions in kt CO2eq. Licence: CC BY 4.0; units converted and totals, changes and blend shares worked out here. Data: transport_fuel.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
