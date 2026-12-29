@@ -377,7 +377,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 <div id="dash-root">
 <style>.pub-crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 0 16px;font:0.8125rem/1.4 var(--font-anthropic-sans,system-ui,sans-serif);color:var(--color-fg-muted,#6b6a66)}.pub-crumbs a{color:inherit;text-decoration:underline;text-underline-offset:2px}.pub-crumbs a:hover{color:var(--color-fg,inherit)}.pub-crumbs [aria-current]{color:var(--color-fg,inherit)}.pub-crumbs .pub-about{margin-left:auto}</style>
 <nav class="pub-crumbs" aria-label="Breadcrumb"><a href="../../../">opendata research</a> <span aria-hidden="true">›</span> <a href="../">Carbon emissions</a> <span aria-hidden="true">›</span> <span aria-current="page">Ireland&#x27;s Greenhouse Gas Emissions by Sector</span><a class="pub-about" href="../../../about.html">About</a></nav>
-<script id="pub-links">/* publish-dashboard: linked dashboards on the web; links to others become plain text */(() => { const on = new Set(["carbon-emissions/dashboard-emissions-by-industry"]), topic = "carbon-emissions"; const re = /^\.\.\/(?:\.\.\/([a-z0-9-]+)\/)?(dashboard-[a-z0-9-]+)\/standalone\.html/; const fix = (root) => { if (!root.querySelectorAll) return; const all = root.matches && root.matches('a[href]') ? [root] : [...root.querySelectorAll('a[href]')]; for (const a of all) { const m = re.exec(a.getAttribute('href') || ''); if (m && !on.has((m[1] || topic) + '/' + m[2])) a.replaceWith(document.createTextNode(a.textContent)); } }; new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) fix(n); }).observe(document.documentElement, { childList: true, subtree: true }); document.addEventListener('DOMContentLoaded', () => fix(document)); })();</script>
+<script id="pub-links">/* publish-dashboard: linked dashboards on the web; links to others become plain text */(() => { const on = new Set(["carbon-emissions/dashboard-emissions-by-industry", "energy/dashboard-transport-fuel-monthly"]), topic = "carbon-emissions"; const re = /^\.\.\/(?:\.\.\/([a-z0-9-]+)\/)?(dashboard-[a-z0-9-]+)\/standalone\.html/; const fix = (root) => { if (!root.querySelectorAll) return; const all = root.matches && root.matches('a[href]') ? [root] : [...root.querySelectorAll('a[href]')]; for (const a of all) { const m = re.exec(a.getAttribute('href') || ''); if (m && !on.has((m[1] || topic) + '/' + m[2])) a.replaceWith(document.createTextNode(a.textContent)); } }; new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) fix(n); }).observe(document.documentElement, { childList: true, subtree: true }); document.addEventListener('DOMContentLoaded', () => fix(document)); })();</script>
 
 
 <style>
@@ -485,7 +485,7 @@ table.es-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   <header class="es-head" id="overview">
     <h1>Ireland's greenhouse gas emissions by sector</h1>
     <p class="es-lede">Ireland's greenhouse gas emissions year by year: the national total since 1990 by sector, one year's sectors in detail, each sector's own trend, how much each has changed since a year you choose, and a table of every year. Click a column or a point to choose a year; click it again to go back to the latest.</p>
-    <p class="es-note"><b>Related dashboards:</b> <a href="../dashboard-emissions-by-industry/standalone.html">Emissions by industry and gas</a> · <a href="../dashboard-transport-emissions/standalone.html">Transport fuel emissions by month</a></p>
+    <p class="es-note"><b>Related dashboards:</b> <a href="../dashboard-emissions-by-industry/standalone.html">Emissions by industry and gas</a> · <a href="../../energy/dashboard-transport-fuel-monthly/standalone.html?m=kt">Transport fuel emissions by month</a></p>
   </header>
 
   <section class="es-card" id="by-sector">
@@ -906,54 +906,32 @@ dash.calc('wide', {
     const total = rows.pop();
     rows.sort((p, q) => p.d - q.d);
     rows.push(total);
-    const W = box.clientWidth, narrow = W < 620, rh = 44, H = narrow ? 24 + rows.length * rh + 10 : 400;
+    // On a narrow card the name and figure go on a line above the bar, so the bar gets the full width.
+    const W = box.clientWidth, narrow = W < 560, rh = narrow ? 44 : 32, top = 24, H = top + rows.length * rh + 10;
     const svg = d3.select(box).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
       .attr('role', 'img').attr('aria-label', `Change in emissions by sector, ${b.year} to ${last.year}, Mt CO2e`);
-    axisUnit(svg, 'Change in Mt CO2e a year');
+    const ml = narrow ? 0 : 118, pad = narrow ? 0 : 104;
     const lo = Math.min(0, d3.min(rows, (r) => r.d)), hi = Math.max(0, d3.max(rows, (r) => r.d));
-    const fill = (r) => (r.key === 'total' ? 'var(--cds-chart-reference)' : dash.colors[0]);
-    const label = (t) => t.attr('class', 'es-end').attr('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('paint-order', 'stroke');
-    const hover = (sel_, r, px) => sel_.attr('class', 'es-over').attr('fill', 'transparent')
-      .on('pointermove', (event) => {
-        const [mx, my] = d3.pointer(event);
-        tooltip(box, [el('div', 'es-tip-q', `${r.name} · Mt CO2e`), tipRow(null, String(last.year), mt(r.to)), tipRow(null, String(b.year), mt(r.from)), tipRow(null, 'Change', `${signed(r.d)} · ${pct(r.p)}`, 'es-tip-total')], px ?? mx, my, W, H);
-      })
-      .on('pointerleave', () => hideTip(box));
-    if (narrow) {  // horizontal bars, the name and figure on a line above
-      const x = d3.scaleLinear([lo, hi], [0, W - 8]), x0 = x(0), h = 14;
-      svg.append('line').attr('x1', x0).attr('x2', x0).attr('y1', 24).attr('y2', H - 2).attr('stroke', 'var(--cds-chart-axis)');
-      rows.forEach((r, i) => {
-        const cy = 24 + i * rh + rh / 2 + (r.key === 'total' ? 6 : 0), by = cy + 9, x1 = x(r.d), sg = r.d < 0 ? -1 : 1, k = Math.min(4, Math.abs(x1 - x0));
-        if (r.key === 'total') svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', cy - rh / 2 - 2).attr('y2', cy - rh / 2 - 2).attr('stroke', 'var(--cds-chart-grid)');
-        label(svg.append('text')).attr('x', 0).attr('y', cy - 9).attr('dy', '0.32em').text(r.name);
-        svg.append('path').attr('class', 'es-bar').attr('fill', fill(r))
-          .attr('d', `M${x0},${by - h / 2}H${x1 - sg * k}Q${x1},${by - h / 2} ${x1},${by - h / 2 + k}V${by + h / 2 - k}Q${x1},${by + h / 2} ${x1 - sg * k},${by + h / 2}H${x0}Z`);
-        label(svg.append('text')).attr('x', W).attr('y', cy - 9).attr('dy', '0.32em').attr('text-anchor', 'end').text(`${signed(r.d)} (${pct(r.p)})`);
-        hover(svg.append('rect').attr('x', 0).attr('width', W).attr('y', cy - rh / 2).attr('height', rh), r);
-      });
-      return;
-    }
-    // Columns up (a rise) or down (a fall) from zero, the national total set apart on the right. The figure stands at the
-    // column's end, the names in a row at the bottom.
-    // On a middling width the figure and the name each take two lines.
-    const ml = 34, gap = 18, tight = (W - ml - gap) / rows.length < 105, mb = tight ? 42 : 28;
-    const y = d3.scaleLinear([lo, hi], [H - mb - (lo < 0 ? (tight ? 40 : 26) : 0), 26 + (hi > 0 ? (tight ? 38 : 24) : 6)]).nice(6), y0 = y(0);
-    const x = d3.scaleBand(rows.map((r) => r.key), [ml, W - gap]).padding(0.35), left = (r) => x(r.key) + (r.key === 'total' ? gap : 0);
-    const ticks = y.ticks(6), tf = y.tickFormat(6, '+');
-    for (const t of ticks) {
-      svg.append('line').attr('x1', ml).attr('x2', W).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', t ? 'var(--cds-chart-grid)' : 'var(--cds-chart-axis)');
-      svg.append('text').attr('x', ml - 8).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t ? tf(t) : '0');
-    }
-    const sep = left(total) - (x.step() - x.bandwidth() + gap) / 2;
-    svg.append('line').attr('x1', sep).attr('x2', sep).attr('y1', 26).attr('y2', H - 4).attr('stroke', 'var(--cds-chart-axis)').attr('stroke-dasharray', '3 3');
-    for (const r of rows) {
-      const a = left(r), w = x.bandwidth(), cx = a + w / 2, y1 = y(r.d), sg = r.d < 0 ? 1 : -1, k = Math.min(4, Math.abs(y1 - y0));
-      svg.append('path').attr('class', 'es-bar').attr('fill', fill(r)).attr('d', `M${a},${y0}V${y1 - sg * k}Q${a},${y1} ${a + k},${y1}H${a + w - k}Q${a + w},${y1} ${a + w},${y1 - sg * k}V${y0}Z`);
-      const fig = tight ? [signed(r.d), pct(r.p)] : [`${signed(r.d)} (${pct(r.p)})`], name = tight ? twoLines(r.name) : [r.name];
-      fig.forEach((t, i) => label(svg.append('text')).attr('x', cx).attr('y', r.d < 0 ? y1 + 16 + i * 14 : y1 - 7 - (fig.length - 1 - i) * 14).attr('text-anchor', 'middle').text(t));
-      name.forEach((t, i) => svg.append('text').attr('class', 'es-end').attr('x', cx).attr('y', H - mb + 22 + i * 14).attr('text-anchor', 'middle').text(t));
-      hover(svg.append('rect').attr('x', cx - x.step() / 2).attr('width', x.step()).attr('y', 0).attr('height', H), r, cx);
-    }
+    const x = d3.scaleLinear([lo, hi], [ml + (lo < 0 ? pad : 0), W - (hi > 0 && !narrow ? pad : 8)]);
+    svg.append('text').attr('x', 0).attr('y', 10).text('Change in Mt CO2e a year');
+    rows.forEach((r, i) => {
+      const cy = top + i * rh + rh / 2 + (r.key === 'total' ? 6 : 0), h = narrow ? 14 : 18, by = narrow ? cy + 9 : cy, ty = narrow ? cy - 9 : cy, x0 = x(0), x1 = x(r.d), neg = r.d < 0;
+      if (r.key === 'total') svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', cy - rh / 2 - 2).attr('y2', cy - rh / 2 - 2).attr('stroke', 'var(--cds-chart-grid)');
+      svg.append('text').attr('class', 'es-end').attr('x', 0).attr('y', ty).attr('dy', '0.32em').text(r.name);
+      const w = Math.abs(x1 - x0), k = Math.min(4, w), s = neg ? -1 : 1;
+      svg.append('path').attr('fill', r.key === 'total' ? 'var(--cds-chart-reference)' : dash.colors[0])
+        .attr('d', `M${x0},${by - h / 2}H${x1 - s * k}Q${x1},${by - h / 2} ${x1},${by - h / 2 + k}V${by + h / 2 - k}Q${x1},${by + h / 2} ${x1 - s * k},${by + h / 2}H${x0}Z`);
+      svg.append('text').attr('class', 'es-end').attr('x', narrow ? W : x1 + s * 6).attr('y', ty).attr('dy', '0.32em').attr('text-anchor', narrow || neg ? 'end' : 'start')
+        .attr('stroke', 'var(--color-panel)').attr('stroke-width', 4).attr('paint-order', 'stroke').text(`${signed(r.d)} (${pct(r.p)})`);
+      svg.append('rect').attr('x', 0).attr('width', W).attr('y', cy - rh / 2).attr('height', rh).attr('fill', 'transparent')
+        .on('pointermove', (event) => {
+          const [mx, my] = d3.pointer(event);
+          tooltip(box, [el('div', 'es-tip-q', `${r.name} · Mt CO2e`), tipRow(null, String(last.year), mt(r.to)), tipRow(null, String(b.year), mt(r.from)), tipRow(null, 'Change', `${signed(r.d)} · ${pct(r.p)}`, 'es-tip-total')], mx, my, W, H);
+        })
+        .on('pointerleave', () => hideTip(box));
+    });
+    // Behind everything, so the figures' outline keeps it from running through them on a narrow card.
+    svg.insert('line', ':first-child').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', H - 2).attr('stroke', 'var(--cds-chart-axis)');
   }
 
   function renderTable(D) {
