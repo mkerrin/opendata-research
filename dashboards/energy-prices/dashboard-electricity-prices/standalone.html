@@ -844,11 +844,13 @@ dash.calc('monthlySeries', {
   // band (optional): { name, color, values: [[Date, lo, hi]] }, drawn as a tinted area behind the lines.
   // Optional: height (px, else 280/340 by width); xDomain [Date, Date] draws only that period (zoomed),
   // with the y scale fitted to it; returns the plot's left and right margins so a zoom can line up with it.
-  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref, yMin, band, yLabel, height, xDomain }) {
+  // unit: the y-axis unit, drawn above the top tick (the top margin, PT, leaves room for it).
+  function timeLines(box, lines, { yFmt, tipFmt, tipDate, ref, yMin, band, unit, height, xDomain }) {
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
     const W = box.clientWidth;
     const H = height ?? (W < 560 ? 280 : 340);
+    const PT = 26;
     if (xDomain) {
       // Keep one point either side of the period so lines run to the plot's edges.
       const [a, b] = xDomain.map(Number);
@@ -865,12 +867,13 @@ dash.calc('monthlySeries', {
     const yAll = xDomain ? (all.filter(inView).length ? all.filter(inView) : all) : all;
     // Zoomed, the scale fits the values in view rather than starting at zero, so small moves show.
     const yLo = xDomain ? d3.min(yAll, (d) => d[1]) : Math.min(yMin ?? 0, d3.min(bandV, (d) => d[1]) ?? 0);
-    const y = d3.scaleLinear([yLo, Math.max(d3.max(yAll, (d) => d[1]), d3.max(bandV, (d) => d[2]) ?? -Infinity)], [H - 24, 10]).nice(5);
+    const y = d3.scaleLinear([yLo, Math.max(d3.max(yAll, (d) => d[1]), d3.max(bandV, (d) => d[2]) ?? -Infinity)], [H - 24, PT]).nice(5);
     const yTicks = y.ticks(5);
-    const ml = d3.max(yTicks, (t) => measure(yFmt(t))) + 10 + (yLabel ? 18 : 0);
+    const tickW = d3.max(yTicks, (t) => measure(yFmt(t)));
+    const ml = tickW + 10;
     const endText = (l) => l.name;
-    // Optional y-axis title, rotated, centred on the plot height, left of the tick labels.
-    if (yLabel) svg.append('text').attr('class', 'ep-axis-title').attr('transform', `translate(11, ${(10 + H - 24) / 2}) rotate(-90)`).attr('text-anchor', 'middle').text(yLabel);
+    // The axis unit above the top tick, left-aligned with the tick labels.
+    svg.append('text').attr('class', 'ep-yunit').attr('x', ml - 8 - tickW).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text(unit);
     const mr = W < 560 ? 12 : d3.max(lines, (l) => measure(endText(l), 'ep-end')) + 16;
     const x = d3.scaleTime(xDomain ?? d3.extent(all, (d) => d[0]), [ml, W - mr]);
     for (const t of yTicks) {
@@ -905,7 +908,7 @@ dash.calc('monthlySeries', {
       if (W >= 560) svg.append('text').attr('class', 'ep-end').attr('x', e.x + 8).attr('y', e.y).attr('dy', '0.32em').text(endText(e.l));
     }
     const dates = [...new Set(all.filter(inView).map((d) => +d[0]))].sort((a, b) => a - b);
-    const rule = svg.append('line').attr('y1', 10).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    const rule = svg.append('line').attr('y1', PT).attr('y2', H - 24).attr('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
     svg.append('rect').attr('x', ml - 6).attr('y', 0).attr('width', Math.max(0, W - mr - ml + 12)).attr('height', H - 24).attr('fill', 'transparent')
       .on('pointermove', (event) => {
         const [mx] = d3.pointer(event);
@@ -996,7 +999,7 @@ dash.calc('monthlySeries', {
       rwFocus = null;
       f?.focus();
     }
-    const opts = { yFmt: (t) => d3.format(',.0f')(t), tipFmt: (v) => d3.format(',.1f')(v), tipDate: monthFmt, ref: 100, yLabel: 'Index, January 2021 = 100' };
+    const opts = { yFmt: (t) => d3.format(',.0f')(t), tipFmt: (v) => d3.format(',.1f')(v), tipDate: monthFmt, ref: 100, unit: 'Index, January 2021 = 100' };
     timeLines(root.querySelector('#ep-rw'), shown, opts);
     rwModal.lines = shown; rwModal.opts = opts;
     rwModal.draw();
@@ -1123,7 +1126,7 @@ dash.calc('monthlySeries', {
 </script>
 
 
-<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-27.</p>
+<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
