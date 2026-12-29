@@ -34755,10 +34755,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 </style>
 
 <div class="gs">
-  <header class="gs-head" id="summary">
+  <header class="gs-head" id="overview">
     <h1>Local government council budgets</h1>
-    <p>What Ireland's councils plan to spend on day-to-day services: every council's adopted budget by division each year since 2013, each council's budget in a year, one council's budget over time, its divisions, and the services within them. Click a bar or column to filter the charts below it.</p>
-    <p>Councils adopted budgets of €<span id="hd-total" class="dash-skeleton">—</span>bn of day-to-day spending for <span id="hd-year" class="dash-skeleton">—</span>, <span id="hd-chg" class="dash-skeleton">—</span> on the year before. Housing and building is <span id="hd-housing" class="dash-skeleton">—</span> of it, and <span id="hd-top" class="dash-skeleton">—</span> has the largest budget, €<span id="hd-topv" class="dash-skeleton">—</span>m.</p>
+    <p>What Ireland's councils plan to spend on day-to-day services: every council's adopted budget by division each year since 2013, each council's budget in a year, one council's budget over time, its divisions, and the services within them.</p>
+    <p class="note"><b>Filters:</b> click a bar or column to filter the charts below it.</p>
     <p class="note"><b>Related dashboards:</b> <a href="../dashboard-gov-spending/standalone.html">spending and revenue</a> · <a href="../dashboard-housing/standalone.html#councils">housing budgets of councils</a> · <a href="../dashboard-transport/standalone.html#council-roads">council roads budgets</a>.</p>
   </header>
 
@@ -34781,6 +34781,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Budgeted spending, <span id="at-year">—</span></div><div class="val">€<span id="at-total" class="dash-skeleton">—</span>bn</div><div class="sub"><b id="at-chg">—</b> on the year before</div></div>
         <div class="gs-hl gs-tile"><div class="lbl">Income, <span id="at-year2">—</span></div><div class="val">€<span id="at-inc" class="dash-skeleton">—</span>bn</div><div class="sub">net <b id="at-net">—</b>, met mainly from rates and property tax</div></div>
+        <div class="gs-hl gs-tile"><div class="lbl">Housing and building, <span id="at-year3">—</span></div><div class="val"><span id="at-hs" class="dash-skeleton">—</span></div><div class="sub">of the total, €<b id="at-hv">—</b>bn</div></div>
       </div>
     </div>
     <div class="gs-chart dash-skeleton" id="at-plot" data-source="budgets"></div>
@@ -34832,7 +34833,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
-    <p class="note">The council chosen above, in the year chosen there: its budget for each of the eight service divisions, € million. Click a division to list only its services below; click it again to list them all. Choose more <b>Years</b> to put each division's budget beside the 3 or 5 years before it, or either side of it with the chosen year in the centre: the chosen year is solid, the others lighter, earliest lightest, with the change from the first year to the last above each group.</p>
+    <p class="note">The council chosen above, in the year chosen there: its budget for each of the eight service divisions, € million. Click a division to list only its services below; click it again to list them all. Choose more <b>Years</b> to put each division's budget beside the 3 or 5 years before it, or either side of it with the chosen year in the centre: the chosen year is solid, the others lighter, earliest lightest, with the change from the first year to the last above each group. The choice also applies to the services below.</p>
     <p class="note gs-src-line">Sources: <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -34864,7 +34865,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
       <div class="gs-seg" id="sv-unpick" hidden><button type="button" id="sv-none" title="Clear the services chosen">✕ Clear chosen</button></div>
     </div>
-    <p class="note">The council chosen above, in the year chosen there: its budget for each service, € million, coloured by division. Services are the lines of a council budget, the same for every council (A01 is the maintenance and improvement of council homes, for example). Hover a column for its income and net cost. Click columns, or tick them under <b>Choose services</b> (a division's box ticks all its services), to choose services, then <b>Only chosen</b> to show just those, whatever their division. Choose more <b>Years</b> to put each service beside the 3 or 5 years before it, or either side of it with the chosen year in the centre (the chosen year solid, the others lighter); the services are still those of the year chosen, in its order.</p>
+    <p class="note">The council chosen above, in the year chosen there: its budget for each service, € million, coloured by division. Services are the lines of a council budget, the same for every council (A01 is the maintenance and improvement of council homes, for example). Hover a column for its income and net cost. Click columns, or tick them under <b>Choose services</b> (a division's box ticks all its services), to choose services, then <b>Only chosen</b> to show just those, whatever their division. Choose more <b>Years</b> to put each service beside the 3 or 5 years before it, or either side of it with the chosen year in the centre (the chosen year solid, the others lighter); the services are still those of the year chosen, in its order. The choice also applies to the divisions above.</p>
     <p class="note gs-src-line">Sources: <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -34882,7 +34883,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="gs-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-local-authority-and-regional-assembly-annual-budgets"><td><a class="gs-src-id" href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></td><td>Department of Housing, Local Government and Heritage, <a href="https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets">local authority and regional assembly annual budgets</a></td><td class="gs-src-used"><a href="#summary">Headline</a><br><a href="#all-years">All councils' budgets by division</a><br><a href="#councils">Budgets by council</a><br><a href="#council">One council</a><br><a href="#divisions">Divisions</a><br><a href="#services">Services</a></td><td>Annual, €, 2013 to 2026: each council's and the regional assemblies' adopted revenue budget, expenditure and income by service division (A to H) and service. 14 workbooks combined by housing_budgets.py, cut by make_council_budgets_data.py. Downloaded 2026-12-11.</td><td class="gs-src-date">2026-09-01</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><span class="gs-src-sub">credit the Department of Housing, Local Government and Heritage; indicate changes; share adapted data under the same licence</span></td></tr>
+          <tr id="src-local-authority-and-regional-assembly-annual-budgets"><td><a class="gs-src-id" href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></td><td>Department of Housing, Local Government and Heritage, <a href="https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets">local authority and regional assembly annual budgets</a></td><td class="gs-src-used"><a href="#all-years">All councils' budgets by division</a><br><a href="#councils">Budgets by council</a><br><a href="#council">One council</a><br><a href="#divisions">Divisions</a><br><a href="#services">Services</a></td><td>Annual, €, 2013 to 2026: each council's and the regional assemblies' adopted revenue budget, expenditure and income by service division (A to H) and service. 14 workbooks combined by housing_budgets.py, cut by make_council_budgets_data.py. Downloaded 2026-12-11.</td><td class="gs-src-date">2026-09-01</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><span class="gs-src-sub">credit the Department of Housing, Local Government and Heritage; indicate changes; share adapted data under the same licence</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -34966,7 +34967,10 @@ function empty(el, text) {
   p.textContent = text;
   el.appendChild(p);
 }
-function yAxis(svg, y, W, m, fmt) {
+// Tick labels and grid lines, with the axis unit above the top tick (m.t leaves room for it).
+function yAxis(svg, y, W, m, fmt, unit) {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)')
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -35043,19 +35047,19 @@ function fillCouncils(id, current, former, chosen) {
 }
 
 // Stacked columns, one per year, by division; clickable.
-function stackYears(el, rows, { fmt, axis, selected, onClick, H = 300, title }) {
+function stackYears(el, rows, { fmt, axis, unit, selected, onClick, H = 300, title }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const used = DIVS.filter((s) => rows.some((r) => (r[s.key] || 0) > 0));
   const lg = document.createElement('div'); lg.className = 'gs-legend'; legend(lg, used); el.appendChild(lg);
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const W = Math.max(320, el.clientWidth || 700);
-  const m = { t: 10, r: 8, b: 24, l: 40 };
+  const m = { t: 26, r: 8, b: 24, l: 40 };
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title || '');
   const tot = (r) => d3.sum(used, (s) => Math.max(0, r[s.key] || 0));
   const y = d3.scaleLinear([0, d3.max(rows, tot) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   const x = d3.scaleBand(rows.map((r) => r.year), [m.l, W - m.r]).padding(0.18);
   const every = Math.ceil(rows.length / Math.max(4, Math.floor((W - m.l) / 46)));
   svg.append('g').selectAll('text').data(rows.filter((r, i) => (rows.length - 1 - i) % every === 0)).join('text')
@@ -35158,7 +35162,7 @@ function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinit
   const maxc = narrow ? 22 : 34;
   const flat = Math.min(maxStep, (avail - 60) / items.length) >= flatMin;
   const H = flat ? (narrow ? 300 : 340) + maxLines * 14 : (narrow ? 390 : 470);
-  const m = { t: 18, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 130 : 190), l: 48 };  // room for a 34-character name at 50°
+  const m = { t: 34, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 130 : 190), l: 48 };  // room for a 34-character name at 50°
   const W = Math.max(avail, m.l + m.r + items.length * (years ? 10 + 5 * years.length : 18));
   const wrap = document.createElement('div'); wrap.className = 'gs-colwrap'; el.appendChild(wrap);
   const holder = document.createElement('div'); holder.style.position = 'relative';
@@ -35168,7 +35172,7 @@ function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinit
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', label);
   const top = (d) => (years ? d3.max(d.vals, (v) => Math.max(0, v)) || 0 : d.total);
   const y = d3.scaleLinear([0, d3.max(items, top) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, (d) => '€' + d3.format(',')(d) + 'm');
+  yAxis(svg, y, W, m, (d) => '€' + d3.format(',')(d) + 'm', '€ million');
   const x0 = flat || !items.length ? m.l : Math.max(m.l, Math.min(maxc, items[0].label.length) * 6.3 * Math.cos(Math.PI * 50 / 180) - 6);
   const x = d3.scaleBand(items.map((d) => d.key), [x0, Math.min(W - m.r, x0 + items.length * maxStep)]).padding(0.2);
   const t = tooltip(holder);
@@ -35268,20 +35272,13 @@ function state(M) {
   const council = p.c && (M.current.includes(p.c) || M.former.includes(p.c)) ? p.c : ALL;
   const div = DIV[p.dv] ? p.dv : '';
   const pick = new Set((p.ss || '').split(',').filter((c) => /^[A-H]\d{2}$/.test(c)));
-  return { year, council, div, all: p.sa === '1', dtr: p.dtr === '1' ? 'b3' : p.dtr || '', str: p.str === '1' ? 'b3' : p.str || '', pick, only: p.so === '1' && pick.size > 0 };
+  const tr = p.tr ?? (p.dtr || p.str || '');  // years shown, shared by #divisions and #services; dtr and str are from older links
+  return { year, council, div, all: p.sa === '1', trend: tr === '1' ? 'b3' : tr, pick, only: p.so === '1' && pick.size > 0 };
 }
 const series = (M, council) => M.years.map((y) => (council === ALL ? M.all.get(y) : M.cy.get(y + '|' + council))).filter(Boolean);
 const one = (M, year, council) => (council === ALL ? M.all.get(year) : M.cy.get(year + '|' + council));
 const scrollTo = (id) => document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
 const divParts = (r) => DIVS.map((d) => ({ v: r[d.key], color: dash.colors[d.c] }));
-
-function renderHeadline(M) {
-  const L = M.all.get(M.latest), P = M.all.get(String(+M.latest - 1));
-  setText('hd-total', (L.total / 1000).toFixed(2)); setText('hd-year', M.latest); setText('hd-chg', P ? chg(L.total, P.total) : '–');
-  setText('hd-housing', pct(L.A, L.total));
-  const top = M.current.map((c) => M.cy.get(M.latest + '|' + c)).sort((a, b) => b.total - a.total)[0];
-  setText('hd-top', top.council); setText('hd-topv', m1(top.total));
-}
 
 function renderAllYears(M, S) {
   const el = document.getElementById('at-plot');
@@ -35290,11 +35287,12 @@ function renderAllYears(M, S) {
     for (const d of DIVS) o[d.key] = r[d.key] / 1000;
     return o;
   });
-  stackYears(el, rows, { fmt: (v) => '€' + v.toFixed(2) + 'bn', axis: (d) => '€' + d + 'bn', selected: S.year, title: "All councils' budgets by division",
+  stackYears(el, rows, { fmt: (v) => '€' + v.toFixed(2) + 'bn', axis: (d) => '€' + d + 'bn', unit: '€ billion', selected: S.year, title: "All councils' budgets by division",
     onClick: (r) => dash.setParams({ y: r.year }) });
   const Y = M.all.get(S.year), P = M.all.get(String(+S.year - 1));
-  setText('at-year', S.year); setText('at-year2', S.year);
+  setText('at-year', S.year); setText('at-year2', S.year); setText('at-year3', S.year);
   setText('at-total', (Y.total / 1000).toFixed(2)); setText('at-chg', P ? chg(Y.total, P.total) : '–');
+  setText('at-hs', pct(Y.A, Y.total)); setText('at-hv', (Y.A / 1000).toFixed(2));
   setText('at-inc', (Y.income / 1000).toFixed(2)); setText('at-net', '€' + ((Y.total - Y.income) / 1000).toFixed(2) + 'bn');
 }
 
@@ -35330,7 +35328,7 @@ function renderCouncil(M, S) {
   fillOptions('cn-year', [...M.years].reverse(), S.year, (y) => y + ' budget');
   document.getElementById('cn-h').textContent = S.council;
   const rows = series(M, S.council).map((r) => ({ ...r, label: `${S.council}, ${r.year} budget` }));
-  stackYears(el, rows, { fmt: mFmt, axis: (d) => '€' + d3.format(',')(d) + 'm', selected: S.year, title: S.council + ' budget by division',
+  stackYears(el, rows, { fmt: mFmt, axis: (d) => '€' + d3.format(',')(d) + 'm', unit: '€ million', selected: S.year, title: S.council + ' budget by division',
     onClick: (r) => dash.setParams({ y: r.year }) });
   const Y = one(M, S.year, S.council), P = one(M, String(+S.year - 1), S.council);
   setText('cnt-year', S.year); setText('cnt-year2', S.year);
@@ -35371,8 +35369,8 @@ function renderDivisions(M, S) {
   if (!Y || !Y.total) { empty(el, `${S.council} has no budget for ${S.year}.`); for (const id of ['dvt-top', 'dvt-name', 'dvt-share']) setText(id, '–'); return; }
   const inc = new Map(DIVS.map((d) => [d.key, 0]));
   for (const r of M.rows) if (r.year === S.year && (S.council === ALL || r.council === S.council)) inc.set(r.division_code, inc.get(r.division_code) + Number(r.income) / 1e6);
-  const yrs = trendYears(M, S.year, S.dtr);
-  setYearsPick('dv', S.dtr);
+  const yrs = trendYears(M, S.year, S.trend);
+  setYearsPick('dv', S.trend);
   if (yrs) document.getElementById('dv-h').textContent = `Divisions: ${S.council}, ${span(yrs)}`;
   const items = DIVS.filter((d) => Y[d.key] !== 0).map((d) => ({ key: d.key, label: d.name, total: Y[d.key], income: inc.get(d.key), parts: [{ v: Y[d.key], color: dash.colors[d.c] }],
     vals: yrs && yrs.map((yr) => { const o = one(M, yr, S.council); return o ? o[d.key] : 0; }) }));
@@ -35430,8 +35428,8 @@ function renderChooser(M, S, by) {
 function renderServices(M, S) {
   const el = document.getElementById('sv-plot');
   const by = svcTotals(M, S.year, S.council);
-  const yrs = trendYears(M, S.year, S.str);
-  setYearsPick('sv', S.str);
+  const yrs = trendYears(M, S.year, S.trend);
+  setYearsPick('sv', S.trend);
   const past = yrs && yrs.map((yr) => (yr === S.year ? by : svcTotals(M, yr, S.council)));
   const valsOf = (codes) => past.map((mp) => d3.sum(codes, (c) => (mp.get(c) || { total: 0 }).total));
   const budget = d3.sum([...by.values()], (o) => o.total);
@@ -35482,7 +35480,6 @@ function render() {
   if (b.status !== 'ok' || !b.data.length) return;
   const M = model(b.data, s.status === 'ok' ? s.data : []);
   const S = state(M);
-  renderHeadline(M);
   renderAllYears(M, S);
   renderCouncils(M, S);
   renderCouncil(M, S);
@@ -35502,7 +35499,7 @@ document.getElementById('cn-council').addEventListener('change', (ev) => {
 });
 document.getElementById('sv-top').addEventListener('click', () => dash.setParams({ sa: '' }));
 document.getElementById('sv-all').addEventListener('click', () => dash.setParams({ sa: '1' }));
-for (const [pre, key] of [['dv', 'dtr'], ['sv', 'str']]) document.getElementById(pre + '-years').addEventListener('change', (ev) => dash.setParams({ [key]: ev.target.value }));
+for (const pre of ['dv', 'sv']) document.getElementById(pre + '-years').addEventListener('change', (ev) => dash.setParams({ tr: ev.target.value }));
 document.getElementById('sv-every').addEventListener('click', () => dash.setParams({ so: '' }));
 document.getElementById('sv-only').addEventListener('click', () => dash.setParams({ so: '1' }));
 document.getElementById('sv-none').addEventListener('click', () => dash.setParams({ ss: '', so: '' }));
@@ -35511,7 +35508,7 @@ document.getElementById('sv-clear').addEventListener('click', () => dash.setPara
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike). Data: budgets.csv, services.csv. Built 2026-12-20.</p>
+<p class="sa-foot">Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike). Data: budgets.csv, services.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
