@@ -1,9 +1,9 @@
 {
   "title": "Fuel consumption in detail",
-  "summary": "Every fuel Ireland's final energy users take in, in the full fuel detail behind the energy balance, from 1990: a sector-by-fuel grid for a chosen year (sectors, or sectors with their sub-sectors, as energy or as each row's share), one sector or sub-sector's energy over time stacked by fuel, or any sub-sectors ticked and added together, the same sectors broken down by fuel in a chosen year or the 3 or 5 years before or around it, with a chosen fuel at the bottom, one fuel split by the sectors that use it, small multiples of the newer renewables (heat pumps' ambient heat, biodiesel, bioethanol, solar thermal, biogas and renewable waste), each opening in a larger window, and road transport by vehicle type and fuel. Clicking a cell, fuel, panel or bar follows it in the other charts.",
+  "summary": "Every fuel Ireland's final energy users take in, in the full fuel detail behind the energy balance, from 1990: one sector or sub-sector's energy over time stacked by fuel with a chosen fuel at the bottom, or any sub-sectors ticked and added together, the same sectors broken down by fuel in a chosen year or the 3 or 5 years before or around it, a sector-by-fuel grid for a chosen year (sectors, or sectors with their sub-sectors, as energy or as each row's share), one fuel split by the sectors that use it, small multiples of the newer renewables (heat pumps' ambient heat, biodiesel, bioethanol, solar thermal, biogas and renewable waste), each opening in a larger window, and road transport by vehicle type and fuel. Clicking a cell, fuel, panel or bar follows it in the other charts.",
   "artifact_url": null,
-  "page_version": 1,
-  "saved_at": "2026-12-25",
+  "page_version": 2,
+  "saved_at": "2026-12-29",
   "attribution": "Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here.",
   "datasets": {
     "fuel_use": {
@@ -21,14 +21,10 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy/dashboard-fuel-consumption/",
-    "published_at": "2026-12-27",
-    "page_version": 1,
+    "published_at": "2026-12-29",
+    "page_version": 2,
     "topic_title": "Energy",
     "sections": [
-      {
-        "id": "sector-fuel",
-        "heading": "Sectors by fuel"
-      },
       {
         "id": "sector-fuel-trend",
         "heading": "One sector by fuel"
@@ -36,6 +32,10 @@
       {
         "id": "sector-fuels",
         "heading": "Fuels used by the chosen sectors"
+      },
+      {
+        "id": "sector-fuel",
+        "heading": "Sectors by fuel"
       },
       {
         "id": "one-fuel",

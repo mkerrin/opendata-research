@@ -9323,7 +9323,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
-.gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gs-card .note a, .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -9401,35 +9401,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 <div class="gs">
   <header class="gs-head" id="overview">
     <h1>Fuel consumption in detail</h1>
-    <p>Every fuel Ireland's users take in, in SEAI's full fuel detail, from 1990: each sector and sub-sector's use of each fuel in one year, any sectors' fuels over time, the same sectors' fuels in one year or several side by side, one fuel across every sector, the rise of the newer renewables (heat pumps, biofuels, solar thermal, biogas), and road transport by vehicle type and fuel. Click a cell, column or bar to follow it in the charts below.</p>
+    <p>Every fuel Ireland's users take in, in SEAI's full fuel detail, from 1990: any sectors' fuels over time, the same sectors' fuels in one year or several side by side, each sector and sub-sector's use of each fuel in one year, one fuel across every sector, the rise of the newer renewables (heat pumps, biofuels, solar thermal, biogas), and road transport by vehicle type and fuel. Click a cell, column or bar to follow it in the other charts.</p>
     <p class="note"><b>Related dashboards:</b> <a href="../dashboard-energy-use-ireland/standalone.html">Ireland's energy balance</a> (the same sector totals, with fuels grouped) · <a href="../dashboard-energy-in-ireland/standalone.html">Energy in Ireland, 1990 to 2025</a>.</p>
   </header>
-
-  <section class="gs-card" id="sector-fuel">
-    <div class="gs-card-top">
-      <div class="gs-card-main">
-    <div class="gs-cardhead">
-      <h2 id="hm-h">Sectors by fuel</h2>
-      <label class="gs-pick">Year <select id="hm-year" aria-label="Year"></select></label>
-      <div class="gs-seg" role="group" aria-label="Rows shown">
-        <button type="button" id="hm-sec" aria-pressed="true">Sectors</button>
-        <button type="button" id="hm-sub" aria-pressed="false">Sub-sectors</button>
-      </div>
-      <div class="gs-seg" role="group" aria-label="Show cells as">
-        <button type="button" id="hm-twh" aria-pressed="true">TWh</button>
-        <button type="button" id="hm-pct" aria-pressed="false">% of row</button>
-      </div>
-    </div>
-    <p class="note">Each sector's final energy from each fuel in the chosen year, TWh: the darker the cell, the more energy. <b>Sub-sectors</b> adds industry's sub-sectors, transport's modes and the services activities (from 2009) under their sectors. <b>% of row</b> gives each fuel as a share of that row's energy instead. The coloured strip under the fuel names marks the fuel groups used on the Ireland's energy balance page; fuels no sector used that year are left out. Click a cell to see that use over time below, or a fuel's name to see every sector's use of it.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
-      </div>
-      <div class="gs-card-tiles" aria-label="Highlights">
-        <div class="gs-hl gs-tile"><div class="lbl">Largest single use, <span id="hmt-year">—</span></div><div class="val"><span id="hmt-v" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="hmt-name">—</b>, <b id="hmt-share">—</b> of all final energy</div></div>
-      </div>
-    </div>
-    <div class="gs-scale" id="hm-scale"></div>
-    <div class="gs-chart dash-skeleton" id="hm-plot" data-source="fuel_use" style="min-height: 0"></div>
-  </section>
 
   <section class="gs-card" id="sector-fuel-trend">
     <div class="gs-card-top">
@@ -9450,7 +9424,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
       <div class="gs-seg" id="ct-unpick" hidden><button type="button" id="ct-none" title="Clear the sub-sectors chosen">✕ Clear chosen</button></div>
     </div>
-    <p class="note">Everything the chosen sectors or sub-sectors used each year, added together, TWh, stacked by fuel and coloured by fuel group. The chosen fuel is solid at the bottom of each column, the other fuels lighter above it; <b>% of its energy</b> gives each fuel's share of that year's total, so the columns reach 100%. Click fuel groups in the legend to choose all their fuels, any number together; click one again to take it out. The sector is the one chosen in the grid above (a row, a cell or a road bar; all sectors at first), which ticks its sub-sectors under <b>Choose sub-sectors</b>. To compare any sectors and sub-sectors, tick them there (a sector's own box ticks all its parts; a whole sector uses SEAI's own total): the chart then shows just those, added together (<b>Only chosen</b>); the first button shows the sector again. Pick the fuel by clicking a cell above, a fuel in a column, or a fuel in the card below; <b>✕ No fuel</b> unselects it, showing every fuel at full colour. Click elsewhere in a column to choose that year for the whole page, and again to unselect it.</p>
+    <p class="note">Everything the chosen sectors or sub-sectors used each year, added together, TWh, stacked by fuel and coloured by fuel group. The chosen fuel is solid at the bottom of each column, the other fuels lighter above it; <b>% of its energy</b> gives each fuel's share of that year's total, so the columns reach 100%. Click fuel groups in the legend to choose all their fuels, any number together; click one again to take it out. The sector is the one chosen in the <a href="#sector-fuel">Sectors by fuel</a> grid below (a row or a cell) or by a road bar (all sectors at first), which ticks its sub-sectors under <b>Choose sub-sectors</b>. To compare any sectors and sub-sectors, tick them there (a sector's own box ticks all its parts; a whole sector uses SEAI's own total): the chart then shows just those, added together (<b>Only chosen</b>); the first button shows the sector again. Pick the fuel by clicking a fuel in a column, a fuel in the next card, or a cell in the grid; <b>✕ No fuel</b> unselects it, showing every fuel at full colour. Click elsewhere in a column to choose that year for the whole page, and again to unselect it.</p>
     <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
     <p class="note"><button type="button" class="gs-linkbtn" id="ct-all">See every sector's use of this fuel</button></p>
       </div>
@@ -9472,7 +9446,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
-    <p class="note">The sector chosen above, or the sub-sectors ticked there with <b>Only chosen</b>, broken down by fuel in the chosen year, TWh: a column per fuel coloured by fuel group, largest first. <b>Years</b> shows 3 or 5 years before or around it as columns side by side (older years lighter) with the change over the span above each fuel. Click a fuel to make it the chosen fuel in the chart above; click it again to unselect it.</p>
+    <p class="note">The sector shown above, or the sub-sectors ticked there with <b>Only chosen</b>, broken down by fuel in the chosen year, TWh: a column per fuel coloured by fuel group, largest first. <b>Years</b> shows 3 or 5 years before or around it as columns side by side (older years lighter) with the change over the span above each fuel. Click a fuel to make it the chosen fuel in the chart above; click it again to unselect it.</p>
     <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -9482,6 +9456,32 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     </div>
     <div class="gs-legend" id="sf-legend"></div>
     <div class="gs-chart dash-skeleton" id="sf-plot" data-source="fuel_use" style="min-height: 0"></div>
+  </section>
+
+  <section class="gs-card" id="sector-fuel">
+    <div class="gs-card-top">
+      <div class="gs-card-main">
+    <div class="gs-cardhead">
+      <h2 id="hm-h">Sectors by fuel</h2>
+      <label class="gs-pick">Year <select id="hm-year" aria-label="Year"></select></label>
+      <div class="gs-seg" role="group" aria-label="Rows shown">
+        <button type="button" id="hm-sec" aria-pressed="true">Sectors</button>
+        <button type="button" id="hm-sub" aria-pressed="false">Sub-sectors</button>
+      </div>
+      <div class="gs-seg" role="group" aria-label="Show cells as">
+        <button type="button" id="hm-twh" aria-pressed="true">TWh</button>
+        <button type="button" id="hm-pct" aria-pressed="false">% of row</button>
+      </div>
+    </div>
+    <p class="note">Each sector's final energy from each fuel in the chosen year, TWh: the darker the cell, the more energy. <b>Sub-sectors</b> adds industry's sub-sectors, transport's modes and the services activities (from 2009) under their sectors. <b>% of row</b> gives each fuel as a share of that row's energy instead. The coloured strip under the fuel names marks the fuel groups used on the Ireland's energy balance page; fuels no sector used that year are left out. Click a cell to see that use over time in <a href="#sector-fuel-trend">One sector by fuel</a> above, or a fuel's name to see every sector's use of it below.</p>
+    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
+      </div>
+      <div class="gs-card-tiles" aria-label="Highlights">
+        <div class="gs-hl gs-tile"><div class="lbl">Largest single use, <span id="hmt-year">—</span></div><div class="val"><span id="hmt-v" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="hmt-name">—</b>, <b id="hmt-share">—</b> of all final energy</div></div>
+      </div>
+    </div>
+    <div class="gs-scale" id="hm-scale"></div>
+    <div class="gs-chart dash-skeleton" id="hm-plot" data-source="fuel_use" style="min-height: 0"></div>
   </section>
 
   <section class="gs-card" id="one-fuel">
@@ -9564,7 +9564,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="gs-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-SEI06"><td><a class="gs-src-id" href="#src-SEI06">SEI06</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI06">SEI06 Fuel Consumption (ktoe)</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei06-fuel-consumption-ktoe">data.gov.ie</a></td><td class="gs-src-used"><a href="#sector-fuel">Sectors by fuel</a><br><a href="#sector-fuel-trend">One sector by fuel</a><br><a href="#sector-fuels">Fuels used by the chosen sectors</a><br><a href="#one-fuel">One fuel, every sector</a><br><a href="#new-renewables">The newer renewables</a><br><a href="#road">Road transport by vehicle and fuel</a></td><td>Ireland, annual, 1990 to 2025. Final energy consumption: industry by 14 sub-sectors, transport by 10 modes (4 road vehicle types, unspecified road fuel, fuel tourism, rail, domestic and international aviation, navigation), homes, commercial services by 6 activities and public services by 4 (activities from 2009), agriculture and fisheries; each by SEAI's most detailed fuels (24 used, of 44 listed, the rest being sums or never used by final consumers). SEAI publishes it in thousand tonnes of oil equivalent (ktoe), shown here as TWh (1 ktoe = 11.63 GWh). Cut by make_sei06_data.py, which keeps only the most detailed fuels and checks every sum row against its parts. Downloaded 2026-12-25.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei06-fuel-consumption-ktoe">data.gov.ie record</a>)</span></td></tr>
+          <tr id="src-SEI06"><td><a class="gs-src-id" href="#src-SEI06">SEI06</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI06">SEI06 Fuel Consumption (ktoe)</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei06-fuel-consumption-ktoe">data.gov.ie</a></td><td class="gs-src-used"><a href="#sector-fuel-trend">One sector by fuel</a><br><a href="#sector-fuels">Fuels used by the chosen sectors</a><br><a href="#sector-fuel">Sectors by fuel</a><br><a href="#one-fuel">One fuel, every sector</a><br><a href="#new-renewables">The newer renewables</a><br><a href="#road">Road transport by vehicle and fuel</a></td><td>Ireland, annual, 1990 to 2025. Final energy consumption: industry by 14 sub-sectors, transport by 10 modes (4 road vehicle types, unspecified road fuel, fuel tourism, rail, domestic and international aviation, navigation), homes, commercial services by 6 activities and public services by 4 (activities from 2009), agriculture and fisheries; each by SEAI's most detailed fuels (24 used, of 44 listed, the rest being sums or never used by final consumers). SEAI publishes it in thousand tonnes of oil equivalent (ktoe), shown here as TWh (1 ktoe = 11.63 GWh). Cut by make_sei06_data.py, which keeps only the most detailed fuels and checks every sum row against its parts. Downloaded 2026-12-25.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei06-fuel-consumption-ktoe">data.gov.ie record</a>)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -9578,9 +9578,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <li><b>Units</b>: SEAI publishes whole ktoe; 1 ktoe = 11.63 GWh, so each figure is rounded to about ±6 GWh.</li>
           <li><b>2025 figures are SEAI's first estimates</b> and may be revised.</li>
         </ul>
-        <p class="gs-notes-h"><a href="#sector-fuel">Sectors by fuel</a>, <a href="#sector-fuel-trend">one sector, one fuel</a></p>
+        <p class="gs-notes-h"><a href="#sector-fuel-trend">One sector by fuel</a>, <a href="#sector-fuel">sectors by fuel</a></p>
         <ul class="gs-notes">
-          <li><b>Sub-sectors add up to a little more than their sector.</b> SEI06 rounds small sub-sector figures up (many are 1 ktoe), so industry's sub-sectors used 24 ktoe of biodiesel in 2025 against 13 ktoe for industry as published. Each row here shows SEI06's own figure, so sector rows and totals match the published sector figures; don't add the sub-sector rows up to get a sector.</li>
+          <li><b>Sub-sectors add up to a little more than their sector.</b> SEI06 rounds small sub-sector figures up (many are 1 ktoe), so industry's sub-sectors used 24 ktoe of biodiesel in 2025 against 13 ktoe for industry as published. Each row of the grid shows SEI06's own figure, so sector rows and totals match the published sector figures; don't add the sub-sector rows up to get a sector.</li>
           <li><b>Row totals are SEI06's own</b> ("Sum of all fuel products"); the fuels in a row add up to it within a few ktoe, so shares can add to slightly more or less than 100%.</li>
           <li><b>Services activities start in 2009.</b> Before that, commercial and public services each show one row, "Not split before 2009".</li>
         </ul>
@@ -9676,7 +9676,13 @@ function empty(el, text) {
   el.appendChild(p);
 }
 
-function yAxis(svg, y, W, m, fmt) {
+// The axis unit, above the top tick (m.t leaves room for it).
+function yUnit(svg, unit, size = 'var(--cds-font-size-caption)') {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', size)
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
+}
+function yAxis(svg, y, W, m, fmt, unit) {
+  yUnit(svg, unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -9737,19 +9743,19 @@ function fillOptions(id, values, chosen, label = (v) => v) {
 }
 
 // Stacked columns, one per year, by division; clickable.
-function stackYears(el, rows, { series, fmt, axis, selected, onClick, H = 300, title }) {
+function stackYears(el, rows, { series, fmt, axis, unit, selected, onClick, H = 316, title }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const used = series.filter((s) => rows.some((r) => (r[s.key] || 0) > 0));
   const lg = document.createElement('div'); lg.className = 'gs-legend'; legend(lg, used); el.appendChild(lg);
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const W = Math.max(320, el.clientWidth || 700);
-  const m = { t: 10, r: 8, b: 24, l: 40 };
+  const m = { t: 26, r: 8, b: 24, l: 40 };
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title || '');
   const tot = (r) => d3.sum(used, (s) => Math.max(0, r[s.key] || 0));
   const y = d3.scaleLinear([0, d3.max(rows, tot) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   const x = d3.scaleBand(rows.map((r) => r.year), [m.l, W - m.r]).padding(0.18);
   const every = Math.ceil(rows.length / Math.max(4, Math.floor((W - m.l) / 46)));
   svg.append('g').selectAll('text').data(rows.filter((r, i) => (rows.length - 1 - i) % every === 0)).join('text')
@@ -10035,7 +10041,7 @@ function renderHeat(M, S) {
     svg.append('text').attr('x', r.level === 1 ? 14 : 0).attr('y', mid).attr('dominant-baseline', 'middle').attr('font-size', 'var(--cds-font-size-caption)')
       .attr('fill', r.level === 1 ? 'var(--color-fg-muted)' : 'var(--color-fg)').attr('font-weight', r.level <= 0 || r.key === S.row ? 'var(--cds-font-weight-medium)' : null)
       .style('cursor', 'pointer').text(name).on('click', () => { setRow(r.key); scrollTo('sector-fuel-trend'); })
-      .append('title').text(`${rowName(r.key)}: click to follow it below`);
+      .append('title').text(`${rowName(r.key)}: click to follow it above`);
     fuels.forEach((f, i) => {
       const raw = r.vals.get(f), v = show(r, f), o = op(v);
       const cell = svg.append('rect').attr('x', cx(i) + 1).attr('y', yy + 1).attr('width', colW - 2).attr('height', h - 2).attr('rx', 2)
@@ -10117,12 +10123,12 @@ function renderCell(M, S) {
   }
   if (f) { const key = document.createElement('span'); key.textContent = `· solid: ${f}; lighter: the other fuels`; lg.appendChild(key); }
   el.appendChild(lg);
-  const W = Math.max(320, el.clientWidth || 700), H = 320, m = { t: 10, r: 8, b: 24, l: 40 };
+  const W = Math.max(320, el.clientWidth || 700), H = 336, m = { t: 26, r: 8, b: 24, l: 40 };
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `${name} by fuel${f ? `, ${f} first` : ''}`);
   const y = d3.scaleLinear([0, P ? 100 : d3.max(sum) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, P ? (d) => d + '%' : (d) => d3.format(',')(d));
+  yAxis(svg, y, W, m, P ? (d) => d + '%' : (d) => d3.format(',')(d), P ? '% of its energy' : 'TWh');
   const x = d3.scaleBand(M.years, [m.l, W - m.r]).padding(0.18);
   const every = Math.ceil(M.years.length / Math.max(4, Math.floor((W - m.l) / 46)));
   svg.append('g').selectAll('text').data(M.years.filter((_, i) => (M.years.length - 1 - i) % every === 0)).join('text')
@@ -10195,7 +10201,7 @@ function renderOneFuel(M, S) {
     for (const s of SECTORS) o[s.key] = P ? (all ? (raw[s.key] / all) * 100 : 0) : raw[s.key];
     return o;
   });
-  stackYears(el, rows, { series: SECTORS, fmt: P ? p1 : tFmt, axis: P ? (d) => d + '%' : (d) => d3.format(',')(d), selected: S.picked, title: `${f} by sector`, onClick: (r) => pickYear(r.year) });
+  stackYears(el, rows, { series: SECTORS, fmt: P ? p1 : tFmt, axis: P ? (d) => d + '%' : (d) => d3.format(',')(d), unit: P ? '% of the fuel' : 'TWh', selected: S.picked, title: `${f} by sector`, onClick: (r) => pickYear(r.year) });
   const tot = (y) => rowVal(M, y, ALL, f);
   const Y = tot(S.year);
   setText('oft-name', f); setText('oft-year', S.year); setText('oft-year2', S.year); setText('oft-v', t2(Y));
@@ -10224,9 +10230,10 @@ function renderNew(M, S) {
     p.append(nm, lv); el.appendChild(p);
     const go = () => openNr(s.f);
     p.addEventListener('click', go); p.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
-    const W = Math.max(200, p.clientWidth - 16), H = 110, m = { t: 6, r: 6, b: 18, l: 30 };
+    const W = Math.max(200, p.clientWidth - 16), H = 128, m = { t: 24, r: 6, b: 18, l: 30 };
     const svg = d3.select(p).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('font-family', 'var(--font-anthropic-sans)').attr('aria-hidden', 'true');
     const y = d3.scaleLinear([0, S.nrSame ? gmax : d3.max(s.vals) || 1], [H - m.b, m.t]).nice();
+    yUnit(svg, 'TWh', '10px');
     const ticks = y.ticks(2);
     for (const tk of ticks) {
       svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(tk)).attr('y2', y(tk)).attr('stroke', tk === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
@@ -10286,11 +10293,12 @@ function drawNr(M, S) {
   fig(`Share of all final energy, ${S.year}:`, pct(vals[yi], rowVal(M, S.year, ALL, TOTAL)));
   const el = document.getElementById('nr-mplot'); el.textContent = '';
   const W = Math.max(320, el.clientWidth || 900), H = Math.max(320, Math.min(560, Math.round(window.innerHeight * 0.55)));
-  const m = { t: 12, r: 16, b: 26, l: 48 };
+  const m = { t: 28, r: 16, b: 26, l: 48 };
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('font-family', 'var(--font-anthropic-sans)')
     .attr('role', 'img').attr('aria-label', `${f}, all sectors, each year, TWh`);
   const y = d3.scaleLinear([0, peak || 1], [H - m.b, m.t]).nice();
+  yUnit(svg, 'TWh');
   for (const tk of y.ticks(5)) {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(tk)).attr('y2', y(tk)).attr('stroke', tk === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
     svg.append('text').attr('x', m.l - 6).attr('y', y(tk)).attr('text-anchor', 'end').attr('dominant-baseline', 'middle').attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text(d3.format('~g')(tk));
@@ -10389,14 +10397,14 @@ function cols(el, items, { label, years, current, selected = null, onClick = nul
     years.forEach((yr, i) => { const sp = document.createElement('span'); const k = document.createElement('i'); k.style.background = 'var(--color-fg-muted)'; k.style.opacity = shade(i); sp.append(k, yr); if (yr === current) sp.style.fontWeight = 'var(--cds-font-weight-medium)'; keyEl.appendChild(sp); });
     el.appendChild(keyEl);
   }
-  const H = narrow ? 380 : 420;
-  const m = { t: 22, r: 8, b: narrow ? 120 : 110, l: 40 };
+  const H = narrow ? 394 : 434;
+  const m = { t: 36, r: 8, b: narrow ? 120 : 110, l: 40 };
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', label);
   const all = items.flatMap((d) => d.vals);
   const y = d3.scaleLinear([Math.min(0, d3.min(all)), d3.max(all) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, (v) => d3.format(',')(v));
+  yAxis(svg, y, W, m, (v) => d3.format(',')(v), 'TWh');
   const x = d3.scaleBand(items.map((d) => d.label), [m.l, Math.min(W - m.r, m.l + items.length * (multi ? 30 + 16 * years.length : 80))]).padding(0.22);
   const t = tooltip(holder);
   for (const d of items) {
@@ -10527,7 +10535,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here. Data: fuel_use.csv. Built 2026-12-26.</p>
+<p class="sa-foot">Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here. Data: fuel_use.csv. Built 2026-12-29.</p>
 </div>
 </body>
 </html>
