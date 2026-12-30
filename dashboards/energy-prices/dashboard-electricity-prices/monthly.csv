@@ -1,0 +1,456 @@
+month,series,value
+2015-01,All items,81.8
+2015-01,Retail electricity,54.3
+2015-02,All items,82.3
+2015-02,Retail electricity,54.3
+2015-03,All items,82.8
+2015-03,Retail electricity,54.1
+2015-04,All items,82.8
+2015-04,Retail electricity,53.9
+2015-05,All items,83.1
+2015-05,Retail electricity,53.9
+2015-06,All items,83.3
+2015-06,Retail electricity,53.9
+2015-07,All items,83.1
+2015-07,Retail electricity,53.9
+2015-08,All items,83.4
+2015-08,Retail electricity,53.9
+2015-09,All items,83.1
+2015-09,Retail electricity,53.9
+2015-10,All items,82.9
+2015-10,Retail electricity,53.5
+2015-11,All items,82.6
+2015-11,Retail electricity,52.9
+2015-12,All items,82.6
+2015-12,Retail electricity,52.9
+2016-01,All items,81.9
+2016-01,Retail electricity,52.7
+2016-02,All items,82.2
+2016-02,Retail electricity,52.7
+2016-03,All items,82.5
+2016-03,Retail electricity,52.7
+2016-04,All items,82.7
+2016-04,Retail electricity,52.7
+2016-05,All items,83.2
+2016-05,Retail electricity,52.7
+2016-06,All items,83.7
+2016-06,Retail electricity,52.7
+2016-07,All items,83.5
+2016-07,Retail electricity,52.7
+2016-08,All items,83.4
+2016-08,Retail electricity,50.6
+2016-09,All items,83
+2016-09,Retail electricity,50.6
+2016-10,All items,82.7
+2016-10,Retail electricity,50.9
+2016-11,All items,82.6
+2016-11,Retail electricity,50.9
+2016-12,All items,82.6
+2016-12,Retail electricity,50.9
+2017-01,All items,82.2
+2017-01,Retail electricity,50.9
+2017-02,All items,82.7
+2017-02,Retail electricity,50.9
+2017-03,All items,83.1
+2017-03,Retail electricity,50.9
+2017-04,All items,83.5
+2017-04,Retail electricity,50.9
+2017-05,All items,83.3
+2017-05,Retail electricity,50.9
+2017-06,All items,83.4
+2017-06,Retail electricity,50.9
+2017-07,All items,83.4
+2017-07,Retail electricity,50.9
+2017-08,All items,83.8
+2017-08,Retail electricity,50.9
+2017-09,All items,83.2
+2017-09,Retail electricity,50.9
+2017-10,All items,83.1
+2017-10,Retail electricity,52.1
+2017-11,All items,83
+2017-11,Retail electricity,53.1
+2017-12,All items,82.9
+2017-12,Retail electricity,53.3
+2018-01,All items,82.3
+2018-01,Retail electricity,53.3
+2018-02,All items,83
+2018-02,Retail electricity,54.4
+2018-03,All items,83.3
+2018-03,Retail electricity,54.4
+2018-04,All items,83.2
+2018-04,Retail electricity,54.4
+2018-05,All items,83.7
+2018-05,Retail electricity,54.4
+2018-06,All items,83.7
+2018-06,Retail electricity,54.4
+2018-07,All items,84
+2018-07,Retail electricity,54.9
+2018-08,All items,84.3
+2018-08,Retail electricity,57.6
+2018-09,All items,84
+2018-09,Retail electricity,57.6
+2018-10,All items,83.9
+2018-10,Retail electricity,54.7
+2018-10,Spot price (day-ahead),72.8
+2018-11,All items,83.5
+2018-11,Retail electricity,54.7
+2018-11,Spot price (day-ahead),68.21
+2018-12,All items,83.4
+2018-12,Retail electricity,55.3
+2018-12,Spot price (day-ahead),75.08
+2019-01,All items,82.9
+2019-01,Retail electricity,55.5
+2019-01,Spot price (day-ahead),79.42
+2019-02,All items,83.6
+2019-02,Retail electricity,55.5
+2019-02,Spot price (day-ahead),55.02
+2019-03,All items,84.2
+2019-03,Retail electricity,56
+2019-03,Spot price (day-ahead),49.67
+2019-04,All items,84.5
+2019-04,Retail electricity,57.2
+2019-04,Spot price (day-ahead),49.44
+2019-05,All items,84.4
+2019-05,Retail electricity,57.2
+2019-05,Spot price (day-ahead),49.22
+2019-06,All items,84.6
+2019-06,Retail electricity,57.2
+2019-06,Spot price (day-ahead),43.42
+2019-07,All items,84.5
+2019-07,Retail electricity,57.2
+2019-07,Spot price (day-ahead),49.3
+2019-08,All items,84.9
+2019-08,Retail electricity,57.2
+2019-08,Spot price (day-ahead),46.41
+2019-09,All items,84.7
+2019-09,Retail electricity,57.2
+2019-09,Spot price (day-ahead),43.86
+2019-10,All items,84.5
+2019-10,Retail electricity,57
+2019-10,Spot price (day-ahead),40.64
+2019-11,All items,84.4
+2019-11,Retail electricity,57
+2019-11,Spot price (day-ahead),51.82
+2019-12,All items,84.5
+2019-12,Retail electricity,57
+2019-12,Spot price (day-ahead),45.52
+2020-01,All items,84
+2020-01,Retail electricity,57
+2020-01,Spot price (day-ahead),42.66
+2020-02,All items,84.5
+2020-02,Retail electricity,57
+2020-02,Spot price (day-ahead),33.2
+2020-03,All items,84.8
+2020-03,Retail electricity,57
+2020-03,Spot price (day-ahead),33.48
+2020-04,All items,84.5
+2020-04,Retail electricity,56.3
+2020-04,Spot price (day-ahead),28.16
+2020-05,All items,84
+2020-05,Retail electricity,55.8
+2020-05,Spot price (day-ahead),23.78
+2020-06,All items,84.3
+2020-06,Retail electricity,55.6
+2020-06,Spot price (day-ahead),25.59
+2020-07,All items,84.1
+2020-07,Retail electricity,55.6
+2020-07,Spot price (day-ahead),30.25
+2020-08,All items,84
+2020-08,Retail electricity,55.6
+2020-08,Spot price (day-ahead),36.52
+2020-09,All items,83.7
+2020-09,Retail electricity,55.6
+2020-09,Spot price (day-ahead),44.07
+2020-10,All items,83.3
+2020-10,Retail electricity,59.2
+2020-10,Spot price (day-ahead),47.38
+2020-11,All items,83.5
+2020-11,Retail electricity,59.2
+2020-11,Spot price (day-ahead),44.63
+2020-12,All items,83.7
+2020-12,Retail electricity,59.2
+2020-12,Spot price (day-ahead),58.53
+2021-01,All items,83.8
+2021-01,Retail electricity,59.2
+2021-01,Spot price (day-ahead),78.48
+2021-01,Wholesale electricity,57.8
+2021-02,All items,84.1
+2021-02,Retail electricity,59.2
+2021-02,Spot price (day-ahead),56.99
+2021-02,Wholesale electricity,42.5
+2021-03,All items,84.8
+2021-03,Retail electricity,59.2
+2021-03,Spot price (day-ahead),70.34
+2021-03,Wholesale electricity,53.8
+2021-04,All items,85.3
+2021-04,Retail electricity,61
+2021-04,Spot price (day-ahead),83.93
+2021-04,Wholesale electricity,63.1
+2021-05,All items,85.5
+2021-05,Retail electricity,61
+2021-05,Spot price (day-ahead),98.35
+2021-05,Wholesale electricity,71.4
+2021-06,All items,85.6
+2021-06,Retail electricity,61
+2021-06,Spot price (day-ahead),93.56
+2021-06,Wholesale electricity,70.1
+2021-07,All items,85.9
+2021-07,Retail electricity,61.9
+2021-07,Spot price (day-ahead),143.33
+2021-07,Wholesale electricity,105.8
+2021-08,All items,86.5
+2021-08,Retail electricity,66.1
+2021-08,Spot price (day-ahead),131.04
+2021-08,Wholesale electricity,97
+2021-09,All items,86.8
+2021-09,Retail electricity,67
+2021-09,Spot price (day-ahead),195.23
+2021-09,Wholesale electricity,144.3
+2021-10,All items,87.4
+2021-10,Retail electricity,68.3
+2021-10,Spot price (day-ahead),213.26
+2021-10,Wholesale electricity,158.4
+2021-11,All items,87.9
+2021-11,Retail electricity,71.6
+2021-11,Spot price (day-ahead),201.38
+2021-11,Wholesale electricity,151
+2021-12,All items,88.4
+2021-12,Retail electricity,72.5
+2021-12,Spot price (day-ahead),253.74
+2021-12,Wholesale electricity,184.8
+2022-01,All items,88
+2022-01,Retail electricity,72.5
+2022-01,Spot price (day-ahead),198.7
+2022-01,Wholesale electricity,148.6
+2022-02,All items,88.8
+2022-02,Retail electricity,72.5
+2022-02,Spot price (day-ahead),172.98
+2022-02,Wholesale electricity,129.3
+2022-03,All items,90.5
+2022-03,Retail electricity,72.5
+2022-03,Spot price (day-ahead),292.69
+2022-03,Wholesale electricity,216.4
+2022-04,All items,91.3
+2022-04,Retail electricity,77.9
+2022-04,Spot price (day-ahead),222.54
+2022-04,Wholesale electricity,161.1
+2022-05,All items,92.2
+2022-05,Retail electricity,85.9
+2022-05,Spot price (day-ahead),141.41
+2022-05,Wholesale electricity,105.7
+2022-06,All items,93.4
+2022-06,Retail electricity,85.9
+2022-06,Spot price (day-ahead),180.39
+2022-06,Wholesale electricity,134.2
+2022-07,All items,93.8
+2022-07,Retail electricity,86.6
+2022-07,Spot price (day-ahead),267.21
+2022-07,Wholesale electricity,197.2
+2022-08,All items,93.9
+2022-08,Retail electricity,91.3
+2022-08,Spot price (day-ahead),383.32
+2022-08,Wholesale electricity,286
+2022-09,All items,94
+2022-09,Retail electricity,91.3
+2022-09,Spot price (day-ahead),292.98
+2022-09,Wholesale electricity,209
+2022-10,All items,95.5
+2022-10,Retail electricity,117
+2022-10,Spot price (day-ahead),133.04
+2022-10,Wholesale electricity,100.4
+2022-11,All items,95.8
+2022-11,Retail electricity,117
+2022-11,Spot price (day-ahead),137.04
+2022-11,Wholesale electricity,105.6
+2022-12,All items,95.6
+2022-12,Retail electricity,117.9
+2022-12,Spot price (day-ahead),279.75
+2022-12,Wholesale electricity,204.1
+2023-01,All items,94.8
+2023-01,Retail electricity,117.9
+2023-01,Spot price (day-ahead),163.69
+2023-01,Wholesale electricity,119.7
+2023-02,All items,96.4
+2023-02,Retail electricity,117.9
+2023-02,Spot price (day-ahead),156.59
+2023-02,Wholesale electricity,117.5
+2023-03,All items,97.4
+2023-03,Retail electricity,117.9
+2023-03,Spot price (day-ahead),147.19
+2023-03,Wholesale electricity,107.2
+2023-04,All items,97.9
+2023-04,Retail electricity,117.9
+2023-04,Spot price (day-ahead),126.3
+2023-04,Wholesale electricity,92.7
+2023-05,All items,98.3
+2023-05,Retail electricity,115.7
+2023-05,Spot price (day-ahead),105.66
+2023-05,Wholesale electricity,77.6
+2023-06,All items,99.1
+2023-06,Retail electricity,115.7
+2023-06,Spot price (day-ahead),116.9
+2023-06,Wholesale electricity,86.4
+2023-07,All items,99.3
+2023-07,Retail electricity,114.2
+2023-07,Spot price (day-ahead),141.99
+2023-07,Wholesale electricity,71
+2023-08,All items,99.9
+2023-08,Retail electricity,114.2
+2023-08,Spot price (day-ahead),108.95
+2023-08,Wholesale electricity,78.6
+2023-09,All items,100
+2023-09,Retail electricity,112.8
+2023-09,Spot price (day-ahead),111.9
+2023-09,Wholesale electricity,82.4
+2023-10,All items,100.3
+2023-10,Retail electricity,110.8
+2023-10,Spot price (day-ahead),125.04
+2023-10,Wholesale electricity,92.6
+2023-11,All items,99.5
+2023-11,Retail electricity,100
+2023-11,Spot price (day-ahead),122.74
+2023-11,Wholesale electricity,90.7
+2023-12,All items,100
+2023-12,Retail electricity,100
+2023-12,Spot price (day-ahead),91.22
+2023-12,Wholesale electricity,65.7
+2024-01,All items,98.7
+2024-01,Retail electricity,100
+2024-01,Spot price (day-ahead),99.68
+2024-01,Wholesale electricity,73.7
+2024-02,All items,99.7
+2024-02,Retail electricity,98.6
+2024-02,Spot price (day-ahead),84.84
+2024-02,Wholesale electricity,62.4
+2024-03,All items,100.2
+2024-03,Retail electricity,92.2
+2024-03,Spot price (day-ahead),86.38
+2024-03,Wholesale electricity,64
+2024-04,All items,100.4
+2024-04,Retail electricity,91.7
+2024-04,Spot price (day-ahead),87.99
+2024-04,Wholesale electricity,65.3
+2024-05,All items,100.9
+2024-05,Retail electricity,91.7
+2024-05,Spot price (day-ahead),107.58
+2024-05,Wholesale electricity,79.5
+2024-06,All items,101.3
+2024-06,Retail electricity,91.7
+2024-06,Spot price (day-ahead),108.1
+2024-06,Wholesale electricity,79.5
+2024-07,All items,101.5
+2024-07,Retail electricity,90.7
+2024-07,Spot price (day-ahead),108.29
+2024-07,Wholesale electricity,81.9
+2024-08,All items,101.6
+2024-08,Retail electricity,90.7
+2024-08,Spot price (day-ahead),102.42
+2024-08,Wholesale electricity,74.1
+2024-09,All items,100.7
+2024-09,Retail electricity,90.7
+2024-09,Spot price (day-ahead),113.12
+2024-09,Wholesale electricity,83.2
+2024-10,All items,101
+2024-10,Retail electricity,92.9
+2024-10,Spot price (day-ahead),124.14
+2024-10,Wholesale electricity,91.2
+2024-11,All items,100.5
+2024-11,Retail electricity,91.7
+2024-11,Spot price (day-ahead),146.87
+2024-11,Wholesale electricity,107.8
+2024-12,All items,101.4
+2024-12,Retail electricity,91.7
+2024-12,Spot price (day-ahead),138.26
+2024-12,Wholesale electricity,101.1
+2025-01,All items,100.6
+2025-01,Retail electricity,91.7
+2025-01,Spot price (day-ahead),163.65
+2025-01,Wholesale electricity,123.6
+2025-02,All items,101.5
+2025-02,Retail electricity,91.7
+2025-02,Spot price (day-ahead),140.35
+2025-02,Wholesale electricity,103.9
+2025-03,All items,102.2
+2025-03,Retail electricity,91.7
+2025-03,Spot price (day-ahead),129.07
+2025-03,Wholesale electricity,97.3
+2025-04,All items,102.6
+2025-04,Retail electricity,92.9
+2025-04,Spot price (day-ahead),110.42
+2025-04,Wholesale electricity,82
+2025-05,All items,102.6
+2025-05,Retail electricity,92.9
+2025-05,Spot price (day-ahead),112.12
+2025-05,Wholesale electricity,80.1
+2025-06,All items,103.1
+2025-06,Retail electricity,92.9
+2025-06,Spot price (day-ahead),93.83
+2025-06,Wholesale electricity,70.3
+2025-07,All items,103.2
+2025-07,Retail electricity,92.9
+2025-07,Spot price (day-ahead),99.94
+2025-07,Wholesale electricity,73.5
+2025-08,All items,103.6
+2025-08,Retail electricity,92.9
+2025-08,Spot price (day-ahead),99.28
+2025-08,Wholesale electricity,71.1
+2025-09,All items,103.4
+2025-09,Retail electricity,92.9
+2025-09,Spot price (day-ahead),91.78
+2025-09,Wholesale electricity,69.7
+2025-10,All items,103.9
+2025-10,Retail electricity,96.3
+2025-10,Spot price (day-ahead),101.42
+2025-10,Wholesale electricity,74.3
+2025-11,All items,103.7
+2025-11,Retail electricity,96.3
+2025-11,Spot price (day-ahead),120.72
+2025-11,Wholesale electricity,90.6
+2025-12,All items,104.2
+2025-12,Retail electricity,96
+2025-12,Spot price (day-ahead),108.31
+2025-12,Wholesale electricity,80
+2026-01,All items,103.3
+2026-01,Retail electricity,96
+2026-01,Spot price (day-ahead),126.37
+2026-01,Wholesale electricity,93.7
+2026-02,All items,104.2
+2026-02,Retail electricity,96
+2026-02,Spot price (day-ahead),109.6
+2026-02,Wholesale electricity,79.7
+2026-03,All items,105.9
+2026-03,Retail electricity,96
+2026-03,Spot price (day-ahead),129.92
+2026-03,Wholesale electricity,95
+2026-04,All items,106.4
+2026-04,Retail electricity,96
+2026-04,Spot price (day-ahead),132.27
+2026-04,Wholesale electricity,96.8
+2026-05,All items,106.3
+2026-05,Retail electricity,96
+2026-05,Spot price (day-ahead),144.98
+2026-05,Wholesale electricity,106.6
+2026-06,All items,106.6
+2026-06,Retail electricity,96.8
+2026-06,Spot price (day-ahead),135.69
+2026-06,Wholesale electricity,100
+2026-07,All items,106.7
+2026-07,Retail electricity,100.4
+2026-07,Spot price (day-ahead),155.29
+2026-07,Wholesale electricity,114.8
+2026-08,All items,107.4
+2026-08,Retail electricity,100.4
+2026-08,Spot price (day-ahead),172.36
+2026-08,Wholesale electricity,125.8
+2026-09,All items,107.6
+2026-09,Retail electricity,100.4
+2026-09,Spot price (day-ahead),183.68
+2026-09,Wholesale electricity,134.4
+2026-10,All items,108.4
+2026-10,Retail electricity,102.8
+2026-10,Spot price (day-ahead),191.45
+2026-10,Wholesale electricity,149.6
+2026-11,All items,108.1
+2026-11,Retail electricity,102.8
+2026-11,Spot price (day-ahead),301.3
+2026-11,Wholesale electricity,219.4

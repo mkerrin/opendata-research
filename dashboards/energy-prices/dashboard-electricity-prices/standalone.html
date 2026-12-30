@@ -706,7 +706,7 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="ep-card-main">
       <div class="ep-card-head"><h2>Wholesale and retail electricity prices · January 2021 = 100</h2><button type="button" class="ep-expand" id="ep-rw-expand" aria-haspopup="dialog" aria-controls="ep-rw-modal" title="Open the chart in a larger view where you can zoom into a period">⤢ Expand and zoom</button></div>
       <p class="ep-note">How far each price has moved since January 2021. The day-ahead spot price (dashed) is what electricity traded for in the next-day auction; the CSO wholesale index follows it almost exactly, so the two lines mostly overlap, and both swing hard from month to month. Retail prices follow slowly, months later, as suppliers change their tariffs. All items is the overall consumer price index, for comparison. Click a series below to show or hide it; the scale adjusts to the lines shown. Hover to read each month.</p>
-      <p class="ep-note ep-src-line">Sources: <a href="#src-CPM24">CPM24</a>, <a href="#src-WPM37">WPM37</a>, <a href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></p>
+      <p class="ep-note ep-src-line">Sources: <a href="#monthly">monthly</a> (<a class="ep-dl" data-id="monthly" href="monthly.csv" download title="Download monthly.csv">download CSV</a>), cut from <a href="#src-CPM24">CPM24</a>, <a href="#src-WPM37">WPM37</a>, <a href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></p>
       </div>
       <div class="ep-card-tiles" id="ep-tiles-rw" aria-label="Highlights"></div>
     </div>
@@ -743,6 +743,7 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <tr id="src-CPM24"><td><a class="ep-src-id" href="#src-CPM24">CPM24</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/CPM24">Consumer Price Index detailed sub-indices</a> (retail prices)</td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Electricity (COICOP 04.5.1) and All items, monthly index, base December 2023 = 100, shown here from January 2015 to November 2026. Downloaded 2026-12-10.</td><td class="ep-src-date">2026-12-10</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-WPM37"><td><a class="ep-src-id" href="#src-WPM37">WPM37</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/WPM37">Wholesale Price Index (excluding VAT)</a></td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Electricity, monthly index, base 2021 = 100, January 2021 to November 2026. Downloaded 2026-12-25.</td><td class="ep-src-date">2026-12-22</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-european-wholesale-electricity-price-data-monthly"><td><a class="ep-src-id" href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></td><td>Ember, <a href="https://ember-energy.org/data/european-wholesale-electricity-price-data">European Wholesale Electricity Price Data</a> (spot prices)</td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Ireland's day-ahead price in the Single Electricity Market (from SEMOpx), monthly average weighted by demand, euro per MWh, October 2018 to November 2026 (a month is added once it is complete). Downloaded 2026-12-06. On the chart it is rebased to January 2021 = 100 like the other lines; the tile gives the price itself. See the separate spot prices dashboard for daily prices and other countries.</td><td class="ep-src-date">2026-12-06</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Ember Energy Research; credit Ember and ENTSO-E, EMR and SEMOpx</span></td></tr>
+          <tr id="monthly"><td><a class="ep-src-id" href="#monthly">monthly</a></td><td>Monthly retail, wholesale and spot electricity prices, the data file cut for this page: <a class="ep-dl" data-id="monthly" href="monthly.csv" download title="Download monthly.csv">download CSV</a></td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>455 rows, one per <code>month</code> and <code>series</code>: <code>value</code>, an index for Retail electricity and All items (CPI, December 2023 = 100, January 2015 to November 2026) and Wholesale electricity (2021 = 100, January 2021 to November 2026), and euro per MWh for Spot price (day-ahead) (full months, October 2018 to November 2026). Cut from <a href="#src-CPM24">CPM24</a>, <a href="#src-WPM37">WPM37</a>, <a href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a> by <a href="make_electricity_prices_data.py">make_electricity_prices_data.py</a>.</td><td class="ep-src-date">2026-12-22</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>). © Ember Energy Research; credit Ember and ENTSO-E, EMR and SEMOpx</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -821,6 +822,24 @@ dash.calc('monthlySeries', {
     h.before(wrap);
     wrap.append(h, a);
   }
+
+  // Data file downloads (save-dashboard skill, step 3): makes every <a class="…-dl" data-id="emissions">download CSV</a>
+  // on the page save that data file, as emissions.csv. The file comes from the copy build_standalone.py puts inside the
+  // page, so the links work offline and on the web with no extra files. Where there is no such copy (the page run on
+  // claude.ai), it is written from the loaded rows. A CSV only; a dataset kept as TSV or JSON is saved under its own type.
+  // Paste this block after the section anchors in the page's <script>, and set P to the page's class prefix.
+  (() => {
+    const P = 'ep';
+    dash.onData(() => {
+      for (const a of document.querySelectorAll(`a.${P}-dl[data-id]:not([href])`)) {
+        const id = a.dataset.id, own = [...document.querySelectorAll('script.dash-data')].find((e) => e.dataset.id === id), D = own ? null : dash.data(id);
+        if (!own && D.status !== 'ok') continue;
+        const type = own?.dataset.format ?? 'csv';
+        a.href = URL.createObjectURL(new Blob([own ? own.textContent : d3.csvFormat(D.data) + '\n'], { type: 'text/plain;charset=utf-8' }));
+        a.download = `${id}.${type}`;
+      }
+    });
+  })();
 
   function tooltip(box, items, px, py, W, H) {
     let tip = box.querySelector('.ep-tip');
@@ -1126,7 +1145,7 @@ dash.calc('monthlySeries', {
 </script>
 
 
-<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-29.</p>
+<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-30.</p>
 </div>
 </body>
 </html>
