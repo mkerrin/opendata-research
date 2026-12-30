@@ -94,6 +94,8 @@ for ds_id, ds in META["datasets"].items():
     fmt = FORMATS.get(local.suffix.lower())
     if not fmt:
         sys.exit(f"{ds_id}: unsupported data file {local.name} (csv, tsv or json)")
+    if ds_id != local.stem:  # a warning, not an error: many older pages predate the rule
+        print(f"warning: dataset id '{ds_id}' should be '{local.stem}', the name of {local.name} (save-dashboard skill, dashboard.json)")
     text = local.read_text()
     if "</script" in text.lower():
         sys.exit(f"{ds_id}: {local.name} contains '</script' and cannot be inlined")

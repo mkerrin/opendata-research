@@ -361,7 +361,7 @@ no publishing approval.
      "saved_at": "YYYY-MM-DD",
      "attribution": "Source: CSO table GFQ04, ..., € million (https://data.cso.ie/table/GFQ04).",
      "datasets": {
-       "<dataset id as the page uses it>": {
+       "gfq04_spending": {
          "title": "...", "description": "...",
          "source": { "...": "the artifact's dataset source, as stored" },
          "local_file": "gfq04_spending.csv",
@@ -371,6 +371,13 @@ no publishing approval.
      }
    }
    ```
+   - **A dataset's id is its file's name without the extension**:
+     `emissions_by_sector.csv` is `emissions_by_sector`, in the key under
+     `datasets`, in `dash.data(...)`, `dash.calc` inputs and `data-source`
+     marks, and so in the `data-id` of the built page. Rename the id, not the
+     file, when they differ. `build_standalone.py` prints a warning for each
+     one that doesn't match. Asked for 2026-12-30; apply it to an older page
+     when that page is next changed.
    - The keys under `datasets` must be the ids the page passes to
      `dash.data(...)` and `dash.calc` inputs.
    - `derived_from` points at the raw snapshot the data was cut from (a list
