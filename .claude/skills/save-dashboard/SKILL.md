@@ -226,16 +226,24 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
        any current dashboard's `index.html` (`ls data/*/dashboard-*/index.html`).
    - **A "Sources:" line in every chart section**: directly under the
      section's description (`.ep-note`, or whatever the page calls it), add a
-     static `<p>` reading `Sources: <a href="#src-CPM24">CPM24</a>, ...`
-     that lists the ID of every source the section draws on, including the
-     ones only some selector settings use. Keep it a separate element
+     static `<p>` that names every data file the section draws on, with its
+     download link, and the original dataset(s) each was cut from, including
+     the ones only some selector settings use:
+     `Sources: prices (download CSV), cut from CPM24; rents (download CSV), cut
+     from RIA02, HSM14`. Each name links to its row (`#prices`, `#src-CPM24`).
+     - The data files come first because the charts read only them: a list of
+       bare IDs suggests the page uses the original directly.
+     - Name only the originals that matter to that section, when a file is cut
+       from several. Files cut from the same source share one phrase:
+       `a (download CSV) and b (download CSV), cut from EAA17`.
+     - An original used with no data file in between (a figure typed into the
+       page) is named on its own, last.
+     - Asked for 2026-12-30; reword an older page when that page is next changed.
+     Keep it a separate element
      from the description: descriptions are often filled in by script with
      `textContent`, which would wipe a line placed inside them. Check that
      every `#src-` link has a matching row, and that the row's Used in
      cell links back to the section.
-   - **Data files in the Sources line**: after the original datasets, the same
-     line names each data file the section draws on, linked to its row, with
-     its download link: `Sources: BIIESGE01, emissions (download CSV)`.
    - **Column widths**: the Coverage and provenance column holds the most
      text, so give it a percentage width (about `width: 34%` on its `td`)
      and set it back to `auto` in the narrow-screen layout. `min-width` on a

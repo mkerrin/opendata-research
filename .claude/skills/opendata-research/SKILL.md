@@ -389,7 +389,7 @@ data/<topic>/dashboard-<name>/
    licence), each row anchored as `#src-<ID>`, where `<ID>` is the `id` in the
    dataset's `source.json`, and its Used in cell linking
    back to each section that uses the source,
-   and a "Sources: <ID>, ..." line of links
+   and a "Sources: <data file> (download CSV), cut from <ID>; ..." line of links
    under every chart section's description (`save-dashboard` skill, step 3).
    **Licence**: each row's Licence column gives that source's terms from its
    `source.json` `licence`, linked to the page that states them. The Sources
