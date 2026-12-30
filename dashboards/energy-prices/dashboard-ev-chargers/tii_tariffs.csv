@@ -1,0 +1,146 @@
+tariff_id,idro_id,kwh_min,kwh_max,start_fee,vat,text,connectors,locations
+c7943fd4451b5193f7b296436b1500c8,IE-911,0.8700,0.8700,,included,Online Adhoc Tariff for country Ireland for Power Type DC,2,1
+3dee0b46fe99344ff3cda91152b14efe,IE-APG,0.7200,0.7200,,included,AG Electric IRL,176,43
+45c508eed399211ba1a3e5ba90ff9349,IE-BLK,0.3000,0.3000,,included,,11,1
+4c227f51f0fdaccf1a427dfe985536ca,IE-BLK,0.3000,0.3000,0.50,included,,2,1
+2f90b2964b42de19fad6a190d3cb68e6,IE-CKE,0.6300,0.6300,,included,,144,33
+4145f7e57ea49ef335c2aee20064c55c,IE-CKE,0.6300,0.6300,,included,,48,32
+396b35dd603b7cc9e18da9c6d2bf7092,IE-EPO,0.0000,0.0000,,included,National Parks and Wildlife Services - Free Public Access,6,3
+509beb68e2d29471914af3ab0e645126,IE-EPO,0.0000,0.0000,,included,Free To Charge,2,1
+a452f35539e69f2ede531a058dcb3e70,IE-EPO,0.2500,0.2500,0.30,included,daa 22kW AC - Public Tariff,2,1
+8639f69c231d748a23694fc152cd76f7,IE-EPO,0.3000,0.3000,0.30,included,daa Dublin MSCP 22kW AC - Public Tariff,4,1
+ff6aeab8b030e0e70e0a46f63ec684c4,IE-EPO,0.3000,0.3000,0.30,included,daa 50kW DC - Public Tariff,8,2
+2fe1c835bb67e8f26a9be1c6583a06da,IE-EPO,0.3100,0.3100,0.24,included,GRETB,2,1
+ebe480b3fe1dbf6cd3dd7334b551732b,IE-EPO,0.3200,0.3200,0.30,included,daa 150kW DC - Public Tariff,4,1
+6c09ba13c00c0a721ca9cf6bd7c984e6,IE-EPO,0.3300,0.3300,0.25,included,Circle K Borrisoleigh - Public Tariff,2,1
+0d5a5bc04b068c645587fada1237ec91,IE-EPO,0.3500,0.3500,0.24,included,Killimer Dock Services Limited - Public Tariff,2,1
+604e067376e6b697fc89c7919f5d877c,IE-EPO,0.3500,0.3500,0.24,included,Kildare Innovation Campus - Public Tariff,4,1
+817e452f0b79df85d5aa6b765be1d2e0,IE-EPO,0.3500,0.3500,0.24,included,Breaffy House - Public Tariff,10,1
+b6f02e8ed269d054ea010eabb3a27e07,IE-EPO,0.3600,0.3600,0.24,included,,2,1
+5de3b178b83ed6440325d7d907bfb2ed,IE-EPO,0.3900,0.3900,0.24,included,Milltown Golf club Public,2,1
+b6a4e4023f395c926a68e020dce7520e,IE-EPO,0.3900,0.3900,0.24,included,Fitzwilliam Hotel,3,1
+b7f749624e7f878855fb13e611595cfd,IE-EPO,0.4000,0.4000,0.24,included,MSLETB - Public Tariff,4,1
+cb2031e4300cd7cbaa48ce5b48b2f87f,IE-EPO,0.4000,0.4000,0.24,included,Irish Rail - Public Tariff,20,6
+7f1fd57e29c21ee28f3a32e3c839c611,IE-EPO,0.4100,0.4100,0.50,included,Monaghan & Sons 30kW DC - Public Tariff,2,1
+292f2c887ac40cb8c1cb8bfad6ec6f53,IE-EPO,0.4400,0.4400,0.24,included,,2,1
+2dea7d008ffdb233a137ae1890de1a8b,IE-EPO,0.4500,0.4500,0.24,included,Spar Donegal,2,1
+3749ebc2ea6b817fb3fbfb614db59c22,IE-EPO,0.4500,0.4500,0.24,included,Dunnes Stores - Curraheen Road - AC (Front Car Park) - Public Tariff,2,1
+41efd46c16821232e5c769cb6af4ad39,IE-EPO,0.4500,0.4500,0.24,included,Aldi Public Tariff,96,24
+5e113bee253434fc1fc8ad47fa1dcbd3,IE-EPO,0.4500,0.4500,0.24,included,Ballymaloe House Hotel - Public Tariff,2,1
+78b61ab5a336047684e457251de20772,IE-EPO,0.4500,0.4500,0.24,included,Dunnes Stores - Curraheen Road - AC Public Tariff,1,1
+9830b2d7d42040f9920eb73520c82f9d,IE-EPO,0.4500,0.4500,0.30,included,daa Cork 50kW DC - Public Tariff,12,1
+d182531cc56c2d994d634765502ea46d,IE-EPO,0.4500,0.4500,0.24,included,Ballymaloe Cookery School - Public Tariff,2,1
+ebb93fd852e0deb3dad17b32e193119c,IE-EPO,0.4500,0.4500,0.24,included,The Dylan Hotel - Public Tariff,2,1
+7168560ae485d1f3c488fae01c41bee3,IE-EPO,0.4700,0.4700,0.24,included,,2,1
+814162c50bdb469704e64665c5e07152,IE-EPO,0.4800,0.4800,0.24,included,Oldhead - Public Tariff (Guests Only),4,1
+24e83e9501406a19a80c8aa9827d2613,IE-EPO,0.4900,0.4900,0.24,included,Tellengana House Carpark - Public Tariff,2,1
+087da93928fa76139ec3bdb2f87735a1,IE-EPO,0.5000,0.5000,0.24,included,,3,1
+0e8d58163af6d94b77412cb0494b0234,IE-EPO,0.5000,0.5000,0.24,included,,2,1
+1ba43ab134d257f7a5e22e8655e895db,IE-EPO,0.5000,0.5000,0.30,included,Default-Tariff,20,8
+27746937ca169fe0e8b6df96c6db28b1,IE-EPO,0.5000,0.5000,0.24,included,Muckross House - Public Tariff,10,2
+2fd714cff9c8e0001d85f7415baa5b2a,IE-EPO,0.5000,0.5000,0.24,included,Fiddle & Bow - Public Tariff,2,1
+35b37401b946b7cb5324b4bda8ade6ab,IE-EPO,0.5000,0.5000,0.24,included,Cabra Castle Hotel - Public Tariff,6,1
+3fd26469dd72df5909856201965afcd5,IE-EPO,0.5000,0.5000,0.24,included,Guinness Store House - Public Tariff,1,1
+765175ba599836b96c54d6f272d379a5,IE-EPO,0.5000,0.5000,0.24,included,The Heritage Hotel - Public Tariff,6,1
+76c647cbfdb5dc6278e7c0bf4c9ecc45,IE-EPO,0.5000,0.5000,0.24,included,Castlerosse Park Resort - Public Tariff,4,1
+8d6ec5b24d6fe8a3e7febaed7f1e3bbb,IE-EPO,0.5000,0.5000,0.24,included,ATU Sligo - Public Tariff,4,1
+aaee00a9a8453a7de61f73abd19f532c,IE-EPO,0.5000,0.5000,0.24,included,,1,1
+b2a8d8357544124c33d35e6e3e38e036,IE-EPO,0.5000,0.5000,0.24,included,Marymount Hospice,2,1
+cb8d05ebe96acd00ce1e3787a58d2ad0,IE-EPO,0.5000,0.5000,0.24,included,Dunnes Stores - Curraheen Road - DC Public Tariff,2,1
+d3e88a4b0466ff0e7b1abd6e20c6b48d,IE-EPO,0.5000,0.5000,0.24,included,Glounthaune Community Association,1,1
+e4236a141e580c39a67c64fd7b39494b,IE-EPO,0.5100,0.5100,0.24,included,An Post 50 kW DC - Public Tariff,4,2
+37b40455fba16657f00a799b901a073c,IE-EPO,0.5200,0.5200,0.24,included,Nesta Sandyford - Public Tariff,4,1
+50498972e9208d85de69e7ba73dd8950,IE-EPO,0.5200,0.5200,0.24,included,Galway City Council - Public Tariff AC,3,2
+5821e2f07c145d37fcb3e2d7ac4df28f,IE-EPO,0.5200,0.5200,0.24,included,Hermitage Clinic - Public Tariff,15,3
+5cc8124dff77af00d3b8889cbc4dad52,IE-EPO,0.5200,0.5200,0.24,included,Castleknock Hotel,2,1
+8344200e3aed6744f40480a4eaaa95ef,IE-EPO,0.5200,0.5200,0.24,included,Cork International Hotel - Public Tariff,2,1
+85611c0e4c395d78ca150b98160d80d4,IE-EPO,0.5200,0.5200,0.24,included,Kildare County Council - Public Tariff,10,1
+88a60a443913503b38072dffa7edc1b6,IE-EPO,0.5200,0.5200,0.24,included,Horse Racing Ireland - Public Tariff,10,4
+9fb6df9f5d6bd42e7817acc1a2c69957,IE-EPO,0.5200,0.5200,0.24,included,Dun Laoghaire-Rathdown CoCo - Public Tariff,28,7
+a166eadbccbd6b0df9e1076acf11a849,IE-EPO,0.5200,0.5200,0.24,included,Limerick County Council - Public Tariff,6,2
+d80d180c2236b84ea394e716422f848f,IE-EPO,0.5300,0.5300,0.24,included,Garryvoe & Bayview Hotel Group - Public Tariff,4,2
+9f804a3b0a5da7acf08bf6e4594635da,IE-EPO,0.5400,0.5400,0.24,included,Shandon Bells B&B - Public Tariff,2,1
+005b21e61b620962cd2bbb5360a908e8,IE-EPO,0.5500,0.5500,0.24,included,,1,1
+0192ecea775ee2df1d3b26839fca44b8,IE-EPO,0.5500,0.5500,0.24,included,Metric Tristarinc,2,1
+400c1ae6d4f1c6dd257977e2a2501f61,IE-EPO,0.5500,0.5500,0.24,included,Riverrun House & Cottages - Public Tariff,2,1
+738a26edd552d557c82af3c531d746af,IE-EPO,0.5500,0.5500,0.24,included,Royal Dublin Society - Public Tariff,6,1
+aa9e61ab115ddfa1a7a058a61aeab42d,IE-EPO,0.5500,0.5500,0.24,included,Tattersalls Ireland,2,1
+d3fdc57cf3b7c55209678ad4bb48aa5e,IE-EPO,0.5500,0.5500,0.24,included,Kilbeggan Primary Care Centre - Public Tariff,6,1
+f28356a49277623b92b66dd3d85ddcdc,IE-EPO,0.5500,0.5500,0.24,included,The Europe Hotel & Resort/The Dunloe Hotel & Gardens - Public Tariff,6,2
+4922b25368a42e52fd323d43a7ccb2dc,IE-EPO,0.5600,0.5600,0.24,included,Seamount Malahide - Residents Tariff,2,1
+ebf19a96df24afb0d5d1bebddcd13311,IE-EPO,0.5600,0.5600,0.24,included,Trump International AC - Public Tariff,6,1
+3f84d5bd9845e9234ae442a105b70ebe,IE-EPO,0.5900,0.5900,0.24,included,Clayton Hotels - AC Chargers - Public Tariff,10,1
+43dfde3c39f4c12e1d40c80df4e540d7,IE-EPO,0.4900,0.5900,0.50,included,Ballyliffin Beach Houses - Public Tariff (Night),4,1
+4afbdb99748208a0f9bcdd8de6ac0c3c,IE-EPO,0.5900,0.5900,0.24,included,Windward Hotels - 22kW AC Chargers - Public Tariff,78,12
+544d7023d49382b474384c5907b114b5,IE-EPO,0.5900,0.5900,0.24,included,Eclipse Cinemas - Public Tariff,2,1
+65051d51ffd9d7d853cb51675f3e0616,IE-EPO,0.5900,0.5900,0.24,included,Comhairle Ceantar na nOilean - Public Tariff,2,1
+7e5cccc9a484a8773fa6d662f55cfb39,IE-EPO,0.5900,0.5900,0.24,included,Kilronan Castle Estate and Spa - Public Tariff,4,1
+d5b6b8fa7a96d7124742d598156ae143,IE-EPO,0.5900,0.5900,0.24,included,,2,1
+f743b75d2f4cdf3ba5f3ebd49402caca,IE-EPO,0.5900,0.5900,,included,,2,1
+0bbad89c9e7e65c9492310b178a216d3,IE-EPO,0.6000,0.6000,0.50,included,Irish Commercials AC - Public Tariff,6,2
+0bfa243dd276e2202da5708d3ce3cea8,IE-EPO,0.6000,0.6000,0.24,included,Headfort Arms Hotel - Public Tariff,2,1
+2042571e2bfa374a175ef70dad7a97da,IE-EPO,0.6000,0.6000,0.24,included,Whitford House Hotel - Public Tariff,2,1
+26f7ebecfc7e93997a260bb5791deee1,IE-EPO,0.6000,0.6000,0.24,included,Romantic Castles Of Ireland,2,1
+324396f619c5eac9a2fb7bfdecf9f43e,IE-EPO,0.6000,0.6000,0.24,included,Galway City Council - Public Tariff DC,2,1
+7d3c69a512278ba012311044c232ecd6,IE-EPO,0.6000,0.6000,0.24,included,TUS Athlone - Public Tariff,9,2
+9838ad649da54cd80ceccb979177a431,IE-EPO,0.6000,0.6000,0.24,included,TUS - Public Tariff,12,3
+9b94530961a1883419634022a1dc4547,IE-EPO,0.6000,0.6000,0.24,included,,2,1
+aaf8114b25244e06eb8063ff01518953,IE-EPO,0.6000,0.6000,0.24,included,Atlantic Apartotel Bundoran - Public Tariff,2,1
+b873d39a576bd34a99128ad44c072906,IE-EPO,0.6000,0.6000,0.24,included,Grace Healthcare - Public Tariff,2,1
+c191a89742bc3a9587b53a9a89216cfb,IE-EPO,0.6000,0.6000,0.24,included,,4,1
+f56c64bd4addbf62114df0df33c604d8,IE-EPO,0.6000,0.6000,0.24,included,Redmond Construction - Public Tariff,2,1
+9f3584b25bf9fdc2bf1b514dc36ff847,IE-EPO,0.6200,0.6200,0.24,included,Eclipse Cinemas Bundoran,2,1
+068498a89631d3607d081cdfeb039a07,IE-EPO,0.6300,0.6300,0.24,included,Inchydoney Island Lodge and Spa - Public Tariff,4,1
+0b2137891e3447163dba60a8d3e08b2c,IE-EPO,0.6500,0.6500,0.30,included,ePower Funded (Aldi) AC Chargers - 24hr Rate,22,6
+445ac7e865b8bb6382f7a6177a2408cb,IE-EPO,0.6500,0.6500,0.24,included,Clare CoCo - Public Tariff,2,1
+85c64ab1563a5346d93528793f803af8,IE-EPO,0.6500,0.6500,0.24,included,,2,1
+cfe605da8efaadaa14893e560115f643,IE-EPO,0.6500,0.6500,0.30,included,ePower Funded AC Chargers - Public Tariff,56,12
+f568db6ee04ae708523ed1ab498cb9a9,IE-EPO,0.6500,0.6500,0.24,included,Ballyheane Community Centre - AC Public Tariff,2,1
+efcdd3d8556499b1b44123067103a86a,IE-EPO,0.6600,0.6600,0.24,included,Foulksmills Tidy Towns - Public Tariff,2,1
+d8f1e965fb8a4816c2c27976c049c11b,IE-EPO,0.6800,0.6800,0.24,included,Trump International DC - Public Tariff,1,1
+03ad60baf8d879eb66e41c1a22ce6fe6,IE-EPO,0.6900,0.6900,0.24,included,Centra Schull - Public Tariff,4,1
+b916ea324542f172c0a4640f55c1c8b5,IE-EPO,0.6900,0.6900,0.24,included,Clayton Hotels - DC Chargers - Public Tariff,2,1
+26f0e5f6e9afc341e6ff909b823b070e,IE-EPO,0.7000,0.7000,0.24,included,The K Club - Public Tariff,2,1
+85cd0e2157a6ac2dccc098550669cec8,IE-EPO,0.7000,0.7000,0.50,included,Irish Commercials DC - Public Tariff,4,2
+bdbfca46a57c4c174a16d9ad4cc4063d,IE-EPO,0.7000,0.7000,0.24,included,District Health & Leisure - Public Tariff,1,1
+cfa10667076377e1579ac4a884868323,IE-EPO,0.7000,0.7000,0.24,included,Emerald Park - Public Tariff,20,1
+f6fa68d6a15b1fa96438cad531e5a76f,IE-EPO,0.7000,0.7000,0.24,included,Arranmore - Public Tariff,4,1
+059a6d2c81468384d023f15072c5c1f6,IE-EPO,0.7300,0.7300,0.30,included,O'Leary's Lissarda - Public Rate,4,1
+ef87c1aa7a9a6a9d64bea9d7a1f5751b,IE-EPO,0.7300,0.7300,0.24,included,,2,1
+0bd1ece8c909db28d789999b9be4c5be,IE-EPO,0.7600,0.7600,0.19,included,Delphi Hotel & Resort - Public Tariff,6,1
+8a3016b1b24ef1b8c1013a2c9dfe2590,IE-EPO,0.7600,0.7600,0.24,included,,2,1
+e6c874a0eb2c6d17085138bcce33f533,IE-EPO,0.7700,0.7700,0.24,included,Friars Lodge - Public Tariff,3,1
+bfc103d8785730800e8058c0b34d440d,IE-EPO,0.7300,0.8300,0.30,included,ePower Funded (Aldi) DC Chargers - Night Rate,16,5
+f0469409d86a4561fad6e246b0b24c8d,IE-EPO,0.8300,0.8300,0.30,included,ePower Funded DC Chargers - Public Tariff,2,1
+f786e8b43edd170b741d029dcbc1fdaf,IE-EPO,0.7300,0.8300,0.30,included,ePower Funded DC Chargers - Night rate - Public Tariff,234,70
+47038cdaaf6a677b9333989f040dc001,IE-ESB,0.7194,0.7194,,added,OTP tariff for chargers with an output of less than 22kW,706,386
+57e5902af9cf4bd4375bc2cadae1e8d3,IE-ESB,0.8502,0.8502,,added,OTP tariff for chargers between 20 and 50kW,279,122
+c3375a8197e0abe31600fb9ca9b26277,IE-ESB,0.8502,0.8502,,added,OTP tariff for chargers greater than 50kW,353,62
+4d820e26abc3d2944c4e0027d889eb68,IE-EZO,0.5800,0.5800,1.32,included,,599,206
+a3f11e7260680fcbe50b07fc9e3dc003,IE-EZO,0.6800,0.6800,1.32,included,,437,200
+IEICPC1752683089496,IE-ICP,0.8501,0.8501,,added,Public price 0.7799 € / kWh net v2025-07-16,42,11
+2c077b054c0c88bc1f185802924404d3,IE-IOY,0.7400,0.7400,,included,,12,1
+508f312ef5eb8b68b0fa5a434cc05ff3,IE-IOY,0.7400,0.7400,,included,,12,1
+2e26d9a739aac0575227c3ceb0e6ce5c,IE-IOY,0.7800,0.7800,,included,,36,6
+af6d6173224401efc982acb0ac3ae46a,IE-IOY,0.7800,0.7800,,included,,36,6
+d4e43ed846f29436ea2742940bfc15c4,IE-LDL,0.5600,0.5600,,included,,35,31
+45a20724e0a9a652e510529df15510b1,IE-LDL,0.5800,0.5800,,included,,98,40
+EBF39A07-C9A4-4909-907D-257E58BF283C,IE-QPA,0.7417,0.7417,,added,,145,19
+e7e43f03-c02c-4369-9b84-a350bd3e22cd,IE-TSL,0.4000,0.6600,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",8,1
+1cf1c051-326c-45c0-a527-9df8a5611e80,IE-TSL,0.4500,0.7400,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",8,1
+c550ab85-a765-4f0b-b693-755e262a9257,IE-TSL,0.4900,0.7400,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",8,1
+532775d9-ae60-46cd-be93-5221bc8d36cc,IE-TSL,0.4900,0.7700,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",12,1
+2ae6dd5e-ccbd-404b-98f2-723ed28ea282,IE-TSL,0.5100,0.7900,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",16,1
+48932455-c7b1-455d-ab2a-b7bc3b64ee4a,IE-TSL,0.4500,0.7900,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",8,1
+34be1ff1-ea1e-4a44-893f-9d5d2b73c641,IE-TSL,0.4800,0.8000,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",4,1
+465e0c02-5930-49b6-91ed-552fe660dd63,IE-TSL,0.4200,0.8000,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",8,1
+c07fb4c8-c97f-463a-9936-43f1835d2a69,IE-TSL,0.7200,0.8000,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",16,1
+6808aaa7-4edf-4b57-8035-5e59350fe2e7,IE-TSL,0.4400,0.8200,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",12,1
+5bbe5430-6fe3-440b-844f-e951a4762229,IE-TSL,0.4000,0.8400,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",8,1
+d3e992b2-e7d1-486a-8352-4f563ef3a735,IE-TSL,0.5300,0.8500,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",6,1
+24c98e73-ed78-4dbc-b041-c27659c33038,IE-TSL,0.5800,0.8600,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",8,1
+8e2aae73-dada-4bee-8b7e-ccb4056e72c4,IE-TSL,0.4100,0.8600,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",16,1
+aec66853-b0c1-4add-a642-eaff8beef91e,IE-TSL,0.3800,0.9500,,included,"Idle fee is waived for the first time. If the vehicle is moved within five minutes of the vehicle reaching a full charge, the idle fee is waived. Destination charging does not incur idle fee. Idle fee depends on the site congestion level and rates may vary.",4,1
+07c1a98421c8897a7a33071ce0b59927,IE-WNI,0.5900,0.5900,,added,7-22 KW Chargers,107,35
+8db2981c4f06542cb5410ab739de5716,IE-WNI,0.7100,0.7100,,added,40kw-99Kw Chargers (07:00 - 22:00),10,5
+b10e183c07369865d4468096c5f81644,IE-WNI,0.7100,0.7100,,added,100kw and Above Chargers (07:00 - 22:00),48,24
