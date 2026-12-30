@@ -1,0 +1,683 @@
+year,level,group,fuel,ktoe,gwh
+1990,total,,,3094,35983.2
+1990,group,Natural gas,,843,9804.1
+1990,fuel,Natural gas,Natural gas,843,9804.1
+1990,group,Renewables,,60,697.8
+1990,fuel,Renewables,Hydro,60,697.8
+1990,group,Oil,,343,3989.1
+1990,fuel,Oil,Fuel oil,334,3884.4
+1990,fuel,Oil,Gasoil and diesel,7,81.4
+1990,fuel,Oil,Refinery gas,1,11.6
+1990,group,Coal,,1245,14479.4
+1990,fuel,Coal,Bituminous coal,1245,14479.4
+1990,group,Peat,,604,7024.5
+1990,fuel,Peat,Milled peat,572,6652.4
+1990,fuel,Peat,Sod peat,32,372.2
+1991,total,,,3265,37972.0
+1991,group,Natural gas,,790,9187.7
+1991,fuel,Natural gas,Natural gas,790,9187.7
+1991,group,Renewables,,64,744.3
+1991,fuel,Renewables,Hydro,64,744.3
+1991,group,Oil,,564,6559.3
+1991,fuel,Oil,Fuel oil,556,6466.3
+1991,fuel,Oil,Gasoil and diesel,6,69.8
+1991,fuel,Oil,Refinery gas,2,23.3
+1991,group,Coal,,1225,14246.8
+1991,fuel,Coal,Bituminous coal,1225,14246.8
+1991,group,Peat,,621,7222.2
+1991,fuel,Peat,Milled peat,591,6873.3
+1991,fuel,Peat,Sod peat,29,337.3
+1992,total,,,3447,40088.6
+1992,group,Natural gas,,765,8897.0
+1992,fuel,Natural gas,Natural gas,765,8897.0
+1992,group,Renewables,,71,825.7
+1992,fuel,Renewables,Hydro,70,814.1
+1992,group,Oil,,580,6745.4
+1992,fuel,Oil,Fuel oil,568,6605.8
+1992,fuel,Oil,Gasoil and diesel,8,93.0
+1992,fuel,Oil,Refinery gas,3,34.9
+1992,group,Coal,,1396,16235.5
+1992,fuel,Coal,Bituminous coal,1396,16235.5
+1992,group,Peat,,635,7385.1
+1992,fuel,Peat,Milled peat,614,7140.8
+1992,fuel,Peat,Sod peat,22,255.9
+1993,total,,,3533,41088.8
+1993,group,Natural gas,,962,11188.1
+1993,fuel,Natural gas,Natural gas,962,11188.1
+1993,group,Renewables,,67,779.2
+1993,fuel,Renewables,Wind,1,11.6
+1993,fuel,Renewables,Hydro,66,767.6
+1993,group,Oil,,570,6629.1
+1993,fuel,Oil,Fuel oil,561,6524.4
+1993,fuel,Oil,Gasoil and diesel,5,58.2
+1993,fuel,Oil,Refinery gas,4,46.5
+1993,group,Coal,,1361,15828.4
+1993,fuel,Coal,Bituminous coal,1361,15828.4
+1993,group,Peat,,573,6664.0
+1993,fuel,Peat,Milled peat,563,6547.7
+1993,fuel,Peat,Sod peat,11,127.9
+1994,total,,,3669,42670.5
+1994,group,Natural gas,,946,11002.0
+1994,fuel,Natural gas,Natural gas,946,11002.0
+1994,group,Renewables,,81,942.0
+1994,fuel,Renewables,Wind,2,23.3
+1994,fuel,Renewables,Hydro,79,918.8
+1994,group,Oil,,655,7617.7
+1994,fuel,Oil,Fuel oil,632,7350.2
+1994,fuel,Oil,Gasoil and diesel,19,221.0
+1994,fuel,Oil,Refinery gas,4,46.5
+1994,group,Coal,,1402,16305.3
+1994,fuel,Coal,Bituminous coal,1402,16305.3
+1994,group,Peat,,586,6815.2
+1994,fuel,Peat,Milled peat,578,6722.1
+1994,fuel,Peat,Sod peat,8,93.0
+1995,total,,,3823,44461.5
+1995,group,Natural gas,,1063,12362.7
+1995,fuel,Natural gas,Natural gas,1063,12362.7
+1995,group,Renewables,,63,732.7
+1995,fuel,Renewables,Wind,1,11.6
+1995,fuel,Renewables,Hydro,61,709.4
+1995,group,Net imports,,-1,-11.6
+1995,fuel,Net imports,Net electricity imports,-1,-11.6
+1995,group,Oil,,625,7268.8
+1995,fuel,Oil,Fuel oil,605,7036.2
+1995,fuel,Oil,Gasoil and diesel,16,186.1
+1995,fuel,Oil,Refinery gas,5,58.2
+1995,group,Coal,,1499,17433.4
+1995,fuel,Coal,Bituminous coal,1499,17433.4
+1995,group,Peat,,574,6675.6
+1995,fuel,Peat,Milled peat,567,6594.2
+1995,fuel,Peat,Sod peat,8,93.0
+1996,total,,,4079,47438.8
+1996,group,Natural gas,,1324,15398.1
+1996,fuel,Natural gas,Natural gas,1324,15398.1
+1996,group,Renewables,,70,814.1
+1996,fuel,Renewables,Wind,1,11.6
+1996,fuel,Renewables,Hydro,62,721.1
+1996,fuel,Renewables,Landfill gas,7,81.4
+1996,group,Net imports,,-11,-127.9
+1996,fuel,Net imports,Net electricity imports,-11,-127.9
+1996,group,Oil,,629,7315.3
+1996,fuel,Oil,Fuel oil,616,7164.1
+1996,fuel,Oil,Gasoil and diesel,9,104.7
+1996,fuel,Oil,Refinery gas,4,46.5
+1996,group,Coal,,1490,17328.7
+1996,fuel,Coal,Bituminous coal,1490,17328.7
+1996,group,Peat,,577,6710.5
+1996,fuel,Peat,Milled peat,554,6443.0
+1996,fuel,Peat,Sod peat,23,267.5
+1997,total,,,4299,49997.4
+1997,group,Natural gas,,1391,16177.3
+1997,fuel,Natural gas,Natural gas,1391,16177.3
+1997,group,Renewables,,84,976.9
+1997,fuel,Renewables,Wind,4,46.5
+1997,fuel,Renewables,Hydro,58,674.5
+1997,fuel,Renewables,Landfill gas,22,255.9
+1997,group,Net imports,,-1,-11.6
+1997,fuel,Net imports,Net electricity imports,-1,-11.6
+1997,group,Oil,,821,9548.2
+1997,fuel,Oil,Fuel oil,800,9304.0
+1997,fuel,Oil,Gasoil and diesel,11,127.9
+1997,fuel,Oil,Refinery gas,10,116.3
+1997,group,Coal,,1443,16782.1
+1997,fuel,Coal,Bituminous coal,1443,16782.1
+1997,group,Peat,,561,6524.4
+1997,fuel,Peat,Milled peat,552,6419.8
+1997,fuel,Peat,Sod peat,8,93.0
+1998,total,,,4581,53277.0
+1998,group,Natural gas,,1351,15712.1
+1998,fuel,Natural gas,Natural gas,1351,15712.1
+1998,group,Renewables,,114,1325.8
+1998,fuel,Renewables,Wind,15,174.5
+1998,fuel,Renewables,Hydro,79,918.8
+1998,fuel,Renewables,Landfill gas,21,244.2
+1998,group,Net imports,,7,81.4
+1998,fuel,Net imports,Net electricity imports,7,81.4
+1998,group,Oil,,1115,12967.5
+1998,fuel,Oil,Fuel oil,1091,12688.3
+1998,fuel,Oil,Gasoil and diesel,14,162.8
+1998,fuel,Oil,Refinery gas,9,104.7
+1998,group,Coal,,1466,17049.6
+1998,fuel,Coal,Bituminous coal,1466,17049.6
+1998,group,Peat,,528,6140.6
+1998,fuel,Peat,Milled peat,524,6094.1
+1998,fuel,Peat,Sod peat,4,46.5
+1999,total,,,4842,56312.5
+1999,group,Natural gas,,1512,17584.6
+1999,fuel,Natural gas,Natural gas,1512,17584.6
+1999,group,Renewables,,112,1302.6
+1999,fuel,Renewables,Wind,16,186.1
+1999,fuel,Renewables,Hydro,73,849.0
+1999,fuel,Renewables,Landfill gas,23,267.5
+1999,group,Net imports,,21,244.2
+1999,fuel,Net imports,Net electricity imports,21,244.2
+1999,group,Oil,,1401,16293.6
+1999,fuel,Oil,Fuel oil,1363,15851.7
+1999,fuel,Oil,Gasoil and diesel,26,302.4
+1999,fuel,Oil,Refinery gas,12,139.6
+1999,group,Coal,,1268,14746.8
+1999,fuel,Coal,Bituminous coal,1268,14746.8
+1999,group,Peat,,528,6140.6
+1999,fuel,Peat,Milled peat,524,6094.1
+1999,fuel,Peat,Sod peat,4,46.5
+2000,total,,,4915,57161.5
+2000,group,Natural gas,,1829,21271.3
+2000,fuel,Natural gas,Natural gas,1829,21271.3
+2000,group,Renewables,,117,1360.7
+2000,fuel,Renewables,Wind,21,244.2
+2000,fuel,Renewables,Hydro,73,849.0
+2000,fuel,Renewables,Landfill gas,24,279.1
+2000,group,Net imports,,8,93.0
+2000,fuel,Net imports,Net electricity imports,8,93.0
+2000,group,Oil,,1039,12083.6
+2000,fuel,Oil,Fuel oil,998,11606.7
+2000,fuel,Oil,Gasoil and diesel,29,337.3
+2000,fuel,Oil,Refinery gas,12,139.6
+2000,group,Coal,,1430,16630.9
+2000,fuel,Coal,Bituminous coal,1430,16630.9
+2000,group,Peat,,491,5710.3
+2000,fuel,Peat,Milled peat,491,5710.3
+2001,total,,,5237,60906.3
+2001,group,Natural gas,,1856,21585.3
+2001,fuel,Natural gas,Natural gas,1856,21585.3
+2001,group,Renewables,,104,1209.5
+2001,fuel,Renewables,Wind,29,337.3
+2001,fuel,Renewables,Hydro,51,593.1
+2001,fuel,Renewables,Landfill gas,24,279.1
+2001,group,Net imports,,-21,-244.2
+2001,fuel,Net imports,Net electricity imports,-21,-244.2
+2001,group,Oil,,1232,14328.2
+2001,fuel,Oil,Fuel oil,1195,13897.9
+2001,fuel,Oil,Gasoil and diesel,26,302.4
+2001,fuel,Oil,Refinery gas,12,139.6
+2001,group,Coal,,1517,17642.7
+2001,fuel,Coal,Bituminous coal,1517,17642.7
+2001,group,Peat,,549,6384.9
+2001,fuel,Peat,Milled peat,549,6384.9
+2002,total,,,5164,60057.3
+2002,group,Natural gas,,2069,24062.5
+2002,fuel,Natural gas,Natural gas,2069,24062.5
+2002,group,Renewables,,131,1523.5
+2002,fuel,Renewables,Wind,33,383.8
+2002,fuel,Renewables,Hydro,78,907.1
+2002,fuel,Renewables,Landfill gas,19,221.0
+2002,group,Net imports,,43,500.1
+2002,fuel,Net imports,Net electricity imports,43,500.1
+2002,group,Oil,,898,10443.7
+2002,fuel,Oil,Fuel oil,870,10118.1
+2002,fuel,Oil,Gasoil and diesel,20,232.6
+2002,fuel,Oil,Refinery gas,8,93.0
+2002,group,Coal,,1468,17072.8
+2002,fuel,Coal,Bituminous coal,1468,17072.8
+2002,group,Peat,,554,6443.0
+2002,fuel,Peat,Milled peat,554,6443.0
+2003,total,,,5011,58277.9
+2003,group,Natural gas,,2357,27411.9
+2003,fuel,Natural gas,Natural gas,2357,27411.9
+2003,group,Renewables,,109,1267.7
+2003,fuel,Renewables,Wind,39,453.6
+2003,fuel,Renewables,Hydro,51,593.1
+2003,fuel,Renewables,Landfill gas,16,186.1
+2003,fuel,Renewables,Biogas,2,23.3
+2003,group,Net imports,,100,1163.0
+2003,fuel,Net imports,Net electricity imports,100,1163.0
+2003,group,Oil,,607,7059.4
+2003,fuel,Oil,Fuel oil,571,6640.7
+2003,fuel,Oil,Gasoil and diesel,28,325.6
+2003,fuel,Oil,Refinery gas,8,93.0
+2003,group,Coal,,1327,15433.0
+2003,fuel,Coal,Bituminous coal,1327,15433.0
+2003,group,Peat,,511,5942.9
+2003,fuel,Peat,Milled peat,511,5942.9
+2004,total,,,4993,58068.6
+2004,group,Natural gas,,2252,26190.8
+2004,fuel,Natural gas,Natural gas,2252,26190.8
+2004,group,Renewables,,135,1570.1
+2004,fuel,Renewables,Wind,56,651.3
+2004,fuel,Renewables,Biomass,2,23.3
+2004,fuel,Renewables,Hydro,54,628.0
+2004,fuel,Renewables,Landfill gas,20,232.6
+2004,fuel,Renewables,Biogas,2,23.3
+2004,group,Net imports,,135,1570.1
+2004,fuel,Net imports,Net electricity imports,135,1570.1
+2004,group,Oil,,769,8943.5
+2004,fuel,Oil,Fuel oil,721,8385.2
+2004,fuel,Oil,Gasoil and diesel,39,453.6
+2004,fuel,Oil,Refinery gas,8,93.0
+2004,group,Coal,,1365,15875.0
+2004,fuel,Coal,Bituminous coal,1365,15875.0
+2004,group,Peat,,337,3919.3
+2004,fuel,Peat,Milled peat,337,3919.3
+2005,total,,,5112,59452.6
+2005,group,Natural gas,,2044,23771.7
+2005,fuel,Natural gas,Natural gas,2044,23771.7
+2005,group,Renewables,,180,2093.4
+2005,fuel,Renewables,Wind,96,1116.5
+2005,fuel,Renewables,Biomass,2,23.3
+2005,fuel,Renewables,Hydro,54,628.0
+2005,fuel,Renewables,Landfill gas,25,290.8
+2005,fuel,Renewables,Biogas,2,23.3
+2005,group,Net imports,,176,2046.9
+2005,fuel,Net imports,Net electricity imports,176,2046.9
+2005,group,Oil,,794,9234.2
+2005,fuel,Oil,Fuel oil,718,8350.3
+2005,fuel,Oil,Gasoil and diesel,68,790.8
+2005,fuel,Oil,Refinery gas,8,93.0
+2005,group,Coal,,1422,16537.9
+2005,fuel,Coal,Bituminous coal,1422,16537.9
+2005,group,Peat,,496,5768.5
+2005,fuel,Peat,Milled peat,496,5768.5
+2006,total,,,5164,60057.3
+2006,group,Natural gas,,2412,28051.6
+2006,fuel,Natural gas,Natural gas,2412,28051.6
+2006,group,Renewables,,233,2709.8
+2006,fuel,Renewables,Wind,139,1616.6
+2006,fuel,Renewables,Biomass,3,34.9
+2006,fuel,Renewables,Hydro,62,721.1
+2006,fuel,Renewables,Landfill gas,25,290.8
+2006,fuel,Renewables,Biogas,4,46.5
+2006,group,Net imports,,153,1779.4
+2006,fuel,Net imports,Net electricity imports,153,1779.4
+2006,group,Oil,,686,7978.2
+2006,fuel,Oil,Fuel oil,625,7268.8
+2006,fuel,Oil,Gasoil and diesel,54,628.0
+2006,fuel,Oil,Refinery gas,7,81.4
+2006,group,Coal,,1217,14153.7
+2006,fuel,Coal,Bituminous coal,1217,14153.7
+2006,group,Peat,,462,5373.1
+2006,fuel,Peat,Milled peat,462,5373.1
+2007,total,,,5148,59871.2
+2007,group,Natural gas,,2737,31831.3
+2007,fuel,Natural gas,Natural gas,2737,31831.3
+2007,group,Renewables,,270,3140.1
+2007,fuel,Renewables,Wind,168,1953.8
+2007,fuel,Renewables,Biomass,2,23.3
+2007,fuel,Renewables,Hydro,57,662.9
+2007,fuel,Renewables,Landfill gas,36,418.7
+2007,fuel,Renewables,Biogas,5,58.2
+2007,group,Net imports,,114,1325.8
+2007,fuel,Net imports,Net electricity imports,114,1325.8
+2007,group,Oil,,398,4628.7
+2007,fuel,Oil,Fuel oil,376,4372.9
+2007,fuel,Oil,Gasoil and diesel,14,162.8
+2007,fuel,Oil,Refinery gas,8,93.0
+2007,group,Coal,,1172,13630.4
+2007,fuel,Coal,Bituminous coal,1172,13630.4
+2007,group,Peat,,457,5314.9
+2007,fuel,Peat,Milled peat,457,5314.9
+2008,total,,,5116,59499.1
+2008,group,Natural gas,,2811,32691.9
+2008,fuel,Natural gas,Natural gas,2811,32691.9
+2008,group,Renewables,,341,3965.8
+2008,fuel,Renewables,Wind,207,2407.4
+2008,fuel,Renewables,Biomass,6,69.8
+2008,fuel,Renewables,Hydro,83,965.3
+2008,fuel,Renewables,Landfill gas,39,453.6
+2008,fuel,Renewables,Biogas,5,58.2
+2008,group,Net imports,,39,453.6
+2008,fuel,Net imports,Net electricity imports,39,453.6
+2008,group,Oil,,355,4128.7
+2008,fuel,Oil,Fuel oil,339,3942.6
+2008,fuel,Oil,Gasoil and diesel,11,127.9
+2008,fuel,Oil,Refinery gas,5,58.2
+2008,group,Coal,,991,11525.3
+2008,fuel,Coal,Bituminous coal,991,11525.3
+2008,group,Peat,,578,6722.1
+2008,fuel,Peat,Milled peat,578,6722.1
+2009,total,,,4774,55521.6
+2009,group,Natural gas,,2759,32087.2
+2009,fuel,Natural gas,Natural gas,2759,32087.2
+2009,group,Renewables,,393,4570.6
+2009,fuel,Renewables,Wind,254,2954.0
+2009,fuel,Renewables,Biomass,13,151.2
+2009,fuel,Renewables,Hydro,78,907.1
+2009,fuel,Renewables,Landfill gas,42,488.5
+2009,fuel,Renewables,Biogas,5,58.2
+2009,group,Net imports,,66,767.6
+2009,fuel,Net imports,Net electricity imports,66,767.6
+2009,group,Oil,,214,2488.8
+2009,fuel,Oil,Fuel oil,200,2326.0
+2009,fuel,Oil,Gasoil and diesel,8,93.0
+2009,fuel,Oil,Refinery gas,6,69.8
+2009,group,Coal,,775,9013.2
+2009,fuel,Coal,Bituminous coal,775,9013.2
+2009,group,Peat,,567,6594.2
+2009,fuel,Peat,Milled peat,567,6594.2
+2010,total,,,4930,57335.9
+2010,group,Natural gas,,3025,35180.8
+2010,fuel,Natural gas,Natural gas,3025,35180.8
+2010,group,Renewables,,368,4279.8
+2010,fuel,Renewables,Wind,242,2814.5
+2010,fuel,Renewables,Biomass,24,279.1
+2010,fuel,Renewables,Hydro,52,604.8
+2010,fuel,Renewables,Landfill gas,44,511.7
+2010,fuel,Renewables,Biogas,6,69.8
+2010,group,Net imports,,40,465.2
+2010,fuel,Net imports,Net electricity imports,40,465.2
+2010,group,Oil,,137,1593.3
+2010,fuel,Oil,Fuel oil,104,1209.5
+2010,fuel,Oil,Gasoil and diesel,26,302.4
+2010,fuel,Oil,Refinery gas,7,81.4
+2010,group,Coal,,868,10094.8
+2010,fuel,Coal,Bituminous coal,868,10094.8
+2010,group,Peat,,491,5710.3
+2010,fuel,Peat,Milled peat,491,5710.3
+2011,total,,,4508,52428.0
+2011,group,Natural gas,,2502,29098.3
+2011,fuel,Natural gas,Natural gas,2502,29098.3
+2011,group,Renewables,,516,6001.1
+2011,fuel,Renewables,Wind,377,4384.5
+2011,fuel,Renewables,Biomass,30,348.9
+2011,fuel,Renewables,Hydro,61,709.4
+2011,fuel,Renewables,Landfill gas,44,511.7
+2011,fuel,Renewables,Biogas,4,46.5
+2011,group,Net imports,,42,488.5
+2011,fuel,Net imports,Net electricity imports,42,488.5
+2011,group,Oil,,55,639.7
+2011,fuel,Oil,Fuel oil,40,465.2
+2011,fuel,Oil,Gasoil and diesel,8,93.0
+2011,fuel,Oil,Refinery gas,6,69.8
+2011,group,Coal,,913,10618.2
+2011,fuel,Coal,Bituminous coal,913,10618.2
+2011,group,Peat,,480,5582.4
+2011,fuel,Peat,Milled peat,480,5582.4
+2012,total,,,4627,53812.0
+2012,group,Natural gas,,2274,26446.6
+2012,fuel,Natural gas,Natural gas,2274,26446.6
+2012,group,Renewables,,526,6117.4
+2012,fuel,Renewables,Wind,345,4012.4
+2012,fuel,Renewables,Biomass,65,756.0
+2012,fuel,Renewables,Hydro,69,802.5
+2012,fuel,Renewables,Landfill gas,43,500.1
+2012,fuel,Renewables,Biogas,4,46.5
+2012,group,Net imports,,36,418.7
+2012,fuel,Net imports,Net electricity imports,36,418.7
+2012,group,Oil,,56,651.3
+2012,fuel,Oil,Fuel oil,39,453.6
+2012,fuel,Oil,Gasoil and diesel,7,81.4
+2012,fuel,Oil,Refinery gas,9,104.7
+2012,group,Coal,,1160,13490.8
+2012,fuel,Coal,Bituminous coal,1160,13490.8
+2012,group,Peat,,557,6477.9
+2012,fuel,Peat,Milled peat,557,6477.9
+2012,group,Non-renewable waste,,18,209.3
+2012,fuel,Non-renewable waste,Non-renewable waste,18,209.3
+2013,total,,,4399,51160.4
+2013,group,Natural gas,,2102,24446.3
+2013,fuel,Natural gas,Natural gas,2102,24446.3
+2013,group,Renewables,,561,6524.4
+2013,fuel,Renewables,Wind,390,4535.7
+2013,fuel,Renewables,Biomass,77,895.5
+2013,fuel,Renewables,Hydro,52,604.8
+2013,fuel,Renewables,Landfill gas,38,441.9
+2013,fuel,Renewables,Biogas,4,46.5
+2013,group,Net imports,,193,2244.6
+2013,fuel,Net imports,Net electricity imports,193,2244.6
+2013,group,Oil,,43,500.1
+2013,fuel,Oil,Fuel oil,33,383.8
+2013,fuel,Oil,Gasoil and diesel,4,46.5
+2013,fuel,Oil,Refinery gas,5,58.2
+2013,fuel,Oil,LPG,1,11.6
+2013,group,Coal,,970,11281.1
+2013,fuel,Coal,Bituminous coal,970,11281.1
+2013,group,Peat,,507,5896.4
+2013,fuel,Peat,Milled peat,507,5896.4
+2013,group,Non-renewable waste,,23,267.5
+2013,fuel,Non-renewable waste,Non-renewable waste,23,267.5
+2014,total,,,4374,50869.6
+2014,group,Natural gas,,1977,22992.5
+2014,fuel,Natural gas,Natural gas,1977,22992.5
+2014,group,Renewables,,638,7419.9
+2014,fuel,Renewables,Wind,449,5221.9
+2014,fuel,Renewables,Biomass,84,976.9
+2014,fuel,Renewables,Hydro,61,709.4
+2014,fuel,Renewables,Landfill gas,39,453.6
+2014,fuel,Renewables,Biogas,5,58.2
+2014,group,Net imports,,185,2151.6
+2014,fuel,Net imports,Net electricity imports,185,2151.6
+2014,group,Oil,,60,697.8
+2014,fuel,Oil,Fuel oil,47,546.6
+2014,fuel,Oil,Gasoil and diesel,8,93.0
+2014,fuel,Oil,Refinery gas,5,58.2
+2014,fuel,Oil,LPG,1,11.6
+2014,group,Coal,,940,10932.2
+2014,fuel,Coal,Bituminous coal,940,10932.2
+2014,group,Peat,,550,6396.5
+2014,fuel,Peat,Milled peat,550,6396.5
+2014,group,Non-renewable waste,,25,290.8
+2014,fuel,Non-renewable waste,Non-renewable waste,25,290.8
+2015,total,,,4510,52451.3
+2015,group,Natural gas,,1902,22120.3
+2015,fuel,Natural gas,Natural gas,1902,22120.3
+2015,group,Renewables,,759,8827.2
+2015,fuel,Renewables,Wind,575,6687.2
+2015,fuel,Renewables,Biomass,69,802.5
+2015,fuel,Renewables,Hydro,69,802.5
+2015,fuel,Renewables,Landfill gas,42,488.5
+2015,fuel,Renewables,Biogas,5,58.2
+2015,group,Net imports,,58,674.5
+2015,fuel,Net imports,Net electricity imports,58,674.5
+2015,group,Oil,,86,1000.2
+2015,fuel,Oil,Fuel oil,58,674.5
+2015,fuel,Oil,Gasoil and diesel,19,221.0
+2015,fuel,Oil,Refinery gas,9,104.7
+2015,fuel,Oil,LPG,1,11.6
+2015,group,Coal,,1126,13095.4
+2015,fuel,Coal,Bituminous coal,1126,13095.4
+2015,group,Peat,,554,6443.0
+2015,fuel,Peat,Milled peat,554,6443.0
+2015,group,Non-renewable waste,,25,290.8
+2015,fuel,Non-renewable waste,Non-renewable waste,25,290.8
+2016,total,,,4760,55358.8
+2016,group,Natural gas,,2347,27295.6
+2016,fuel,Natural gas,Natural gas,2347,27295.6
+2016,group,Renewables,,756,8792.3
+2016,fuel,Renewables,Wind,537,6245.3
+2016,fuel,Renewables,Biomass,114,1325.8
+2016,fuel,Renewables,Hydro,59,686.2
+2016,fuel,Renewables,Landfill gas,40,465.2
+2016,fuel,Renewables,Biogas,7,81.4
+2016,group,Net imports,,-61,-709.4
+2016,fuel,Net imports,Net electricity imports,-61,-709.4
+2016,group,Oil,,68,790.8
+2016,fuel,Oil,Fuel oil,52,604.8
+2016,fuel,Oil,Gasoil and diesel,11,127.9
+2016,fuel,Oil,Refinery gas,5,58.2
+2016,fuel,Oil,LPG,1,11.6
+2016,group,Coal,,1103,12827.9
+2016,fuel,Coal,Bituminous coal,1103,12827.9
+2016,group,Peat,,522,6070.9
+2016,fuel,Peat,Milled peat,522,6070.9
+2016,group,Non-renewable waste,,25,290.8
+2016,fuel,Non-renewable waste,Non-renewable waste,25,290.8
+2017,total,,,4712,54800.6
+2017,group,Natural gas,,2429,28249.3
+2017,fuel,Natural gas,Natural gas,2429,28249.3
+2017,group,Renewables,,895,10408.9
+2017,fuel,Renewables,Wind,651,7571.1
+2017,fuel,Renewables,Biomass,138,1604.9
+2017,fuel,Renewables,Solar PV,1,11.6
+2017,fuel,Renewables,Hydro,59,686.2
+2017,fuel,Renewables,Landfill gas,39,453.6
+2017,fuel,Renewables,Biogas,7,81.4
+2017,group,Net imports,,-58,-674.5
+2017,fuel,Net imports,Net electricity imports,-58,-674.5
+2017,group,Oil,,34,395.4
+2017,fuel,Oil,Fuel oil,26,302.4
+2017,fuel,Oil,Gasoil and diesel,7,81.4
+2017,fuel,Oil,LPG,1,11.6
+2017,group,Coal,,867,10083.2
+2017,fuel,Coal,Bituminous coal,867,10083.2
+2017,group,Peat,,488,5675.4
+2017,fuel,Peat,Milled peat,488,5675.4
+2017,group,Non-renewable waste,,56,651.3
+2017,fuel,Non-renewable waste,Non-renewable waste,56,651.3
+2018,total,,,4583,53300.3
+2018,group,Natural gas,,2466,28679.6
+2018,fuel,Natural gas,Natural gas,2466,28679.6
+2018,group,Renewables,,1032,12002.2
+2018,fuel,Renewables,Wind,755,8780.7
+2018,fuel,Renewables,Biomass,175,2035.3
+2018,fuel,Renewables,Solar PV,2,23.3
+2018,fuel,Renewables,Hydro,60,697.8
+2018,fuel,Renewables,Landfill gas,34,395.4
+2018,fuel,Renewables,Biogas,7,81.4
+2018,group,Net imports,,-2,-23.3
+2018,fuel,Net imports,Net electricity imports,-2,-23.3
+2018,group,Oil,,35,407.1
+2018,fuel,Oil,Fuel oil,26,302.4
+2018,fuel,Oil,Gasoil and diesel,8,93.0
+2018,fuel,Oil,LPG,1,11.6
+2018,group,Coal,,489,5687.1
+2018,fuel,Coal,Bituminous coal,489,5687.1
+2018,group,Peat,,473,5501.0
+2018,fuel,Peat,Milled peat,473,5501.0
+2018,group,Non-renewable waste,,91,1058.3
+2018,fuel,Non-renewable waste,Non-renewable waste,91,1058.3
+2019,total,,,4500,52335.0
+2019,group,Natural gas,,2527,29389.0
+2019,fuel,Natural gas,Natural gas,2527,29389.0
+2019,group,Renewables,,1169,13595.5
+2019,fuel,Renewables,Wind,876,10187.9
+2019,fuel,Renewables,Biomass,173,2012.0
+2019,fuel,Renewables,Solar PV,3,34.9
+2019,fuel,Renewables,Hydro,76,883.9
+2019,fuel,Renewables,Landfill gas,32,372.2
+2019,fuel,Renewables,Biogas,9,104.7
+2019,group,Net imports,,55,639.7
+2019,fuel,Net imports,Net electricity imports,55,639.7
+2019,group,Oil,,78,907.1
+2019,fuel,Oil,Fuel oil,65,756.0
+2019,fuel,Oil,Gasoil and diesel,12,139.6
+2019,fuel,Oil,LPG,1,11.6
+2019,group,Coal,,148,1721.2
+2019,fuel,Coal,Bituminous coal,148,1721.2
+2019,group,Peat,,434,5047.4
+2019,fuel,Peat,Milled peat,434,5047.4
+2019,group,Non-renewable waste,,89,1035.1
+2019,fuel,Non-renewable waste,Non-renewable waste,89,1035.1
+2020,total,,,4500,52335.0
+2020,group,Natural gas,,2572,29912.4
+2020,fuel,Natural gas,Natural gas,2572,29912.4
+2020,group,Renewables,,1332,15491.2
+2020,fuel,Renewables,Wind,1009,11734.7
+2020,fuel,Renewables,Biomass,200,2326.0
+2020,fuel,Renewables,Solar PV,5,58.2
+2020,fuel,Renewables,Hydro,80,930.4
+2020,fuel,Renewables,Landfill gas,29,337.3
+2020,fuel,Renewables,Biogas,9,104.7
+2020,group,Net imports,,-13,-151.2
+2020,fuel,Net imports,Net electricity imports,-13,-151.2
+2020,group,Oil,,107,1244.4
+2020,fuel,Oil,Fuel oil,95,1104.9
+2020,fuel,Oil,Gasoil and diesel,11,127.9
+2020,group,Coal,,195,2267.9
+2020,fuel,Coal,Bituminous coal,195,2267.9
+2020,group,Peat,,214,2488.8
+2020,fuel,Peat,Milled peat,214,2488.8
+2020,group,Non-renewable waste,,93,1081.6
+2020,fuel,Non-renewable waste,Non-renewable waste,93,1081.6
+2021,total,,,4841,56300.8
+2021,group,Natural gas,,2347,27295.6
+2021,fuel,Natural gas,Natural gas,2347,27295.6
+2021,group,Renewables,,1164,13537.3
+2021,fuel,Renewables,Wind,855,9943.7
+2021,fuel,Renewables,Biomass,199,2314.4
+2021,fuel,Renewables,Solar PV,7,81.4
+2021,fuel,Renewables,Hydro,64,744.3
+2021,fuel,Renewables,Landfill gas,29,337.3
+2021,fuel,Renewables,Biogas,10,116.3
+2021,group,Net imports,,137,1593.3
+2021,fuel,Net imports,Net electricity imports,137,1593.3
+2021,group,Oil,,360,4186.8
+2021,fuel,Oil,Fuel oil,329,3826.3
+2021,fuel,Oil,Gasoil and diesel,31,360.5
+2021,group,Coal,,673,7827.0
+2021,fuel,Coal,Bituminous coal,673,7827.0
+2021,group,Peat,,71,825.7
+2021,fuel,Peat,Milled peat,71,825.7
+2021,group,Non-renewable waste,,89,1035.1
+2021,fuel,Non-renewable waste,Non-renewable waste,89,1035.1
+2022,total,,,4879,56742.8
+2022,group,Natural gas,,2598,30214.7
+2022,fuel,Natural gas,Natural gas,2598,30214.7
+2022,group,Renewables,,1296,15072.5
+2022,fuel,Renewables,Wind,980,11397.4
+2022,fuel,Renewables,Biomass,206,2395.8
+2022,fuel,Renewables,Solar PV,13,151.2
+2022,fuel,Renewables,Hydro,60,697.8
+2022,fuel,Renewables,Landfill gas,26,302.4
+2022,fuel,Renewables,Biogas,11,127.9
+2022,group,Net imports,,22,255.9
+2022,fuel,Net imports,Net electricity imports,22,255.9
+2022,group,Oil,,255,2965.7
+2022,fuel,Oil,Fuel oil,227,2640.0
+2022,fuel,Oil,Gasoil and diesel,28,325.6
+2022,fuel,Oil,LPG,1,11.6
+2022,group,Coal,,564,6559.3
+2022,fuel,Coal,Bituminous coal,564,6559.3
+2022,group,Peat,,55,639.7
+2022,fuel,Peat,Milled peat,55,639.7
+2022,group,Non-renewable waste,,90,1046.7
+2022,fuel,Non-renewable waste,Non-renewable waste,90,1046.7
+2023,total,,,4568,53125.8
+2023,group,Natural gas,,2422,28167.9
+2023,fuel,Natural gas,Natural gas,2422,28167.9
+2023,group,Renewables,,1366,15886.6
+2023,fuel,Renewables,Wind,1020,11862.6
+2023,fuel,Renewables,Biomass,175,2035.3
+2023,fuel,Renewables,Solar PV,56,651.3
+2023,fuel,Renewables,Hydro,81,942.0
+2023,fuel,Renewables,Landfill gas,24,279.1
+2023,fuel,Renewables,Biogas,10,116.3
+2023,group,Net imports,,282,3279.7
+2023,fuel,Net imports,Net electricity imports,282,3279.7
+2023,group,Oil,,56,651.3
+2023,fuel,Oil,Fuel oil,47,546.6
+2023,fuel,Oil,Gasoil and diesel,9,104.7
+2023,fuel,Oil,LPG,1,11.6
+2023,group,Coal,,315,3663.5
+2023,fuel,Coal,Bituminous coal,315,3663.5
+2023,group,Peat,,36,418.7
+2023,fuel,Peat,Milled peat,36,418.7
+2023,group,Non-renewable waste,,93,1081.6
+2023,fuel,Non-renewable waste,Non-renewable waste,93,1081.6
+2024,total,,,4659,54184.2
+2024,group,Natural gas,,2421,28156.2
+2024,fuel,Natural gas,Natural gas,2421,28156.2
+2024,group,Renewables,,1410,16398.3
+2024,fuel,Renewables,Wind,1002,11653.3
+2024,fuel,Renewables,Biomass,214,2488.8
+2024,fuel,Renewables,Solar PV,94,1093.2
+2024,fuel,Renewables,Hydro,66,767.6
+2024,fuel,Renewables,Landfill gas,23,267.5
+2024,fuel,Renewables,Biogas,11,127.9
+2024,group,Net imports,,435,5059.1
+2024,fuel,Net imports,Net electricity imports,435,5059.1
+2024,group,Oil,,149,1732.9
+2024,fuel,Oil,Fuel oil,125,1453.8
+2024,fuel,Oil,Gasoil and diesel,23,267.5
+2024,fuel,Oil,LPG,1,11.6
+2024,group,Coal,,161,1872.4
+2024,fuel,Coal,Bituminous coal,161,1872.4
+2024,group,Non-renewable waste,,83,965.3
+2024,fuel,Non-renewable waste,Non-renewable waste,83,965.3
+2025,total,,,4654,54126.0
+2025,group,Natural gas,,2384,27725.9
+2025,fuel,Natural gas,Natural gas,2384,27725.9
+2025,group,Renewables,,1491,17340.3
+2025,fuel,Renewables,Wind,1035,12037.1
+2025,fuel,Renewables,Biomass,226,2628.4
+2025,fuel,Renewables,Solar PV,141,1639.8
+2025,fuel,Renewables,Hydro,56,651.3
+2025,fuel,Renewables,Landfill gas,21,244.2
+2025,fuel,Renewables,Biogas,11,127.9
+2025,group,Net imports,,527,6129.0
+2025,fuel,Net imports,Net electricity imports,527,6129.0
+2025,group,Oil,,112,1302.6
+2025,fuel,Oil,Fuel oil,90,1046.7
+2025,fuel,Oil,Gasoil and diesel,22,255.9
+2025,group,Coal,,59,686.2
+2025,fuel,Coal,Bituminous coal,59,686.2
+2025,group,Non-renewable waste,,80,930.4
+2025,fuel,Non-renewable waste,Non-renewable waste,80,930.4
