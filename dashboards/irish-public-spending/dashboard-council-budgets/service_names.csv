@@ -1,0 +1,82 @@
+service_code,division_code,service
+A01,A,Maintenance/Improvement of LA Housing Units
+A02,A,"Housing Assessment, Allocation and Transfer"
+A03,A,Housing Rent and Tenant Purchase Administration
+A04,A,Housing Community Development Support
+A05,A,Administration of Homeless Service
+A06,A,Support to Housing Capital Prog.
+A07,A,RAS and Leasing Programme
+A08,A,Housing Loans
+A09,A,Housing Grants
+A11,A,Agency & Recoupable Services
+A12,A,HAP Programme
+A13,A,Cost Rental
+B01,B,NP Road - Maintenance and Improvement
+B02,B,NS Road - Maintenance and Improvement
+B03,B,Regional Road - Maintenance and Improvement
+B04,B,Local Road - Maintenance and Improvement
+B05,B,Public Lighting
+B06,B,Traffic Management Improvement
+B07,B,Road Safety Engineering Improvement
+B08,B,Road Safety Promotion/Education
+B09,B,Car Parking
+B10,B,Support to Roads Capital Prog.
+B11,B,Agency & Recoupable Services
+C01,C,Water Supply
+C02,C,Waste Water Treatment
+C03,C,Collection of Water and Waste Water Charges
+C04,C,Public Conveniences
+C05,C,Admin of Group and Private Installations
+C06,C,Support to Water Capital Programme
+C07,C,Agency & Recoupable Services
+C08,C,Local Authority Water & Sanitary Services
+D01,D,Forward Planning
+D02,D,Development Management
+D03,D,Enforcement
+D04,D,Industrial and Commercial Facilities
+D05,D,Tourism Development and Promotion
+D06,D,Community and Enterprise Function
+D07,D,Unfinished Housing Estates
+D08,D,Building Control
+D09,D,Economic Development and Promotion
+D10,D,Property Management
+D11,D,Heritage and Conservation Services
+D12,D,Agency & Recoupable Services
+E01,E,Landfill Operation and Aftercare
+E02,E,Recovery & Recycling Facilities Operations
+E03,E,Waste to Energy Facilities Operations
+E04,E,Provision of Waste to Collection Services
+E05,E,Litter Management
+E06,E,Street Cleaning
+E07,E,"Waste Regulations, Monitoring and Enforcement"
+E08,E,Waste Management Planning
+E09,E,Maintenance and Upkeep of Burial Grounds
+E10,E,Safety of Structures and Places
+E11,E,Operation of Fire Service
+E12,E,Fire Prevention
+E13,E,"Water Quality, Air and Noise Pollution"
+E14,E,Agency & Recoupable Servicess
+E15,E,Climate Change and Flooding
+F01,F,Leisure Facilities Operations
+F02,F,Operation of Library and Archival Service
+F03,F,Outdoor Leisure Areas Operations
+F04,F,Community Sport and Recreational Development
+F05,F,Operation of Arts Programme
+F06,F,Agency & Recoupable Services
+G01,G,Land Drainage Costs
+G02,G,Operation and Maintenance of Piers and Harbours
+G03,G,Coastal Protection
+G04,G,Veterinary Service
+G05,G,Educational Support Services
+G06,G,Agency & Recoupable Services
+H01,H,Profit/Loss Machinery Account
+H02,H,Profit/Loss Stores Account
+H03,H,Adminstration of Rates
+H04,H,Franchise Costs
+H05,H,Operation of Morgue and Coroner Expenses
+H06,H,Weighbridges
+H07,H,Operation of Markets and Casual Trading
+H08,H,Malicious Damage
+H09,H,Local Representation/Civic Leadership
+H10,H,Motor Taxation
+H11,H,Agency & Recoupable Services

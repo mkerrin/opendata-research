@@ -34517,7 +34517,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 2026,Wicklow County Council,H,H10,689150,45000
 2026,Wicklow County Council,H,H11,1441333,14728142
 </script>
-<script type="text/plain" class="dash-data" data-id="services" data-format="csv">service_code,division_code,service
+<script type="text/plain" class="dash-data" data-id="service_names" data-format="csv">service_code,division_code,service
 A01,A,Maintenance/Improvement of LA Housing Units
 A02,A,"Housing Assessment, Allocation and Transfer"
 A03,A,Housing Rent and Tenant Purchase Administration
@@ -34722,6 +34722,7 @@ H11,H,Agency & Recoupable Services
 .gs-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
+.gs .gs-dl { cursor: pointer; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
@@ -34776,7 +34777,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <li><b>Some money is counted twice in the all-councils totals:</b> what councils pay each other and the regional assemblies (about €171m in 2026) is spending of the payer and again of the body paid.</li>
       <li><b>2013 and 2014 include the town and borough councils</b> abolished in 2014, and Limerick, Waterford and North and South Tipperary before their councils merged.</li>
     </ul>
-    <p class="note gs-src-line">Sources: <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Budgeted spending, <span id="at-year">—</span></div><div class="val">€<span id="at-total" class="dash-skeleton">—</span>bn</div><div class="sub"><b id="at-chg">—</b> on the year before</div></div>
@@ -34795,7 +34796,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Year <select id="cs-year" aria-label="Year"></select></label>
     </div>
     <p class="note">Each council's adopted budget for the year, € million, split into the eight divisions. Click a council to see its budget over time, its divisions and its services below; click it again to go back to all councils.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest budget, <span id="ct-year">—</span></div><div class="val">€<span id="ct-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="ct-name">—</b>, <b id="ct-share">—</b> of all councils</div></div>
@@ -34814,7 +34815,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Year <select id="cn-year" aria-label="Year"></select></label>
     </div>
     <p class="note">The council's adopted budget each year, € million, split into the eight divisions; choose All councils for the total. Click a column, or choose a year, to see that year's divisions and services below.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Budgeted spending, <span id="cnt-year">—</span></div><div class="val">€<span id="cnt-total" class="dash-skeleton">—</span>m</div><div class="sub"><b id="cnt-chg">—</b> on the year before</div></div>
@@ -34834,7 +34835,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
     <p class="note">The council chosen above, in the year chosen there: its budget for each of the eight service divisions, € million. Click a division to list only its services below; click it again to list them all. Choose more <b>Years</b> to put each division's budget beside the 3 or 5 years before it, or either side of it with the chosen year in the centre: the chosen year is solid, the others lighter, earliest lightest, with the change from the first year to the last above each group. The choice also applies to the services below.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest division, <span id="dvt-year">—</span></div><div class="val">€<span id="dvt-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="dvt-name">—</b>, <b id="dvt-share">—</b> of the budget</div></div>
@@ -34866,7 +34867,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-seg" id="sv-unpick" hidden><button type="button" id="sv-none" title="Clear the services chosen">✕ Clear chosen</button></div>
     </div>
     <p class="note">The council chosen above, in the year chosen there: its budget for each service, € million, coloured by division. Services are the lines of a council budget, the same for every council (A01 is the maintenance and improvement of council homes, for example). Hover a column for its income and net cost. Click columns, or tick them under <b>Choose services</b> (a division's box ticks all its services), to choose services, then <b>Only chosen</b> to show just those, whatever their division. Choose more <b>Years</b> to put each service beside the 3 or 5 years before it, or either side of it with the chosen year in the centre (the chosen year solid, the others lighter); the services are still those of the year chosen, in its order. The choice also applies to the divisions above.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>) and <a href="#service_names">service_names</a> (<a class="gs-dl" data-id="service_names" href="service_names.csv" download title="Download service_names.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest service, <span id="svt-year">—</span></div><div class="val">€<span id="svt-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="svt-name">—</b>, <b id="svt-share">—</b> <span id="svt-of">of the budget</span></div></div>
@@ -34884,6 +34885,8 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
           <tr id="src-local-authority-and-regional-assembly-annual-budgets"><td><a class="gs-src-id" href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></td><td>Department of Housing, Local Government and Heritage, <a href="https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets">local authority and regional assembly annual budgets</a></td><td class="gs-src-used"><a href="#all-years">All councils' budgets by division</a><br><a href="#councils">Budgets by council</a><br><a href="#council">One council</a><br><a href="#divisions">Divisions</a><br><a href="#services">Services</a></td><td>Annual, €, 2013 to 2026: each council's and the regional assemblies' adopted revenue budget, expenditure and income by service division (A to H) and service. 14 workbooks combined by housing_budgets.py, cut by make_council_budgets_data.py. Downloaded 2026-12-11.</td><td class="gs-src-date">2026-09-01</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><span class="gs-src-sub">credit the Department of Housing, Local Government and Heritage; indicate changes; share adapted data under the same licence</span></td></tr>
+          <tr id="budgets"><td><a class="gs-src-id" href="#budgets">budgets</a></td><td>Council budgets by service, the data file cut for this page: <a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a></td><td class="gs-src-used"><a href="#all-years">All councils' budgets by division</a><br><a href="#councils">Budgets by council</a><br><a href="#council">One council</a><br><a href="#divisions">Divisions</a><br><a href="#services">Services</a></td><td>34,459 rows, one per <code>year</code>, <code>council</code> and service (<code>division_code</code>, <code>service_code</code>): <code>expenditure</code> and <code>income</code> in €. Cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a> by <a href="make_council_budgets_data.py">make_council_budgets_data.py</a>.</td><td class="gs-src-date">2026-09-01</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><span class="gs-src-sub">credit the Department of Housing, Local Government and Heritage; indicate changes; share adapted data under the same licence</span></td></tr>
+          <tr id="service_names"><td><a class="gs-src-id" href="#service_names">service_names</a></td><td>Service names, the data file cut for this page: <a class="gs-dl" data-id="service_names" href="service_names.csv" download title="Download service_names.csv">download CSV</a></td><td class="gs-src-used"><a href="#services">Services</a></td><td>81 rows, one per <code>service_code</code>, with its <code>division_code</code> and name. Cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a> by <a href="make_council_budgets_data.py">make_council_budgets_data.py</a>.</td><td class="gs-src-date">2026-09-01</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><span class="gs-src-sub">credit the Department of Housing, Local Government and Heritage; indicate changes; share adapted data under the same licence</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -34933,6 +34936,24 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     h.before(wrap);
     wrap.append(h, a);
   }
+})();
+
+// Data file downloads (save-dashboard skill, step 3): makes every <a class="…-dl" data-id="emissions">download CSV</a>
+// on the page save that data file, as emissions.csv. The file comes from the copy build_standalone.py puts inside the
+// page, so the links work offline and on the web with no extra files. Where there is no such copy (the page run on
+// claude.ai), it is written from the loaded rows. A CSV only; a dataset kept as TSV or JSON is saved under its own type.
+// Paste this block after the section anchors in the page's <script>, and set P to the page's class prefix.
+(() => {
+  const P = 'gs';
+  dash.onData(() => {
+    for (const a of document.querySelectorAll(`a.${P}-dl[data-id]:not([href])`)) {
+      const id = a.dataset.id, own = [...document.querySelectorAll('script.dash-data')].find((e) => e.dataset.id === id), D = own ? null : dash.data(id);
+      if (!own && D.status !== 'ok') continue;
+      const type = own?.dataset.format ?? 'csv';
+      a.href = URL.createObjectURL(new Blob([own ? own.textContent : d3.csvFormat(D.data) + '\n'], { type: 'text/plain;charset=utf-8' }));
+      a.download = `${id}.${type}`;
+    }
+  });
 })();
 
 // The eight service divisions of every council budget, one colour each.
@@ -35140,11 +35161,13 @@ function stackBars(el, items, { selected, onClick, tip, label, fmt }) {
       .on('pointerleave', () => { t.hidden = true; });
   });
 }
+// Councils as columns, or as horizontal bars on a phone, where columns would be too thin to read.
+const councilBars = (el, items, o) => (window.innerWidth < 640 ? stackBars(el, items, o) : stackCols(el, items, { ...o, turn: true }));
 
 // Vertical columns, one per item (divisions, services), parts stacked; clickable. Few wide columns get their names
 // flat under them; many get them at an angle, and the chart scrolls sideways rather than squeezing them.
 // With years, each item has vals (one per year, oldest first) drawn side by side in its colour, older years lighter.
-function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinity, flatMin = 100, maxLines = 3, years = null, current = null }) {
+function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinity, flatMin = 100, maxLines = 3, years = null, current = null, turn = false }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const isSel = (k) => (selected instanceof Set ? selected.has(k) : k === selected);
@@ -35162,7 +35185,7 @@ function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinit
   const maxc = narrow ? 22 : 34;
   const flat = Math.min(maxStep, (avail - 60) / items.length) >= flatMin;
   const H = flat ? (narrow ? 300 : 340) + maxLines * 14 : (narrow ? 390 : 470);
-  const m = { t: 34, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 130 : 190), l: 48 };  // room for a 34-character name at 50°
+  const m = { t: turn ? 72 : 34, r: 12, b: flat ? 16 + maxLines * 14 : (narrow ? 130 : 190), l: 48 };  // room for a 34-character name at 50°
   const W = Math.max(avail, m.l + m.r + items.length * (years ? 10 + 5 * years.length : 18));
   const wrap = document.createElement('div'); wrap.className = 'gs-colwrap'; el.appendChild(wrap);
   const holder = document.createElement('div'); holder.style.position = 'relative';
@@ -35213,6 +35236,8 @@ function stackCols(el, items, { selected, onClick, tip, label, maxStep = Infinit
     }
     if (isSel(d.key)) svg.append('rect').attr('x', x(d.key) - 2).attr('width', x.bandwidth() + 4).attr('y', y(y0) - 2)
       .attr('height', y(0) - y(y0) + 4).attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('rx', 2);
+    if (turn && !showVals && !years) svg.append('text').attr('transform', `translate(${cx + 4},${y(y0) - 5}) rotate(-90)`)
+      .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)').text(m1(d.total));
     if (showVals && !years) svg.append('text').attr('x', cx).attr('y', y(y0) - 4).attr('text-anchor', 'middle')
       .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)').text(m1(d.total));
     if (flat) {
@@ -35304,7 +35329,7 @@ function renderCouncils(M, S) {
   if (!leg.childElementCount) legend(leg, DIVS);
   const yr = [...M.cy.values()].filter((r) => r.year === S.year && r.total > 0).sort((a, b) => b.total - a.total);
   const sum = d3.sum(yr, (r) => r.total);
-  stackBars(el, yr.map((r) => ({ key: r.council, label: r.council, total: r.total, parts: divParts(r), r })), {
+  councilBars(el, yr.map((r) => ({ key: r.council, label: r.council, total: r.total, parts: divParts(r), r })), {
     selected: S.council === ALL ? null : S.council, label: `Budgets by council, ${S.year}`, fmt: mFmt,
     onClick: (d) => { dash.setParams({ c: d.key === S.council ? ALL : d.key, dv: '' }); if (d.key !== S.council) scrollTo('council'); },
     tip: (t, d) => {
@@ -35474,7 +35499,7 @@ function renderServices(M, S) {
 }
 
 function render() {
-  const b = dash.data('budgets'), s = dash.data('services');
+  const b = dash.data('budgets'), s = dash.data('service_names');
   const plots = ['at-plot', 'cs-plot', 'cn-plot', 'dv-plot', 'sv-plot'].map((id) => document.getElementById(id));
   if (b.status === 'error') { for (const el of plots) { el.classList.remove('dash-skeleton'); fail(el); } return; }
   if (b.status !== 'ok' || !b.data.length) return;
@@ -35508,7 +35533,7 @@ document.getElementById('sv-clear').addEventListener('click', () => dash.setPara
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike). Data: budgets.csv, services.csv. Built 2026-12-29.</p>
+<p class="sa-foot">Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike). Data: budgets.csv, service_names.csv. Built 2026-12-30.</p>
 </div>
 </body>
 </html>
