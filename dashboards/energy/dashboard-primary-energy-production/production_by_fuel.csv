@@ -1,0 +1,331 @@
+year,fuel,group,gwh
+1990,Biomass,Renewables,1221.2
+1990,Hydro,Renewables,697.8
+1990,Biogas,Renewables,23.3
+1990,Natural gas,Natural gas,21829.5
+1990,Peat,Coal & peat,16409.9
+1990,Coal,Coal & peat,186.1
+1991,Biomass,Renewables,1174.6
+1991,Hydro,Renewables,744.3
+1991,Biogas,Renewables,34.9
+1991,Natural gas,Natural gas,22364.5
+1991,Peat,Coal & peat,13956.0
+1991,Coal,Coal & peat,11.6
+1992,Biomass,Renewables,1035.1
+1992,Hydro,Renewables,814.1
+1992,Biogas,Renewables,34.9
+1992,Natural gas,Natural gas,22120.3
+1992,Peat,Coal & peat,11874.2
+1992,Coal,Coal & peat,11.6
+1993,Wind,Renewables,11.6
+1993,Biomass,Renewables,1046.7
+1993,Hydro,Renewables,767.6
+1993,Biogas,Renewables,46.5
+1993,Natural gas,Natural gas,25132.4
+1993,Peat,Coal & peat,13188.4
+1993,Coal,Coal & peat,11.6
+1994,Wind,Renewables,23.3
+1994,Biomass,Renewables,1058.3
+1994,Hydro,Renewables,918.8
+1994,Biogas,Renewables,23.3
+1994,Natural gas,Natural gas,25562.7
+1994,Peat,Coal & peat,13863.0
+1994,Coal,Coal & peat,11.6
+1995,Wind,Renewables,11.6
+1995,Biomass,Renewables,1035.1
+1995,Hydro,Renewables,709.4
+1995,Biogas,Renewables,34.9
+1995,Natural gas,Natural gas,26202.4
+1995,Peat,Coal & peat,19736.1
+1995,Coal,Coal & peat,11.6
+1996,Wind,Renewables,11.6
+1996,Biomass,Renewables,1104.9
+1996,Hydro,Renewables,721.1
+1996,Biogas,Renewables,46.5
+1996,Landfill gas,Renewables,81.4
+1996,Natural gas,Natural gas,25260.4
+1996,Peat,Coal & peat,13990.9
+1997,Wind,Renewables,46.5
+1997,Biomass,Renewables,1070.0
+1997,Hydro,Renewables,674.5
+1997,Biogas,Renewables,46.5
+1997,Landfill gas,Renewables,255.9
+1997,Natural gas,Natural gas,22213.3
+1997,Peat,Coal & peat,8908.6
+1998,Wind,Renewables,174.5
+1998,Biomass,Renewables,1302.6
+1998,Hydro,Renewables,918.8
+1998,Biogas,Renewables,46.5
+1998,Landfill gas,Renewables,244.2
+1998,Natural gas,Natural gas,16398.3
+1998,Peat,Coal & peat,9559.9
+1999,Wind,Renewables,186.1
+1999,Biomass,Renewables,1221.2
+1999,Hydro,Renewables,849.0
+1999,Biogas,Renewables,46.5
+1999,Landfill gas,Renewables,267.5
+1999,Natural gas,Natural gas,12862.8
+1999,Peat,Coal & peat,13200.1
+2000,Wind,Renewables,244.2
+2000,Biomass,Renewables,1314.2
+2000,Hydro,Renewables,849.0
+2000,Biogas,Renewables,46.5
+2000,Landfill gas,Renewables,279.1
+2000,Natural gas,Natural gas,11164.8
+2000,Peat,Coal & peat,11223.0
+2001,Wind,Renewables,337.3
+2001,Biomass,Renewables,1453.8
+2001,Hydro,Renewables,593.1
+2001,Biogas,Renewables,46.5
+2001,Landfill gas,Renewables,279.1
+2001,Natural gas,Natural gas,7675.8
+2001,Peat,Coal & peat,10269.3
+2002,Wind,Renewables,383.8
+2002,Biomass,Renewables,1453.8
+2002,Hydro,Renewables,907.1
+2002,Biogas,Renewables,46.5
+2002,Landfill gas,Renewables,221.0
+2002,Natural gas,Natural gas,7896.8
+2002,Peat,Coal & peat,7047.8
+2003,Wind,Renewables,453.6
+2003,Biomass,Renewables,1384.0
+2003,Geothermal,Renewables,11.6
+2003,Hydro,Renewables,593.1
+2003,Biogas,Renewables,104.7
+2003,Landfill gas,Renewables,186.1
+2003,Natural gas,Natural gas,6338.4
+2003,Peat,Coal & peat,12281.3
+2004,Wind,Renewables,651.3
+2004,Biomass,Renewables,1639.8
+2004,Geothermal,Renewables,23.3
+2004,Hydro,Renewables,628.0
+2004,Biogas,Renewables,116.3
+2004,Landfill gas,Renewables,232.6
+2004,Natural gas,Natural gas,8024.7
+2004,Peat,Coal & peat,10536.8
+2005,Wind,Renewables,1116.5
+2005,Biomass,Renewables,2093.4
+2005,Geothermal,Renewables,46.5
+2005,Hydro,Renewables,628.0
+2005,Liquid biofuel,Renewables,11.6
+2005,Biogas,Renewables,104.7
+2005,Landfill gas,Renewables,290.8
+2005,Natural gas,Natural gas,5675.4
+2005,Peat,Coal & peat,9827.4
+2006,Wind,Renewables,1616.6
+2006,Biomass,Renewables,2105.0
+2006,Solar,Renewables,11.6
+2006,Geothermal,Renewables,81.4
+2006,Hydro,Renewables,721.1
+2006,Liquid biofuel,Renewables,34.9
+2006,Biogas,Renewables,116.3
+2006,Landfill gas,Renewables,290.8
+2006,Natural gas,Natural gas,5024.2
+2006,Peat,Coal & peat,9606.4
+2007,Wind,Renewables,1953.8
+2007,Biomass,Renewables,1977.1
+2007,Solar,Renewables,11.6
+2007,Geothermal,Renewables,116.3
+2007,Hydro,Renewables,662.9
+2007,Liquid biofuel,Renewables,174.5
+2007,Biogas,Renewables,116.3
+2007,Landfill gas,Renewables,418.7
+2007,Natural gas,Natural gas,3744.9
+2007,Peat,Coal & peat,7478.1
+2008,Wind,Renewables,2407.4
+2008,Biomass,Renewables,1895.7
+2008,Solar,Renewables,34.9
+2008,Geothermal,Renewables,151.2
+2008,Hydro,Renewables,965.3
+2008,Liquid biofuel,Renewables,279.1
+2008,Biogas,Renewables,116.3
+2008,Landfill gas,Renewables,453.6
+2008,Natural gas,Natural gas,4279.8
+2008,Peat,Coal & peat,7675.8
+2009,Wind,Renewables,2954.0
+2009,Biomass,Renewables,2116.7
+2009,Solar,Renewables,58.2
+2009,Geothermal,Renewables,162.8
+2009,Hydro,Renewables,907.1
+2009,Liquid biofuel,Renewables,337.3
+2009,Biogas,Renewables,151.2
+2009,Landfill gas,Renewables,488.5
+2009,Natural gas,Natural gas,2965.7
+2009,Peat,Coal & peat,6722.1
+2009,Non-renewable waste,Non-renewable waste,151.2
+2010,Wind,Renewables,2814.5
+2010,Biomass,Renewables,2291.1
+2010,Solar,Renewables,93.0
+2010,Geothermal,Renewables,186.1
+2010,Hydro,Renewables,604.8
+2010,Liquid biofuel,Renewables,302.4
+2010,Biogas,Renewables,162.8
+2010,Landfill gas,Renewables,511.7
+2010,Natural gas,Natural gas,2756.3
+2010,Peat,Coal & peat,11757.9
+2010,Non-renewable waste,Non-renewable waste,104.7
+2011,Wind,Renewables,4384.5
+2011,Biomass,Renewables,2244.6
+2011,Solar,Renewables,104.7
+2011,Geothermal,Renewables,197.7
+2011,Hydro,Renewables,709.4
+2011,Liquid biofuel,Renewables,279.1
+2011,Biogas,Renewables,162.8
+2011,Landfill gas,Renewables,511.7
+2011,Natural gas,Natural gas,2291.1
+2011,Peat,Coal & peat,9001.6
+2011,Non-renewable waste,Non-renewable waste,162.8
+2012,Wind,Renewables,4012.4
+2012,Biomass,Renewables,2581.9
+2012,Solar,Renewables,104.7
+2012,Geothermal,Renewables,221.0
+2012,Hydro,Renewables,802.5
+2012,Liquid biofuel,Renewables,279.1
+2012,Biogas,Renewables,151.2
+2012,Landfill gas,Renewables,500.1
+2012,Natural gas,Natural gas,2105.0
+2012,Peat,Coal & peat,3733.2
+2012,Non-renewable waste,Non-renewable waste,535.0
+2013,Wind,Renewables,4535.7
+2013,Biomass,Renewables,2698.2
+2013,Solar,Renewables,116.3
+2013,Geothermal,Renewables,232.6
+2013,Hydro,Renewables,604.8
+2013,Liquid biofuel,Renewables,255.9
+2013,Biogas,Renewables,127.9
+2013,Landfill gas,Renewables,441.9
+2013,Natural gas,Natural gas,1907.3
+2013,Peat,Coal & peat,15433.0
+2013,Non-renewable waste,Non-renewable waste,709.4
+2014,Wind,Renewables,5221.9
+2014,Biomass,Renewables,3047.1
+2014,Solar,Renewables,127.9
+2014,Geothermal,Renewables,267.5
+2014,Hydro,Renewables,709.4
+2014,Liquid biofuel,Renewables,267.5
+2014,Biogas,Renewables,151.2
+2014,Landfill gas,Renewables,453.6
+2014,Natural gas,Natural gas,1535.2
+2014,Peat,Coal & peat,11420.7
+2014,Non-renewable waste,Non-renewable waste,767.6
+2015,Wind,Renewables,6687.2
+2015,Biomass,Renewables,3023.8
+2015,Solar,Renewables,139.6
+2015,Geothermal,Renewables,314.0
+2015,Hydro,Renewables,802.5
+2015,Liquid biofuel,Renewables,279.1
+2015,Biogas,Renewables,162.8
+2015,Landfill gas,Renewables,488.5
+2015,Natural gas,Natural gas,1314.2
+2015,Peat,Coal & peat,8943.5
+2015,Non-renewable waste,Non-renewable waste,802.5
+2016,Wind,Renewables,6245.3
+2016,Biomass,Renewables,3407.6
+2016,Solar,Renewables,139.6
+2016,Geothermal,Renewables,372.2
+2016,Hydro,Renewables,686.2
+2016,Liquid biofuel,Renewables,279.1
+2016,Biogas,Renewables,186.1
+2016,Landfill gas,Renewables,465.2
+2016,Natural gas,Natural gas,28993.6
+2016,Peat,Coal & peat,7896.8
+2016,Non-renewable waste,Non-renewable waste,779.2
+2017,Wind,Renewables,7571.1
+2017,Biomass,Renewables,3965.8
+2017,Solar,Renewables,162.8
+2017,Geothermal,Renewables,418.7
+2017,Hydro,Renewables,686.2
+2017,Liquid biofuel,Renewables,325.6
+2017,Biogas,Renewables,186.1
+2017,Landfill gas,Renewables,453.6
+2017,Natural gas,Natural gas,33192.0
+2017,Peat,Coal & peat,8652.7
+2017,Non-renewable waste,Non-renewable waste,1314.2
+2018,Wind,Renewables,8780.7
+2018,Biomass,Renewables,4524.1
+2018,Solar,Renewables,174.5
+2018,Geothermal,Renewables,430.3
+2018,Hydro,Renewables,697.8
+2018,Liquid biofuel,Renewables,395.4
+2018,Biogas,Renewables,197.7
+2018,Landfill gas,Renewables,395.4
+2018,Natural gas,Natural gas,32005.8
+2018,Peat,Coal & peat,9490.1
+2018,Non-renewable waste,Non-renewable waste,1686.4
+2019,Wind,Renewables,10187.9
+2019,Biomass,Renewables,4349.6
+2019,Solar,Renewables,197.7
+2019,Geothermal,Renewables,500.1
+2019,Hydro,Renewables,883.9
+2019,Liquid biofuel,Renewables,535.0
+2019,Biogas,Renewables,221.0
+2019,Landfill gas,Renewables,372.2
+2019,Natural gas,Natural gas,24969.6
+2019,Peat,Coal & peat,4547.3
+2019,Non-renewable waste,Non-renewable waste,1686.4
+2020,Wind,Renewables,11734.7
+2020,Biomass,Renewables,4326.4
+2020,Solar,Renewables,221.0
+2020,Geothermal,Renewables,581.5
+2020,Hydro,Renewables,930.4
+2020,Liquid biofuel,Renewables,662.9
+2020,Biogas,Renewables,244.2
+2020,Landfill gas,Renewables,337.3
+2020,Natural gas,Natural gas,19375.6
+2020,Peat,Coal & peat,1488.6
+2020,Non-renewable waste,Non-renewable waste,1709.6
+2021,Wind,Renewables,9943.7
+2021,Biomass,Renewables,4372.9
+2021,Solar,Renewables,244.2
+2021,Geothermal,Renewables,662.9
+2021,Hydro,Renewables,744.3
+2021,Liquid biofuel,Renewables,942.0
+2021,Biogas,Renewables,267.5
+2021,Landfill gas,Renewables,337.3
+2021,Natural gas,Natural gas,14630.5
+2021,Peat,Coal & peat,1488.6
+2021,Non-renewable waste,Non-renewable waste,1663.1
+2022,Wind,Renewables,11397.4
+2022,Biomass,Renewables,4582.2
+2022,Solar,Renewables,314.0
+2022,Geothermal,Renewables,825.7
+2022,Hydro,Renewables,697.8
+2022,Liquid biofuel,Renewables,1232.8
+2022,Biogas,Renewables,325.6
+2022,Landfill gas,Renewables,302.4
+2022,Natural gas,Natural gas,13549.0
+2022,Peat,Coal & peat,1488.6
+2022,Non-renewable waste,Non-renewable waste,1721.2
+2023,Wind,Renewables,11862.6
+2023,Biomass,Renewables,3965.8
+2023,Solar,Renewables,814.1
+2023,Geothermal,Renewables,1011.8
+2023,Hydro,Renewables,942.0
+2023,Liquid biofuel,Renewables,1023.4
+2023,Biogas,Renewables,325.6
+2023,Landfill gas,Renewables,279.1
+2023,Natural gas,Natural gas,10874.1
+2023,Peat,Coal & peat,1488.6
+2023,Non-renewable waste,Non-renewable waste,1942.2
+2024,Wind,Renewables,11653.3
+2024,Biomass,Renewables,4338.0
+2024,Solar,Renewables,1256.0
+2024,Geothermal,Renewables,1209.5
+2024,Hydro,Renewables,767.6
+2024,Liquid biofuel,Renewables,942.0
+2024,Biogas,Renewables,337.3
+2024,Landfill gas,Renewables,267.5
+2024,Natural gas,Natural gas,10199.5
+2024,Peat,Coal & peat,1488.6
+2024,Non-renewable waste,Non-renewable waste,1802.7
+2025,Wind,Renewables,12037.1
+2025,Biomass,Renewables,4652.0
+2025,Solar,Renewables,1802.7
+2025,Geothermal,Renewables,1430.5
+2025,Hydro,Renewables,651.3
+2025,Liquid biofuel,Renewables,1000.2
+2025,Biogas,Renewables,302.4
+2025,Landfill gas,Renewables,244.2
+2025,Natural gas,Natural gas,8629.5
+2025,Peat,Coal & peat,1488.6
+2025,Non-renewable waste,Non-renewable waste,1825.9
