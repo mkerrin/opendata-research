@@ -1,0 +1,66 @@
+code,name,label,group
+01,"Crop and animal production, hunting and related service activities (01)",Farming,agri
+02,Forestry and logging (02),Forestry,agri
+03,Fishing and aquaculture (03),Fishing,agri
+51,Air transport (51),Air transport,air
+A300,Household transport,Household transport,home
+A200,Household heating,Household heating,home
+A400,Other Household activities,Other household,home
+0509,Mining and quarrying (05-09),Mining and quarrying,manu
+1012,"Manufacture of food products, beverages and tobacco products (10-12)",Food and drink,manu
+1315,"Manufacture of textiles, wearing apparel and leather products (13-15)",Textiles and clothing,manu
+16,"Manufacture of wood, wood products and articles of straw, except furniture (16)",Wood products,manu
+17,Manufacture of paper and paper products (17),Paper,manu
+18,Printing and reproduction of recorded media (18),Printing,manu
+19,Manufacture of coke and refined petroleum products (19),Oil refining,manu
+20,Manufacture of chemicals and chemical products (20),Chemicals,manu
+21,Manufacture of basic pharmaceutical products and pharmaceutical preparations (21),Pharmaceuticals,manu
+22,Manufacture of rubber and plastic products (22),Rubber and plastics,manu
+23,Manufacture of other non-metallic mineral products (23),"Cement, glass, ceramics",manu
+24,Manufacture of basic metals (24),Basic metals,manu
+25,"Manufacture of fabricated metal products, except machinery and equipment (25)",Metal products,manu
+26,"Manufacture of computer, electronic and optical products (26)","Computers, electronics",manu
+27,Manufacture of electrical equipment (27),Electrical equipment,manu
+28,Manufacture of machinery and equipment n.e.c. (28),Machinery,manu
+29,"Manufacture of motor vehicles, trailers and semi-trailers (29)",Motor vehicles,manu
+30,Manufacture of other transport equipment (30),Other transport equip.,manu
+3132,Manufacture of furniture; other manufacturing (31-32),Furniture and other,manu
+33,Repair and installation of machinery and equipment (33),Machinery repair,manu
+35,"Electricity, gas, steam and air conditioning supply (35)",Electricity and gas,power
+49,Land transport and transport via pipelines (49),Land transport,trans
+50,Water transport (50),Water transport,trans
+52,Warehousing and support activities for transportation (52),"Warehousing, support",trans
+53,Postal and courier activities (53),Post and couriers,trans
+36,"Water collection, treatment and supply (36)",Water supply,other
+3739,"Sewerage, waste management, remediation activities (37-39)",Waste and sewerage,other
+4143,Construction (41-43),Construction,other
+45,Wholesale and retail trade and repair of motor vehicles and motorcycles (45),Motor trade,other
+46,"Wholesale trade, except of motor vehicles and motorcycles (46)",Wholesale,other
+47,"Retail trade, except of motor vehicles and motorcycles (47)",Retail,other
+5556,Accommodation and food service activities (55-56),Hotels and food service,other
+58,Publishing activities (58),Publishing,other
+5960,Audiovisual programme production; programming and broadcasting activities (59-60),"Film, TV and radio",other
+61,Telecommunications (61),Telecoms,other
+6263,"Computer programming, consultancy, and information service activities (62-63)",IT services,other
+64,"Financial service activities, except insurance and pension funding (64)",Banking,other
+65,"Insurance, reinsurance and pension funding, except compulsory social security (65)",Insurance,other
+66,Activities auxiliary to financial services and insurance activities (66),Financial support,other
+68,Real estate activities (68),Real estate,other
+6970,Legal and accounting activities; head office and management consultancy activities (69-70),"Legal, accounting",other
+71,Architectural and engineering activities; technical testing and analysis (71),"Architects, engineers",other
+72,Scientific research and development (72),Research,other
+73,Advertising and market research (73),Advertising,other
+7475,"Other professional, scientific and technical activities; veterinary activities (74-75)",Other professional,other
+77,Rental and leasing activities (77),Rental and leasing,other
+78,Employment activities (78),Employment agencies,other
+79,"Travel agency, tour operator reservation service and related activities (79)",Travel agencies,other
+8082,"Security, investigation, landscape, office administrative and support activities (80-82)","Security, office support",other
+84,Public administration and defence; compulsory social security (84),Public administration,other
+85,Education (85),Education,other
+86,Human health activities (86),Healthcare,other
+8788,Residential care activities and social work activities without accommodation (87-88),Social care,other
+9092,"Arts and entertainment activities; libraries, archives, museums; gambling activities (90-92)",Arts and culture,other
+93,Sports activities and amusement and recreation activities (93),Sport and leisure,other
+94,Activities of membership organisations (94),Membership bodies,other
+95,Repair of computers and personal and household goods (95),"Computer, goods repair",other
+96,Other personal service activities (96),Personal services,other
