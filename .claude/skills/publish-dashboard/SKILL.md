@@ -65,8 +65,8 @@ The topic title and section list (`id`, heading, read from `index.html` as `buil
 the published copy's `published` block (`topic_title`, `sections`), so a topic page can be rebuilt from the branch
 alone.
 
-Not published: `index.html`, the data CSVs (they are inlined in `standalone.html`), raw snapshots, scripts and
-`notes.org`.
+Not published: `index.html`, the data CSVs (they are inlined in `standalone.html`, which offers them as downloads),
+raw snapshots, `notes.org`, and scripts, except the data script beside the page when its Sources table links it.
 
 ## Guard: licence first, then ask, every time
 

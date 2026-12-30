@@ -171,6 +171,30 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
        data shown (e.g. Eurostat's commercial-reuse limit when only EU-27
        rows are shown). If no licence is stated, write **None stated** and
        "personal use only" with a link to the publisher's terms.
+   - **The data files are sources too**: after the rows of the original
+     datasets, the Sources table has one row for each data file the page reads
+     (each entry of `datasets` in `dashboard.json`), in the same six columns.
+     Asked for 2026-12-30; apply it to an older page when that page is next changed.
+     - The row's anchor is the plain data-id (`<tr id="emissions">`, not
+       `src-emissions`), and the ID cell links to it. That keeps these rows out
+       of the topic's `sources.html`, which lists only original datasets.
+     - **Dataset**: what the file holds, then "the data file cut for this page:"
+       and its download link,
+       `<a class="…-dl" data-id="emissions" title="Download emissions.csv">download CSV</a>`,
+       with no `href`: the snippet fills it in.
+     - **Used in**: every section whose Sources line names it.
+     - **Coverage and provenance**: the number of rows, the columns and their
+       units, then "Cut from <IDs> by <script>", the IDs linked to their
+       `#src-` rows and the script to the file in the dashboard folder
+       (`<a href="make_<name>_data.py">`). Publishing copies the script along.
+       Name a script outside the folder without a link: publishing refuses it.
+     - **Last updated** and **Licence**: those of the source it was cut from
+       (the latest date, and everyone to credit, when there are several).
+     - Paste `vendor/data-downloads.js` after the section anchors in the page's
+       `<script>` (set `P` to the page's class prefix). It makes the links save
+       the copy inside the page, so they work offline.
+     - `build_standalone.py` prints a warning for each data file with no row.
+     Example: `data/carbon-emissions/dashboard-sectors-against-plan/index.html`.
    - **Notes and Licence** follow the table as a `<dl>`: **Notes** holds the
      caveats a reader needs (what the figures do and don't measure,
      suppressed values dropped, a missing national total, rebasing).
@@ -209,6 +233,9 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
      `textContent`, which would wipe a line placed inside them. Check that
      every `#src-` link has a matching row, and that the row's Used in
      cell links back to the section.
+   - **Data files in the Sources line**: after the original datasets, the same
+     line names each data file the section draws on, linked to its row, with
+     its download link: `Sources: BIIESGE01, emissions (download CSV)`.
    - **Column widths**: the Coverage and provenance column holds the most
      text, so give it a percentage width (about `width: 34%` on its `td`)
      and set it back to `auto` in the narrow-screen layout. `min-width` on a

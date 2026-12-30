@@ -87,6 +87,17 @@ def check_sources(page):
 check_sources(PAGE)
 
 
+def warn_data_rows(page):
+    """Step 3 of the skill: each data file has its own Sources row, anchored by its data-id. A warning, not an error:
+    many older pages predate the rule."""
+    missing = [i for i in META["datasets"] if f'<tr id="{htmllib.escape(i)}"' not in page]
+    if missing and not META.get("retired") and 'id="sources"' in page:
+        print(f"warning: no Sources row for data file(s) {', '.join(missing)} (save-dashboard skill, step 3)")
+
+
+warn_data_rows(PAGE)
+
+
 FORMATS = {".csv": "csv", ".tsv": "tsv", ".json": "json"}
 blocks = []
 for ds_id, ds in META["datasets"].items():
