@@ -501,7 +501,7 @@ table.es-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           </div>
         </div>
         <p class="es-note">Million tonnes of CO2 equivalent (Mt CO2e) each year, stacked by sector, so the top of a column is the national total. <b>% of total</b> gives each sector's share. Land use is not included; it is in the <a href="#table">table</a>. Click a column to choose that year for the <a href="#year-detail">breakdown below</a>; click it again to unselect it.</p>
-        <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
+        <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" href="emissions_by_sector.csv" download title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
       </div>
       <div class="es-card-tiles" id="es-tiles-by-sector" aria-label="Highlights"></div>
     </div>
@@ -519,7 +519,7 @@ table.es-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
             <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option><option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
         </div>
         <p class="es-note">Each sector's emissions in the chosen year, in Mt CO2e, largest first, with its share of the total. <b>Years</b> adds the 3 or 5 years before it, or either side of it, as bars side by side: the chosen year solid, the others lighter, with the change from the first year shown to the last beside each sector. The scale is the same for every year, so bars can be compared as you change it.</p>
-        <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
+        <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" href="emissions_by_sector.csv" download title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
       </div>
       <div class="es-card-tiles" id="es-tiles-year-detail" aria-label="Highlights"></div>
     </div>
@@ -529,7 +529,7 @@ table.es-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   <section class="es-card" id="trends">
     <h2>Each sector's trend</h2>
     <p class="es-note">The same figures with every sector drawn from zero, in Mt CO2e a year, so each one's rise or fall can be read on its own. Click to choose a year, and again to unselect it.</p>
-    <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
+    <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" href="emissions_by_sector.csv" download title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
     <div class="es-legend" id="es-lines-legend"></div>
     <div class="es-chart dash-skeleton" id="es-lines" data-source="wide"></div>
   </section>
@@ -540,14 +540,14 @@ table.es-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="es-label">Compare with <select id="es-base" aria-label="Year to compare with"></select></label>
     </div>
     <p class="es-note">Change in yearly emissions from the chosen year to the latest one, in Mt CO2e, with the percentage change. Sectors run from the biggest fall to the biggest rise, then the national total. 2018 is the baseline for Ireland's 2030 climate target.</p>
-    <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
+    <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" href="emissions_by_sector.csv" download title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
     <div class="es-chart es-chart-bars dash-skeleton" id="es-change" data-source="wide"></div>
   </section>
 
   <section class="es-card" id="table">
     <h2>Every year</h2>
     <p class="es-note">Mt CO2e, latest year first. The total and its change on the year before leave out land use; the last two columns add it.</p>
-    <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
+    <p class="es-note es-src-line">Sources: <a href="#emissions_by_sector">emissions_by_sector</a> (<a class="es-dl" data-id="emissions_by_sector" href="emissions_by_sector.csv" download title="Download emissions_by_sector.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a></p>
     <div class="es-table-wrap">
       <table class="es-table" id="es-table" data-source="wide" data-row-key="year">
         <thead><tr>
@@ -565,7 +565,7 @@ table.es-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
           <tr id="src-BIIESGE01"><td><a class="es-src-id" href="#src-BIIESGE01">BIIESGE01</a></td><td>Environmental Protection Agency (EPA), published by the Central Statistics Office, <a href="https://data.cso.ie/table/BIIESGE01">Greenhouse Gas Emissions</a></td><td class="es-src-used"><a href="#by-sector">Total emissions by sector</a><br><a href="#year-detail">One year by sector</a><br><a href="#trends">Each sector's trend</a><br><a href="#change">Change by sector</a><br><a href="#table">Every year</a></td><td>Greenhouse gas emissions in thousand tonnes of CO2 equivalent, yearly, 1990 to 2024, Ireland, by Common Reporting Format sector, with land use, land-use change and forestry (LULUCF) apart. Commercial and public services are added together here as services, and totals are the sum of the sectors (within 0.1 thousand tonnes of the published totals). Downloaded 2026-12-28 from the CSO PxStat API.</td><td class="es-src-date">2026-12-07</td><td class="es-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="es-src-sub">Copyright Environmental Protection Agency. Credit the EPA and state changes (<a href="https://data.gov.ie/dataset/biiesge01-greenhouse-gas-emissions">data.gov.ie record</a>).</span></td></tr>
-          <tr id="emissions_by_sector"><td><a class="es-src-id" href="#emissions_by_sector">emissions_by_sector</a></td><td>Emissions by sector, the data file cut for this page: <a class="es-dl" data-id="emissions_by_sector" title="Download emissions_by_sector.csv">download CSV</a></td><td class="es-src-used"><a href="#by-sector">Total emissions by sector</a><br><a href="#year-detail">One year by sector</a><br><a href="#trends">Each sector's trend</a><br><a href="#change">Change by sector</a><br><a href="#table">Every year</a></td><td>280 rows, one per <code>year</code> (1990 to 2024) and <code>sector</code>, land use included: <code>kt_co2e</code>, thousand tonnes of CO2 equivalent. Cut from <a href="#src-BIIESGE01">BIIESGE01</a> by <a href="make_emissions_by_sector_data.py">make_emissions_by_sector_data.py</a>.</td><td class="es-src-date">2026-12-07</td><td class="es-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="es-src-sub">Credit the Environmental Protection Agency and state changes.</span></td></tr>
+          <tr id="emissions_by_sector"><td><a class="es-src-id" href="#emissions_by_sector">emissions_by_sector</a></td><td>Emissions by sector, the data file cut for this page: <a class="es-dl" data-id="emissions_by_sector" href="emissions_by_sector.csv" download title="Download emissions_by_sector.csv">download CSV</a></td><td class="es-src-used"><a href="#by-sector">Total emissions by sector</a><br><a href="#year-detail">One year by sector</a><br><a href="#trends">Each sector's trend</a><br><a href="#change">Change by sector</a><br><a href="#table">Every year</a></td><td>280 rows, one per <code>year</code> (1990 to 2024) and <code>sector</code>, land use included: <code>kt_co2e</code>, thousand tonnes of CO2 equivalent. Cut from <a href="#src-BIIESGE01">BIIESGE01</a> by <a href="make_emissions_by_sector_data.py">make_emissions_by_sector_data.py</a>.</td><td class="es-src-date">2026-12-07</td><td class="es-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="es-src-sub">Credit the Environmental Protection Agency and state changes.</span></td></tr>
         </tbody>
       </table>
     </div>
