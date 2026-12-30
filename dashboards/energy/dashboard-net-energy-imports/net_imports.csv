@@ -1,0 +1,688 @@
+year,level,group,fuel,gwh
+1990,total,,,81317.0
+1990,group,Oil,,58196.5
+1990,fuel,Oil,Crude oil,23667.1
+1990,fuel,Oil,Refinery feedstock,209.3
+1990,fuel,Oil,Petrol,6815.2
+1990,fuel,Oil,Kerosene,1116.5
+1990,fuel,Oil,Jet kerosene,4303.1
+1990,fuel,Oil,Fuel oil,5861.5
+1990,fuel,Oil,LPG,1372.3
+1990,fuel,Oil,Diesel and gasoil,14095.6
+1990,fuel,Oil,Petroleum coke,756.0
+1990,group,Coal,,23167.0
+1990,fuel,Coal,Bituminous coal,22957.6
+1990,fuel,Coal,Lignite,209.3
+1990,fuel,Coal,Peat briquettes,-46.5
+1991,total,,,79270.1
+1991,group,Oil,,56021.7
+1991,fuel,Oil,Crude oil,20527.0
+1991,fuel,Oil,Refinery feedstock,151.2
+1991,fuel,Oil,Petrol,6629.1
+1991,fuel,Oil,Kerosene,1407.2
+1991,fuel,Oil,Jet kerosene,4268.2
+1991,fuel,Oil,Fuel oil,6908.2
+1991,fuel,Oil,LPG,1477.0
+1991,fuel,Oil,Diesel and gasoil,13514.1
+1991,fuel,Oil,Petroleum coke,1151.4
+1991,group,Coal,,23306.5
+1991,fuel,Coal,Bituminous coal,21829.5
+1991,fuel,Coal,Anthracite and ovoids,1081.6
+1991,fuel,Coal,Lignite,383.8
+1991,fuel,Coal,Peat briquettes,-46.5
+1992,total,,,77420.9
+1992,group,Oil,,54812.2
+1992,fuel,Oil,Crude oil,23806.6
+1992,fuel,Oil,Refinery feedstock,23.3
+1992,fuel,Oil,Petrol,7129.2
+1992,fuel,Oil,Kerosene,1500.3
+1992,fuel,Oil,Jet kerosene,3826.3
+1992,fuel,Oil,Fuel oil,3302.9
+1992,fuel,Oil,LPG,1244.4
+1992,fuel,Oil,Diesel and gasoil,13141.9
+1992,fuel,Oil,Petroleum coke,849.0
+1992,group,Coal,,22655.2
+1992,fuel,Coal,Bituminous coal,20864.2
+1992,fuel,Coal,Anthracite and ovoids,1500.3
+1992,fuel,Coal,Lignite,302.4
+1992,fuel,Coal,Peat briquettes,-46.5
+1993,total,,,81061.1
+1993,group,Oil,,59464.2
+1993,fuel,Oil,Crude oil,22097.0
+1993,fuel,Oil,Refinery feedstock,383.8
+1993,fuel,Oil,Petrol,7152.5
+1993,fuel,Oil,Kerosene,1698.0
+1993,fuel,Oil,Jet kerosene,5303.3
+1993,fuel,Oil,Fuel oil,6617.5
+1993,fuel,Oil,LPG,1453.8
+1993,fuel,Oil,Diesel and gasoil,14002.5
+1993,fuel,Oil,Petroleum coke,767.6
+1993,group,Natural gas,,46.5
+1993,group,Coal,,21620.2
+1993,fuel,Coal,Bituminous coal,20026.9
+1993,fuel,Coal,Anthracite and ovoids,1349.1
+1993,fuel,Coal,Lignite,244.2
+1993,fuel,Coal,Peat briquettes,-69.8
+1994,total,,,82200.8
+1994,group,Oil,,64279.0
+1994,fuel,Oil,Crude oil,27260.7
+1994,fuel,Oil,Refinery feedstock,360.5
+1994,fuel,Oil,Petrol,7943.3
+1994,fuel,Oil,Kerosene,1907.3
+1994,fuel,Oil,Jet kerosene,4628.7
+1994,fuel,Oil,Fuel oil,4942.8
+1994,fuel,Oil,LPG,1349.1
+1994,fuel,Oil,Diesel and gasoil,14758.5
+1994,fuel,Oil,Petroleum coke,1128.1
+1994,group,Natural gas,,34.9
+1994,group,Coal,,17945.1
+1994,fuel,Coal,Bituminous coal,16956.5
+1994,fuel,Coal,Anthracite and ovoids,756.0
+1994,fuel,Coal,Lignite,232.6
+1994,fuel,Coal,Peat briquettes,-58.2
+1995,total,,,89748.7
+1995,group,Oil,,66907.4
+1995,fuel,Oil,Crude oil,26551.3
+1995,fuel,Oil,Refinery feedstock,244.2
+1995,fuel,Oil,Petrol,7978.2
+1995,fuel,Oil,Kerosene,2605.1
+1995,fuel,Oil,Jet kerosene,4070.5
+1995,fuel,Oil,Fuel oil,7873.5
+1995,fuel,Oil,LPG,1302.6
+1995,fuel,Oil,Diesel and gasoil,15014.3
+1995,fuel,Oil,Petroleum coke,1279.3
+1995,group,Natural gas,,988.6
+1995,group,Electricity,,-11.6
+1995,group,Coal,,21934.2
+1995,fuel,Coal,Bituminous coal,21131.7
+1995,fuel,Coal,Anthracite and ovoids,546.6
+1995,fuel,Coal,Lignite,244.2
+1995,fuel,Coal,Peat briquettes,-69.8
+1996,total,,,97285.0
+1996,group,Oil,,71036.0
+1996,fuel,Oil,Crude oil,25562.7
+1996,fuel,Oil,Refinery feedstock,221.0
+1996,fuel,Oil,Petrol,9059.8
+1996,fuel,Oil,Kerosene,3756.5
+1996,fuel,Oil,Jet kerosene,4396.1
+1996,fuel,Oil,Fuel oil,6582.6
+1996,fuel,Oil,LPG,1256.0
+1996,fuel,Oil,Diesel and gasoil,19375.6
+1996,fuel,Oil,Petroleum coke,825.7
+1996,group,Natural gas,,5628.9
+1996,group,Electricity,,-127.9
+1996,group,Coal,,20806.1
+1996,fuel,Coal,Bituminous coal,20073.4
+1996,fuel,Coal,Anthracite and ovoids,535.0
+1996,fuel,Coal,Lignite,197.7
+1996,fuel,Coal,Peat briquettes,-69.8
+1997,total,,,110996.7
+1997,group,Oil,,78304.8
+1997,fuel,Oil,Crude oil,34320.1
+1997,fuel,Oil,Refinery feedstock,279.1
+1997,fuel,Oil,Petrol,8908.6
+1997,fuel,Oil,Kerosene,3023.8
+1997,fuel,Oil,Jet kerosene,4977.6
+1997,fuel,Oil,Fuel oil,6745.4
+1997,fuel,Oil,LPG,1163.0
+1997,fuel,Oil,Diesel and gasoil,17107.7
+1997,fuel,Oil,Petroleum coke,1779.4
+1997,group,Natural gas,,10083.2
+1997,group,Electricity,,-11.6
+1997,group,Coal,,22690.1
+1997,fuel,Coal,Bituminous coal,22248.2
+1997,fuel,Coal,Anthracite and ovoids,221.0
+1997,fuel,Coal,Lignite,209.3
+1997,fuel,Coal,Peat briquettes,-69.8
+1998,total,,,125301.6
+1998,group,Oil,,87515.8
+1998,fuel,Oil,Crude oil,37216.0
+1998,fuel,Oil,Refinery feedstock,232.6
+1998,fuel,Oil,Petrol,10606.6
+1998,fuel,Oil,Kerosene,3872.8
+1998,fuel,Oil,Jet kerosene,5187.0
+1998,fuel,Oil,Fuel oil,7629.3
+1998,fuel,Oil,LPG,1232.8
+1998,fuel,Oil,Diesel and gasoil,19712.9
+1998,fuel,Oil,Petroleum coke,1837.5
+1998,group,Natural gas,,16270.4
+1998,group,Electricity,,81.4
+1998,group,Coal,,21538.8
+1998,fuel,Coal,Bituminous coal,20829.3
+1998,fuel,Coal,Anthracite and ovoids,441.9
+1998,fuel,Coal,Lignite,267.5
+1998,fuel,Coal,Peat briquettes,-93.0
+1999,total,,,137838.8
+1999,group,Oil,,97831.6
+1999,fuel,Oil,Crude oil,33610.7
+1999,fuel,Oil,Refinery feedstock,267.5
+1999,fuel,Oil,Petrol,12165.0
+1999,fuel,Oil,Kerosene,5059.1
+1999,fuel,Oil,Jet kerosene,6338.4
+1999,fuel,Oil,Fuel oil,14025.8
+1999,fuel,Oil,LPG,1337.5
+1999,fuel,Oil,Diesel and gasoil,23318.2
+1999,fuel,Oil,Petroleum coke,1721.2
+1999,group,Natural gas,,22073.7
+1999,group,Electricity,,244.2
+1999,group,Coal,,17793.9
+1999,fuel,Coal,Bituminous coal,17165.9
+1999,fuel,Coal,Anthracite and ovoids,395.4
+1999,fuel,Coal,Lignite,232.6
+1999,fuel,Coal,Peat briquettes,-93.0
+2000,total,,,142258.2
+2000,group,Oil,,93726.2
+2000,fuel,Oil,Crude oil,35006.3
+2000,fuel,Oil,Refinery feedstock,372.2
+2000,fuel,Oil,Petrol,12316.2
+2000,fuel,Oil,Kerosene,4151.9
+2000,fuel,Oil,Jet kerosene,8420.1
+2000,fuel,Oil,Fuel oil,4954.4
+2000,fuel,Oil,LPG,1407.2
+2000,fuel,Oil,Diesel and gasoil,24550.9
+2000,fuel,Oil,Petroleum coke,2558.6
+2000,group,Natural gas,,28877.3
+2000,group,Electricity,,93.0
+2000,group,Coal,,19666.3
+2000,fuel,Coal,Bituminous coal,19084.8
+2000,fuel,Coal,Anthracite and ovoids,372.2
+2000,fuel,Coal,Lignite,209.3
+2000,fuel,Coal,Peat briquettes,-93.0
+2001,total,,,158470.4
+2001,group,Oil,,102797.6
+2001,fuel,Oil,Crude oil,39879.3
+2001,fuel,Oil,Refinery feedstock,221.0
+2001,fuel,Oil,Petrol,10862.4
+2001,fuel,Oil,Kerosene,3884.4
+2001,fuel,Oil,Jet kerosene,10583.3
+2001,fuel,Oil,Fuel oil,8420.1
+2001,fuel,Oil,LPG,1151.4
+2001,fuel,Oil,Diesel and gasoil,24330.0
+2001,fuel,Oil,Petroleum coke,3477.4
+2001,group,Natural gas,,34087.5
+2001,group,Electricity,,-244.2
+2001,group,Coal,,21922.6
+2001,fuel,Coal,Bituminous coal,21282.9
+2001,fuel,Coal,Anthracite and ovoids,407.1
+2001,fuel,Coal,Lignite,232.6
+2001,fuel,Coal,Peat briquettes,-93.0
+2002,total,,,157656.3
+2002,group,Oil,,101367.1
+2002,fuel,Oil,Crude oil,38530.2
+2002,fuel,Oil,Refinery feedstock,197.7
+2002,fuel,Oil,Petrol,10804.3
+2002,fuel,Oil,Kerosene,3070.3
+2002,fuel,Oil,Jet kerosene,12165.0
+2002,fuel,Oil,Fuel oil,5268.4
+2002,fuel,Oil,LPG,1046.7
+2002,fuel,Oil,Diesel and gasoil,27307.2
+2002,fuel,Oil,Petroleum coke,2977.3
+2002,group,Natural gas,,34971.4
+2002,group,Electricity,,500.1
+2002,group,Coal,,20910.7
+2002,fuel,Coal,Bituminous coal,20294.4
+2002,fuel,Coal,Anthracite and ovoids,325.6
+2002,fuel,Coal,Lignite,290.8
+2002,fuel,Coal,Peat briquettes,-93.0
+2003,total,,,154097.5
+2003,group,Oil,,97122.1
+2003,fuel,Oil,Crude oil,37646.3
+2003,fuel,Oil,Refinery feedstock,104.7
+2003,fuel,Oil,Petrol,11420.7
+2003,fuel,Oil,Kerosene,3791.4
+2003,fuel,Oil,Jet kerosene,11990.5
+2003,fuel,Oil,Fuel oil,1104.9
+2003,fuel,Oil,LPG,1058.3
+2003,fuel,Oil,Diesel and gasoil,26876.9
+2003,fuel,Oil,Petroleum coke,3140.1
+2003,group,Natural gas,,36518.2
+2003,group,Electricity,,1163.0
+2003,group,Coal,,19433.7
+2003,fuel,Coal,Bituminous coal,18782.5
+2003,fuel,Coal,Anthracite and ovoids,383.8
+2003,fuel,Coal,Lignite,279.1
+2003,fuel,Coal,Peat briquettes,-139.6
+2004,total,,,159028.6
+2004,group,Oil,,101588.1
+2004,fuel,Oil,Crude oil,34413.2
+2004,fuel,Oil,Refinery feedstock,209.3
+2004,fuel,Oil,Petrol,13223.3
+2004,fuel,Oil,Kerosene,4547.3
+2004,fuel,Oil,Jet kerosene,11816.1
+2004,fuel,Oil,Fuel oil,4303.1
+2004,fuel,Oil,LPG,1209.5
+2004,fuel,Oil,Diesel and gasoil,28702.8
+2004,fuel,Oil,Petroleum coke,3151.7
+2004,group,Natural gas,,34483.0
+2004,group,Electricity,,1570.1
+2004,group,Coal,,21492.2
+2004,fuel,Coal,Bituminous coal,20841.0
+2004,fuel,Coal,Anthracite and ovoids,430.3
+2004,fuel,Coal,Lignite,221.0
+2004,fuel,Coal,Peat briquettes,-116.3
+2005,total,,,166204.3
+2005,group,Oil,,107356.5
+2005,fuel,Oil,Crude oil,38867.5
+2005,fuel,Oil,Refinery feedstock,69.8
+2005,fuel,Oil,Petrol,12618.6
+2005,fuel,Oil,Kerosene,4535.7
+2005,fuel,Oil,Jet kerosene,13688.5
+2005,fuel,Oil,Fuel oil,1349.1
+2005,fuel,Oil,LPG,1290.9
+2005,fuel,Oil,Diesel and gasoil,31238.2
+2005,fuel,Oil,Petroleum coke,3698.3
+2005,group,Natural gas,,35076.1
+2005,group,Electricity,,2046.9
+2005,group,Coal,,21841.1
+2005,fuel,Coal,Bituminous coal,21166.6
+2005,fuel,Coal,Anthracite and ovoids,383.8
+2005,fuel,Coal,Lignite,290.8
+2005,fuel,Coal,Peat briquettes,-116.3
+2006,total,,,168565.2
+2006,group,Oil,,106088.9
+2006,fuel,Oil,Crude oil,37855.7
+2006,fuel,Oil,Refinery feedstock,151.2
+2006,fuel,Oil,Petrol,13328.0
+2006,fuel,Oil,Kerosene,5140.5
+2006,fuel,Oil,Jet kerosene,14118.8
+2006,fuel,Oil,Fuel oil,-325.6
+2006,fuel,Oil,LPG,1325.8
+2006,fuel,Oil,Diesel and gasoil,31470.8
+2006,fuel,Oil,Petroleum coke,3035.4
+2006,group,Natural gas,,41961.0
+2006,group,Electricity,,1779.4
+2006,group,Renewables,,23.3
+2006,fuel,Renewables,Biomass,23.3
+2006,group,Coal,,18829.0
+2006,fuel,Coal,Bituminous coal,18352.1
+2006,fuel,Coal,Anthracite and ovoids,407.1
+2006,fuel,Coal,Lignite,69.8
+2006,fuel,Coal,Peat briquettes,-116.3
+2007,total,,,167576.7
+2007,group,Oil,,103879.2
+2007,fuel,Oil,Crude oil,40565.4
+2007,fuel,Oil,Refinery feedstock,81.4
+2007,fuel,Oil,Petrol,14223.5
+2007,fuel,Oil,Kerosene,5617.3
+2007,fuel,Oil,Jet kerosene,12920.9
+2007,fuel,Oil,Fuel oil,-6315.1
+2007,fuel,Oil,LPG,1349.1
+2007,fuel,Oil,Diesel and gasoil,31994.1
+2007,fuel,Oil,Petroleum coke,3442.5
+2007,group,Natural gas,,45636.1
+2007,group,Electricity,,1325.8
+2007,group,Renewables,,290.8
+2007,fuel,Renewables,Biomass,139.6
+2007,fuel,Renewables,Liquid biofuels,151.2
+2007,group,Coal,,16537.9
+2007,fuel,Coal,Bituminous coal,16130.8
+2007,fuel,Coal,Anthracite and ovoids,348.9
+2007,fuel,Coal,Lignite,58.2
+2007,fuel,Coal,Peat briquettes,-93.0
+2008,total,,,172217.0
+2008,group,Oil,,104472.3
+2008,fuel,Oil,Crude oil,38937.2
+2008,fuel,Oil,Refinery feedstock,174.5
+2008,fuel,Oil,Petrol,13642.0
+2008,fuel,Oil,Kerosene,5349.8
+2008,fuel,Oil,Jet kerosene,14665.4
+2008,fuel,Oil,Fuel oil,-4524.1
+2008,fuel,Oil,LPG,1558.4
+2008,fuel,Oil,Diesel and gasoil,31633.6
+2008,fuel,Oil,Petroleum coke,3012.2
+2008,group,Natural gas,,48543.6
+2008,group,Electricity,,453.6
+2008,group,Renewables,,488.5
+2008,fuel,Renewables,Biomass,127.9
+2008,fuel,Renewables,Liquid biofuels,360.5
+2008,group,Coal,,18375.4
+2008,fuel,Coal,Bituminous coal,17863.7
+2008,fuel,Coal,Anthracite and ovoids,372.2
+2008,fuel,Coal,Lignite,139.6
+2008,fuel,Coal,Peat briquettes,-116.3
+2009,total,,,153039.2
+2009,group,Oil,,89818.5
+2009,fuel,Oil,Crude oil,31854.6
+2009,fuel,Oil,Refinery feedstock,162.8
+2009,fuel,Oil,Petrol,12955.8
+2009,fuel,Oil,Kerosene,6256.9
+2009,fuel,Oil,Jet kerosene,13293.1
+2009,fuel,Oil,Fuel oil,-5466.1
+2009,fuel,Oil,LPG,953.7
+2009,fuel,Oil,Diesel and gasoil,28191.1
+2009,fuel,Oil,Petroleum coke,1628.2
+2009,group,Natural gas,,46950.3
+2009,group,Electricity,,767.6
+2009,group,Renewables,,686.2
+2009,fuel,Renewables,Biomass,104.7
+2009,fuel,Renewables,Liquid biofuels,581.5
+2009,group,Coal,,14874.8
+2009,fuel,Coal,Bituminous coal,14142.1
+2009,fuel,Coal,Anthracite and ovoids,558.2
+2009,fuel,Coal,Lignite,174.5
+2009,fuel,Coal,Peat briquettes,-58.2
+2010,total,,,150631.8
+2010,group,Oil,,86143.4
+2010,fuel,Oil,Crude oil,35111.0
+2010,fuel,Oil,Petrol,12339.4
+2010,fuel,Oil,Kerosene,5908.0
+2010,fuel,Oil,Jet kerosene,12420.8
+2010,fuel,Oil,Fuel oil,-6885.0
+2010,fuel,Oil,LPG,1070.0
+2010,fuel,Oil,Diesel and gasoil,25016.1
+2010,fuel,Oil,Petroleum coke,1151.4
+2010,group,Natural gas,,52183.8
+2010,group,Electricity,,465.2
+2010,group,Renewables,,953.7
+2010,fuel,Renewables,Biomass,127.9
+2010,fuel,Renewables,Liquid biofuels,825.7
+2010,group,Coal,,11002.0
+2010,fuel,Coal,Bituminous coal,10594.9
+2010,fuel,Coal,Anthracite and ovoids,290.8
+2010,fuel,Coal,Lignite,116.3
+2010,fuel,Coal,Peat briquettes,-116.3
+2011,total,,,144188.7
+2011,group,Oil,,80595.9
+2011,fuel,Oil,Crude oil,35331.9
+2011,fuel,Oil,Refinery feedstock,-104.7
+2011,fuel,Oil,Petrol,11048.5
+2011,fuel,Oil,Kerosene,7303.6
+2011,fuel,Oil,Jet kerosene,10653.1
+2011,fuel,Oil,Fuel oil,-9350.5
+2011,fuel,Oil,LPG,872.3
+2011,fuel,Oil,Diesel and gasoil,23853.1
+2011,fuel,Oil,Petroleum coke,976.9
+2011,group,Natural gas,,46089.7
+2011,group,Electricity,,488.5
+2011,group,Renewables,,965.3
+2011,fuel,Renewables,Biomass,139.6
+2011,fuel,Renewables,Liquid biofuels,825.7
+2011,group,Coal,,16165.7
+2011,fuel,Coal,Bituminous coal,15781.9
+2011,fuel,Coal,Anthracite and ovoids,267.5
+2011,fuel,Coal,Lignite,116.3
+2011,fuel,Coal,Peat briquettes,-104.7
+2012,total,,,133593.8
+2012,group,Oil,,72292.1
+2012,fuel,Oil,Crude oil,34948.2
+2012,fuel,Oil,Refinery feedstock,-209.3
+2012,fuel,Oil,Petrol,7513.0
+2012,fuel,Oil,Kerosene,6129.0
+2012,fuel,Oil,Jet kerosene,8873.7
+2012,fuel,Oil,Fuel oil,-8908.6
+2012,fuel,Oil,LPG,779.2
+2012,fuel,Oil,Diesel and gasoil,21701.6
+2012,fuel,Oil,Petroleum coke,1453.8
+2012,group,Natural gas,,44729.0
+2012,group,Electricity,,418.7
+2012,group,Renewables,,930.4
+2012,fuel,Renewables,Biomass,174.5
+2012,fuel,Renewables,Liquid biofuels,744.3
+2012,group,Coal,,15340.0
+2012,fuel,Coal,Bituminous coal,14828.3
+2012,fuel,Coal,Anthracite and ovoids,372.2
+2012,fuel,Coal,Lignite,139.6
+2012,fuel,Coal,Peat briquettes,-104.7
+2013,total,,,139804.2
+2013,group,Oil,,76118.4
+2013,fuel,Oil,Crude oil,34855.1
+2013,fuel,Oil,Refinery feedstock,-255.9
+2013,fuel,Oil,Petrol,7664.2
+2013,fuel,Oil,Kerosene,5687.1
+2013,fuel,Oil,Jet kerosene,10304.2
+2013,fuel,Oil,Fuel oil,-8362.0
+2013,fuel,Oil,LPG,825.7
+2013,fuel,Oil,Diesel and gasoil,24097.4
+2013,fuel,Oil,Petroleum coke,1302.6
+2013,group,Natural gas,,43228.7
+2013,group,Electricity,,2244.6
+2013,group,Renewables,,1325.8
+2013,fuel,Renewables,Biomass,418.7
+2013,fuel,Renewables,Liquid biofuels,918.8
+2013,group,Coal,,16979.8
+2013,fuel,Coal,Bituminous coal,16119.2
+2013,fuel,Coal,Anthracite and ovoids,616.4
+2013,fuel,Coal,Lignite,244.2
+2013,fuel,Coal,Peat briquettes,-104.7
+2014,total,,,132896.0
+2014,group,Oil,,73385.3
+2014,fuel,Oil,Crude oil,32087.2
+2014,fuel,Oil,Refinery feedstock,-116.3
+2014,fuel,Oil,Petrol,7152.5
+2014,fuel,Oil,Kerosene,4407.8
+2014,fuel,Oil,Jet kerosene,11013.6
+2014,fuel,Oil,Fuel oil,-9141.2
+2014,fuel,Oil,LPG,883.9
+2014,fuel,Oil,Diesel and gasoil,25248.7
+2014,fuel,Oil,Petroleum coke,1849.2
+2014,group,Natural gas,,41751.7
+2014,group,Electricity,,2151.6
+2014,group,Renewables,,1546.8
+2014,fuel,Renewables,Biomass,488.5
+2014,fuel,Renewables,Liquid biofuels,1058.3
+2014,group,Coal,,14083.9
+2014,fuel,Coal,Bituminous coal,13200.1
+2014,fuel,Coal,Anthracite and ovoids,732.7
+2014,fuel,Coal,Lignite,151.2
+2014,fuel,Coal,Peat briquettes,-23.3
+2015,total,,,144793.5
+2015,group,Oil,,83154.5
+2015,fuel,Oil,Crude oil,43321.8
+2015,fuel,Oil,Petrol,5035.8
+2015,fuel,Oil,Kerosene,4966.0
+2015,fuel,Oil,Jet kerosene,13153.5
+2015,fuel,Oil,Fuel oil,-11967.3
+2015,fuel,Oil,LPG,1209.5
+2015,fuel,Oil,Diesel and gasoil,25667.4
+2015,fuel,Oil,Petroleum coke,1756.1
+2015,group,Natural gas,,42205.3
+2015,group,Electricity,,674.5
+2015,group,Renewables,,1442.1
+2015,fuel,Renewables,Biomass,314.0
+2015,fuel,Renewables,Liquid biofuels,1128.1
+2015,group,Coal,,17398.5
+2015,fuel,Coal,Bituminous coal,16677.4
+2015,fuel,Coal,Anthracite and ovoids,523.4
+2015,fuel,Coal,Lignite,197.7
+2015,fuel,Coal,Peat briquettes,-81.4
+2016,total,,,118184.1
+2016,group,Oil,,83456.9
+2016,fuel,Oil,Crude oil,38030.1
+2016,fuel,Oil,Petrol,4826.5
+2016,fuel,Oil,Kerosene,5908.0
+2016,fuel,Oil,Jet kerosene,13048.9
+2016,fuel,Oil,Fuel oil,-11385.8
+2016,fuel,Oil,LPG,1395.6
+2016,fuel,Oil,Diesel and gasoil,29854.2
+2016,fuel,Oil,Petroleum coke,1779.4
+2016,group,Natural gas,,19817.5
+2016,group,Electricity,,-709.4
+2016,group,Renewables,,1616.6
+2016,fuel,Renewables,Biomass,535.0
+2016,fuel,Renewables,Liquid biofuels,1081.6
+2016,group,Coal,,14049.0
+2016,fuel,Coal,Bituminous coal,13014.0
+2016,fuel,Coal,Anthracite and ovoids,860.6
+2016,fuel,Coal,Lignite,174.5
+2016,fuel,Coal,Peat briquettes,-58.2
+2017,total,,,113299.5
+2017,group,Oil,,81317.0
+2017,fuel,Oil,Crude oil,34669.0
+2017,fuel,Oil,Petrol,4779.9
+2017,fuel,Oil,Kerosene,4407.8
+2017,fuel,Oil,Jet kerosene,15119.0
+2017,fuel,Oil,Fuel oil,-11316.0
+2017,fuel,Oil,LPG,1384.0
+2017,fuel,Oil,Diesel and gasoil,30552.0
+2017,fuel,Oil,Petroleum coke,1732.9
+2017,group,Natural gas,,16386.7
+2017,group,Electricity,,-674.5
+2017,group,Renewables,,1849.2
+2017,fuel,Renewables,Biomass,314.0
+2017,fuel,Renewables,Liquid biofuels,1523.5
+2017,group,Coal,,14491.0
+2017,fuel,Coal,Bituminous coal,13769.9
+2017,fuel,Coal,Anthracite and ovoids,581.5
+2017,fuel,Coal,Lignite,139.6
+2017,fuel,Coal,Peat briquettes,-69.8
+2018,total,,,115765.0
+2018,group,Oil,,83933.7
+2018,fuel,Oil,Crude oil,35506.4
+2018,fuel,Oil,Refinery feedstock,197.7
+2018,fuel,Oil,Petrol,2326.0
+2018,fuel,Oil,Kerosene,4035.6
+2018,fuel,Oil,Jet kerosene,16119.2
+2018,fuel,Oil,Fuel oil,-10525.2
+2018,fuel,Oil,LPG,1418.9
+2018,fuel,Oil,Diesel and gasoil,32924.5
+2018,fuel,Oil,Petroleum coke,1930.6
+2018,group,Natural gas,,20096.6
+2018,group,Electricity,,-23.3
+2018,group,Renewables,,1674.7
+2018,fuel,Renewables,Biomass,290.8
+2018,fuel,Renewables,Liquid biofuels,1384.0
+2018,group,Coal,,10164.6
+2018,fuel,Coal,Bituminous coal,9490.1
+2018,fuel,Coal,Anthracite and ovoids,558.2
+2018,fuel,Coal,Lignite,127.9
+2018,fuel,Coal,Peat briquettes,-81.4
+2019,total,,,118335.3
+2019,group,Oil,,84561.7
+2019,fuel,Oil,Crude oil,30365.9
+2019,fuel,Oil,Refinery feedstock,1732.9
+2019,fuel,Oil,Petrol,1279.3
+2019,fuel,Oil,Kerosene,3186.6
+2019,fuel,Oil,Jet kerosene,17526.4
+2019,fuel,Oil,Fuel oil,-7012.9
+2019,fuel,Oil,LPG,1546.8
+2019,fuel,Oil,Diesel and gasoil,34052.6
+2019,fuel,Oil,Petroleum coke,1872.4
+2019,group,Natural gas,,28191.1
+2019,group,Electricity,,639.7
+2019,group,Renewables,,2070.1
+2019,fuel,Renewables,Biomass,372.2
+2019,fuel,Renewables,Liquid biofuels,1698.0
+2019,group,Coal,,2930.8
+2019,fuel,Coal,Bituminous coal,2233.0
+2019,fuel,Coal,Anthracite and ovoids,593.1
+2019,fuel,Coal,Lignite,116.3
+2019,fuel,Coal,Peat briquettes,-69.8
+2020,total,,,113729.8
+2020,group,Oil,,75060.0
+2020,fuel,Oil,Crude oil,34529.5
+2020,fuel,Oil,Petrol,1128.1
+2020,fuel,Oil,Kerosene,4256.6
+2020,fuel,Oil,Jet kerosene,11955.6
+2020,fuel,Oil,Fuel oil,-7385.1
+2020,fuel,Oil,LPG,1395.6
+2020,fuel,Oil,Diesel and gasoil,27574.7
+2020,fuel,Oil,Petroleum coke,1593.3
+2020,group,Natural gas,,33843.3
+2020,group,Electricity,,-151.2
+2020,group,Renewables,,2081.8
+2020,fuel,Renewables,Biomass,616.4
+2020,fuel,Renewables,Liquid biofuels,1465.4
+2020,group,Coal,,2977.3
+2020,fuel,Coal,Bituminous coal,2453.9
+2020,fuel,Coal,Anthracite and ovoids,453.6
+2020,fuel,Coal,Lignite,69.8
+2020,fuel,Coal,Peat briquettes,-69.8
+2021,total,,,126139.0
+2021,group,Oil,,75478.7
+2021,fuel,Oil,Crude oil,35285.4
+2021,fuel,Oil,Refinery feedstock,69.8
+2021,fuel,Oil,Petrol,-1384.0
+2021,fuel,Oil,Kerosene,4268.2
+2021,fuel,Oil,Jet kerosene,7140.8
+2021,fuel,Oil,Fuel oil,-6768.7
+2021,fuel,Oil,LPG,1639.8
+2021,fuel,Oil,Diesel and gasoil,33017.6
+2021,fuel,Oil,Petroleum coke,2198.1
+2021,group,Natural gas,,36355.4
+2021,group,Electricity,,1593.3
+2021,group,Renewables,,1604.9
+2021,fuel,Renewables,Biomass,500.1
+2021,fuel,Renewables,Liquid biofuels,1104.9
+2021,group,Coal,,11153.2
+2021,fuel,Coal,Bituminous coal,10571.7
+2021,fuel,Coal,Anthracite and ovoids,430.3
+2021,fuel,Coal,Lignite,151.2
+2021,fuel,Coal,Peat briquettes,-34.9
+2022,total,,,134780.1
+2022,group,Oil,,83445.2
+2022,fuel,Oil,Crude oil,36378.6
+2022,fuel,Oil,Petrol,1593.3
+2022,fuel,Oil,Kerosene,2884.2
+2022,fuel,Oil,Jet kerosene,14072.3
+2022,fuel,Oil,Fuel oil,-6943.1
+2022,fuel,Oil,LPG,1802.7
+2022,fuel,Oil,Diesel and gasoil,31959.2
+2022,fuel,Oil,Petroleum coke,1709.6
+2022,group,Natural gas,,38448.8
+2022,group,Electricity,,255.9
+2022,group,Renewables,,2012.0
+2022,fuel,Renewables,Biomass,325.6
+2022,fuel,Renewables,Liquid biofuels,1686.4
+2022,group,Coal,,10629.8
+2022,fuel,Coal,Bituminous coal,10199.5
+2022,fuel,Coal,Anthracite and ovoids,372.2
+2022,fuel,Coal,Lignite,58.2
+2022,fuel,Coal,Peat briquettes,-11.6
+2023,total,,,128988.3
+2023,group,Oil,,81026.2
+2023,fuel,Oil,Crude oil,32133.7
+2023,fuel,Oil,Petrol,1221.2
+2023,fuel,Oil,Kerosene,2616.8
+2023,fuel,Oil,Jet kerosene,16712.3
+2023,fuel,Oil,Fuel oil,-8513.2
+2023,fuel,Oil,LPG,2023.6
+2023,fuel,Oil,Diesel and gasoil,33320.0
+2023,fuel,Oil,Petroleum coke,1511.9
+2023,group,Natural gas,,37390.5
+2023,group,Electricity,,3279.7
+2023,group,Renewables,,2884.2
+2023,fuel,Renewables,Biomass,418.7
+2023,fuel,Renewables,Liquid biofuels,2465.6
+2023,group,Coal,,4407.8
+2023,fuel,Coal,Bituminous coal,3849.5
+2023,fuel,Coal,Anthracite and ovoids,476.8
+2023,fuel,Coal,Lignite,81.4
+2024,total,,,134710.3
+2024,group,Oil,,84840.9
+2024,fuel,Oil,Crude oil,23748.5
+2024,fuel,Oil,Refinery feedstock,-418.7
+2024,fuel,Oil,Petrol,5361.4
+2024,fuel,Oil,Kerosene,2872.6
+2024,fuel,Oil,Jet kerosene,16910.0
+2024,fuel,Oil,Fuel oil,-4535.7
+2024,fuel,Oil,LPG,2105.0
+2024,fuel,Oil,Diesel and gasoil,37681.2
+2024,fuel,Oil,Petroleum coke,1116.5
+2024,group,Natural gas,,39507.1
+2024,group,Electricity,,5059.1
+2024,group,Renewables,,3558.8
+2024,fuel,Renewables,Biomass,465.2
+2024,fuel,Renewables,Liquid biofuels,3093.6
+2024,group,Coal,,1744.5
+2024,fuel,Coal,Bituminous coal,1046.7
+2024,fuel,Coal,Anthracite and ovoids,651.3
+2024,fuel,Coal,Lignite,34.9
+2025,total,,,129883.8
+2025,group,Oil,,78630.4
+2025,fuel,Oil,Crude oil,35180.8
+2025,fuel,Oil,Petrol,2349.3
+2025,fuel,Oil,Kerosene,2826.1
+2025,fuel,Oil,Jet kerosene,16561.1
+2025,fuel,Oil,Fuel oil,-8431.8
+2025,fuel,Oil,LPG,1953.8
+2025,fuel,Oil,Diesel and gasoil,27249.1
+2025,fuel,Oil,Petroleum coke,942.0
+2025,group,Natural gas,,40053.7
+2025,group,Electricity,,6129.0
+2025,group,Renewables,,4012.4
+2025,fuel,Renewables,Biomass,511.7
+2025,fuel,Renewables,Liquid biofuels,3489.0
+2025,group,Coal,,1070.0
+2025,fuel,Coal,Bituminous coal,476.8
+2025,fuel,Coal,Anthracite and ovoids,558.2
+2025,fuel,Coal,Lignite,34.9

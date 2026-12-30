@@ -906,6 +906,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gs .gs-dl { cursor: pointer; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -956,7 +957,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="note">Imports less exports each year, TWh, split by fuel group. A fuel Ireland exports more of than it imports shows below the line. <b>% of total</b> gives each fuel group as a share of that year's net imports, and the change in percentage points in the tooltip. Click a column to choose that year for the charts below.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI03">SEI03</a></p>
+    <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Net imports, <span id="bft-year">—</span></div><div class="val"><span id="bft-total" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="bft-chg">—</b> on the year before, <b id="bft-peak">—</b> on the peak</div></div>
@@ -973,7 +974,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="dp-h">Net imports as a share of primary energy supply</h2>
     </div>
     <p class="note">Net imports each year as a percentage of all the primary energy Ireland supplied that year, including oil and gas used as raw materials: a measure of how much of its energy Ireland buys from abroad. Hover to read a year; click to choose it.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI03">SEI03</a>, <a href="#src-SEI05">SEI05</a></p>
+    <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a>; <a href="#primary_supply">primary_supply</a> (<a class="gs-dl" data-id="primary_supply" href="primary_supply.csv" download title="Download primary_supply.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Share imported, <span id="dpt-year">—</span></div><div class="val"><span id="dpt-share" class="dash-skeleton">—</span></div><div class="sub"><b id="dpt-chg">—</b> on the year before; highest <b id="dpt-peak">—</b></div></div>
@@ -990,7 +991,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Year <select id="op-year" aria-label="Year"></select></label>
     </div>
     <p class="note">Each oil product's net imports in the chosen year, TWh: crude oil goes to Ireland's one refinery, at Whitegate, and the rest are finished fuels. Bars to the left are net exports, mostly fuel oil from the refinery.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI03">SEI03</a></p>
+    <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest oil import, <span id="opt-year">—</span></div><div class="val"><span id="opt-top" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="opt-name">—</b>, <b id="opt-share">—</b> of oil net imports</div></div>
@@ -1012,7 +1013,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="note">Net imports of each oil product every year, TWh, net exports below the line. <b>% of oil</b> gives each product as a share of that year's oil net imports. Click a column to choose that year.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI03">SEI03</a></p>
+    <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Oil net imports, <span id="ott-year">—</span></div><div class="val"><span id="ott-total" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="ott-chg">—</b> on the year before, <b id="ott-peak">—</b> on the peak</div></div>
@@ -1028,7 +1029,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="ge-h">Natural gas and electricity</h2>
     </div>
     <p class="note">Net imports of natural gas and of electricity each year, TWh. Gas imports fell sharply in 2016, when gas from the Corrib field came ashore, and have climbed back since as Corrib's output declines. Electricity imports over the interconnectors have risen sharply since 2023. Hover to read a year; click to choose it.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI03">SEI03</a></p>
+    <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Natural gas, <span id="get-year">—</span></div><div class="val"><span id="get-gas" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="get-gaschg">—</b> <span id="get-gasvs">on the year before</span></div></div>
@@ -1045,7 +1046,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Year <select id="af-year" aria-label="Year"></select></label>
     </div>
     <p class="note">Net imports of every fuel in the chosen year and the year before, TWh, largest first within each group. A minus sign is a net export.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI03">SEI03</a></p>
+    <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
     <div class="gs-tablewrap dash-skeleton" id="af-table" data-source="net_imports"></div>
   </section>
 
@@ -1057,6 +1058,8 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <tbody>
           <tr id="src-SEI03"><td><a class="gs-src-id" href="#src-SEI03">SEI03</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI03">SEI03 Net Energy Imports</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei03-net-energy-imports">data.gov.ie</a></td><td class="gs-src-used"><a href="#by-fuel">Net imports by fuel</a><br><a href="#dependency">Net imports as a share of primary energy supply</a><br><a href="#oil-products">Oil products</a><br><a href="#oil-trend">Oil products over time</a><br><a href="#gas-electricity">Natural gas and electricity</a><br><a href="#all-fuels">Every fuel</a></td><td>Ireland, annual, 1990 to 2025. Net imports (imports less exports) in total and by fuel: oil (crude oil, refinery feedstock, petrol, kerosene, jet kerosene, fuel oil, LPG, diesel and gasoil, petroleum coke), natural gas, electricity, renewables (biomass, liquid biofuels) and coal (bituminous coal, anthracite and ovoids, lignite, peat briquettes). SEAI publishes it in thousand tonnes of oil equivalent (ktoe), shown here as TWh (1 ktoe = 11.63 GWh). Refinery gas and non-renewable waste are zero in every year and left out. Cut by make_sei03_data.py. Downloaded 2026-12-25.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei03-net-energy-imports">data.gov.ie record</a>)</span></td></tr>
           <tr id="src-SEI05"><td><a class="gs-src-id" href="#src-SEI05">SEI05</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI05">SEI05 Gross Energy Consumption</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei05-gross-energy-consumption">data.gov.ie</a></td><td class="gs-src-used"><a href="#dependency">Net imports as a share of primary energy supply</a></td><td>Ireland, annual, 1990 to 2025. Primary energy supply including non-energy use only, in ktoe, shown here as TWh (1 ktoe = 11.63 GWh); used as the denominator of the share of energy imported, worked out here as <a href="#src-SEI03">SEI03</a> net imports divided by it. Cut by make_sei03_data.py. Downloaded 2026-12-25.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei05-gross-energy-consumption">data.gov.ie record</a>)</span></td></tr>
+          <tr id="net_imports"><td><a class="gs-src-id" href="#net_imports">net_imports</a></td><td>Net imports by fuel group and fuel, the data file cut for this page: <a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a></td><td class="gs-src-used"><a href="#by-fuel">Net imports by fuel</a><br><a href="#dependency">Net imports as a share of primary energy supply</a><br><a href="#oil-products">Oil products</a><br><a href="#oil-trend">Oil products over time</a><br><a href="#gas-electricity">Natural gas and electricity</a><br><a href="#all-fuels">Every fuel</a></td><td>687 rows, one per <code>year</code> (1990 to 2025) and total, fuel group or fuel (<code>level</code>, <code>group</code>, <code>fuel</code>): <code>gwh</code>, energy in GWh, converted from thousand tonnes of oil equivalent (ktoe; 1 ktoe = 11.63 GWh). Negative values are net exports; zero rows are left out. Cut from <a href="#src-SEI03">SEI03</a> by <a href="make_sei03_data.py">make_sei03_data.py</a>.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei03-net-energy-imports">data.gov.ie record</a>)</span></td></tr>
+          <tr id="primary_supply"><td><a class="gs-src-id" href="#primary_supply">primary_supply</a></td><td>Primary energy supply, the data file cut for this page: <a class="gs-dl" data-id="primary_supply" href="primary_supply.csv" download title="Download primary_supply.csv">download CSV</a></td><td class="gs-src-used"><a href="#dependency">Net imports as a share of primary energy supply</a></td><td>36 rows, one per <code>year</code> (1990 to 2025): <code>gwh</code>, primary energy supply including non-energy use, converted from ktoe (1 ktoe = 11.63 GWh). Cut from <a href="#src-SEI05">SEI05</a> by <a href="make_sei03_data.py">make_sei03_data.py</a>.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei05-gross-energy-consumption">data.gov.ie record</a>)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1125,6 +1128,24 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   }
 })();
 
+// Data file downloads (save-dashboard skill, step 3): makes every <a class="…-dl" data-id="emissions">download CSV</a>
+// on the page save that data file, as emissions.csv. The file comes from the copy build_standalone.py puts inside the
+// page, so the links work offline and on the web with no extra files. Where there is no such copy (the page run on
+// claude.ai), it is written from the loaded rows. A CSV only; a dataset kept as TSV or JSON is saved under its own type.
+// Paste this block after the section anchors in the page's <script>, and set P to the page's class prefix.
+(() => {
+  const P = 'gs';
+  dash.onData(() => {
+    for (const a of document.querySelectorAll(`a.${P}-dl[data-id]:not([href])`)) {
+      const id = a.dataset.id, own = [...document.querySelectorAll('script.dash-data')].find((e) => e.dataset.id === id), D = own ? null : dash.data(id);
+      if (!own && D.status !== 'ok') continue;
+      const type = own?.dataset.format ?? 'csv';
+      a.href = URL.createObjectURL(new Blob([own ? own.textContent : d3.csvFormat(D.data) + '\n'], { type: 'text/plain;charset=utf-8' }));
+      a.download = `${id}.${type}`;
+    }
+  });
+})();
+
 // Fuel groups, one colour each (the same colours as the energy balance dashboard).
 const GROUPS = ['Oil', 'Natural gas', 'Electricity', 'Renewables', 'Coal'].map((g, i) => ({ key: g, name: g, c: i }));
 // Oil products over time: the six largest, the rest as one.
@@ -1152,7 +1173,9 @@ function fail(el) {
   d.textContent = 'Failed to load';
   el.appendChild(d);
 }
-function yAxis(svg, y, W, m, fmt) {
+function yAxis(svg, y, W, m, fmt, unit) {
+  svg.append('text').attr('class', 'gs-yunit').attr('x', 0).attr('y', 10).attr('font-size', 'var(--cds-font-size-caption)')
+    .attr('fill', 'var(--color-fg-muted)').text(unit);
   const ticks = y.ticks(5);
   const g = svg.append('g');
   const labels = g.selectAll('text').data(ticks).join('text')
@@ -1221,21 +1244,21 @@ function yearLabels(svg, years, x, H, W, m) {
 
 // Stacked columns, one per year: positive values stack up from zero, negative ones (net exports) down from it.
 // rows: { year, total, label, [series key]: TWh }. With pct, each value is drawn as a share of its row's total.
-function stackYears(el, rows, { series, P = false, selected, onClick, H = 320, title, totalName = 'Net imports' }) {
+function stackYears(el, rows, { series, P = false, selected, onClick, H = 336, title, totalName = 'Net imports' }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const used = series.filter((s) => rows.some((r) => (r[s.key] || 0) !== 0));
   const lg = document.createElement('div'); lg.className = 'gs-legend'; legend(lg, used); el.appendChild(lg);
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const W = Math.max(320, el.clientWidth || 700);
-  const m = { t: 10, r: 8, b: 24, l: 40 };
+  const m = { t: 26, r: 8, b: 24, l: 40 };
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title || '');
   const val = (r, s) => { const v = r[s.key] || 0; return P ? (r.total ? (v / r.total) * 100 : 0) : v; };
   const up = (r) => d3.sum(used, (s) => Math.max(0, val(r, s)));
   const dn = (r) => d3.sum(used, (s) => Math.min(0, val(r, s)));
   const y = d3.scaleLinear([Math.min(0, d3.min(rows, dn)), d3.max(rows, up) || 1], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, P ? pctAxis : twhAxis);
+  yAxis(svg, y, W, m, P ? pctAxis : twhAxis, P ? `% of ${totalName.toLowerCase()}` : 'TWh');
   const x = d3.scaleBand(rows.map((r) => r.year), [m.l, W - m.r]).padding(0.18);
   yearLabels(svg, rows.map((r) => r.year), (yr) => x(yr) + x.bandwidth() / 2, H, W, m);
   const t = tooltip(holder);
@@ -1280,16 +1303,16 @@ function stackYears(el, rows, { series, P = false, selected, onClick, H = 320, t
 }
 
 // Lines over the years, one per series ({ name, c, vals }); the chosen year marked, every year clickable.
-function lineChart(el, years, series, { fmt, axis, selected, onClick, title, H = 300, extra }) {
+function lineChart(el, years, series, { fmt, axis, unit = 'TWh', selected, onClick, title, H = 316, extra }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
-  const W = Math.max(320, el.clientWidth || 700), m = { t: 10, r: 12, b: 24, l: 40 };
+  const W = Math.max(320, el.clientWidth || 700), m = { t: 26, r: 12, b: 24, l: 40 };
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title);
   const lo = Math.min(0, d3.min(series, (s) => d3.min(s.vals))), hi = d3.max(series, (s) => d3.max(s.vals)) || 1;
   const y = d3.scaleLinear([lo, hi], [H - m.b, m.t]).nice();
-  yAxis(svg, y, W, m, axis);
+  yAxis(svg, y, W, m, axis, unit);
   const x = d3.scalePoint(years, [m.l + 6, W - m.r - 6]);
   yearLabels(svg, years, x, H, W, m);
   if (years.includes(selected)) svg.append('line').attr('x1', x(selected)).attr('x2', x(selected)).attr('y1', m.t).attr('y2', H - m.b)
@@ -1413,7 +1436,7 @@ function renderDependency(M, S) {
   const vals = yrs.map(share);
   document.getElementById('dp-h').textContent = `Net imports as a share of primary energy supply, ${yrs[0]} to ${yrs[yrs.length - 1]}`;
   lineChart(el, yrs, [{ name: 'Share imported', c: 7, vals }], {
-    fmt: p1, axis: pctAxis, selected: S.year, title: 'Net imports as a share of primary energy supply', onClick: (yr) => dash.setParams({ y: yr }),
+    fmt: p1, axis: pctAxis, unit: '% of primary energy supply', selected: S.year, title: 'Net imports as a share of primary energy supply', onClick: (yr) => dash.setParams({ y: yr }),
     extra: (t, i) => { tipRow(t, null, 'Net imports', tFmt(M.total(yrs[i]))); tipRow(t, null, 'Primary energy supply', tFmt(M.pes.get(yrs[i]))); },
   });
   const y = yrs.includes(S.year) ? S.year : yrs[yrs.length - 1], p = prevYear(M, y);
@@ -1528,7 +1551,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI03 Net Energy Imports (https://data.cso.ie/table/SEI03), net imports by fuel, and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), primary energy supply, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the share imported worked out here. Data: net_imports.csv, primary_supply.csv. Built 2026-12-27.</p>
+<p class="sa-foot">Source: SEAI, SEI03 Net Energy Imports (https://data.cso.ie/table/SEI03), net imports by fuel, and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), primary energy supply, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the share imported worked out here. Data: net_imports.csv, primary_supply.csv. Built 2026-12-30.</p>
 </div>
 </body>
 </html>

@@ -2,8 +2,8 @@
   "title": "Net energy imports",
   "summary": "The energy Ireland buys from abroad less what it sells, from 1990: net imports each year by fuel group, with net exports shown below the line, as TWh or each year's percentage of the total; net imports as a share of the country's primary energy supply; the oil products it imports and exports in a chosen year and over time; natural gas and electricity imports; and a table of every fuel in a chosen year beside the year before. Clicking a year in any chart chooses it for the others.",
   "artifact_url": null,
-  "page_version": 1,
-  "saved_at": "2026-12-25",
+  "page_version": 2,
+  "saved_at": "2026-12-30",
   "attribution": "Source: SEAI, SEI03 Net Energy Imports (https://data.cso.ie/table/SEI03), net imports by fuel, and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), primary energy supply, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the share imported worked out here.",
   "datasets": {
     "net_imports": {
@@ -28,8 +28,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy/dashboard-net-energy-imports/",
-    "published_at": "2026-12-27",
-    "page_version": 1,
+    "published_at": "2026-12-30",
+    "page_version": 2,
     "topic_title": "Energy",
     "sections": [
       {
