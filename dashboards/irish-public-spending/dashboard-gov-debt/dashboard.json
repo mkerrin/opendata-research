@@ -2,11 +2,11 @@
   "title": "Irish Government Debt and Interest",
   "summary": "How much the Irish government owes and what it pays to borrow. It shows gross and net debt at the end of each quarter since 2000 in euro, then gross debt as a share of GDP, and the interest paid on the debt with the average interest rate.",
   "artifact_url": null,
-  "page_version": 6,
-  "saved_at": "2026-12-29",
+  "page_version": 7,
+  "saved_at": "2026-12-30",
   "attribution": "Source: CSO tables GFQ13 (General Government gross and net debt), GFQ12 (gross debt as % of GDP) and GFQ04 (interest paid), € million (https://data.cso.ie/table/GFQ13, https://data.cso.ie/table/GFQ12, https://data.cso.ie/table/GFQ04). Licence: CSO data, CC BY 4.0.",
   "datasets": {
-    "gfq13": {
+    "gfq13_debt": {
       "title": "CSO GFQ13 and GFQ12 government debt",
       "description": "CSO table GFQ13, General Government gross and net debt (ESA2010), gross debt at EDP face value and net debt at the end of each quarter, in € million; and GFQ12, gross debt as a percentage of annualised GDP. 2000Q1 to 2026Q2. Downloaded from the CSO PxStat API (ws.cso.ie) on 11 Dec 2026.",
       "local_file": "gfq13_debt.csv",
@@ -16,7 +16,7 @@
       ],
       "built_by": "../dashboard-gov-spending/make_spending_data.py"
     },
-    "gfq04": {
+    "gfq04_interest": {
       "title": "CSO GFQ04 interest paid",
       "description": "Interest paid by general government (ESA2010 D41) per quarter, 2000Q1 to 2026Q2, € million, from CSO table GFQ04 (General Government detailed classification of expenditure).",
       "local_file": "gfq04_interest.csv",
@@ -31,8 +31,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/irish-public-spending/dashboard-gov-debt/",
-    "published_at": "2026-12-29",
-    "page_version": 6,
+    "published_at": "2026-12-30",
+    "page_version": 7,
     "topic_title": "Irish public spending",
     "sections": [
       {
