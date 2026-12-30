@@ -24,8 +24,13 @@ The topic is part of the path so that two topics can each have a dashboard of th
   **About** link at its right-hand end (`../../../about.html`), styled with the page's own colour tokens so it
   follows light and dark mode. The local `standalone.html` is not changed.
 - Any local file `standalone.html` references (`src`, `href`, `url(...)`), copied with the same relative path.
-  Today's standalone pages inline everything, so this is normally nothing. A reference outside the dashboard
-  folder is refused: it would break once published.
+  Today's standalone pages inline everything, so this is normally just the data script the Sources table links.
+  A reference outside the dashboard folder is refused: it would break once published.
+- **The data files**: every dataset's `local_file` in `dashboard.json`, beside the page (asked for 2026-12-30), so each has
+  its own address, e.g. `.../dashboard-emissions-by-sector/emissions_by_sector.csv`. In the published copy the page's
+  "download CSV" links (`<a class="…-dl" data-id="…">`, `save-dashboard` step 3) point at these files; the local page
+  still makes them from the data inside it. They hold the same data the page already carries, so the licence check
+  below covers them. A file kept outside the dashboard folder is skipped with a message.
 - **Links to other dashboards**, of the same topic (`../dashboard-<name>/standalone.html`) or of another
   (`../../<topic>/dashboard-<name>/standalone.html`), in the markup, built by the page's script or in its data, are
   pages, not files, so they are allowed: the site keeps the `<topic>/<dashboard>/` layout, so both resolve there as
@@ -65,8 +70,7 @@ The topic title and section list (`id`, heading, read from `index.html` as `buil
 the published copy's `published` block (`topic_title`, `sections`), so a topic page can be rebuilt from the branch
 alone.
 
-Not published: `index.html`, the data CSVs (they are inlined in `standalone.html`, which offers them as downloads),
-raw snapshots, `notes.org`, and scripts, except the data script beside the page when its Sources table links it.
+Not published: `index.html`, raw snapshots, `notes.org`, and scripts, except the data script beside the page when its Sources table links it.
 
 ## Guard: licence first, then ask, every time
 

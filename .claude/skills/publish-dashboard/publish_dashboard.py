@@ -14,8 +14,9 @@ What it does, in order (it stops at the first problem and changes nothing):
 3. Finds the files the page needs: standalone.html itself, plus any local file it references (src/href/url(...)).
    A reference outside the dashboard folder is refused, except a link to another dashboard of the same topic
    (../dashboard-<name>/standalone.html): that is a page, published beside this one or not at all. Today's
-   standalone pages inline everything, so this is normally just standalone.html; dashboard.json is copied
-   alongside as the page's provenance record.
+   standalone pages inline everything, so this is normally standalone.html and the data script its Sources table
+   links; dashboard.json is copied alongside as the page's provenance record. The page's data files (each dataset's
+   local_file) are added, and in the published copy its "download CSV" links point at them.
 4. Fetches origin/public and checks it out into a temporary git worktree (the user's checkout never changes
    branch). Copies the files to dashboards/<topic>/<dashboard>/, replacing an earlier copy there, with a
    "published" block written into the copied dashboard.json (plus the topic title and the page's sections, for
@@ -571,6 +572,36 @@ def needed_files(board: Path) -> list[Path]:
     return files
 
 
+def data_files(board: Path, meta: dict) -> dict[str, Path]:
+    """The page's data files by dataset id (dashboard.json datasets), for the ones kept in the dashboard folder."""
+    found = {}
+    for ds_id, ds in (meta.get("datasets") or {}).items():
+        name = ds.get("local_file")
+        if not name:
+            continue
+        path = (board / name).resolve()
+        if path.is_file() and path.is_relative_to(board):
+            found[ds_id] = path
+        else:
+            print(f"data file:  {name} is outside the dashboard folder or missing, so it is not published "
+                  "(the page still has its copy inside)")
+    return found
+
+
+DATA_LINK = re.compile(r'<a class="([\w-]+-dl)" data-id="([^"]+)"((?:(?! href=)[^>])*)>')
+
+
+def with_data_links(page: str, names: dict[str, str]) -> str:
+    """Point the page's download links (<a class="...-dl" data-id="...">, save-dashboard skill step 3) at the data files
+    published beside it. The page's own script fills in only links with no href, so it leaves these alone."""
+    def link(m):
+        name = names.get(html.unescape(m.group(2)))
+        if not name:
+            return m.group(0)
+        return f'<a class="{m.group(1)}" data-id="{m.group(2)}" href="{html.escape(name)}" download{m.group(3)}>'
+    return DATA_LINK.sub(link, page)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dashboard", nargs="?", help="data/<topic>/dashboard-<name> (leave out with --site)")
@@ -597,7 +628,9 @@ def main() -> None:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         check_fresh(board, meta)
         sharing = check_licence(meta, args.licence_override)
-        files = needed_files(board)
+        data = data_files(board, meta)
+        files = list(dict.fromkeys([*needed_files(board), *data.values()]))
+        data_names = {ds_id: path.relative_to(board).as_posix() for ds_id, path in data.items()}
 
     repo = Path(git("rev-parse", "--show-toplevel", cwd=board or Path.cwd()))
     remote_url = git("remote", "get-url", REMOTE, cwd=repo)
@@ -635,7 +668,7 @@ def main() -> None:
             copies = {}
             for f in files:
                 name = f.relative_to(board)
-                copies[name] = (with_breadcrumbs(f.read_text(encoding="utf-8"), SITE_TITLE, t_title,
+                copies[name] = (with_breadcrumbs(with_data_links(f.read_text(encoding="utf-8"), data_names), SITE_TITLE, t_title,
                                                  meta.get("title") or board.name)
                                 .encode("utf-8") if str(name) == "standalone.html" else f.read_bytes())
             # Republishing an unchanged page keeps the earlier published_at, so it makes no new commit.
