@@ -1,0 +1,754 @@
+year,geo,component,eur_kwh
+2017,AT,Energy and supply,0.0613
+2017,AT,Network,0.0606
+2017,AT,Taxes and levies (net),0.0745
+2017,BE,Energy and supply,0.0735
+2017,BE,Network,0.1055
+2017,BE,Taxes and levies (net),0.1008
+2017,BG,Energy and supply,0.0575
+2017,BG,Network,0.0232
+2017,BG,Taxes and levies (net),0.0161
+2017,CY,Energy and supply,0.1036
+2017,CY,Network,0.0313
+2017,CY,Taxes and levies (net),0.0408
+2017,CZ,Energy and supply,0.0541
+2017,CZ,Network,0.0483
+2017,CZ,Taxes and levies (net),0.0266
+2017,DE,Energy and supply,0.0686
+2017,DE,Network,0.0697
+2017,DE,Taxes and levies (net),0.1662
+2017,DK,Energy and supply,0.0388
+2017,DK,Network,0.0542
+2017,DK,Taxes and levies (net),0.2098
+2017,EE,Energy and supply,0.0442
+2017,EE,Network,0.0496
+2017,EE,Taxes and levies (net),0.0325
+2017,EL,Energy and supply,0.0840
+2017,EL,Network,0.0320
+2017,EL,Taxes and levies (net),0.0551
+2017,ES,Energy and supply,0.1199
+2017,ES,Network,0.0512
+2017,ES,Taxes and levies (net),0.0478
+2017,EU27_2020,Energy and supply,0.0700
+2017,EU27_2020,Network,0.0559
+2017,EU27_2020,Taxes and levies (net),0.0818
+2017,FI,Energy and supply,0.0483
+2017,FI,Network,0.0574
+2017,FI,Taxes and levies (net),0.0533
+2017,FR,Energy and supply,0.0606
+2017,FR,Network,0.0502
+2017,FR,Taxes and levies (net),0.0619
+2017,HR,Energy and supply,0.0575
+2017,HR,Network,0.0435
+2017,HR,Taxes and levies (net),0.0205
+2017,HU,Energy and supply,0.0462
+2017,HU,Network,0.0430
+2017,HU,Taxes and levies (net),0.0240
+2017,IE,Energy and supply,0.1039
+2017,IE,Network,0.0721
+2017,IE,Taxes and levies (net),0.0474
+2017,IT,Energy and supply,0.0958
+2017,IT,Network,0.0369
+2017,IT,Taxes and levies (net),0.0782
+2017,LT,Energy and supply,0.0382
+2017,LT,Network,0.0398
+2017,LT,Taxes and levies (net),0.0331
+2017,LU,Energy and supply,0.0530
+2017,LU,Network,0.0639
+2017,LU,Taxes and levies (net),0.0448
+2017,LV,Energy and supply,0.0474
+2017,LV,Network,0.0567
+2017,LV,Taxes and levies (net),0.0543
+2017,MT,Energy and supply,0.0985
+2017,MT,Network,0.0250
+2017,MT,Taxes and levies (net),0.0078
+2017,NL,Energy and supply,0.0620
+2017,NL,Network,0.0580
+2017,NL,Taxes and levies (net),0.0420
+2017,PL,Energy and supply,0.0459
+2017,PL,Network,0.0494
+2017,PL,Taxes and levies (net),0.0494
+2017,PT,Energy and supply,0.0561
+2017,PT,Network,0.0519
+2017,PT,Taxes and levies (net),0.1164
+2017,RO,Energy and supply,0.0485
+2017,RO,Network,0.0416
+2017,RO,Taxes and levies (net),0.0335
+2017,SE,Energy and supply,0.0427
+2017,SE,Network,0.0849
+2017,SE,Taxes and levies (net),0.0703
+2017,SI,Energy and supply,0.0544
+2017,SI,Network,0.0561
+2017,SI,Taxes and levies (net),0.0507
+2017,SK,Energy and supply,0.0391
+2017,SK,Network,0.0443
+2017,SK,Taxes and levies (net),0.0603
+2018,AT,Energy and supply,0.0623
+2018,AT,Network,0.0626
+2018,AT,Taxes and levies (net),0.0740
+2018,BE,Energy and supply,0.0808
+2018,BE,Network,0.1116
+2018,BE,Taxes and levies (net),0.0956
+2018,BG,Energy and supply,0.0585
+2018,BG,Network,0.0242
+2018,BG,Taxes and levies (net),0.0165
+2018,CY,Energy and supply,0.1157
+2018,CY,Network,0.0319
+2018,CY,Taxes and levies (net),0.0443
+2018,CZ,Energy and supply,0.0570
+2018,CZ,Network,0.0520
+2018,CZ,Taxes and levies (net),0.0287
+2018,DE,Energy and supply,0.0622
+2018,DE,Network,0.0756
+2018,DE,Taxes and levies (net),0.1615
+2018,DK,Energy and supply,0.0503
+2018,DK,Network,0.0560
+2018,DK,Taxes and levies (net),0.2061
+2018,EE,Energy and supply,0.0518
+2018,EE,Network,0.0501
+2018,EE,Taxes and levies (net),0.0365
+2018,EL,Energy and supply,0.0863
+2018,EL,Network,0.0265
+2018,EL,Taxes and levies (net),0.0530
+2018,ES,Energy and supply,0.1458
+2018,ES,Network,0.0489
+2018,ES,Taxes and levies (net),0.0520
+2018,EU27_2020,Energy and supply,0.0741
+2018,EU27_2020,Network,0.0572
+2018,EU27_2020,Taxes and levies (net),0.0818
+2018,FI,Energy and supply,0.0498
+2018,FI,Network,0.0612
+2018,FI,Taxes and levies (net),0.0546
+2018,FR,Energy and supply,0.0612
+2018,FR,Network,0.0536
+2018,FR,Taxes and levies (net),0.0622
+2018,HR,Energy and supply,0.0583
+2018,HR,Network,0.0441
+2018,HR,Taxes and levies (net),0.0292
+2018,HU,Energy and supply,0.0448
+2018,HU,Network,0.0422
+2018,HU,Taxes and levies (net),0.0238
+2018,IE,Energy and supply,0.1146
+2018,IE,Network,0.0780
+2018,IE,Taxes and levies (net),0.0528
+2018,IT,Energy and supply,0.1043
+2018,IT,Network,0.0373
+2018,IT,Taxes and levies (net),0.0763
+2018,LT,Energy and supply,0.0350
+2018,LT,Network,0.0421
+2018,LT,Taxes and levies (net),0.0326
+2018,LU,Energy and supply,0.0548
+2018,LU,Network,0.0754
+2018,LU,Taxes and levies (net),0.0388
+2018,LV,Energy and supply,0.0492
+2018,LV,Network,0.0546
+2018,LV,Taxes and levies (net),0.0483
+2018,MT,Energy and supply,0.0980
+2018,MT,Network,0.0240
+2018,MT,Taxes and levies (net),0.0076
+2018,NL,Energy and supply,0.0640
+2018,NL,Network,0.0610
+2018,NL,Taxes and levies (net),0.0530
+2018,PL,Energy and supply,0.0443
+2018,PL,Network,0.0446
+2018,PL,Taxes and levies (net),0.0505
+2018,PT,Energy and supply,0.0525
+2018,PT,Network,0.0493
+2018,PT,Taxes and levies (net),0.1252
+2018,RO,Energy and supply,0.0569
+2018,RO,Network,0.0409
+2018,RO,Taxes and levies (net),0.0348
+2018,SE,Energy and supply,0.0508
+2018,SE,Network,0.0741
+2018,SE,Taxes and levies (net),0.0719
+2018,SI,Energy and supply,0.0551
+2018,SI,Network,0.0566
+2018,SI,Taxes and levies (net),0.0509
+2018,SK,Energy and supply,0.0442
+2018,SK,Network,0.0454
+2018,SK,Taxes and levies (net),0.0618
+2019,AT,Energy and supply,0.0687
+2019,AT,Network,0.0645
+2019,AT,Taxes and levies (net),0.0722
+2019,BE,Energy and supply,0.0859
+2019,BE,Network,0.1092
+2019,BE,Taxes and levies (net),0.0898
+2019,BG,Energy and supply,0.0558
+2019,BG,Network,0.0256
+2019,BG,Taxes and levies (net),0.0163
+2019,CY,Energy and supply,0.1241
+2019,CY,Network,0.0320
+2019,CY,Taxes and levies (net),0.0659
+2019,CZ,Energy and supply,0.0690
+2019,CZ,Network,0.0557
+2019,CZ,Taxes and levies (net),0.0513
+2019,DE,Energy and supply,0.0581
+2019,DE,Network,0.0740
+2019,DE,Taxes and levies (net),0.1586
+2019,DK,Energy and supply,0.0539
+2019,DK,Network,0.0524
+2019,DK,Taxes and levies (net),0.1891
+2019,EE,Energy and supply,0.0533
+2019,EE,Network,0.0472
+2019,EE,Taxes and levies (net),0.0379
+2019,EL,Energy and supply,0.0900
+2019,EL,Network,0.0265
+2019,EL,Taxes and levies (net),0.0408
+2019,ES,Energy and supply,0.0668
+2019,ES,Network,0.0620
+2019,ES,Taxes and levies (net),0.1092
+2019,EU27_2020,Energy and supply,0.0668
+2019,EU27_2020,Network,0.0596
+2019,EU27_2020,Taxes and levies (net),0.0887
+2019,FI,Energy and supply,0.0554
+2019,FI,Network,0.0637
+2019,FI,Taxes and levies (net),0.0572
+2019,FR,Energy and supply,0.0655
+2019,FR,Network,0.0552
+2019,FR,Taxes and levies (net),0.0641
+2019,HR,Energy and supply,0.0589
+2019,HR,Network,0.0440
+2019,HR,Taxes and levies (net),0.0293
+2019,HU,Energy and supply,0.0419
+2019,HU,Network,0.0441
+2019,HU,Taxes and levies (net),0.0236
+2019,IE,Energy and supply,0.1252
+2019,IE,Network,0.0799
+2019,IE,Taxes and levies (net),0.0406
+2019,IT,Energy and supply,0.0964
+2019,IT,Network,0.0465
+2019,IT,Taxes and levies (net),0.0892
+2019,LT,Energy and supply,0.0478
+2019,LT,Network,0.0469
+2019,LT,Taxes and levies (net),0.0307
+2019,LU,Energy and supply,0.0581
+2019,LU,Network,0.0745
+2019,LU,Taxes and levies (net),0.0473
+2019,LV,Energy and supply,0.0593
+2019,LV,Network,0.0547
+2019,LV,Taxes and levies (net),0.0494
+2019,MT,Energy and supply,0.0971
+2019,MT,Network,0.0250
+2019,MT,Taxes and levies (net),0.0076
+2019,NL,Energy and supply,0.0780
+2019,NL,Network,0.0570
+2019,NL,Taxes and levies (net),0.0705
+2019,PL,Energy and supply,0.0426
+2019,PL,Network,0.0454
+2019,PL,Taxes and levies (net),0.0477
+2019,PT,Energy and supply,0.0713
+2019,PT,Network,0.0479
+2019,PT,Taxes and levies (net),0.0973
+2019,RO,Energy and supply,0.0586
+2019,RO,Network,0.0418
+2019,RO,Taxes and levies (net),0.0386
+2019,SE,Energy and supply,0.0526
+2019,SE,Network,0.0772
+2019,SE,Taxes and levies (net),0.0736
+2019,SI,Energy and supply,0.0590
+2019,SI,Network,0.0546
+2019,SI,Taxes and levies (net),0.0514
+2019,SK,Energy and supply,0.0543
+2019,SK,Network,0.0423
+2019,SK,Taxes and levies (net),0.0616
+2020,AT,Energy and supply,0.0732
+2020,AT,Network,0.0639
+2020,AT,Taxes and levies (net),0.0768
+2020,BE,Energy and supply,0.0786
+2020,BE,Network,0.1049
+2020,BE,Taxes and levies (net),0.0912
+2020,BG,Energy and supply,0.0560
+2020,BG,Network,0.0265
+2020,BG,Taxes and levies (net),0.0165
+2020,CY,Energy and supply,0.1042
+2020,CY,Network,0.0296
+2020,CY,Taxes and levies (net),0.0575
+2020,CZ,Energy and supply,0.0749
+2020,CZ,Network,0.0534
+2020,CZ,Taxes and levies (net),0.0516
+2020,DE,Energy and supply,0.0574
+2020,DE,Network,0.0864
+2020,DE,Taxes and levies (net),0.1584
+2020,DK,Energy and supply,0.0409
+2020,DK,Network,0.0522
+2020,DK,Taxes and levies (net),0.1896
+2020,EE,Energy and supply,0.0444
+2020,EE,Network,0.0474
+2020,EE,Taxes and levies (net),0.0346
+2020,EL,Energy and supply,0.1021
+2020,EL,Network,0.0263
+2020,EL,Taxes and levies (net),0.0376
+2020,ES,Energy and supply,0.0541
+2020,ES,Network,0.0719
+2020,ES,Taxes and levies (net),0.1049
+2020,EU27_2020,Energy and supply,0.0656
+2020,EU27_2020,Network,0.0632
+2020,EU27_2020,Taxes and levies (net),0.0861
+2020,FI,Energy and supply,0.0532
+2020,FI,Network,0.0659
+2020,FI,Taxes and levies (net),0.0565
+2020,FR,Energy and supply,0.0701
+2020,FR,Network,0.0565
+2020,FR,Taxes and levies (net),0.0658
+2020,HR,Energy and supply,0.0580
+2020,HR,Network,0.0434
+2020,HR,Taxes and levies (net),0.0290
+2020,HU,Energy and supply,0.0352
+2020,HU,Network,0.0438
+2020,HU,Taxes and levies (net),0.0217
+2020,IE,Energy and supply,0.1078
+2020,IE,Network,0.0934
+2020,IE,Taxes and levies (net),0.0404
+2020,IT,Energy and supply,0.0925
+2020,IT,Network,0.0432
+2020,IT,Taxes and levies (net),0.0833
+2020,LT,Energy and supply,0.0484
+2020,LT,Network,0.0548
+2020,LT,Taxes and levies (net),0.0332
+2020,LU,Energy and supply,0.0668
+2020,LU,Network,0.0797
+2020,LU,Taxes and levies (net),0.0521
+2020,LV,Energy and supply,0.0567
+2020,LV,Network,0.0434
+2020,LV,Taxes and levies (net),0.0426
+2020,MT,Energy and supply,0.0906
+2020,MT,Network,0.0310
+2020,MT,Taxes and levies (net),0.0076
+2020,NL,Energy and supply,0.0779
+2020,NL,Network,0.0590
+2020,NL,Taxes and levies (net),0.0023
+2020,PL,Energy and supply,0.0469
+2020,PL,Network,0.0465
+2020,PL,Taxes and levies (net),0.0553
+2020,PT,Energy and supply,0.0702
+2020,PT,Network,0.0436
+2020,PT,Taxes and levies (net),0.0988
+2020,RO,Energy and supply,0.0612
+2020,RO,Network,0.0426
+2020,RO,Taxes and levies (net),0.0412
+2020,SE,Energy and supply,0.0425
+2020,SE,Network,0.0831
+2020,SE,Taxes and levies (net),0.0730
+2020,SI,Energy and supply,0.0645
+2020,SI,Network,0.0477
+2020,SI,Taxes and levies (net),0.0450
+2020,SK,Energy and supply,0.0663
+2020,SK,Network,0.0427
+2020,SK,Taxes and levies (net),0.0615
+2021,AT,Energy and supply,0.0745
+2021,AT,Network,0.0676
+2021,AT,Taxes and levies (net),0.0829
+2021,BE,Energy and supply,0.0844
+2021,BE,Network,0.1046
+2021,BE,Taxes and levies (net),0.0957
+2021,BG,Energy and supply,0.0608
+2021,BG,Network,0.0273
+2021,BG,Taxes and levies (net),0.0177
+2021,CY,Energy and supply,0.1094
+2021,CY,Network,0.0272
+2021,CY,Taxes and levies (net),0.0776
+2021,CZ,Energy and supply,0.0979
+2021,CZ,Network,0.0425
+2021,CZ,Taxes and levies (net),0.0451
+2021,DE,Energy and supply,0.0803
+2021,DE,Network,0.0776
+2021,DE,Taxes and levies (net),0.1635
+2021,DK,Energy and supply,0.0747
+2021,DK,Network,0.0515
+2021,DK,Taxes and levies (net),0.1912
+2021,EE,Energy and supply,0.0764
+2021,EE,Network,0.0472
+2021,EE,Taxes and levies (net),0.0395
+2021,EL,Energy and supply,0.1182
+2021,EL,Network,0.0266
+2021,EL,Taxes and levies (net),0.0381
+2021,ES,Energy and supply,0.1304
+2021,ES,Network,0.0677
+2021,ES,Taxes and levies (net),0.0952
+2021,EU27_2020,Energy and supply,0.0864
+2021,EU27_2020,Network,0.0641
+2021,EU27_2020,Taxes and levies (net),0.0862
+2021,FI,Energy and supply,0.0557
+2021,FI,Network,0.0673
+2021,FI,Taxes and levies (net),0.0574
+2021,FR,Energy and supply,0.0727
+2021,FR,Network,0.0592
+2021,FR,Taxes and levies (net),0.0662
+2021,HR,Energy and supply,0.0579
+2021,HR,Network,0.0437
+2021,HR,Taxes and levies (net),0.0289
+2021,HU,Energy and supply,0.0344
+2021,HU,Network,0.0447
+2021,HU,Taxes and levies (net),0.0214
+2021,IE,Energy and supply,0.1223
+2021,IE,Network,0.0936
+2021,IE,Taxes and levies (net),0.0520
+2021,IT,Energy and supply,0.1127
+2021,IT,Network,0.0461
+2021,IT,Taxes and levies (net),0.0713
+2021,LT,Energy and supply,0.0505
+2021,LT,Network,0.0557
+2021,LT,Taxes and levies (net),0.0350
+2021,LU,Energy and supply,0.0682
+2021,LU,Network,0.0786
+2021,LU,Taxes and levies (net),0.0521
+2021,LV,Energy and supply,0.0725
+2021,LV,Network,0.0475
+2021,LV,Taxes and levies (net),0.0431
+2021,MT,Energy and supply,0.0954
+2021,MT,Network,0.0270
+2021,MT,Taxes and levies (net),0.0077
+2021,NL,Energy and supply,0.0793
+2021,NL,Network,0.0628
+2021,NL,Taxes and levies (net),-0.0060
+2021,PL,Energy and supply,0.0442
+2021,PL,Network,0.0452
+2021,PL,Taxes and levies (net),0.0660
+2021,PT,Energy and supply,0.0726
+2021,PT,Network,0.0421
+2021,PT,Taxes and levies (net),0.0982
+2021,RO,Energy and supply,0.0710
+2021,RO,Network,0.0426
+2021,RO,Taxes and levies (net),0.0428
+2021,SE,Energy and supply,0.0736
+2021,SE,Network,0.0799
+2021,SE,Taxes and levies (net),0.0822
+2021,SI,Energy and supply,0.0663
+2021,SI,Network,0.0505
+2021,SI,Taxes and levies (net),0.0517
+2021,SK,Energy and supply,0.0610
+2021,SK,Network,0.0429
+2021,SK,Taxes and levies (net),0.0607
+2022,AT,Energy and supply,0.1147
+2022,AT,Network,0.0687
+2022,AT,Taxes and levies (net),0.0475
+2022,BE,Energy and supply,0.2293
+2022,BE,Network,0.0914
+2022,BE,Taxes and levies (net),0.0756
+2022,BG,Energy and supply,0.0550
+2022,BG,Network,0.0383
+2022,BG,Taxes and levies (net),0.0186
+2022,CY,Energy and supply,0.1831
+2022,CY,Network,0.0259
+2022,CY,Taxes and levies (net),0.0812
+2022,CZ,Energy and supply,0.1232
+2022,CZ,Network,0.0439
+2022,CZ,Taxes and levies (net),0.0105
+2022,DE,Energy and supply,0.1303
+2022,DE,Network,0.0804
+2022,DE,Taxes and levies (net),0.1202
+2022,DK,Energy and supply,0.2434
+2022,DK,Network,0.0569
+2022,DK,Taxes and levies (net),0.2211
+2022,EE,Energy and supply,0.1320
+2022,EE,Network,0.0518
+2022,EE,Taxes and levies (net),0.0516
+2022,EL,Energy and supply,0.3397
+2022,EL,Network,0.0270
+2022,EL,Taxes and levies (net),-0.1483
+2022,ES,Energy and supply,0.1737
+2022,ES,Network,0.0758
+2022,ES,Taxes and levies (net),0.0438
+2022,EU27_2020,Energy and supply,0.1415
+2022,EU27_2020,Network,0.0664
+2022,EU27_2020,Taxes and levies (net),0.0494
+2022,FI,Energy and supply,0.0921
+2022,FI,Network,0.0663
+2022,FI,Taxes and levies (net),0.0633
+2022,FR,Energy and supply,0.0998
+2022,FR,Network,0.0640
+2022,FR,Taxes and levies (net),0.0504
+2022,HR,Energy and supply,0.0655
+2022,HR,Network,0.0461
+2022,HR,Taxes and levies (net),0.0301
+2022,HU,Energy and supply,0.0269
+2022,HU,Network,0.0499
+2022,HU,Taxes and levies (net),0.0217
+2022,IE,Energy and supply,0.2307
+2022,IE,Network,0.1025
+2022,IE,Taxes and levies (net),-0.0484
+2022,IT,Energy and supply,0.2295
+2022,IT,Network,0.0576
+2022,IT,Taxes and levies (net),0.0446
+2022,LT,Energy and supply,0.1061
+2022,LT,Network,0.0539
+2022,LT,Taxes and levies (net),0.0357
+2022,LU,Energy and supply,0.0900
+2022,LU,Network,0.0784
+2022,LU,Taxes and levies (net),0.0345
+2022,LV,Energy and supply,0.1588
+2022,LV,Network,0.0518
+2022,LV,Taxes and levies (net),0.0262
+2022,MT,Energy and supply,0.0944
+2022,MT,Network,0.0270
+2022,MT,Taxes and levies (net),0.0076
+2022,NL,Energy and supply,0.2011
+2022,NL,Network,0.0661
+2022,NL,Taxes and levies (net),-0.1804
+2022,PL,Energy and supply,0.0511
+2022,PL,Network,0.0459
+2022,PL,Taxes and levies (net),0.0576
+2022,PT,Energy and supply,0.1313
+2022,PT,Network,0.0545
+2022,PT,Taxes and levies (net),0.0381
+2022,RO,Energy and supply,0.1715
+2022,RO,Network,0.0517
+2022,RO,Taxes and levies (net),0.0656
+2022,SE,Energy and supply,0.1186
+2022,SE,Network,0.0823
+2022,SE,Taxes and levies (net),0.0357
+2022,SI,Energy and supply,0.0847
+2022,SI,Network,0.0422
+2022,SI,Taxes and levies (net),0.0395
+2022,SK,Energy and supply,0.0812
+2022,SK,Network,0.0466
+2022,SK,Taxes and levies (net),0.0561
+2023,AT,Energy and supply,0.2060
+2023,AT,Network,0.0780
+2023,AT,Taxes and levies (net),-0.0140
+2023,BE,Energy and supply,0.2318
+2023,BE,Network,0.0874
+2023,BE,Taxes and levies (net),0.0871
+2023,BG,Energy and supply,0.0546
+2023,BG,Network,0.0425
+2023,BG,Taxes and levies (net),0.0194
+2023,CY,Energy and supply,0.1890
+2023,CY,Network,0.0311
+2023,CY,Taxes and levies (net),0.1390
+2023,CZ,Energy and supply,0.1849
+2023,CZ,Network,0.0719
+2023,CZ,Taxes and levies (net),0.0568
+2023,DE,Energy and supply,0.1992
+2023,DE,Network,0.0937
+2023,DE,Taxes and levies (net),0.1145
+2023,DK,Energy and supply,0.1645
+2023,DK,Network,0.0764
+2023,DK,Taxes and levies (net),0.1271
+2023,EE,Energy and supply,0.1126
+2023,EE,Network,0.0620
+2023,EE,Taxes and levies (net),0.0503
+2023,EL,Energy and supply,0.2504
+2023,EL,Network,0.0335
+2023,EL,Taxes and levies (net),0.0428
+2023,ES,Energy and supply,0.1295
+2023,ES,Network,0.0805
+2023,ES,Taxes and levies (net),0.0284
+2023,EU27_2020,Energy and supply,0.1656
+2023,EU27_2020,Network,0.0724
+2023,EU27_2020,Taxes and levies (net),0.0553
+2023,FI,Energy and supply,0.1057
+2023,FI,Network,0.0796
+2023,FI,Taxes and levies (net),0.0657
+2023,FR,Energy and supply,0.1360
+2023,FR,Network,0.0659
+2023,FR,Taxes and levies (net),0.0418
+2023,HR,Energy and supply,0.0703
+2023,HR,Network,0.0468
+2023,HR,Taxes and levies (net),0.0309
+2023,HU,Energy and supply,0.0300
+2023,HU,Network,0.0598
+2023,HU,Taxes and levies (net),0.0243
+2023,IE,Energy and supply,0.3839
+2023,IE,Network,0.0790
+2023,IE,Taxes and levies (net),-0.1288
+2023,IT,Energy and supply,0.2359
+2023,IT,Network,0.0492
+2023,IT,Taxes and levies (net),0.0667
+2023,LT,Energy and supply,0.1410
+2023,LT,Network,0.0613
+2023,LT,Taxes and levies (net),0.0358
+2023,LU,Energy and supply,0.1714
+2023,LU,Network,0.1230
+2023,LU,Taxes and levies (net),-0.0932
+2023,LV,Energy and supply,0.1784
+2023,LV,Network,0.0725
+2023,LV,Taxes and levies (net),0.0405
+2023,MT,Energy and supply,0.0915
+2023,MT,Network,0.0280
+2023,MT,Taxes and levies (net),0.0076
+2023,NL,Energy and supply,0.2629
+2023,NL,Network,0.0835
+2023,NL,Taxes and levies (net),-0.0446
+2023,PL,Energy and supply,0.0540
+2023,PL,Network,0.0542
+2023,PL,Taxes and levies (net),0.0925
+2023,PT,Energy and supply,0.2005
+2023,PT,Network,0.0537
+2023,PT,Taxes and levies (net),-0.0312
+2023,RO,Energy and supply,0.0821
+2023,RO,Network,0.0613
+2023,RO,Taxes and levies (net),0.0463
+2023,SE,Energy and supply,0.0811
+2023,SE,Network,0.0762
+2023,SE,Taxes and levies (net),0.0826
+2023,SI,Energy and supply,0.1050
+2023,SI,Network,0.0564
+2023,SI,Taxes and levies (net),0.0401
+2023,SK,Energy and supply,0.0850
+2023,SK,Network,0.0408
+2023,SK,Taxes and levies (net),0.0642
+2024,AT,Energy and supply,0.1995
+2024,AT,Network,0.0817
+2024,AT,Taxes and levies (net),-0.0228
+2024,BE,Energy and supply,0.1564
+2024,BE,Network,0.0871
+2024,BE,Taxes and levies (net),0.0898
+2024,BG,Energy and supply,0.0674
+2024,BG,Network,0.0327
+2024,BG,Taxes and levies (net),0.0200
+2024,CY,Energy and supply,0.1776
+2024,CY,Network,0.0318
+2024,CY,Taxes and levies (net),0.1151
+2024,CZ,Energy and supply,0.1634
+2024,CZ,Network,0.0899
+2024,CZ,Taxes and levies (net),0.0799
+2024,DE,Energy and supply,0.1654
+2024,DE,Network,0.1147
+2024,DE,Taxes and levies (net),0.1145
+2024,DK,Energy and supply,0.1082
+2024,DK,Network,0.0824
+2024,DK,Taxes and levies (net),0.1830
+2024,EE,Energy and supply,0.1096
+2024,EE,Network,0.0636
+2024,EE,Taxes and levies (net),0.0524
+2024,EL,Energy and supply,0.1571
+2024,EL,Network,0.0337
+2024,EL,Taxes and levies (net),0.0355
+2024,ES,Energy and supply,0.1108
+2024,ES,Network,0.0701
+2024,ES,Taxes and levies (net),0.0560
+2024,EU27_2020,Energy and supply,0.1410
+2024,EU27_2020,Network,0.0775
+2024,EU27_2020,Taxes and levies (net),0.0703
+2024,FI,Energy and supply,0.0867
+2024,FI,Network,0.0843
+2024,FI,Taxes and levies (net),0.0699
+2024,FR,Energy and supply,0.1523
+2024,FR,Network,0.0698
+2024,FR,Taxes and levies (net),0.0666
+2024,HR,Energy and supply,0.0707
+2024,HR,Network,0.0467
+2024,HR,Taxes and levies (net),0.0304
+2024,HU,Energy and supply,0.0244
+2024,HU,Network,0.0578
+2024,HU,Taxes and levies (net),0.0227
+2024,IE,Energy and supply,0.3001
+2024,IE,Network,0.0789
+2024,IE,Taxes and levies (net),-0.0974
+2024,IT,Energy and supply,0.1800
+2024,IT,Network,0.0480
+2024,IT,Taxes and levies (net),0.0851
+2024,LT,Energy and supply,0.1123
+2024,LT,Network,0.0719
+2024,LT,Taxes and levies (net),0.0387
+2024,LV,Energy and supply,0.1307
+2024,LV,Network,0.0852
+2024,LV,Taxes and levies (net),0.0267
+2024,MT,Energy and supply,0.0771
+2024,MT,Network,0.0440
+2024,MT,Taxes and levies (net),0.0077
+2024,NL,Energy and supply,0.1702
+2024,NL,Network,0.1015
+2024,NL,Taxes and levies (net),-0.0372
+2024,PL,Energy and supply,0.0601
+2024,PL,Network,0.0619
+2024,PL,Taxes and levies (net),0.1066
+2024,PT,Energy and supply,0.1347
+2024,PT,Network,0.0424
+2024,PT,Taxes and levies (net),0.0768
+2024,RO,Energy and supply,0.0735
+2024,RO,Network,0.0657
+2024,RO,Taxes and levies (net),0.0481
+2024,SE,Energy and supply,0.0622
+2024,SE,Network,0.0912
+2024,SE,Taxes and levies (net),0.0854
+2024,SI,Energy and supply,0.1064
+2024,SI,Network,0.0602
+2024,SI,Taxes and levies (net),0.0393
+2024,SK,Energy and supply,0.0863
+2024,SK,Network,0.0373
+2024,SK,Taxes and levies (net),0.0553
+2025,AT,Energy and supply,0.1600
+2025,AT,Network,0.0959
+2025,AT,Taxes and levies (net),0.0530
+2025,BE,Energy and supply,0.1541
+2025,BE,Network,0.1196
+2025,BE,Taxes and levies (net),0.0799
+2025,BG,Energy and supply,0.0766
+2025,BG,Network,0.0341
+2025,BG,Taxes and levies (net),0.0222
+2025,CY,Energy and supply,0.1573
+2025,CY,Network,0.0338
+2025,CY,Taxes and levies (net),0.0942
+2025,CZ,Energy and supply,0.1494
+2025,CZ,Network,0.0947
+2025,CZ,Taxes and levies (net),0.0786
+2025,DE,Energy and supply,0.1481
+2025,DE,Network,0.1130
+2025,DE,Taxes and levies (net),0.1240
+2025,DK,Energy and supply,0.0964
+2025,DK,Network,0.0790
+2025,DK,Taxes and levies (net),0.1644
+2025,EE,Energy and supply,0.1029
+2025,EE,Network,0.0724
+2025,EE,Taxes and levies (net),0.0532
+2025,EL,Energy and supply,0.1611
+2025,EL,Network,0.0334
+2025,EL,Taxes and levies (net),0.0393
+2025,ES,Energy and supply,0.1108
+2025,ES,Network,0.0712
+2025,ES,Taxes and levies (net),0.0819
+2025,EU27_2020,Energy and supply,0.1246
+2025,EU27_2020,Network,0.0815
+2025,EU27_2020,Taxes and levies (net),0.0821
+2025,FI,Energy and supply,0.0738
+2025,FI,Network,0.0842
+2025,FI,Taxes and levies (net),0.0686
+2025,FR,Energy and supply,0.1088
+2025,FR,Network,0.0759
+2025,FR,Taxes and levies (net),0.0772
+2025,HR,Energy and supply,0.0794
+2025,HR,Network,0.0520
+2025,HR,Taxes and levies (net),0.0321
+2025,HU,Energy and supply,0.0253
+2025,HU,Network,0.0596
+2025,HU,Taxes and levies (net),0.0226
+2025,IE,Energy and supply,0.2290
+2025,IE,Network,0.1245
+2025,IE,Taxes and levies (net),0.0099
+2025,IT,Energy and supply,0.1800
+2025,IT,Network,0.0444
+2025,IT,Taxes and levies (net),0.0804
+2025,LT,Energy and supply,0.0989
+2025,LT,Network,0.0692
+2025,LT,Taxes and levies (net),0.0336
+2025,LU,Energy and supply,0.1609
+2025,LU,Network,0.1225
+2025,LU,Taxes and levies (net),-0.0169
+2025,LV,Energy and supply,0.1166
+2025,LV,Network,0.0850
+2025,LV,Taxes and levies (net),0.0430
+2025,MT,Energy and supply,0.0732
+2025,MT,Network,0.0470
+2025,MT,Taxes and levies (net),0.0076
+2025,NL,Energy and supply,0.1467
+2025,NL,Network,0.1135
+2025,NL,Taxes and levies (net),-0.0135
+2025,PL,Energy and supply,0.0772
+2025,PL,Network,0.0725
+2025,PL,Taxes and levies (net),0.1125
+2025,PT,Energy and supply,0.1180
+2025,PT,Network,0.0426
+2025,PT,Taxes and levies (net),0.0805
+2025,RO,Energy and supply,0.1086
+2025,RO,Network,0.0738
+2025,RO,Taxes and levies (net),0.0571
+2025,SE,Energy and supply,0.0687
+2025,SE,Network,0.1067
+2025,SE,Taxes and levies (net),0.0933
+2025,SI,Energy and supply,0.1128
+2025,SI,Network,0.0420
+2025,SI,Taxes and levies (net),0.0426
+2025,SK,Energy and supply,0.0822
+2025,SK,Network,0.0434
+2025,SK,Taxes and levies (net),0.0615

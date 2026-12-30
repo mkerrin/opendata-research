@@ -9642,7 +9642,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 2026-S1,SK,I_TAX,0.1985
 2026-S1,SK,X_TAX,0.1385
 </script>
-<script type="text/plain" class="dash-data" data-id="components" data-format="csv">year,geo,component,eur_kwh
+<script type="text/plain" class="dash-data" data-id="household_components" data-format="csv">year,geo,component,eur_kwh
 2017,AT,Energy and supply,0.0613
 2017,AT,Network,0.0606
 2017,AT,Taxes and levies (net),0.0745
@@ -19724,6 +19724,7 @@ table.pe-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 .pe-table tr.pe-row-hl td { font-weight: var(--cds-font-weight-medium); }
 .pe .pe-note:has(+ .pe-src-line) { margin-bottom: 0; }
 .pe-src-line { margin-top: 2px; }
+.pe .pe-dl { cursor: pointer; }
 .pe-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .pe-src-wrap { margin-top: var(--cds-gap-sm); }
 table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
@@ -19792,7 +19793,7 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         </div>
       </div>
       <p class="pe-note" id="pe-ie-note"></p>
-      <p class="pe-note pe-src-line">Sources: <a href="#src-nrg_pc_204">nrg_pc_204</a></p>
+      <p class="pe-note pe-src-line">Sources: <a href="#eu_prices">eu_prices</a> (<a class="pe-dl" data-id="eu_prices" href="eu_prices.csv" download title="Download eu_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_204">nrg_pc_204</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-ie" aria-label="Highlights"></div>
     </div>
@@ -19811,7 +19812,7 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         </div>
       </div>
       <p class="pe-note" id="pe-biz-note"></p>
-      <p class="pe-note pe-src-line">Sources: <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
+      <p class="pe-note pe-src-line">Sources: <a href="#business_prices">business_prices</a> (<a class="pe-dl" data-id="business_prices" href="business_prices.csv" download title="Download business_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-biz" aria-label="Highlights"></div>
     </div>
@@ -19834,7 +19835,7 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="pe-note" id="pe-rank-hh-note"></p>
-    <p class="pe-note pe-src-line">Sources: <a href="#src-nrg_pc_204">nrg_pc_204</a></p>
+    <p class="pe-note pe-src-line">Sources: <a href="#eu_prices">eu_prices</a> (<a class="pe-dl" data-id="eu_prices" href="eu_prices.csv" download title="Download eu_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_204">nrg_pc_204</a></p>
     <div class="pe-stats" id="pe-rank-hh-stats" aria-live="polite"></div>
     <div class="pe-legend" id="pe-rank-hh-legend"></div>
     <div class="pe-chart pe-tall dash-skeleton" id="pe-rank-hh" data-source="eu_prices"></div>
@@ -19849,7 +19850,7 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="pe-note" id="pe-rank-biz-note"></p>
-    <p class="pe-note pe-src-line">Sources: <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
+    <p class="pe-note pe-src-line">Sources: <a href="#business_prices">business_prices</a> (<a class="pe-dl" data-id="business_prices" href="business_prices.csv" download title="Download business_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
     <div class="pe-stats" id="pe-rank-biz-stats" aria-live="polite"></div>
     <div class="pe-legend" id="pe-rank-biz-legend"></div>
     <div class="pe-chart pe-tall dash-skeleton" id="pe-rank-biz" data-source="business_prices"></div>
@@ -19867,17 +19868,17 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         </div>
       </div>
       <p class="pe-note" id="pe-comp-note"></p>
-      <p class="pe-note pe-src-line">Sources: <a href="#src-nrg_pc_204_c">nrg_pc_204_c</a>, <a href="#src-nrg_pc_204">nrg_pc_204</a>, <a href="#src-nrg_pc_205_c">nrg_pc_205_c</a>, <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
+      <p class="pe-note pe-src-line">Sources: <a href="#household_components">household_components</a> (<a class="pe-dl" data-id="household_components" href="household_components.csv" download title="Download household_components.csv">download CSV</a>), cut from <a href="#src-nrg_pc_204_c">nrg_pc_204_c</a>, <a href="#src-nrg_pc_204">nrg_pc_204</a>; <a href="#business_components">business_components</a> (<a class="pe-dl" data-id="business_components" href="business_components.csv" download title="Download business_components.csv">download CSV</a>), cut from <a href="#src-nrg_pc_205_c">nrg_pc_205_c</a>, <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-comp" aria-label="Highlights"></div>
     </div>
     <div class="pe-legend" id="pe-comp-legend"></div>
     <div class="pe-pair">
-      <div><h3>Ireland</h3><div class="pe-chart pe-small dash-skeleton" id="pe-comp-ie" data-source="components"></div></div>
-      <div><h3 id="pe-comp-cmp-h">EU-27 average</h3><div class="pe-chart pe-small dash-skeleton" id="pe-comp-eu" data-source="components"></div></div>
+      <div><h3>Ireland</h3><div class="pe-chart pe-small dash-skeleton" id="pe-comp-ie" data-source="household_components"></div></div>
+      <div><h3 id="pe-comp-cmp-h">EU-27 average</h3><div class="pe-chart pe-small dash-skeleton" id="pe-comp-eu" data-source="household_components"></div></div>
     </div>
     <div class="pe-table-wrap">
-      <table class="pe-table" id="pe-comp-table" data-source="components" data-row-key="component">
+      <table class="pe-table" id="pe-comp-table" data-source="household_components" data-row-key="component">
         <thead><tr id="pe-comp-head"></tr></thead>
         <tbody></tbody>
       </table>
@@ -19894,7 +19895,7 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="pe-note" id="pe-trend-note"></p>
-    <p class="pe-note pe-src-line">Sources: <a href="#src-prc_hicp_minr">prc_hicp_minr</a></p>
+    <p class="pe-note pe-src-line">Sources: <a href="#hicp">hicp</a> (<a class="pe-dl" data-id="hicp" href="hicp.csv" download title="Download hicp.csv">download CSV</a>), cut from <a href="#src-prc_hicp_minr">prc_hicp_minr</a></p>
     <div class="pe-legend" id="pe-trend-legend"></div>
     <div class="pe-chart dash-skeleton" id="pe-trend" data-source="hicp"></div>
   </section>
@@ -19909,7 +19910,7 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         </div>
       </div>
       <p class="pe-note" id="pe-rank-note"></p>
-      <p class="pe-note pe-src-line">Sources: <a href="#src-prc_hicp_minr">prc_hicp_minr</a></p>
+      <p class="pe-note pe-src-line">Sources: <a href="#hicp">hicp</a> (<a class="pe-dl" data-id="hicp" href="hicp.csv" download title="Download hicp.csv">download CSV</a>), cut from <a href="#src-prc_hicp_minr">prc_hicp_minr</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-ranking" aria-label="Highlights"></div>
     </div>
@@ -19933,6 +19934,11 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <tr id="src-nrg_pc_205"><td><a class="pe-src-id" href="#src-nrg_pc_205">nrg_pc_205</a></td><td>Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table">Electricity prices for non-household consumers</a> (business prices)</td><td class="pe-src-used"><a href="#business">Business price per kWh, Ireland and the EU</a><br><a href="#ranking-business">EU business electricity prices</a><br><a href="#components">What the price is made of · € per kWh</a></td><td>Half-yearly, euro per kWh, excluding VAT and other recoverable taxes (the price businesses bear, since they reclaim VAT), by annual consumption band from under 20 MWh (IA) to 150,000 MWh or more (IG), the 27 EU countries and the EU-27 average, 2015 to the first half of 2026. Downloaded 2026-10-31.</td><td class="pe-src-date">2026-10-19</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
           <tr id="src-nrg_pc_204_c"><td><a class="pe-src-id" href="#src-nrg_pc_204_c">nrg_pc_204_c</a></td><td>Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204_c/default/table">Electricity price components for household consumers</a></td><td class="pe-src-used"><a href="#components">What the price is made of · € per kWh</a></td><td>Annual, band DC, 2017 to 2025, for the 27 EU countries and the EU-27 average (Luxembourg 2024 left out: Eurostat gives no parts): energy and supply, and network charges. Net taxes and levies are worked out here as the price with all taxes minus the price without them, averaged over the year's two half-years (from <a href="#src-nrg_pc_204">nrg_pc_204</a>). Downloaded 2026-10-31.</td><td class="pe-src-date">2026-10-19</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
           <tr id="src-nrg_pc_205_c"><td><a class="pe-src-id" href="#src-nrg_pc_205_c">nrg_pc_205_c</a></td><td>Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205_c/default/table">Electricity price components for non-household consumers</a></td><td class="pe-src-used"><a href="#components">What the price is made of · € per kWh</a></td><td>Annual, 2017 to 2025, by business size band, for the 27 EU countries and the EU-27 average: energy and supply, and network charges. Taxes and levies a business cannot reclaim are worked out as the price excluding VAT minus the price excluding all taxes, averaged over the year's two half-years (from <a href="#src-nrg_pc_205">nrg_pc_205</a>); VAT is left out. Downloaded 2026-10-31.</td><td class="pe-src-date">2026-10-16</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
+          <tr id="hicp"><td><a class="pe-src-id" href="#hicp">hicp</a></td><td>HICP for electricity and all items, by country, the data file cut for this page: <a class="pe-dl" data-id="hicp" href="hicp.csv" download title="Download hicp.csv">download CSV</a></td><td class="pe-src-used"><a href="#trend">Electricity prices over time</a><br><a href="#ranking">Change in electricity prices across the EU</a></td><td>8,294 rows, one per <code>month</code> (January 2015 to November 2026), <code>geo</code> (27 EU countries, EU-27 and euro area) and <code>item</code> (E electricity, T all items): <code>index</code>, 2025 = 100, and <code>rch_a</code>, the published annual rate of change in % (blank before it exists). Cut from <a href="#src-prc_hicp_minr">prc_hicp_minr</a> by <a href="make_electricity_prices_europe_data.py">make_electricity_prices_europe_data.py</a>.</td><td class="pe-src-date">2026-12-17</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
+          <tr id="eu_prices"><td><a class="pe-src-id" href="#eu_prices">eu_prices</a></td><td>Household electricity prices, by country, the data file cut for this page: <a class="pe-dl" data-id="eu_prices" href="eu_prices.csv" download title="Download eu_prices.csv">download CSV</a></td><td class="pe-src-used"><a href="#ireland-eu">Household price per kWh, Ireland and the EU</a><br><a href="#ranking-households">EU household electricity prices</a></td><td>1,288 rows, one per <code>period</code> (half-year, 2015-S1 to 2026-S1), <code>geo</code> (27 EU countries and EU-27) and <code>tax</code> (I_TAX all taxes included, X_TAX excluded): <code>eur_kwh</code>, € per kWh, band DC. Cut from <a href="#src-nrg_pc_204">nrg_pc_204</a> by <a href="make_electricity_prices_europe_data.py">make_electricity_prices_europe_data.py</a>.</td><td class="pe-src-date">2026-10-19</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
+          <tr id="business_prices"><td><a class="pe-src-id" href="#business_prices">business_prices</a></td><td>Business electricity prices, by country and business size, the data file cut for this page: <a class="pe-dl" data-id="business_prices" href="business_prices.csv" download title="Download business_prices.csv">download CSV</a></td><td class="pe-src-used"><a href="#business">Business price per kWh, Ireland and the EU</a><br><a href="#ranking-business">EU business electricity prices</a></td><td>4,227 rows, one per <code>period</code> (half-year, 2015-S1 to 2026-S1), <code>geo</code> (27 EU countries and EU-27) and <code>band</code> (IA to IG): <code>eur_kwh</code>, € per kWh excluding VAT and recoverable taxes. Cut from <a href="#src-nrg_pc_205">nrg_pc_205</a> by <a href="make_electricity_prices_europe_data.py">make_electricity_prices_europe_data.py</a>.</td><td class="pe-src-date">2026-10-19</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
+          <tr id="household_components"><td><a class="pe-src-id" href="#household_components">household_components</a></td><td>Household price components, by country, the data file cut for this page: <a class="pe-dl" data-id="household_components" href="household_components.csv" download title="Download household_components.csv">download CSV</a></td><td class="pe-src-used"><a href="#components">What the price is made of · € per kWh</a></td><td>753 rows, one per <code>year</code> (2017 to 2025), <code>geo</code> (EU countries and EU-27) and <code>component</code> (energy and supply, network, net taxes and levies): <code>eur_kwh</code>, € per kWh, band DC. Cut from <a href="#src-nrg_pc_204_c">nrg_pc_204_c</a>, <a href="#src-nrg_pc_204">nrg_pc_204</a> by <a href="make_electricity_prices_europe_data.py">make_electricity_prices_europe_data.py</a>.</td><td class="pe-src-date">2026-10-19</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
+          <tr id="business_components"><td><a class="pe-src-id" href="#business_components">business_components</a></td><td>Business price components, by country and business size, the data file cut for this page: <a class="pe-dl" data-id="business_components" href="business_components.csv" download title="Download business_components.csv">download CSV</a></td><td class="pe-src-used"><a href="#components">What the price is made of · € per kWh</a></td><td>4,997 rows, one per <code>year</code> (2017 to 2025), <code>geo</code> (EU countries and EU-27), <code>band</code> (IA to IG) and <code>component</code> (energy and supply, network, non-recoverable taxes and levies): <code>eur_kwh</code>, € per kWh excluding VAT. Cut from <a href="#src-nrg_pc_205_c">nrg_pc_205_c</a>, <a href="#src-nrg_pc_205">nrg_pc_205</a> by <a href="make_electricity_prices_europe_data.py">make_electricity_prices_europe_data.py</a>.</td><td class="pe-src-date">2026-10-19</td><td class="pe-src-lic"><a href="https://ec.europa.eu/eurostat/help/copyright-notice">Eurostat reuse policy</a> (Decision 2011/833/EU)<span class="pe-src-sub">© European Union; credit Eurostat, state changes, Eurostat not responsible for modified data. EU-27 rows only here, so no commercial-reuse limits apply</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -19999,6 +20005,24 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     h.before(wrap);
     wrap.append(h, a);
   }
+})();
+
+// Data file downloads (save-dashboard skill, step 3): makes every <a class="…-dl" data-id="emissions">download CSV</a>
+// on the page save that data file, as emissions.csv. The file comes from the copy build_standalone.py puts inside the
+// page, so the links work offline and on the web with no extra files. Where there is no such copy (the page run on
+// claude.ai), it is written from the loaded rows. A CSV only; a dataset kept as TSV or JSON is saved under its own type.
+// Paste this block after the section anchors in the page's <script>, and set P to the page's class prefix.
+(() => {
+  const P = 'pe';
+  dash.onData(() => {
+    for (const a of document.querySelectorAll(`a.${P}-dl[data-id]:not([href])`)) {
+      const id = a.dataset.id, own = [...document.querySelectorAll('script.dash-data')].find((e) => e.dataset.id === id), D = own ? null : dash.data(id);
+      if (!own && D.status !== 'ok') continue;
+      const type = own?.dataset.format ?? 'csv';
+      a.href = URL.createObjectURL(new Blob([own ? own.textContent : d3.csvFormat(D.data) + '\n'], { type: 'text/plain;charset=utf-8' }));
+      a.download = `${id}.${type}`;
+    }
+  });
 })();
 
 dash.calc('hicpSeries', {
@@ -20402,9 +20426,9 @@ dash.calc('bizCompSeries', {
 });
 
 dash.calc('compSeries', {
-  inputs: ['components'],
+  inputs: ['household_components'],
   title: 'Price components by area and year',
-  description: 'Map of geo -> [{ year, [component]: EUR/kWh, total }] from the components dataset.',
+  description: 'Map of geo -> [{ year, [component]: EUR/kWh, total }] from the household_components dataset.',
   fn: (rows) => {
     const out = {};
     for (const r of rows) {
@@ -20953,7 +20977,7 @@ dash.calc('compSeries', {
 })();
 </script>
 
-<p class="sa-foot">Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit. Data: hicp.csv, eu_prices.csv, components.csv, business_prices.csv, business_components.csv. Built 2026-12-29.</p>
+<p class="sa-foot">Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit. Data: hicp.csv, eu_prices.csv, household_components.csv, business_prices.csv, business_components.csv. Built 2026-12-30.</p>
 </div>
 </body>
 </html>
