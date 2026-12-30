@@ -1,0 +1,2336 @@
+year,dept,kind,eur_k
+1994,"Agriculture, Food and the Marine Group",AinA,-334927
+1994,"Agriculture, Food and the Marine Group",Capital,137118
+1994,"Agriculture, Food and the Marine Group",Non Pay,391675
+1994,"Agriculture, Food and the Marine Group",Pay,154753
+1994,"Business, Enterprise & Innovation Group",AinA,-16094
+1994,"Business, Enterprise & Innovation Group",Capital,183086
+1994,"Business, Enterprise & Innovation Group",Non Pay,207144
+1994,"Business, Enterprise & Innovation Group",Pay,99616
+1994,Defence Group,AinA,-28664
+1994,Defence Group,Capital,3060
+1994,Defence Group,Non Pay,96958
+1994,Defence Group,Pay,451969
+1994,Education & Skills Group,AinA,-232461
+1994,Education & Skills Group,Capital,139033
+1994,Education & Skills Group,Non Pay,427245
+1994,Education & Skills Group,Pay,1981142
+1994,Employment Affairs & Social Protection Group,AinA,-2138263
+1994,Employment Affairs & Social Protection Group,Capital,5269
+1994,Employment Affairs & Social Protection Group,Non Pay,4691082
+1994,Employment Affairs & Social Protection Group,Pay,92438
+1994,"Environment, Climate and Communications Group",AinA,-7795
+1994,"Environment, Climate and Communications Group",Capital,10372
+1994,"Environment, Climate and Communications Group",Non Pay,25248
+1994,"Environment, Climate and Communications Group",Pay,27862
+1994,Finance Group,AinA,-68486
+1994,Finance Group,Capital,88853
+1994,Finance Group,Non Pay,124545
+1994,Finance Group,Pay,348438
+1994,Foreign Affairs Group,AinA,-1239
+1994,Foreign Affairs Group,Capital,585
+1994,Foreign Affairs Group,Non Pay,86812
+1994,Foreign Affairs Group,Pay,38108
+1994,Health Group,AinA,-324032
+1994,Health Group,Capital,83167
+1994,Health Group,Non Pay,1009024
+1994,Health Group,Pay,1861039
+1994,"Housing, Local Government & Heritage Group",AinA,-8106
+1994,"Housing, Local Government & Heritage Group",Capital,684127
+1994,"Housing, Local Government & Heritage Group",Non Pay,330730
+1994,"Housing, Local Government & Heritage Group",Pay,40153
+1994,Justice Group,AinA,-25582
+1994,Justice Group,Capital,19752
+1994,Justice Group,Non Pay,122064
+1994,Justice Group,Pay,618411
+1994,Rural & Community Development Group,AinA,-72959
+1994,Rural & Community Development Group,Capital,31339
+1994,Rural & Community Development Group,Non Pay,91127
+1994,Rural & Community Development Group,Pay,11907
+1994,Taoiseach's Group,AinA,-2887
+1994,Taoiseach's Group,Capital,444
+1994,Taoiseach's Group,Non Pay,142769
+1994,Taoiseach's Group,Pay,50092
+1994,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-730
+1994,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,1420
+1994,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,72658
+1994,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,44905
+1994,Transport Group,AinA,-51601
+1994,Transport Group,Capital,2321
+1994,Transport Group,Non Pay,256501
+1994,Transport Group,Pay,19824
+1995,"Agriculture, Food and the Marine Group",AinA,-369970
+1995,"Agriculture, Food and the Marine Group",Capital,164522
+1995,"Agriculture, Food and the Marine Group",Non Pay,418453
+1995,"Agriculture, Food and the Marine Group",Pay,151378
+1995,"Business, Enterprise & Innovation Group",AinA,-16273
+1995,"Business, Enterprise & Innovation Group",Capital,209613
+1995,"Business, Enterprise & Innovation Group",Non Pay,269258
+1995,"Business, Enterprise & Innovation Group",Pay,101117
+1995,Defence Group,AinA,-18222
+1995,Defence Group,Capital,9859
+1995,Defence Group,Non Pay,99962
+1995,Defence Group,Pay,449285
+1995,Education & Skills Group,AinA,-226894
+1995,Education & Skills Group,Capital,136375
+1995,Education & Skills Group,Non Pay,485453
+1995,Education & Skills Group,Pay,2009341
+1995,Employment Affairs & Social Protection Group,AinA,-2217212
+1995,Employment Affairs & Social Protection Group,Capital,6881
+1995,Employment Affairs & Social Protection Group,Non Pay,5214499
+1995,Employment Affairs & Social Protection Group,Pay,99126
+1995,"Environment, Climate and Communications Group",AinA,-8318
+1995,"Environment, Climate and Communications Group",Capital,10820
+1995,"Environment, Climate and Communications Group",Non Pay,23318
+1995,"Environment, Climate and Communications Group",Pay,28073
+1995,Finance Group,AinA,-63681
+1995,Finance Group,Capital,83353
+1995,Finance Group,Non Pay,129084
+1995,Finance Group,Pay,358619
+1995,Foreign Affairs Group,AinA,-837
+1995,Foreign Affairs Group,Capital,76
+1995,Foreign Affairs Group,Non Pay,116266
+1995,Foreign Affairs Group,Pay,38455
+1995,Health Group,AinA,-339657
+1995,Health Group,Capital,121894
+1995,Health Group,Non Pay,1146703
+1995,Health Group,Pay,1859103
+1995,"Housing, Local Government & Heritage Group",AinA,-12446
+1995,"Housing, Local Government & Heritage Group",Capital,795156
+1995,"Housing, Local Government & Heritage Group",Non Pay,329784
+1995,"Housing, Local Government & Heritage Group",Pay,33110
+1995,Justice Group,AinA,-23115
+1995,Justice Group,Capital,19823
+1995,Justice Group,Non Pay,130838
+1995,Justice Group,Pay,615029
+1995,Rural & Community Development Group,AinA,-74749
+1995,Rural & Community Development Group,Capital,46015
+1995,Rural & Community Development Group,Non Pay,96290
+1995,Rural & Community Development Group,Pay,13940
+1995,Taoiseach's Group,AinA,-2739
+1995,Taoiseach's Group,Capital,481
+1995,Taoiseach's Group,Non Pay,222355
+1995,Taoiseach's Group,Pay,49664
+1995,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-476
+1995,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,3112
+1995,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,66244
+1995,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,49686
+1995,Transport Group,AinA,-33801
+1995,Transport Group,Capital,2960
+1995,Transport Group,Non Pay,185911
+1995,Transport Group,Pay,21377
+1996,"Agriculture, Food and the Marine Group",AinA,-365506
+1996,"Agriculture, Food and the Marine Group",Capital,184504
+1996,"Agriculture, Food and the Marine Group",Non Pay,562512
+1996,"Agriculture, Food and the Marine Group",Pay,154932
+1996,"Business, Enterprise & Innovation Group",AinA,-16320
+1996,"Business, Enterprise & Innovation Group",Capital,304729
+1996,"Business, Enterprise & Innovation Group",Non Pay,481906
+1996,"Business, Enterprise & Innovation Group",Pay,102337
+1996,Defence Group,AinA,-17092
+1996,Defence Group,Capital,12990
+1996,Defence Group,Non Pay,109889
+1996,Defence Group,Pay,469340
+1996,Education & Skills Group,AinA,-237510
+1996,Education & Skills Group,Capital,148688
+1996,Education & Skills Group,Non Pay,527454
+1996,Education & Skills Group,Pay,2123811
+1996,Employment Affairs & Social Protection Group,AinA,-2365236
+1996,Employment Affairs & Social Protection Group,Capital,5400
+1996,Employment Affairs & Social Protection Group,Non Pay,5510863
+1996,Employment Affairs & Social Protection Group,Pay,96124
+1996,"Environment, Climate and Communications Group",AinA,-6002
+1996,"Environment, Climate and Communications Group",Capital,16149
+1996,"Environment, Climate and Communications Group",Non Pay,25162
+1996,"Environment, Climate and Communications Group",Pay,26011
+1996,Finance Group,AinA,-61514
+1996,Finance Group,Capital,70396
+1996,Finance Group,Non Pay,120913
+1996,Finance Group,Pay,348038
+1996,Foreign Affairs Group,AinA,-1036
+1996,Foreign Affairs Group,Non Pay,133409
+1996,Foreign Affairs Group,Pay,43364
+1996,Health Group,AinA,-348217
+1996,Health Group,Capital,152137
+1996,Health Group,Non Pay,1051821
+1996,Health Group,Pay,1932771
+1996,"Housing, Local Government & Heritage Group",AinA,-13191
+1996,"Housing, Local Government & Heritage Group",Capital,834675
+1996,"Housing, Local Government & Heritage Group",Non Pay,350820
+1996,"Housing, Local Government & Heritage Group",Pay,32783
+1996,Justice Group,AinA,-22800
+1996,Justice Group,Capital,31572
+1996,Justice Group,Non Pay,145501
+1996,Justice Group,Pay,656892
+1996,Rural & Community Development Group,AinA,-85436
+1996,Rural & Community Development Group,Capital,67274
+1996,Rural & Community Development Group,Non Pay,115919
+1996,Rural & Community Development Group,Pay,32092
+1996,Taoiseach's Group,AinA,-2694
+1996,Taoiseach's Group,Capital,1967
+1996,Taoiseach's Group,Non Pay,59769
+1996,Taoiseach's Group,Pay,54414
+1996,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-663
+1996,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,3745
+1996,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,66719
+1996,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,50269
+1996,Transport Group,AinA,-37309
+1996,Transport Group,Capital,7422
+1996,Transport Group,Non Pay,150157
+1996,Transport Group,Pay,21457
+1997,"Agriculture, Food and the Marine Group",AinA,-447644
+1997,"Agriculture, Food and the Marine Group",Capital,162543
+1997,"Agriculture, Food and the Marine Group",Non Pay,644948
+1997,"Agriculture, Food and the Marine Group",Pay,168675
+1997,"Business, Enterprise & Innovation Group",AinA,-18319
+1997,"Business, Enterprise & Innovation Group",Capital,255853
+1997,"Business, Enterprise & Innovation Group",Non Pay,552931
+1997,"Business, Enterprise & Innovation Group",Pay,123345
+1997,Defence Group,AinA,-22420
+1997,Defence Group,Capital,7152
+1997,Defence Group,Non Pay,151042
+1997,Defence Group,Pay,487325
+1997,Education & Skills Group,AinA,-251718
+1997,Education & Skills Group,Capital,164173
+1997,Education & Skills Group,Non Pay,699203
+1997,Education & Skills Group,Pay,2299846
+1997,Employment Affairs & Social Protection Group,AinA,-2472890
+1997,Employment Affairs & Social Protection Group,Capital,6323
+1997,Employment Affairs & Social Protection Group,Non Pay,5614937
+1997,Employment Affairs & Social Protection Group,Pay,107799
+1997,"Environment, Climate and Communications Group",AinA,-20240
+1997,"Environment, Climate and Communications Group",Capital,52539
+1997,"Environment, Climate and Communications Group",Non Pay,27244
+1997,"Environment, Climate and Communications Group",Pay,33245
+1997,Finance Group,AinA,-64961
+1997,Finance Group,Capital,64424
+1997,Finance Group,Non Pay,131487
+1997,Finance Group,Pay,370933
+1997,Foreign Affairs Group,AinA,-1159
+1997,Foreign Affairs Group,Capital,752
+1997,Foreign Affairs Group,Non Pay,148777
+1997,Foreign Affairs Group,Pay,44425
+1997,Health Group,AinA,-379946
+1997,Health Group,Capital,166961
+1997,Health Group,Non Pay,1240273
+1997,Health Group,Pay,2229498
+1997,"Housing, Local Government & Heritage Group",AinA,-24545
+1997,"Housing, Local Government & Heritage Group",Capital,979394
+1997,"Housing, Local Government & Heritage Group",Non Pay,254849
+1997,"Housing, Local Government & Heritage Group",Pay,37315
+1997,Justice Group,AinA,-23827
+1997,Justice Group,Capital,59167
+1997,Justice Group,Non Pay,169326
+1997,Justice Group,Pay,720412
+1997,Rural & Community Development Group,AinA,-94291
+1997,Rural & Community Development Group,Capital,68943
+1997,Rural & Community Development Group,Non Pay,139040
+1997,Rural & Community Development Group,Pay,41536
+1997,Taoiseach's Group,AinA,-4467
+1997,Taoiseach's Group,Capital,1040
+1997,Taoiseach's Group,Non Pay,50809
+1997,Taoiseach's Group,Pay,64710
+1997,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-969
+1997,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,6777
+1997,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,92151
+1997,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,29458
+1997,Transport Group,AinA,-34523
+1997,Transport Group,Capital,10218
+1997,Transport Group,Non Pay,154126
+1997,Transport Group,Pay,21575
+1998,"Agriculture, Food and the Marine Group",AinA,-442926
+1998,"Agriculture, Food and the Marine Group",Capital,107512
+1998,"Agriculture, Food and the Marine Group",Non Pay,683333
+1998,"Agriculture, Food and the Marine Group",Pay,180296
+1998,"Business, Enterprise & Innovation Group",AinA,-20964
+1998,"Business, Enterprise & Innovation Group",Capital,287593
+1998,"Business, Enterprise & Innovation Group",Non Pay,561186
+1998,"Business, Enterprise & Innovation Group",Pay,145763
+1998,Defence Group,AinA,-18979
+1998,Defence Group,Capital,13438
+1998,Defence Group,Non Pay,157037
+1998,Defence Group,Pay,491873
+1998,Education & Skills Group,AinA,-268187
+1998,Education & Skills Group,Capital,356010
+1998,Education & Skills Group,Non Pay,634890
+1998,Education & Skills Group,Pay,2469144
+1998,Employment Affairs & Social Protection Group,AinA,-2660343
+1998,Employment Affairs & Social Protection Group,Capital,6515
+1998,Employment Affairs & Social Protection Group,Non Pay,5902830
+1998,Employment Affairs & Social Protection Group,Pay,108077
+1998,"Environment, Climate and Communications Group",AinA,-55849
+1998,"Environment, Climate and Communications Group",Capital,84146
+1998,"Environment, Climate and Communications Group",Non Pay,38885
+1998,"Environment, Climate and Communications Group",Pay,37689
+1998,Finance Group,AinA,-71681
+1998,Finance Group,Capital,161597
+1998,Finance Group,Non Pay,156413
+1998,Finance Group,Pay,389098
+1998,Foreign Affairs Group,AinA,-1500
+1998,Foreign Affairs Group,Non Pay,169637
+1998,Foreign Affairs Group,Pay,47468
+1998,Health Group,AinA,-475577
+1998,Health Group,Capital,186967
+1998,Health Group,Non Pay,1461508
+1998,Health Group,Pay,2476080
+1998,"Housing, Local Government & Heritage Group",AinA,-24075
+1998,"Housing, Local Government & Heritage Group",Capital,1123113
+1998,"Housing, Local Government & Heritage Group",Non Pay,144248
+1998,"Housing, Local Government & Heritage Group",Pay,40136
+1998,Justice Group,AinA,-27314
+1998,Justice Group,Capital,85886
+1998,Justice Group,Non Pay,203552
+1998,Justice Group,Pay,839222
+1998,Rural & Community Development Group,AinA,-95466
+1998,Rural & Community Development Group,Capital,81524
+1998,Rural & Community Development Group,Non Pay,147714
+1998,Rural & Community Development Group,Pay,44486
+1998,Taoiseach's Group,AinA,-3188
+1998,Taoiseach's Group,Capital,467
+1998,Taoiseach's Group,Non Pay,64520
+1998,Taoiseach's Group,Pay,62340
+1998,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-2525
+1998,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,24382
+1998,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,115709
+1998,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,23385
+1998,Transport Group,AinA,-31894
+1998,Transport Group,Capital,14930
+1998,Transport Group,Non Pay,160507
+1998,Transport Group,Pay,21235
+1999,"Agriculture, Food and the Marine Group",AinA,-379711
+1999,"Agriculture, Food and the Marine Group",Capital,112613
+1999,"Agriculture, Food and the Marine Group",Non Pay,708296
+1999,"Agriculture, Food and the Marine Group",Pay,184395
+1999,"Business, Enterprise & Innovation Group",AinA,-21039
+1999,"Business, Enterprise & Innovation Group",Capital,269647
+1999,"Business, Enterprise & Innovation Group",Non Pay,632063
+1999,"Business, Enterprise & Innovation Group",Pay,154474
+1999,Defence Group,AinA,-25816
+1999,Defence Group,Capital,20597
+1999,Defence Group,Non Pay,189775
+1999,Defence Group,Pay,491391
+1999,Education & Skills Group,AinA,-229773
+1999,Education & Skills Group,Capital,363434
+1999,Education & Skills Group,Non Pay,717029
+1999,Education & Skills Group,Pay,2643554
+1999,Employment Affairs & Social Protection Group,AinA,-2828167
+1999,Employment Affairs & Social Protection Group,Capital,7978
+1999,Employment Affairs & Social Protection Group,Non Pay,6133365
+1999,Employment Affairs & Social Protection Group,Pay,111021
+1999,"Environment, Climate and Communications Group",AinA,-64091
+1999,"Environment, Climate and Communications Group",Capital,124808
+1999,"Environment, Climate and Communications Group",Non Pay,44047
+1999,"Environment, Climate and Communications Group",Pay,40724
+1999,Finance Group,AinA,-77383
+1999,Finance Group,Capital,194436
+1999,Finance Group,Non Pay,172225
+1999,Finance Group,Pay,400365
+1999,Foreign Affairs Group,AinA,-1299
+1999,Foreign Affairs Group,Capital,4412
+1999,Foreign Affairs Group,Non Pay,186227
+1999,Foreign Affairs Group,Pay,49908
+1999,Health Group,AinA,-675839
+1999,Health Group,Capital,230693
+1999,Health Group,Non Pay,1750884
+1999,Health Group,Pay,2849566
+1999,"Housing, Local Government & Heritage Group",AinA,-28652
+1999,"Housing, Local Government & Heritage Group",Capital,1272661
+1999,"Housing, Local Government & Heritage Group",Non Pay,444202
+1999,"Housing, Local Government & Heritage Group",Pay,41871
+1999,Justice Group,AinA,-29270
+1999,Justice Group,Capital,75886
+1999,Justice Group,Non Pay,215992
+1999,Justice Group,Pay,867637
+1999,Rural & Community Development Group,AinA,-100561
+1999,Rural & Community Development Group,Capital,90732
+1999,Rural & Community Development Group,Non Pay,166548
+1999,Rural & Community Development Group,Pay,51812
+1999,Taoiseach's Group,AinA,-3330
+1999,Taoiseach's Group,Capital,2405
+1999,Taoiseach's Group,Non Pay,73921
+1999,Taoiseach's Group,Pay,66920
+1999,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-736
+1999,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,30479
+1999,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,133730
+1999,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,24276
+1999,Transport Group,AinA,-16328
+1999,Transport Group,Capital,272329
+1999,Transport Group,Non Pay,169576
+1999,Transport Group,Pay,21846
+2000,"Agriculture, Food and the Marine Group",AinA,-316208
+2000,"Agriculture, Food and the Marine Group",Capital,127375
+2000,"Agriculture, Food and the Marine Group",Non Pay,730839
+2000,"Agriculture, Food and the Marine Group",Pay,191910
+2000,"Business, Enterprise & Innovation Group",AinA,-336496
+2000,"Business, Enterprise & Innovation Group",Capital,275714
+2000,"Business, Enterprise & Innovation Group",Non Pay,883367
+2000,"Business, Enterprise & Innovation Group",Pay,184730
+2000,Defence Group,AinA,-23497
+2000,Defence Group,Capital,24298
+2000,Defence Group,Non Pay,215769
+2000,Defence Group,Pay,518829
+2000,Education & Skills Group,AinA,-196670
+2000,Education & Skills Group,Capital,516916
+2000,Education & Skills Group,Non Pay,888697
+2000,Education & Skills Group,Pay,2827617
+2000,Employment Affairs & Social Protection Group,AinA,-3153399
+2000,Employment Affairs & Social Protection Group,Capital,3168
+2000,Employment Affairs & Social Protection Group,Non Pay,6555310
+2000,Employment Affairs & Social Protection Group,Pay,122002
+2000,"Environment, Climate and Communications Group",AinA,-66764
+2000,"Environment, Climate and Communications Group",Capital,148695
+2000,"Environment, Climate and Communications Group",Non Pay,57848
+2000,"Environment, Climate and Communications Group",Pay,44457
+2000,Finance Group,AinA,-81215
+2000,Finance Group,Capital,320414
+2000,Finance Group,Non Pay,181052
+2000,Finance Group,Pay,434781
+2000,Foreign Affairs Group,AinA,-1183
+2000,Foreign Affairs Group,Capital,5077
+2000,Foreign Affairs Group,Non Pay,227752
+2000,Foreign Affairs Group,Pay,58482
+2000,Health Group,AinA,-1042288
+2000,Health Group,Capital,293943
+2000,Health Group,Non Pay,2080826
+2000,Health Group,Pay,3281267
+2000,"Housing, Local Government & Heritage Group",AinA,-28334
+2000,"Housing, Local Government & Heritage Group",Capital,1667612
+2000,"Housing, Local Government & Heritage Group",Non Pay,547629
+2000,"Housing, Local Government & Heritage Group",Pay,48307
+2000,Justice Group,AinA,-35988
+2000,Justice Group,Capital,81056
+2000,Justice Group,Non Pay,244902
+2000,Justice Group,Pay,981971
+2000,Rural & Community Development Group,AinA,-104559
+2000,Rural & Community Development Group,Capital,111958
+2000,Rural & Community Development Group,Non Pay,167930
+2000,Rural & Community Development Group,Pay,59063
+2000,Taoiseach's Group,AinA,-2833
+2000,Taoiseach's Group,Capital,48111
+2000,Taoiseach's Group,Non Pay,84170
+2000,Taoiseach's Group,Pay,72174
+2000,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-19239
+2000,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,43057
+2000,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,180348
+2000,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,28411
+2000,Transport Group,AinA,-17049
+2000,Transport Group,Capital,263058
+2000,Transport Group,Non Pay,220403
+2000,Transport Group,Pay,25819
+2001,"Agriculture, Food and the Marine Group",AinA,-358221
+2001,"Agriculture, Food and the Marine Group",Capital,111892
+2001,"Agriculture, Food and the Marine Group",Non Pay,1086911
+2001,"Agriculture, Food and the Marine Group",Pay,230524
+2001,"Business, Enterprise & Innovation Group",AinA,-302599
+2001,"Business, Enterprise & Innovation Group",Capital,227853
+2001,"Business, Enterprise & Innovation Group",Non Pay,885292
+2001,"Business, Enterprise & Innovation Group",Pay,235262
+2001,Defence Group,AinA,-23653
+2001,Defence Group,Capital,57354
+2001,Defence Group,Non Pay,247553
+2001,Defence Group,Pay,553455
+2001,Education & Skills Group,AinA,-134305
+2001,Education & Skills Group,Capital,572424
+2001,Education & Skills Group,Non Pay,993697
+2001,Education & Skills Group,Pay,3225257
+2001,Employment Affairs & Social Protection Group,AinA,-3689327
+2001,Employment Affairs & Social Protection Group,Capital,5952
+2001,Employment Affairs & Social Protection Group,Non Pay,7651933
+2001,Employment Affairs & Social Protection Group,Pay,136051
+2001,"Environment, Climate and Communications Group",AinA,-52026
+2001,"Environment, Climate and Communications Group",Capital,158464
+2001,"Environment, Climate and Communications Group",Non Pay,60038
+2001,"Environment, Climate and Communications Group",Pay,46810
+2001,Finance Group,AinA,-94365
+2001,Finance Group,Capital,281690
+2001,Finance Group,Non Pay,254859
+2001,Finance Group,Pay,482980
+2001,Foreign Affairs Group,AinA,-1970
+2001,Foreign Affairs Group,Capital,3927
+2001,Foreign Affairs Group,Non Pay,306828
+2001,Foreign Affairs Group,Pay,67402
+2001,Health Group,AinA,-1085837
+2001,Health Group,Capital,373620
+2001,Health Group,Non Pay,2658092
+2001,Health Group,Pay,4045547
+2001,"Housing, Local Government & Heritage Group",AinA,-38934
+2001,"Housing, Local Government & Heritage Group",Capital,2417616
+2001,"Housing, Local Government & Heritage Group",Non Pay,698587
+2001,"Housing, Local Government & Heritage Group",Pay,57706
+2001,Justice Group,AinA,-43193
+2001,Justice Group,Capital,96292
+2001,Justice Group,Non Pay,316922
+2001,Justice Group,Pay,1087565
+2001,Rural & Community Development Group,AinA,-111751
+2001,Rural & Community Development Group,Capital,125107
+2001,Rural & Community Development Group,Non Pay,197632
+2001,Rural & Community Development Group,Pay,74291
+2001,Taoiseach's Group,AinA,-1981
+2001,Taoiseach's Group,Capital,11881
+2001,Taoiseach's Group,Non Pay,83088
+2001,Taoiseach's Group,Pay,87572
+2001,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-9508
+2001,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,94078
+2001,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,206572
+2001,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,32547
+2001,Transport Group,AinA,-15323
+2001,Transport Group,Capital,437523
+2001,Transport Group,Non Pay,285902
+2001,Transport Group,Pay,30649
+2002,"Agriculture, Food and the Marine Group",AinA,-461158
+2002,"Agriculture, Food and the Marine Group",Capital,68582
+2002,"Agriculture, Food and the Marine Group",Non Pay,1028888
+2002,"Agriculture, Food and the Marine Group",Pay,250826
+2002,"Business, Enterprise & Innovation Group",AinA,-316722
+2002,"Business, Enterprise & Innovation Group",Capital,269486
+2002,"Business, Enterprise & Innovation Group",Non Pay,911169
+2002,"Business, Enterprise & Innovation Group",Pay,243222
+2002,Defence Group,AinA,-16528
+2002,Defence Group,Capital,42341
+2002,Defence Group,Non Pay,235374
+2002,Defence Group,Pay,583537
+2002,Education & Skills Group,AinA,-189738
+2002,Education & Skills Group,Capital,574337
+2002,Education & Skills Group,Non Pay,1099873
+2002,Education & Skills Group,Pay,3716242
+2002,Employment Affairs & Social Protection Group,AinA,-4392064
+2002,Employment Affairs & Social Protection Group,Capital,5225
+2002,Employment Affairs & Social Protection Group,Non Pay,9309878
+2002,Employment Affairs & Social Protection Group,Pay,147882
+2002,"Environment, Climate and Communications Group",AinA,-145223
+2002,"Environment, Climate and Communications Group",Capital,219907
+2002,"Environment, Climate and Communications Group",Non Pay,155709
+2002,"Environment, Climate and Communications Group",Pay,57145
+2002,Finance Group,AinA,-92226
+2002,Finance Group,Capital,248319
+2002,Finance Group,Non Pay,270762
+2002,Finance Group,Pay,523546
+2002,Foreign Affairs Group,AinA,-2060
+2002,Foreign Affairs Group,Capital,17281
+2002,Foreign Affairs Group,Non Pay,412375
+2002,Foreign Affairs Group,Pay,71783
+2002,Health Group,AinA,-1182008
+2002,Health Group,Capital,507115
+2002,Health Group,Non Pay,3178873
+2002,Health Group,Pay,4667225
+2002,"Housing, Local Government & Heritage Group",AinA,-34952
+2002,"Housing, Local Government & Heritage Group",Capital,2061695
+2002,"Housing, Local Government & Heritage Group",Non Pay,664868
+2002,"Housing, Local Government & Heritage Group",Pay,79901
+2002,Justice Group,AinA,-44019
+2002,Justice Group,Capital,114766
+2002,Justice Group,Non Pay,369825
+2002,Justice Group,Pay,1157305
+2002,Rural & Community Development Group,AinA,-56140
+2002,Rural & Community Development Group,Capital,113400
+2002,Rural & Community Development Group,Non Pay,187488
+2002,Rural & Community Development Group,Pay,54546
+2002,Taoiseach's Group,AinA,-1667
+2002,Taoiseach's Group,Capital,3627
+2002,Taoiseach's Group,Non Pay,107314
+2002,Taoiseach's Group,Pay,110007
+2002,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-1250
+2002,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,159625
+2002,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,219303
+2002,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,44569
+2002,Transport Group,AinA,-22940
+2002,Transport Group,Capital,1178167
+2002,Transport Group,Non Pay,333447
+2002,Transport Group,Pay,31636
+2003,"Agriculture, Food and the Marine Group",AinA,-397473
+2003,"Agriculture, Food and the Marine Group",Capital,55390
+2003,"Agriculture, Food and the Marine Group",Non Pay,907793
+2003,"Agriculture, Food and the Marine Group",Pay,269014
+2003,"Business, Enterprise & Innovation Group",AinA,-371378
+2003,"Business, Enterprise & Innovation Group",Capital,277294
+2003,"Business, Enterprise & Innovation Group",Non Pay,853226
+2003,"Business, Enterprise & Innovation Group",Pay,270059
+2003,Defence Group,AinA,-12954
+2003,Defence Group,Capital,26635
+2003,Defence Group,Non Pay,227167
+2003,Defence Group,Pay,601835
+2003,Education & Skills Group,AinA,-181634
+2003,Education & Skills Group,Capital,414857
+2003,Education & Skills Group,Non Pay,1279926
+2003,Education & Skills Group,Pay,4170000
+2003,Employment Affairs & Social Protection Group,AinA,-4848368
+2003,Employment Affairs & Social Protection Group,Capital,5138
+2003,Employment Affairs & Social Protection Group,Non Pay,10268657
+2003,Employment Affairs & Social Protection Group,Pay,166056
+2003,"Environment, Climate and Communications Group",AinA,-235117
+2003,"Environment, Climate and Communications Group",Capital,187684
+2003,"Environment, Climate and Communications Group",Non Pay,277894
+2003,"Environment, Climate and Communications Group",Pay,70334
+2003,Finance Group,AinA,-99290
+2003,Finance Group,Capital,263760
+2003,Finance Group,Non Pay,273152
+2003,Finance Group,Pay,580732
+2003,Foreign Affairs Group,AinA,-2092
+2003,Foreign Affairs Group,Capital,19031
+2003,Foreign Affairs Group,Non Pay,447881
+2003,Foreign Affairs Group,Pay,80488
+2003,Health Group,AinA,-1347503
+2003,Health Group,Capital,514186
+2003,Health Group,Non Pay,3543287
+2003,Health Group,Pay,5245315
+2003,"Housing, Local Government & Heritage Group",AinA,-34408
+2003,"Housing, Local Government & Heritage Group",Capital,1616103
+2003,"Housing, Local Government & Heritage Group",Non Pay,619720
+2003,"Housing, Local Government & Heritage Group",Pay,106272
+2003,Justice Group,AinA,-69618
+2003,Justice Group,Capital,113852
+2003,Justice Group,Non Pay,458879
+2003,Justice Group,Pay,1225753
+2003,Rural & Community Development Group,AinA,-7159
+2003,Rural & Community Development Group,Capital,99387
+2003,Rural & Community Development Group,Non Pay,141776
+2003,Rural & Community Development Group,Pay,32367
+2003,Taoiseach's Group,AinA,-3130
+2003,Taoiseach's Group,Capital,426
+2003,Taoiseach's Group,Non Pay,88437
+2003,Taoiseach's Group,Pay,120687
+2003,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-2409
+2003,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,111686
+2003,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,228237
+2003,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,57167
+2003,Transport Group,AinA,-25422
+2003,Transport Group,Capital,1655376
+2003,Transport Group,Non Pay,361984
+2003,Transport Group,Pay,29490
+2004,"Agriculture, Food and the Marine Group",AinA,-486221
+2004,"Agriculture, Food and the Marine Group",Capital,140100
+2004,"Agriculture, Food and the Marine Group",Non Pay,839290
+2004,"Agriculture, Food and the Marine Group",Pay,279596
+2004,"Business, Enterprise & Innovation Group",AinA,-387757
+2004,"Business, Enterprise & Innovation Group",Capital,297491
+2004,"Business, Enterprise & Innovation Group",Non Pay,852638
+2004,"Business, Enterprise & Innovation Group",Pay,272833
+2004,Defence Group,AinA,-42838
+2004,Defence Group,Capital,23671
+2004,Defence Group,Non Pay,215550
+2004,Defence Group,Pay,647747
+2004,Education & Skills Group,AinA,-287639
+2004,Education & Skills Group,Capital,452426
+2004,Education & Skills Group,Non Pay,1518094
+2004,Education & Skills Group,Pay,4626776
+2004,Employment Affairs & Social Protection Group,AinA,-5290205
+2004,Employment Affairs & Social Protection Group,Capital,8863
+2004,Employment Affairs & Social Protection Group,Non Pay,11072717
+2004,Employment Affairs & Social Protection Group,Pay,167825
+2004,"Environment, Climate and Communications Group",AinA,-194977
+2004,"Environment, Climate and Communications Group",Capital,89138
+2004,"Environment, Climate and Communications Group",Non Pay,279843
+2004,"Environment, Climate and Communications Group",Pay,72099
+2004,Finance Group,AinA,-109967
+2004,Finance Group,Capital,243168
+2004,Finance Group,Non Pay,292720
+2004,Finance Group,Pay,658091
+2004,Foreign Affairs Group,AinA,-39096
+2004,Foreign Affairs Group,Capital,13578
+2004,Foreign Affairs Group,Non Pay,499585
+2004,Foreign Affairs Group,Pay,84375
+2004,Health Group,AinA,-1475761
+2004,Health Group,Capital,508479
+2004,Health Group,Non Pay,4096768
+2004,Health Group,Pay,5463838
+2004,"Housing, Local Government & Heritage Group",AinA,-30271
+2004,"Housing, Local Government & Heritage Group",Capital,1549774
+2004,"Housing, Local Government & Heritage Group",Non Pay,620316
+2004,"Housing, Local Government & Heritage Group",Pay,88792
+2004,Justice Group,AinA,-83526
+2004,Justice Group,Capital,104320
+2004,Justice Group,Non Pay,480550
+2004,Justice Group,Pay,1334658
+2004,Rural & Community Development Group,AinA,-22988
+2004,Rural & Community Development Group,Capital,103602
+2004,Rural & Community Development Group,Non Pay,168146
+2004,Rural & Community Development Group,Pay,37339
+2004,Taoiseach's Group,AinA,-2933
+2004,Taoiseach's Group,Capital,1248
+2004,Taoiseach's Group,Non Pay,60334
+2004,Taoiseach's Group,Pay,71788
+2004,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-3176
+2004,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,143068
+2004,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,249031
+2004,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,58954
+2004,Transport Group,AinA,-24156
+2004,Transport Group,Capital,1525251
+2004,Transport Group,Non Pay,405090
+2004,Transport Group,Pay,31085
+2005,"Agriculture, Food and the Marine Group",AinA,-444864
+2005,"Agriculture, Food and the Marine Group",Capital,174175
+2005,"Agriculture, Food and the Marine Group",Non Pay,889098
+2005,"Agriculture, Food and the Marine Group",Pay,292244
+2005,"Business, Enterprise & Innovation Group",AinA,-426025
+2005,"Business, Enterprise & Innovation Group",Capital,405209
+2005,"Business, Enterprise & Innovation Group",Non Pay,902674
+2005,"Business, Enterprise & Innovation Group",Pay,304783
+2005,Defence Group,AinA,-31602
+2005,Defence Group,Capital,26323
+2005,Defence Group,Non Pay,216664
+2005,Defence Group,Pay,677472
+2005,Education & Skills Group,AinA,-283143
+2005,Education & Skills Group,Capital,601243
+2005,Education & Skills Group,Non Pay,1608348
+2005,Education & Skills Group,Pay,5008206
+2005,Employment Affairs & Social Protection Group,AinA,-5681460
+2005,Employment Affairs & Social Protection Group,Capital,11643
+2005,Employment Affairs & Social Protection Group,Non Pay,11931087
+2005,Employment Affairs & Social Protection Group,Pay,179853
+2005,"Environment, Climate and Communications Group",AinA,-232790
+2005,"Environment, Climate and Communications Group",Capital,97150
+2005,"Environment, Climate and Communications Group",Non Pay,274418
+2005,"Environment, Climate and Communications Group",Pay,77953
+2005,Finance Group,AinA,-123210
+2005,Finance Group,Capital,187615
+2005,Finance Group,Non Pay,322491
+2005,Finance Group,Pay,703686
+2005,Foreign Affairs Group,AinA,-44047
+2005,Foreign Affairs Group,Capital,18369
+2005,Foreign Affairs Group,Non Pay,571252
+2005,Foreign Affairs Group,Pay,89502
+2005,Health Group,AinA,-2177636
+2005,Health Group,Capital,523506
+2005,Health Group,Non Pay,4964199
+2005,Health Group,Pay,6332989
+2005,"Housing, Local Government & Heritage Group",AinA,-33528
+2005,"Housing, Local Government & Heritage Group",Capital,1741545
+2005,"Housing, Local Government & Heritage Group",Non Pay,666323
+2005,"Housing, Local Government & Heritage Group",Pay,94204
+2005,Justice Group,AinA,-116082
+2005,Justice Group,Capital,144479
+2005,Justice Group,Non Pay,504779
+2005,Justice Group,Pay,1411894
+2005,Rural & Community Development Group,AinA,-20233
+2005,Rural & Community Development Group,Capital,114329
+2005,Rural & Community Development Group,Non Pay,194193
+2005,Rural & Community Development Group,Pay,37763
+2005,Taoiseach's Group,AinA,-2724
+2005,Taoiseach's Group,Capital,942
+2005,Taoiseach's Group,Non Pay,80461
+2005,Taoiseach's Group,Pay,74396
+2005,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-4953
+2005,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,139894
+2005,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,267075
+2005,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,62597
+2005,Transport Group,AinA,-36361
+2005,Transport Group,Capital,1696457
+2005,Transport Group,Non Pay,435309
+2005,Transport Group,Pay,36239
+2006,"Agriculture, Food and the Marine Group",AinA,-497770
+2006,"Agriculture, Food and the Marine Group",Capital,167508
+2006,"Agriculture, Food and the Marine Group",Non Pay,968622
+2006,"Agriculture, Food and the Marine Group",Pay,300968
+2006,"Business, Enterprise & Innovation Group",AinA,-468235
+2006,"Business, Enterprise & Innovation Group",Capital,454324
+2006,"Business, Enterprise & Innovation Group",Non Pay,969078
+2006,"Business, Enterprise & Innovation Group",Pay,315352
+2006,Defence Group,AinA,-25755
+2006,Defence Group,Capital,21620
+2006,Defence Group,Non Pay,206440
+2006,Defence Group,Pay,720025
+2006,Education & Skills Group,AinA,-282517
+2006,Education & Skills Group,Capital,617861
+2006,Education & Skills Group,Non Pay,1776249
+2006,Education & Skills Group,Pay,5502787
+2006,Employment Affairs & Social Protection Group,AinA,-6344271
+2006,Employment Affairs & Social Protection Group,Capital,17558
+2006,Employment Affairs & Social Protection Group,Non Pay,13313072
+2006,Employment Affairs & Social Protection Group,Pay,190821
+2006,"Environment, Climate and Communications Group",AinA,-236666
+2006,"Environment, Climate and Communications Group",Capital,151164
+2006,"Environment, Climate and Communications Group",Non Pay,293017
+2006,"Environment, Climate and Communications Group",Pay,71197
+2006,Finance Group,AinA,-141770
+2006,Finance Group,Capital,295209
+2006,Finance Group,Non Pay,358575
+2006,Finance Group,Pay,751739
+2006,Foreign Affairs Group,AinA,-39238
+2006,Foreign Affairs Group,Capital,22823
+2006,Foreign Affairs Group,Non Pay,712388
+2006,Foreign Affairs Group,Pay,91208
+2006,Health Group,AinA,-2309635
+2006,Health Group,Capital,495653
+2006,Health Group,Non Pay,5583882
+2006,Health Group,Pay,6932741
+2006,"Housing, Local Government & Heritage Group",AinA,-36890
+2006,"Housing, Local Government & Heritage Group",Capital,1946806
+2006,"Housing, Local Government & Heritage Group",Non Pay,733411
+2006,"Housing, Local Government & Heritage Group",Pay,104137
+2006,Justice Group,AinA,-104587
+2006,Justice Group,Capital,187020
+2006,Justice Group,Non Pay,552713
+2006,Justice Group,Pay,1522082
+2006,Rural & Community Development Group,AinA,-43111
+2006,Rural & Community Development Group,Capital,151612
+2006,Rural & Community Development Group,Non Pay,268617
+2006,Rural & Community Development Group,Pay,39883
+2006,Taoiseach's Group,AinA,-2655
+2006,Taoiseach's Group,Capital,1527
+2006,Taoiseach's Group,Non Pay,107116
+2006,Taoiseach's Group,Pay,83630
+2006,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-1858
+2006,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,181680
+2006,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,298077
+2006,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,75526
+2006,Transport Group,AinA,-40211
+2006,Transport Group,Capital,1948680
+2006,Transport Group,Non Pay,461676
+2006,Transport Group,Pay,50232
+2007,"Agriculture, Food and the Marine Group",AinA,-445804
+2007,"Agriculture, Food and the Marine Group",Capital,298691
+2007,"Agriculture, Food and the Marine Group",Non Pay,977229
+2007,"Agriculture, Food and the Marine Group",Pay,325161
+2007,"Business, Enterprise & Innovation Group",AinA,-532221
+2007,"Business, Enterprise & Innovation Group",Capital,455147
+2007,"Business, Enterprise & Innovation Group",Non Pay,1074760
+2007,"Business, Enterprise & Innovation Group",Pay,342551
+2007,Defence Group,AinA,-27946
+2007,Defence Group,Capital,29258
+2007,Defence Group,Non Pay,227433
+2007,Defence Group,Pay,748540
+2007,Education & Skills Group,AinA,-227363
+2007,Education & Skills Group,Capital,814079
+2007,Education & Skills Group,Non Pay,1908548
+2007,Education & Skills Group,Pay,5981963
+2007,Employment Affairs & Social Protection Group,AinA,-7270161
+2007,Employment Affairs & Social Protection Group,Capital,14856
+2007,Employment Affairs & Social Protection Group,Non Pay,15232500
+2007,Employment Affairs & Social Protection Group,Pay,204079
+2007,"Environment, Climate and Communications Group",AinA,-237944
+2007,"Environment, Climate and Communications Group",Capital,139127
+2007,"Environment, Climate and Communications Group",Non Pay,310929
+2007,"Environment, Climate and Communications Group",Pay,70453
+2007,Finance Group,AinA,-159879
+2007,Finance Group,Capital,357792
+2007,Finance Group,Non Pay,374674
+2007,Finance Group,Pay,818612
+2007,Foreign Affairs Group,AinA,-38818
+2007,Foreign Affairs Group,Capital,17347
+2007,Foreign Affairs Group,Non Pay,854074
+2007,Foreign Affairs Group,Pay,99416
+2007,Health Group,AinA,-2543608
+2007,Health Group,Capital,698997
+2007,Health Group,Non Pay,6818455
+2007,Health Group,Pay,7462553
+2007,"Housing, Local Government & Heritage Group",AinA,-38475
+2007,"Housing, Local Government & Heritage Group",Capital,2094738
+2007,"Housing, Local Government & Heritage Group",Non Pay,781692
+2007,"Housing, Local Government & Heritage Group",Pay,112314
+2007,Justice Group,AinA,-125590
+2007,Justice Group,Capital,133123
+2007,Justice Group,Non Pay,667956
+2007,Justice Group,Pay,1712488
+2007,Rural & Community Development Group,AinA,-56430
+2007,Rural & Community Development Group,Capital,147228
+2007,Rural & Community Development Group,Non Pay,313489
+2007,Rural & Community Development Group,Pay,45066
+2007,Taoiseach's Group,AinA,-1930
+2007,Taoiseach's Group,Non Pay,96372
+2007,Taoiseach's Group,Pay,89957
+2007,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-2469
+2007,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,247575
+2007,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,326032
+2007,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,83896
+2007,Transport Group,AinA,-29993
+2007,Transport Group,Capital,2371179
+2007,Transport Group,Non Pay,485992
+2007,Transport Group,Pay,59689
+2008,"Agriculture, Food and the Marine Group",AinA,-404650
+2008,"Agriculture, Food and the Marine Group",Capital,686556
+2008,"Agriculture, Food and the Marine Group",Non Pay,1061534
+2008,"Agriculture, Food and the Marine Group",Pay,356484
+2008,"Business, Enterprise & Innovation Group",AinA,-478673
+2008,"Business, Enterprise & Innovation Group",Capital,474052
+2008,"Business, Enterprise & Innovation Group",Non Pay,1100131
+2008,"Business, Enterprise & Innovation Group",Pay,361798
+2008,Defence Group,AinA,-21466
+2008,Defence Group,Capital,30013
+2008,Defence Group,Non Pay,259234
+2008,Defence Group,Pay,794265
+2008,Education & Skills Group,AinA,-265364
+2008,Education & Skills Group,Capital,829623
+2008,Education & Skills Group,Non Pay,1983928
+2008,Education & Skills Group,Pay,6481489
+2008,Employment Affairs & Social Protection Group,AinA,-8424501
+2008,Employment Affairs & Social Protection Group,Capital,11286
+2008,Employment Affairs & Social Protection Group,Non Pay,17525675
+2008,Employment Affairs & Social Protection Group,Pay,215580
+2008,"Environment, Climate and Communications Group",AinA,-237245
+2008,"Environment, Climate and Communications Group",Capital,128250
+2008,"Environment, Climate and Communications Group",Non Pay,304030
+2008,"Environment, Climate and Communications Group",Pay,55573
+2008,Finance Group,AinA,-174022
+2008,Finance Group,Capital,351053
+2008,Finance Group,Non Pay,399990
+2008,Finance Group,Pay,860269
+2008,Foreign Affairs Group,AinA,-39162
+2008,Foreign Affairs Group,Capital,16991
+2008,Foreign Affairs Group,Non Pay,905995
+2008,Foreign Affairs Group,Pay,101249
+2008,Health Group,AinA,-2251857
+2008,Health Group,Capital,683048
+2008,Health Group,Non Pay,7529698
+2008,Health Group,Pay,7826697
+2008,"Housing, Local Government & Heritage Group",AinA,-14217
+2008,"Housing, Local Government & Heritage Group",Capital,2214690
+2008,"Housing, Local Government & Heritage Group",Non Pay,831315
+2008,"Housing, Local Government & Heritage Group",Pay,122525
+2008,Justice Group,AinA,-123975
+2008,Justice Group,Capital,148472
+2008,Justice Group,Non Pay,703191
+2008,Justice Group,Pay,1861862
+2008,Rural & Community Development Group,AinA,-49941
+2008,Rural & Community Development Group,Capital,153125
+2008,Rural & Community Development Group,Non Pay,340052
+2008,Rural & Community Development Group,Pay,47619
+2008,Taoiseach's Group,AinA,-1588
+2008,Taoiseach's Group,Non Pay,90291
+2008,Taoiseach's Group,Pay,96842
+2008,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-1534
+2008,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,297586
+2008,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,345875
+2008,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,87768
+2008,Transport Group,AinA,-609587
+2008,Transport Group,Capital,2986339
+2008,Transport Group,Non Pay,664323
+2008,Transport Group,Pay,68676
+2009,"Agriculture, Food and the Marine Group",AinA,-408140
+2009,"Agriculture, Food and the Marine Group",Capital,546014
+2009,"Agriculture, Food and the Marine Group",Non Pay,1036860
+2009,"Agriculture, Food and the Marine Group",Pay,354968
+2009,"Business, Enterprise & Innovation Group",AinA,-439736
+2009,"Business, Enterprise & Innovation Group",Capital,516190
+2009,"Business, Enterprise & Innovation Group",Non Pay,1037046
+2009,"Business, Enterprise & Innovation Group",Pay,363305
+2009,Defence Group,AinA,-45057
+2009,Defence Group,Capital,20077
+2009,Defence Group,Non Pay,196196
+2009,Defence Group,Pay,802833
+2009,Education & Skills Group,AinA,-579521
+2009,Education & Skills Group,Capital,767194
+2009,Education & Skills Group,Non Pay,1857310
+2009,Education & Skills Group,Pay,6731232
+2009,Employment Affairs & Social Protection Group,AinA,-9784878
+2009,Employment Affairs & Social Protection Group,Capital,8338
+2009,Employment Affairs & Social Protection Group,Non Pay,20203494
+2009,Employment Affairs & Social Protection Group,Pay,231558
+2009,"Environment, Climate and Communications Group",AinA,-240699
+2009,"Environment, Climate and Communications Group",Capital,117088
+2009,"Environment, Climate and Communications Group",Non Pay,308997
+2009,"Environment, Climate and Communications Group",Pay,47147
+2009,Finance Group,AinA,-209579
+2009,Finance Group,Capital,180733
+2009,Finance Group,Non Pay,370999
+2009,Finance Group,Pay,928060
+2009,Foreign Affairs Group,AinA,-42271
+2009,Foreign Affairs Group,Capital,12702
+2009,Foreign Affairs Group,Non Pay,685943
+2009,Foreign Affairs Group,Pay,101018
+2009,Health Group,AinA,-3236344
+2009,Health Group,Capital,503154
+2009,Health Group,Non Pay,7288693
+2009,Health Group,Pay,8181023
+2009,"Housing, Local Government & Heritage Group",AinA,-21688
+2009,"Housing, Local Government & Heritage Group",Capital,1808775
+2009,"Housing, Local Government & Heritage Group",Non Pay,743125
+2009,"Housing, Local Government & Heritage Group",Pay,121682
+2009,Justice Group,AinA,-224712
+2009,Justice Group,Capital,118039
+2009,Justice Group,Non Pay,598900
+2009,Justice Group,Pay,1915138
+2009,Rural & Community Development Group,AinA,-18247
+2009,Rural & Community Development Group,Capital,120798
+2009,Rural & Community Development Group,Non Pay,291860
+2009,Rural & Community Development Group,Pay,46420
+2009,Taoiseach's Group,AinA,-9104
+2009,Taoiseach's Group,Non Pay,78832
+2009,Taoiseach's Group,Pay,97006
+2009,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-5072
+2009,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,136964
+2009,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,318303
+2009,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,82490
+2009,Transport Group,AinA,-582987
+2009,Transport Group,Capital,2476545
+2009,Transport Group,Non Pay,630300
+2009,Transport Group,Pay,67912
+2010,"Agriculture, Food and the Marine Group",AinA,-401374
+2010,"Agriculture, Food and the Marine Group",Capital,487919
+2010,"Agriculture, Food and the Marine Group",Non Pay,925015
+2010,"Agriculture, Food and the Marine Group",Pay,318197
+2010,"Business, Enterprise & Innovation Group",AinA,-81724
+2010,"Business, Enterprise & Innovation Group",Capital,486427
+2010,"Business, Enterprise & Innovation Group",Non Pay,400443
+2010,"Business, Enterprise & Innovation Group",Pay,264295
+2010,Defence Group,AinA,-56379
+2010,Defence Group,Capital,14807
+2010,Defence Group,Non Pay,208269
+2010,Defence Group,Pay,739006
+2010,Education & Skills Group,AinA,-1017090
+2010,Education & Skills Group,Capital,786615
+2010,Education & Skills Group,Non Pay,2484918
+2010,Education & Skills Group,Pay,6469419
+2010,Employment Affairs & Social Protection Group,AinA,-7648050
+2010,Employment Affairs & Social Protection Group,Capital,7186
+2010,Employment Affairs & Social Protection Group,Non Pay,20580233
+2010,Employment Affairs & Social Protection Group,Pay,219957
+2010,"Environment, Climate and Communications Group",AinA,-244003
+2010,"Environment, Climate and Communications Group",Capital,164052
+2010,"Environment, Climate and Communications Group",Non Pay,296663
+2010,"Environment, Climate and Communications Group",Pay,39108
+2010,Finance Group,AinA,-201409
+2010,Finance Group,Capital,178884
+2010,Finance Group,Non Pay,334235
+2010,Finance Group,Pay,898542
+2010,Foreign Affairs Group,AinA,-44388
+2010,Foreign Affairs Group,Capital,8014
+2010,Foreign Affairs Group,Non Pay,642723
+2010,Foreign Affairs Group,Pay,97892
+2010,Health Group,AinA,-3532209
+2010,Health Group,Capital,398125
+2010,Health Group,Non Pay,7164796
+2010,Health Group,Pay,7572306
+2010,"Housing, Local Government & Heritage Group",AinA,-30280
+2010,"Housing, Local Government & Heritage Group",Capital,1466644
+2010,"Housing, Local Government & Heritage Group",Non Pay,546151
+2010,"Housing, Local Government & Heritage Group",Pay,95902
+2010,Justice Group,AinA,-251052
+2010,Justice Group,Capital,104393
+2010,Justice Group,Non Pay,579540
+2010,Justice Group,Pay,1782775
+2010,Rural & Community Development Group,AinA,-35185
+2010,Rural & Community Development Group,Capital,107410
+2010,Rural & Community Development Group,Non Pay,277276
+2010,Rural & Community Development Group,Pay,50734
+2010,Taoiseach's Group,AinA,-7451
+2010,Taoiseach's Group,Non Pay,76434
+2010,Taoiseach's Group,Pay,88512
+2010,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-4950
+2010,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,113008
+2010,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,270180
+2010,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,77447
+2010,Transport Group,AinA,-441977
+2010,Transport Group,Capital,2061187
+2010,Transport Group,Non Pay,615513
+2010,Transport Group,Pay,62418
+2011,"Agriculture, Food and the Marine Group",AinA,-429883
+2011,"Agriculture, Food and the Marine Group",Capital,205521
+2011,"Agriculture, Food and the Marine Group",Non Pay,899575
+2011,"Agriculture, Food and the Marine Group",Pay,273347
+2011,"Agriculture, Food and the Marine Group",Pension,42837
+2011,"Business, Enterprise & Innovation Group",AinA,-56085
+2011,"Business, Enterprise & Innovation Group",Capital,486898
+2011,"Business, Enterprise & Innovation Group",Non Pay,140444
+2011,"Business, Enterprise & Innovation Group",Pay,180226
+2011,"Business, Enterprise & Innovation Group",Pension,37044
+2011,Children and Youth Affairs Group,AinA,-4254
+2011,Children and Youth Affairs Group,Capital,5242
+2011,Children and Youth Affairs Group,Non Pay,193700
+2011,Children and Youth Affairs Group,Pay,14844
+2011,Children and Youth Affairs Group,Pension,536
+2011,Defence Group,AinA,-48634
+2011,Defence Group,Capital,12711
+2011,Defence Group,Non Pay,186117
+2011,Defence Group,Pay,504759
+2011,Defence Group,Pension,223243
+2011,Education & Skills Group,AinA,-943752
+2011,Education & Skills Group,Capital,556669
+2011,Education & Skills Group,Non Pay,2125630
+2011,Education & Skills Group,Pay,5410080
+2011,Education & Skills Group,Pension,1100252
+2011,Employment Affairs & Social Protection Group,AinA,-7599556
+2011,Employment Affairs & Social Protection Group,Capital,7177
+2011,Employment Affairs & Social Protection Group,Non Pay,20630900
+2011,Employment Affairs & Social Protection Group,Pay,279083
+2011,"Environment, Climate and Communications Group",AinA,-239648
+2011,"Environment, Climate and Communications Group",Capital,123443
+2011,"Environment, Climate and Communications Group",Non Pay,282862
+2011,"Environment, Climate and Communications Group",Pay,37339
+2011,"Environment, Climate and Communications Group",Pension,2700
+2011,Finance Group,AinA,-83350
+2011,Finance Group,Capital,5432
+2011,Finance Group,Non Pay,101740
+2011,Finance Group,Pay,321065
+2011,Foreign Affairs Group,AinA,-46170
+2011,Foreign Affairs Group,Capital,2222
+2011,Foreign Affairs Group,Non Pay,631633
+2011,Foreign Affairs Group,Pay,93964
+2011,Health Group,AinA,-1463142
+2011,Health Group,Capital,347362
+2011,Health Group,Non Pay,6731711
+2011,Health Group,Pay,6583015
+2011,Health Group,Pension,699305
+2011,"Housing, Local Government & Heritage Group",AinA,-47917
+2011,"Housing, Local Government & Heritage Group",Capital,1007602
+2011,"Housing, Local Government & Heritage Group",Non Pay,506287
+2011,"Housing, Local Government & Heritage Group",Pay,78589
+2011,"Housing, Local Government & Heritage Group",Pension,4264
+2011,Justice Group,AinA,-253449
+2011,Justice Group,Capital,75329
+2011,Justice Group,Non Pay,579156
+2011,Justice Group,Pay,1502195
+2011,Justice Group,Pension,308711
+2011,Public Expenditure and Reform Group,AinA,-123532
+2011,Public Expenditure and Reform Group,Capital,113334
+2011,Public Expenditure and Reform Group,Non Pay,217159
+2011,Public Expenditure and Reform Group,Pay,139437
+2011,Public Expenditure and Reform Group,Pension,432506
+2011,Rural & Community Development Group,AinA,-7903
+2011,Rural & Community Development Group,Capital,14185
+2011,Rural & Community Development Group,Non Pay,80522
+2011,Rural & Community Development Group,Pay,16408
+2011,Rural & Community Development Group,Pension,1835
+2011,Taoiseach's Group,AinA,-7648
+2011,Taoiseach's Group,Non Pay,89608
+2011,Taoiseach's Group,Pay,91258
+2011,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-5897
+2011,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,55560
+2011,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,144492
+2011,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,73498
+2011,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,3244
+2011,Transport Group,AinA,-428319
+2011,Transport Group,Capital,1496095
+2011,Transport Group,Non Pay,752271
+2011,Transport Group,Pay,83339
+2011,Transport Group,Pension,14433
+2012,"Agriculture, Food and the Marine Group",AinA,-378256
+2012,"Agriculture, Food and the Marine Group",Capital,186449
+2012,"Agriculture, Food and the Marine Group",Non Pay,826623
+2012,"Agriculture, Food and the Marine Group",Pay,255490
+2012,"Agriculture, Food and the Marine Group",Pension,49451
+2012,"Business, Enterprise & Innovation Group",AinA,-50342
+2012,"Business, Enterprise & Innovation Group",Capital,500283
+2012,"Business, Enterprise & Innovation Group",Non Pay,133722
+2012,"Business, Enterprise & Innovation Group",Pay,170179
+2012,"Business, Enterprise & Innovation Group",Pension,46702
+2012,Children and Youth Affairs Group,AinA,-12387
+2012,Children and Youth Affairs Group,Capital,8350
+2012,Children and Youth Affairs Group,Non Pay,383074
+2012,Children and Youth Affairs Group,Pay,29123
+2012,Children and Youth Affairs Group,Pension,1819
+2012,Defence Group,AinA,-52080
+2012,Defence Group,Capital,8408
+2012,Defence Group,Non Pay,169864
+2012,Defence Group,Pay,479015
+2012,Defence Group,Pension,243703
+2012,Education & Skills Group,AinA,-921409
+2012,Education & Skills Group,Capital,410032
+2012,Education & Skills Group,Non Pay,2044488
+2012,Education & Skills Group,Pay,5303804
+2012,Education & Skills Group,Pension,1186139
+2012,Employment Affairs & Social Protection Group,AinA,-6852782
+2012,Employment Affairs & Social Protection Group,Capital,4860
+2012,Employment Affairs & Social Protection Group,Non Pay,20419998
+2012,Employment Affairs & Social Protection Group,Pay,309689
+2012,"Environment, Climate and Communications Group",AinA,-237320
+2012,"Environment, Climate and Communications Group",Capital,89683
+2012,"Environment, Climate and Communications Group",Non Pay,276588
+2012,"Environment, Climate and Communications Group",Pay,36597
+2012,"Environment, Climate and Communications Group",Pension,2694
+2012,Finance Group,AinA,-80841
+2012,Finance Group,Capital,4998
+2012,Finance Group,Non Pay,104172
+2012,Finance Group,Pay,309897
+2012,Foreign Affairs Group,AinA,-49153
+2012,Foreign Affairs Group,Capital,2338
+2012,Foreign Affairs Group,Non Pay,621152
+2012,Foreign Affairs Group,Pay,93372
+2012,Health Group,AinA,-1494433
+2012,Health Group,Capital,349964
+2012,Health Group,Non Pay,6684724
+2012,Health Group,Pay,6467576
+2012,Health Group,Pension,729678
+2012,"Housing, Local Government & Heritage Group",AinA,-70658
+2012,"Housing, Local Government & Heritage Group",Capital,802406
+2012,"Housing, Local Government & Heritage Group",Non Pay,367922
+2012,"Housing, Local Government & Heritage Group",Pay,76303
+2012,"Housing, Local Government & Heritage Group",Pension,5795
+2012,Justice Group,AinA,-252982
+2012,Justice Group,Capital,54842
+2012,Justice Group,Non Pay,526559
+2012,Justice Group,Pay,1397641
+2012,Justice Group,Pension,318510
+2012,Public Expenditure and Reform Group,AinA,-122598
+2012,Public Expenditure and Reform Group,Capital,118553
+2012,Public Expenditure and Reform Group,Non Pay,212885
+2012,Public Expenditure and Reform Group,Pay,135051
+2012,Public Expenditure and Reform Group,Pension,520400
+2012,Taoiseach's Group,AinA,-8357
+2012,Taoiseach's Group,Non Pay,63201
+2012,Taoiseach's Group,Pay,88080
+2012,Taoiseach's Group,Pension,209
+2012,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-6245
+2012,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,42588
+2012,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,145393
+2012,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,79329
+2012,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,6919
+2012,Transport Group,AinA,-450541
+2012,Transport Group,Capital,1225032
+2012,Transport Group,Non Pay,728546
+2012,Transport Group,Pay,86789
+2012,Transport Group,Pension,10114
+2013,"Agriculture, Food and the Marine Group",AinA,-241748
+2013,"Agriculture, Food and the Marine Group",Capital,165424
+2013,"Agriculture, Food and the Marine Group",Non Pay,748156
+2013,"Agriculture, Food and the Marine Group",Pay,247326
+2013,"Agriculture, Food and the Marine Group",Pension,45737
+2013,"Business, Enterprise & Innovation Group",AinA,-51295
+2013,"Business, Enterprise & Innovation Group",Capital,454262
+2013,"Business, Enterprise & Innovation Group",Non Pay,130538
+2013,"Business, Enterprise & Innovation Group",Pay,163732
+2013,"Business, Enterprise & Innovation Group",Pension,43417
+2013,Children and Youth Affairs Group,AinA,-5351
+2013,Children and Youth Affairs Group,Capital,8381
+2013,Children and Youth Affairs Group,Non Pay,366881
+2013,Children and Youth Affairs Group,Pay,30049
+2013,Children and Youth Affairs Group,Pension,1849
+2013,Defence Group,AinA,-54093
+2013,Defence Group,Capital,8926
+2013,Defence Group,Non Pay,165613
+2013,Defence Group,Pay,492542
+2013,Defence Group,Pension,223549
+2013,Education & Skills Group,AinA,-912791
+2013,Education & Skills Group,Capital,439865
+2013,Education & Skills Group,Non Pay,2009897
+2013,Education & Skills Group,Pay,5244579
+2013,Education & Skills Group,Pension,1077981
+2013,Employment Affairs & Social Protection Group,AinA,-7389908
+2013,Employment Affairs & Social Protection Group,Capital,12454
+2013,Employment Affairs & Social Protection Group,Non Pay,19928266
+2013,Employment Affairs & Social Protection Group,Pay,306324
+2013,Employment Affairs & Social Protection Group,Pension,594
+2013,"Environment, Climate and Communications Group",AinA,-237231
+2013,"Environment, Climate and Communications Group",Capital,74700
+2013,"Environment, Climate and Communications Group",Non Pay,280550
+2013,"Environment, Climate and Communications Group",Pay,35594
+2013,"Environment, Climate and Communications Group",Pension,2820
+2013,Finance Group,AinA,-86738
+2013,Finance Group,Capital,5074
+2013,Finance Group,Non Pay,110525
+2013,Finance Group,Pay,316345
+2013,Foreign Affairs Group,AinA,-49154
+2013,Foreign Affairs Group,Capital,3624
+2013,Foreign Affairs Group,Non Pay,596533
+2013,Foreign Affairs Group,Pay,93424
+2013,Health Group,AinA,-1377269
+2013,Health Group,Capital,346667
+2013,Health Group,Non Pay,6858630
+2013,Health Group,Pay,6278043
+2013,Health Group,Pension,608540
+2013,"Housing, Local Government & Heritage Group",AinA,-95369
+2013,"Housing, Local Government & Heritage Group",Capital,697670
+2013,"Housing, Local Government & Heritage Group",Non Pay,374340
+2013,"Housing, Local Government & Heritage Group",Pay,72284
+2013,"Housing, Local Government & Heritage Group",Pension,4373
+2013,Justice Group,AinA,-264958
+2013,Justice Group,Capital,59010
+2013,Justice Group,Non Pay,519631
+2013,Justice Group,Pay,1388058
+2013,Justice Group,Pension,307602
+2013,Public Expenditure and Reform Group,AinA,-124077
+2013,Public Expenditure and Reform Group,Capital,124957
+2013,Public Expenditure and Reform Group,Non Pay,219902
+2013,Public Expenditure and Reform Group,Pay,139423
+2013,Public Expenditure and Reform Group,Pension,427654
+2013,Taoiseach's Group,AinA,-7587
+2013,Taoiseach's Group,Non Pay,60856
+2013,Taoiseach's Group,Pay,85414
+2013,Taoiseach's Group,Pension,65
+2013,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-6033
+2013,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,41464
+2013,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,138356
+2013,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,77169
+2013,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,6465
+2013,Transport Group,AinA,-439637
+2013,Transport Group,Capital,944406
+2013,Transport Group,Non Pay,666493
+2013,Transport Group,Pay,79844
+2013,Transport Group,Pension,9758
+2014,"Agriculture, Food and the Marine Group",AinA,-71220
+2014,"Agriculture, Food and the Marine Group",Capital,181807
+2014,"Agriculture, Food and the Marine Group",Non Pay,727620
+2014,"Agriculture, Food and the Marine Group",Pay,236222
+2014,"Agriculture, Food and the Marine Group",Pension,45811
+2014,"Business, Enterprise & Innovation Group",AinA,-49248
+2014,"Business, Enterprise & Innovation Group",Capital,443496
+2014,"Business, Enterprise & Innovation Group",Non Pay,126036
+2014,"Business, Enterprise & Innovation Group",Pay,154497
+2014,"Business, Enterprise & Innovation Group",Pension,41531
+2014,Children and Youth Affairs Group,AinA,-22898
+2014,Children and Youth Affairs Group,Capital,47259
+2014,Children and Youth Affairs Group,Non Pay,744252
+2014,Children and Youth Affairs Group,Pay,204199
+2014,Children and Youth Affairs Group,Pension,3435
+2014,Defence Group,AinA,-50848
+2014,Defence Group,Capital,9425
+2014,Defence Group,Non Pay,198676
+2014,Defence Group,Pay,464968
+2014,Defence Group,Pension,225565
+2014,Education & Skills Group,AinA,-905834
+2014,Education & Skills Group,Capital,557139
+2014,Education & Skills Group,Non Pay,1998182
+2014,Education & Skills Group,Pay,5121201
+2014,Education & Skills Group,Pension,1170466
+2014,Employment Affairs & Social Protection Group,AinA,-7966607
+2014,Employment Affairs & Social Protection Group,Capital,17611
+2014,Employment Affairs & Social Protection Group,Non Pay,19464332
+2014,Employment Affairs & Social Protection Group,Pay,302864
+2014,Employment Affairs & Social Protection Group,Pension,509
+2014,"Environment, Climate and Communications Group",AinA,-230796
+2014,"Environment, Climate and Communications Group",Capital,113074
+2014,"Environment, Climate and Communications Group",Non Pay,275492
+2014,"Environment, Climate and Communications Group",Pay,33599
+2014,"Environment, Climate and Communications Group",Pension,2578
+2014,Finance Group,AinA,-86140
+2014,Finance Group,Capital,3429
+2014,Finance Group,Non Pay,104719
+2014,Finance Group,Pay,312779
+2014,Foreign Affairs Group,AinA,-49303
+2014,Foreign Affairs Group,Capital,5468
+2014,Foreign Affairs Group,Non Pay,582618
+2014,Foreign Affairs Group,Pay,88980
+2014,Health Group,AinA,-1341887
+2014,Health Group,Capital,383424
+2014,Health Group,Non Pay,6691035
+2014,Health Group,Pay,5981557
+2014,Health Group,Pension,681663
+2014,"Housing, Local Government & Heritage Group",AinA,-85607
+2014,"Housing, Local Government & Heritage Group",Capital,464968
+2014,"Housing, Local Government & Heritage Group",Non Pay,377466
+2014,"Housing, Local Government & Heritage Group",Pay,69179
+2014,"Housing, Local Government & Heritage Group",Pension,4507
+2014,Justice Group,AinA,-256285
+2014,Justice Group,Capital,77530
+2014,Justice Group,Non Pay,522138
+2014,Justice Group,Pay,1365257
+2014,Justice Group,Pension,308868
+2014,Public Expenditure and Reform Group,AinA,-143680
+2014,Public Expenditure and Reform Group,Capital,120740
+2014,Public Expenditure and Reform Group,Non Pay,211945
+2014,Public Expenditure and Reform Group,Pay,145884
+2014,Public Expenditure and Reform Group,Pension,473818
+2014,Taoiseach's Group,AinA,-6216
+2014,Taoiseach's Group,Non Pay,58084
+2014,Taoiseach's Group,Pay,83920
+2014,Taoiseach's Group,Pension,56
+2014,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-9135
+2014,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,58253
+2014,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,128207
+2014,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,74476
+2014,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,6725
+2014,Transport Group,AinA,-390277
+2014,Transport Group,Capital,1113452
+2014,Transport Group,Non Pay,602289
+2014,Transport Group,Pay,70490
+2014,Transport Group,Pension,12643
+2015,"Agriculture, Food and the Marine Group",AinA,-438683
+2015,"Agriculture, Food and the Marine Group",Capital,193799
+2015,"Agriculture, Food and the Marine Group",Non Pay,785361
+2015,"Agriculture, Food and the Marine Group",Pay,238989
+2015,"Agriculture, Food and the Marine Group",Pension,46491
+2015,"Business, Enterprise & Innovation Group",AinA,-51925
+2015,"Business, Enterprise & Innovation Group",Capital,528380
+2015,"Business, Enterprise & Innovation Group",Non Pay,85204
+2015,"Business, Enterprise & Innovation Group",Pay,154727
+2015,"Business, Enterprise & Innovation Group",Pension,46534
+2015,Children and Youth Affairs Group,AinA,-24598
+2015,Children and Youth Affairs Group,Capital,26825
+2015,Children and Youth Affairs Group,Non Pay,741579
+2015,Children and Youth Affairs Group,Pay,255739
+2015,Children and Youth Affairs Group,Pension,5230
+2015,Defence Group,AinA,-50195
+2015,Defence Group,Capital,89418
+2015,Defence Group,Non Pay,122621
+2015,Defence Group,Pay,458624
+2015,Defence Group,Pension,227318
+2015,Education & Skills Group,AinA,-883026
+2015,Education & Skills Group,Capital,587367
+2015,Education & Skills Group,Non Pay,1998152
+2015,Education & Skills Group,Pay,5264280
+2015,Education & Skills Group,Pension,1211123
+2015,Employment Affairs & Social Protection Group,AinA,-8590661
+2015,Employment Affairs & Social Protection Group,Capital,27653
+2015,Employment Affairs & Social Protection Group,Non Pay,19569250
+2015,Employment Affairs & Social Protection Group,Pay,308320
+2015,Employment Affairs & Social Protection Group,Pension,639
+2015,"Environment, Climate and Communications Group",AinA,-235466
+2015,"Environment, Climate and Communications Group",Capital,84502
+2015,"Environment, Climate and Communications Group",Non Pay,278965
+2015,"Environment, Climate and Communications Group",Pay,33307
+2015,"Environment, Climate and Communications Group",Pension,3188
+2015,Finance Group,AinA,-90603
+2015,Finance Group,Capital,16960
+2015,Finance Group,Non Pay,107019
+2015,Finance Group,Pay,316445
+2015,Foreign Affairs Group,AinA,-53039
+2015,Foreign Affairs Group,Capital,3707
+2015,Foreign Affairs Group,Non Pay,588375
+2015,Foreign Affairs Group,Pay,91853
+2015,Health Group,AinA,-527975
+2015,Health Group,Capital,387392
+2015,Health Group,Non Pay,6275466
+2015,Health Group,Pay,6140404
+2015,Health Group,Pension,537486
+2015,"Housing, Local Government & Heritage Group",AinA,-45920
+2015,"Housing, Local Government & Heritage Group",Capital,450252
+2015,"Housing, Local Government & Heritage Group",Non Pay,716360
+2015,"Housing, Local Government & Heritage Group",Pay,73547
+2015,"Housing, Local Government & Heritage Group",Pension,3139
+2015,Justice Group,AinA,-258076
+2015,Justice Group,Capital,100699
+2015,Justice Group,Non Pay,530800
+2015,Justice Group,Pay,1398869
+2015,Justice Group,Pension,311629
+2015,Public Expenditure and Reform Group,AinA,-178802
+2015,Public Expenditure and Reform Group,Capital,120147
+2015,Public Expenditure and Reform Group,Non Pay,227852
+2015,Public Expenditure and Reform Group,Pay,157552
+2015,Public Expenditure and Reform Group,Pension,499511
+2015,Taoiseach's Group,AinA,-6776
+2015,Taoiseach's Group,Non Pay,69685
+2015,Taoiseach's Group,Pay,89366
+2015,Taoiseach's Group,Pension,3
+2015,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-6788
+2015,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,61335
+2015,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,132131
+2015,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,75611
+2015,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,7861
+2015,Transport Group,AinA,-405663
+2015,Transport Group,Capital,1051167
+2015,Transport Group,Non Pay,599432
+2015,Transport Group,Pay,69222
+2015,Transport Group,Pension,8812
+2016,"Agriculture, Food and the Marine Group",AinA,-453147
+2016,"Agriculture, Food and the Marine Group",Capital,170561
+2016,"Agriculture, Food and the Marine Group",Non Pay,805044
+2016,"Agriculture, Food and the Marine Group",Pay,233708
+2016,"Agriculture, Food and the Marine Group",Pension,47699
+2016,"Business, Enterprise & Innovation Group",AinA,-52680
+2016,"Business, Enterprise & Innovation Group",Capital,557355
+2016,"Business, Enterprise & Innovation Group",Non Pay,88331
+2016,"Business, Enterprise & Innovation Group",Pay,149276
+2016,"Business, Enterprise & Innovation Group",Pension,47997
+2016,Children and Youth Affairs Group,AinA,-22007
+2016,Children and Youth Affairs Group,Capital,26828
+2016,Children and Youth Affairs Group,Non Pay,794036
+2016,Children and Youth Affairs Group,Pay,260692
+2016,Children and Youth Affairs Group,Pension,6872
+2016,Defence Group,AinA,-46104
+2016,Defence Group,Capital,100746
+2016,Defence Group,Non Pay,115619
+2016,Defence Group,Pay,454493
+2016,Defence Group,Pension,234580
+2016,Education & Skills Group,AinA,-831847
+2016,Education & Skills Group,Capital,692192
+2016,Education & Skills Group,Non Pay,1956569
+2016,Education & Skills Group,Pay,5307767
+2016,Education & Skills Group,Pension,1201325
+2016,Employment Affairs & Social Protection Group,AinA,-8859664
+2016,Employment Affairs & Social Protection Group,Capital,13591
+2016,Employment Affairs & Social Protection Group,Non Pay,19486650
+2016,Employment Affairs & Social Protection Group,Pay,300639
+2016,Employment Affairs & Social Protection Group,Pension,1264
+2016,"Environment, Climate and Communications Group",AinA,-228535
+2016,"Environment, Climate and Communications Group",Capital,111622
+2016,"Environment, Climate and Communications Group",Non Pay,271151
+2016,"Environment, Climate and Communications Group",Pay,49684
+2016,"Environment, Climate and Communications Group",Pension,6438
+2016,Finance Group,AinA,-83527
+2016,Finance Group,Capital,21233
+2016,Finance Group,Non Pay,104699
+2016,Finance Group,Pay,314766
+2016,Foreign Affairs Group,AinA,-58421
+2016,Foreign Affairs Group,Capital,6573
+2016,Foreign Affairs Group,Non Pay,600277
+2016,Foreign Affairs Group,Pay,93396
+2016,Health Group,AinA,-460408
+2016,Health Group,Capital,417642
+2016,Health Group,Non Pay,6548067
+2016,Health Group,Pay,6534606
+2016,Health Group,Pension,606905
+2016,"Housing, Local Government & Heritage Group",AinA,-19863
+2016,"Housing, Local Government & Heritage Group",Capital,496030
+2016,"Housing, Local Government & Heritage Group",Non Pay,849751
+2016,"Housing, Local Government & Heritage Group",Pay,51282
+2016,"Housing, Local Government & Heritage Group",Pension,1963
+2016,Justice Group,AinA,-252136
+2016,Justice Group,Capital,152013
+2016,Justice Group,Non Pay,552611
+2016,Justice Group,Pay,1418523
+2016,Justice Group,Pension,319905
+2016,Public Expenditure and Reform Group,AinA,-200280
+2016,Public Expenditure and Reform Group,Capital,149361
+2016,Public Expenditure and Reform Group,Non Pay,205389
+2016,Public Expenditure and Reform Group,Pay,158217
+2016,Public Expenditure and Reform Group,Pension,499547
+2016,Taoiseach's Group,AinA,-4937
+2016,Taoiseach's Group,Non Pay,95219
+2016,Taoiseach's Group,Pay,91876
+2016,Taoiseach's Group,Pension,60
+2016,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-8620
+2016,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,121157
+2016,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,162389
+2016,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,76936
+2016,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,7668
+2016,Transport Group,AinA,-383627
+2016,Transport Group,Capital,1175389
+2016,Transport Group,Non Pay,569869
+2016,Transport Group,Pay,80563
+2016,Transport Group,Pension,10286
+2017,"Agriculture, Food and the Marine Group",AinA,-258905
+2017,"Agriculture, Food and the Marine Group",Capital,219310
+2017,"Agriculture, Food and the Marine Group",Non Pay,880946
+2017,"Agriculture, Food and the Marine Group",Pay,238862
+2017,"Agriculture, Food and the Marine Group",Pension,48638
+2017,"Business, Enterprise & Innovation Group",AinA,-52542
+2017,"Business, Enterprise & Innovation Group",Capital,546533
+2017,"Business, Enterprise & Innovation Group",Non Pay,110080
+2017,"Business, Enterprise & Innovation Group",Pay,145323
+2017,"Business, Enterprise & Innovation Group",Pension,48896
+2017,Children and Youth Affairs Group,AinA,-21024
+2017,Children and Youth Affairs Group,Capital,26656
+2017,Children and Youth Affairs Group,Non Pay,932364
+2017,Children and Youth Affairs Group,Pay,284264
+2017,Children and Youth Affairs Group,Pension,6700
+2017,Defence Group,AinA,-36089
+2017,Defence Group,Capital,95604
+2017,Defence Group,Non Pay,115517
+2017,Defence Group,Pay,469540
+2017,Defence Group,Pension,239910
+2017,Education & Skills Group,AinA,-823818
+2017,Education & Skills Group,Capital,691862
+2017,Education & Skills Group,Non Pay,1968248
+2017,Education & Skills Group,Pay,5687283
+2017,Education & Skills Group,Pension,1251184
+2017,Employment Affairs & Social Protection Group,AinA,-9205140
+2017,Employment Affairs & Social Protection Group,Capital,8146
+2017,Employment Affairs & Social Protection Group,Non Pay,19667357
+2017,Employment Affairs & Social Protection Group,Pay,298058
+2017,Employment Affairs & Social Protection Group,Pension,1299
+2017,"Environment, Climate and Communications Group",AinA,-232412
+2017,"Environment, Climate and Communications Group",Capital,162496
+2017,"Environment, Climate and Communications Group",Non Pay,279073
+2017,"Environment, Climate and Communications Group",Pay,54698
+2017,"Environment, Climate and Communications Group",Pension,6649
+2017,Finance Group,AinA,-78624
+2017,Finance Group,Capital,21750
+2017,Finance Group,Non Pay,114274
+2017,Finance Group,Pay,321869
+2017,Foreign Affairs Group,AinA,-64562
+2017,Foreign Affairs Group,Capital,12663
+2017,Foreign Affairs Group,Non Pay,594184
+2017,Foreign Affairs Group,Pay,99691
+2017,Health Group,AinA,-459376
+2017,Health Group,Capital,453683
+2017,Health Group,Non Pay,6796525
+2017,Health Group,Pay,6901133
+2017,Health Group,Pension,646975
+2017,"Housing, Local Government & Heritage Group",AinA,-64129
+2017,"Housing, Local Government & Heritage Group",Capital,792293
+2017,"Housing, Local Government & Heritage Group",Non Pay,1238978
+2017,"Housing, Local Government & Heritage Group",Pay,54184
+2017,"Housing, Local Government & Heritage Group",Pension,1703
+2017,Justice Group,AinA,-253647
+2017,Justice Group,Capital,170127
+2017,Justice Group,Non Pay,570438
+2017,Justice Group,Pay,1527282
+2017,Justice Group,Pension,327614
+2017,Public Expenditure and Reform Group,AinA,-245950
+2017,Public Expenditure and Reform Group,Capital,139925
+2017,Public Expenditure and Reform Group,Non Pay,220842
+2017,Public Expenditure and Reform Group,Pay,170791
+2017,Public Expenditure and Reform Group,Pension,535593
+2017,Rural & Community Development Group,AinA,-21662
+2017,Rural & Community Development Group,Capital,57997
+2017,Rural & Community Development Group,Non Pay,70065
+2017,Rural & Community Development Group,Pay,7905
+2017,Rural & Community Development Group,Pension,38
+2017,Taoiseach's Group,AinA,-4969
+2017,Taoiseach's Group,Non Pay,74232
+2017,Taoiseach's Group,Pay,93374
+2017,Taoiseach's Group,Pension,55
+2017,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-5468
+2017,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,63202
+2017,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,151445
+2017,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,77277
+2017,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,7682
+2017,Transport Group,AinA,-379243
+2017,Transport Group,Capital,1138836
+2017,Transport Group,Non Pay,585999
+2017,Transport Group,Pay,83277
+2017,Transport Group,Pension,10996
+2018,"Agriculture, Food and the Marine Group",AinA,-471783
+2018,"Agriculture, Food and the Marine Group",Capital,274060
+2018,"Agriculture, Food and the Marine Group",Non Pay,968964
+2018,"Agriculture, Food and the Marine Group",Pay,252886
+2018,"Agriculture, Food and the Marine Group",Pension,50343
+2018,"Business, Enterprise & Innovation Group",AinA,-57725
+2018,"Business, Enterprise & Innovation Group",Capital,527286
+2018,"Business, Enterprise & Innovation Group",Non Pay,102369
+2018,"Business, Enterprise & Innovation Group",Pay,158248
+2018,"Business, Enterprise & Innovation Group",Pension,49067
+2018,Children and Youth Affairs Group,AinA,-23946
+2018,Children and Youth Affairs Group,Capital,26319
+2018,Children and Youth Affairs Group,Non Pay,1044194
+2018,Children and Youth Affairs Group,Pay,305488
+2018,Children and Youth Affairs Group,Pension,10853
+2018,Defence Group,AinA,-36825
+2018,Defence Group,Capital,94723
+2018,Defence Group,Non Pay,134893
+2018,Defence Group,Pay,471921
+2018,Defence Group,Pension,242204
+2018,Education & Skills Group,AinA,-1002237
+2018,Education & Skills Group,Capital,741455
+2018,Education & Skills Group,Non Pay,2015930
+2018,Education & Skills Group,Pay,6128439
+2018,Education & Skills Group,Pension,1340196
+2018,Employment Affairs & Social Protection Group,AinA,-9583621
+2018,Employment Affairs & Social Protection Group,Capital,8311
+2018,Employment Affairs & Social Protection Group,Non Pay,20000988
+2018,Employment Affairs & Social Protection Group,Pay,300455
+2018,Employment Affairs & Social Protection Group,Pension,1105
+2018,"Environment, Climate and Communications Group",AinA,-237297
+2018,"Environment, Climate and Communications Group",Capital,192306
+2018,"Environment, Climate and Communications Group",Non Pay,290370
+2018,"Environment, Climate and Communications Group",Pay,61986
+2018,"Environment, Climate and Communications Group",Pension,7703
+2018,Finance Group,AinA,-80253
+2018,Finance Group,Capital,22562
+2018,Finance Group,Non Pay,120490
+2018,Finance Group,Pay,332359
+2018,Foreign Affairs Group,AinA,-66925
+2018,Foreign Affairs Group,Capital,12323
+2018,Foreign Affairs Group,Non Pay,623185
+2018,Foreign Affairs Group,Pay,107017
+2018,Health Group,AinA,-452348
+2018,Health Group,Capital,513170
+2018,Health Group,Non Pay,7299690
+2018,Health Group,Pay,7497326
+2018,Health Group,Pension,664603
+2018,"Housing, Local Government & Heritage Group",AinA,-72273
+2018,"Housing, Local Government & Heritage Group",Capital,1772826
+2018,"Housing, Local Government & Heritage Group",Non Pay,1556387
+2018,"Housing, Local Government & Heritage Group",Pay,94430
+2018,"Housing, Local Government & Heritage Group",Pension,1719
+2018,Justice Group,AinA,-275090
+2018,Justice Group,Capital,146805
+2018,Justice Group,Non Pay,620315
+2018,Justice Group,Pay,1576217
+2018,Justice Group,Pension,337686
+2018,Public Expenditure and Reform Group,AinA,-289891
+2018,Public Expenditure and Reform Group,Capital,190040
+2018,Public Expenditure and Reform Group,Non Pay,224124
+2018,Public Expenditure and Reform Group,Pay,188043
+2018,Public Expenditure and Reform Group,Pension,573729
+2018,Rural & Community Development Group,AinA,-26893
+2018,Rural & Community Development Group,Capital,95116
+2018,Rural & Community Development Group,Non Pay,131559
+2018,Rural & Community Development Group,Pay,10787
+2018,Rural & Community Development Group,Pension,21
+2018,Taoiseach's Group,AinA,-5171
+2018,Taoiseach's Group,Non Pay,73028
+2018,Taoiseach's Group,Pay,98508
+2018,Taoiseach's Group,Pension,59
+2018,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-5654
+2018,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,54130
+2018,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,157051
+2018,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,83157
+2018,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,7973
+2018,Transport Group,AinA,-26347
+2018,Transport Group,Capital,1324136
+2018,Transport Group,Non Pay,637242
+2018,Transport Group,Pay,89902
+2018,Transport Group,Pension,11645
+2019,"Agriculture, Food and the Marine Group",AinA,-388443
+2019,"Agriculture, Food and the Marine Group",Capital,276834
+2019,"Agriculture, Food and the Marine Group",Non Pay,1042989
+2019,"Agriculture, Food and the Marine Group",Pay,265877
+2019,"Agriculture, Food and the Marine Group",Pension,49421
+2019,"Business, Enterprise & Innovation Group",AinA,-566048
+2019,"Business, Enterprise & Innovation Group",Capital,604697
+2019,"Business, Enterprise & Innovation Group",Non Pay,486852
+2019,"Business, Enterprise & Innovation Group",Pay,293586
+2019,"Business, Enterprise & Innovation Group",Pension,51204
+2019,Children and Youth Affairs Group,AinA,-27064
+2019,Children and Youth Affairs Group,Capital,26299
+2019,Children and Youth Affairs Group,Non Pay,1161695
+2019,Children and Youth Affairs Group,Pay,317306
+2019,Children and Youth Affairs Group,Pension,12475
+2019,Defence Group,AinA,-37235
+2019,Defence Group,Capital,137775
+2019,Defence Group,Non Pay,122658
+2019,Defence Group,Pay,495774
+2019,Defence Group,Pension,250853
+2019,Education & Skills Group,AinA,-511021
+2019,Education & Skills Group,Capital,911310
+2019,Education & Skills Group,Non Pay,1791383
+2019,Education & Skills Group,Pay,6285088
+2019,Education & Skills Group,Pension,1385633
+2019,Employment Affairs & Social Protection Group,AinA,-10106952
+2019,Employment Affairs & Social Protection Group,Capital,7907
+2019,Employment Affairs & Social Protection Group,Non Pay,20446068
+2019,Employment Affairs & Social Protection Group,Pay,299738
+2019,Employment Affairs & Social Protection Group,Pension,1365
+2019,"Environment, Climate and Communications Group",AinA,-236493
+2019,"Environment, Climate and Communications Group",Capital,210551
+2019,"Environment, Climate and Communications Group",Non Pay,304767
+2019,"Environment, Climate and Communications Group",Pay,64881
+2019,"Environment, Climate and Communications Group",Pension,6971
+2019,Finance Group,AinA,-79686
+2019,Finance Group,Capital,26322
+2019,Finance Group,Non Pay,148129
+2019,Finance Group,Pay,350351
+2019,Foreign Affairs Group,AinA,-70399
+2019,Foreign Affairs Group,Capital,14221
+2019,Foreign Affairs Group,Non Pay,676170
+2019,Foreign Affairs Group,Pay,119594
+2019,Health Group,AinA,-463858
+2019,Health Group,Capital,689405
+2019,Health Group,Non Pay,8165665
+2019,Health Group,Pay,8066356
+2019,Health Group,Pension,537828
+2019,"Housing, Local Government & Heritage Group",AinA,-65356
+2019,"Housing, Local Government & Heritage Group",Capital,2151222
+2019,"Housing, Local Government & Heritage Group",Non Pay,1763349
+2019,"Housing, Local Government & Heritage Group",Pay,82923
+2019,"Housing, Local Government & Heritage Group",Pension,3561
+2019,Justice Group,AinA,-269826
+2019,Justice Group,Capital,167169
+2019,Justice Group,Non Pay,686144
+2019,Justice Group,Pay,1636848
+2019,Justice Group,Pension,344121
+2019,Public Expenditure and Reform Group,AinA,-373287
+2019,Public Expenditure and Reform Group,Capital,180179
+2019,Public Expenditure and Reform Group,Non Pay,234640
+2019,Public Expenditure and Reform Group,Pay,200238
+2019,Public Expenditure and Reform Group,Pension,598961
+2019,Rural & Community Development Group,AinA,-40305
+2019,Rural & Community Development Group,Capital,137863
+2019,Rural & Community Development Group,Non Pay,140757
+2019,Rural & Community Development Group,Pay,12042
+2019,Rural & Community Development Group,Pension,21
+2019,Taoiseach's Group,AinA,-5546
+2019,Taoiseach's Group,Non Pay,78315
+2019,Taoiseach's Group,Pay,104338
+2019,Taoiseach's Group,Pension,62
+2019,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",AinA,-5046
+2019,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Capital,70808
+2019,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Non Pay,169261
+2019,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pay,87258
+2019,"Tourism, Culture, Arts, Gaeltacht, Sport and Media Group",Pension,8016
+2019,Transport Group,AinA,-25791
+2019,Transport Group,Capital,1551660
+2019,Transport Group,Non Pay,637460
+2019,Transport Group,Pay,101217
+2019,Transport Group,Pension,10855
+2020,"Agriculture, Food And The Marine",AinA,-388488
+2020,"Agriculture, Food And The Marine",Capital,279845
+2020,"Agriculture, Food And The Marine",Non Pay,1062998
+2020,"Agriculture, Food And The Marine",Pay,281143
+2020,"Agriculture, Food And The Marine",Pension,51008
+2020,"Children, Equality, Disability, Integration And Youth",AinA,-35716
+2020,"Children, Equality, Disability, Integration And Youth",Capital,34701
+2020,"Children, Equality, Disability, Integration And Youth",Non Pay,1325028
+2020,"Children, Equality, Disability, Integration And Youth",Pay,348198
+2020,"Children, Equality, Disability, Integration And Youth",Pension,11217
+2020,Defence Group,AinA,-35196
+2020,Defence Group,Capital,158631
+2020,Defence Group,Non Pay,135067
+2020,Defence Group,Pay,487425
+2020,Defence Group,Pension,250903
+2020,Education,AinA,-354947
+2020,Education,Capital,900838
+2020,Education,Non Pay,937765
+2020,Education,Pay,5506179
+2020,Education,Pension,1250807
+2020,"Enterprise, Trade And Employment",AinA,-49781
+2020,"Enterprise, Trade And Employment",Capital,1431421
+2020,"Enterprise, Trade And Employment",Non Pay,113060
+2020,"Enterprise, Trade And Employment",Pay,169349
+2020,"Enterprise, Trade And Employment",Pension,50848
+2020,"Environment, Climate And Communications",AinA,-13120
+2020,"Environment, Climate And Communications",Capital,306103
+2020,"Environment, Climate And Communications",Non Pay,47556
+2020,"Environment, Climate And Communications",Pay,44012
+2020,"Environment, Climate And Communications",Pension,7760
+2020,Finance Group,AinA,-67709
+2020,Finance Group,Capital,28558
+2020,Finance Group,Non Pay,129193
+2020,Finance Group,Pay,362775
+2020,Foreign Affairs Group,AinA,-39310
+2020,Foreign Affairs Group,Capital,10737
+2020,Foreign Affairs Group,Non Pay,668400
+2020,Foreign Affairs Group,Pay,123478
+2020,"Further & Higher Education, Research, Innovation & Science",AinA,-829483
+2020,"Further & Higher Education, Research, Innovation & Science",Capital,174159
+2020,"Further & Higher Education, Research, Innovation & Science",Non Pay,1535866
+2020,"Further & Higher Education, Research, Innovation & Science",Pay,1342813
+2020,"Further & Higher Education, Research, Innovation & Science",Pension,197475
+2020,Health Group,AinA,-487723
+2020,Health Group,Capital,1035831
+2020,Health Group,Non Pay,10301287
+2020,Health Group,Pay,8953954
+2020,Health Group,Pension,518917
+2020,"Housing, Local Government & Heritage Group",AinA,-56820
+2020,"Housing, Local Government & Heritage Group",Capital,2198777
+2020,"Housing, Local Government & Heritage Group",Non Pay,2953943
+2020,"Housing, Local Government & Heritage Group",Pay,151876
+2020,"Housing, Local Government & Heritage Group",Pension,9347
+2020,Justice Group,AinA,-233109
+2020,Justice Group,Capital,239755
+2020,Justice Group,Non Pay,559976
+2020,Justice Group,Pay,1743009
+2020,Justice Group,Pension,354822
+2020,Public Expenditure And Reform Group,AinA,-389509
+2020,Public Expenditure And Reform Group,Capital,200322
+2020,Public Expenditure And Reform Group,Non Pay,240813
+2020,Public Expenditure And Reform Group,Pay,209996
+2020,Public Expenditure And Reform Group,Pension,629308
+2020,Rural & Community Development,AinA,-84677
+2020,Rural & Community Development,Capital,154466
+2020,Rural & Community Development,Non Pay,191541
+2020,Rural & Community Development,Pay,13374
+2020,Rural & Community Development,Pension,37
+2020,Social Protection,AinA,-14186086
+2020,Social Protection,Capital,9238
+2020,Social Protection,Non Pay,30142589
+2020,Social Protection,Pay,303757
+2020,Social Protection,Pension,1321
+2020,Taoiseach's Group,AinA,-4323
+2020,Taoiseach's Group,Non Pay,96561
+2020,Taoiseach's Group,Pay,113064
+2020,Taoiseach's Group,Pension,64
+2020,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",AinA,-234462
+2020,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Capital,151693
+2020,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Non Pay,709437
+2020,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pay,96911
+2020,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pension,14022
+2020,Transport,AinA,-17800
+2020,Transport,Capital,1786515
+2020,Transport,Non Pay,819904
+2020,Transport,Pay,70593
+2020,Transport,Pension,2575
+2021,"Agriculture, Food And The Marine",AinA,-386665
+2021,"Agriculture, Food And The Marine",Capital,260395
+2021,"Agriculture, Food And The Marine",Non Pay,1078352
+2021,"Agriculture, Food And The Marine",Pay,303568
+2021,"Agriculture, Food And The Marine",Pension,50403
+2021,"Children, Equality, Disability, Integration And Youth",AinA,-39251
+2021,"Children, Equality, Disability, Integration And Youth",Capital,30095
+2021,"Children, Equality, Disability, Integration And Youth",Non Pay,1436657
+2021,"Children, Equality, Disability, Integration And Youth",Pay,347842
+2021,"Children, Equality, Disability, Integration And Youth",Pension,16447
+2021,Defence Group,AinA,-35440
+2021,Defence Group,Capital,130151
+2021,Defence Group,Non Pay,148149
+2021,Defence Group,Pay,508311
+2021,Defence Group,Pension,259697
+2021,Education,AinA,-380141
+2021,Education,Capital,989214
+2021,Education,Non Pay,1108906
+2021,Education,Pay,5854147
+2021,Education,Pension,1310741
+2021,"Enterprise, Trade And Employment",AinA,-69051
+2021,"Enterprise, Trade And Employment",Capital,696980
+2021,"Enterprise, Trade And Employment",Non Pay,100936
+2021,"Enterprise, Trade And Employment",Pay,174788
+2021,"Enterprise, Trade And Employment",Pension,54373
+2021,"Environment, Climate And Communications",AinA,-12286
+2021,"Environment, Climate And Communications",Capital,530923
+2021,"Environment, Climate And Communications",Non Pay,53491
+2021,"Environment, Climate And Communications",Pay,70991
+2021,"Environment, Climate And Communications",Pension,8596
+2021,Finance Group,AinA,-66275
+2021,Finance Group,Capital,28014
+2021,Finance Group,Non Pay,138152
+2021,Finance Group,Pay,376286
+2021,Foreign Affairs Group,AinA,-52210
+2021,Foreign Affairs Group,Capital,7861
+2021,Foreign Affairs Group,Non Pay,696741
+2021,Foreign Affairs Group,Pay,130021
+2021,"Further & Higher Education, Research, Innovation & Science",AinA,-723162
+2021,"Further & Higher Education, Research, Innovation & Science",Capital,478786
+2021,"Further & Higher Education, Research, Innovation & Science",Non Pay,1447865
+2021,"Further & Higher Education, Research, Innovation & Science",Pay,1321985
+2021,"Further & Higher Education, Research, Innovation & Science",Pension,353388
+2021,Health Group,AinA,-481780
+2021,Health Group,Capital,1003720
+2021,Health Group,Non Pay,11306385
+2021,Health Group,Pay,8853834
+2021,Health Group,Pension,584745
+2021,"Housing, Local Government & Heritage Group",AinA,-67689
+2021,"Housing, Local Government & Heritage Group",Capital,2254115
+2021,"Housing, Local Government & Heritage Group",Non Pay,2754941
+2021,"Housing, Local Government & Heritage Group",Pay,166822
+2021,"Housing, Local Government & Heritage Group",Pension,10384
+2021,Justice Group,AinA,-250678
+2021,Justice Group,Capital,271171
+2021,Justice Group,Non Pay,593302
+2021,Justice Group,Pay,1789268
+2021,Justice Group,Pension,378381
+2021,"Public Expenditure, National Development Plan Delivery And Reform Group",AinA,-456819
+2021,"Public Expenditure, National Development Plan Delivery And Reform Group",Capital,204502
+2021,"Public Expenditure, National Development Plan Delivery And Reform Group",Non Pay,254652
+2021,"Public Expenditure, National Development Plan Delivery And Reform Group",Pay,216016
+2021,"Public Expenditure, National Development Plan Delivery And Reform Group",Pension,699642
+2021,Rural & Community Development,AinA,-81580
+2021,Rural & Community Development,Capital,163919
+2021,Rural & Community Development,Non Pay,166035
+2021,Rural & Community Development,Pay,14474
+2021,Rural & Community Development,Pension,22
+2021,Social Protection,AinA,-12551852
+2021,Social Protection,Capital,14664
+2021,Social Protection,Non Pay,29891409
+2021,Social Protection,Pay,315297
+2021,Social Protection,Pension,50020
+2021,Taoiseach's Group,AinA,-5332
+2021,Taoiseach's Group,Non Pay,87736
+2021,Taoiseach's Group,Pay,119706
+2021,Taoiseach's Group,Pension,323
+2021,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",AinA,-234822
+2021,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Capital,141223
+2021,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Non Pay,825066
+2021,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pay,105452
+2021,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pension,15151
+2021,Transport,AinA,-35956
+2021,Transport,Capital,2460560
+2021,Transport,Non Pay,922459
+2021,Transport,Pay,74810
+2021,Transport,Pension,2323
+2022,"Agriculture, Food And The Marine",AinA,-408796
+2022,"Agriculture, Food And The Marine",Capital,281766
+2022,"Agriculture, Food And The Marine",Non Pay,1236662
+2022,"Agriculture, Food And The Marine",Pay,323354
+2022,"Agriculture, Food And The Marine",Pension,51627
+2022,"Children, Equality, Disability, Integration And Youth",AinA,-35156
+2022,"Children, Equality, Disability, Integration And Youth",Capital,59904
+2022,"Children, Equality, Disability, Integration And Youth",Non Pay,2279050
+2022,"Children, Equality, Disability, Integration And Youth",Pay,380230
+2022,"Children, Equality, Disability, Integration And Youth",Pension,18393
+2022,Defence Group,AinA,-38723
+2022,Defence Group,Capital,143500
+2022,Defence Group,Non Pay,176839
+2022,Defence Group,Pay,515737
+2022,Defence Group,Pension,278199
+2022,Education,AinA,-408847
+2022,Education,Capital,1119945
+2022,Education,Non Pay,1294732
+2022,Education,Pay,6354923
+2022,Education,Pension,1406693
+2022,"Enterprise, Trade And Employment",AinA,-78577
+2022,"Enterprise, Trade And Employment",Capital,523204
+2022,"Enterprise, Trade And Employment",Non Pay,116958
+2022,"Enterprise, Trade And Employment",Pay,187125
+2022,"Enterprise, Trade And Employment",Pension,57387
+2022,"Environment, Climate And Communications",AinA,-7398
+2022,"Environment, Climate And Communications",Capital,586582
+2022,"Environment, Climate And Communications",Non Pay,1686012
+2022,"Environment, Climate And Communications",Pay,84517
+2022,"Environment, Climate And Communications",Pension,8513
+2022,Finance Group,AinA,-72917
+2022,Finance Group,Capital,21002
+2022,Finance Group,Non Pay,140972
+2022,Finance Group,Pay,388978
+2022,Foreign Affairs Group,AinA,-80548
+2022,Foreign Affairs Group,Capital,15151
+2022,Foreign Affairs Group,Non Pay,862357
+2022,Foreign Affairs Group,Pay,150693
+2022,"Further & Higher Education, Research, Innovation & Science",AinA,-773694
+2022,"Further & Higher Education, Research, Innovation & Science",Capital,532997
+2022,"Further & Higher Education, Research, Innovation & Science",Non Pay,1671866
+2022,"Further & Higher Education, Research, Innovation & Science",Pay,1379753
+2022,"Further & Higher Education, Research, Innovation & Science",Pension,380346
+2022,Health Group,AinA,-458409
+2022,Health Group,Capital,1263943
+2022,Health Group,Non Pay,11910713
+2022,Health Group,Pay,9755997
+2022,Health Group,Pension,734099
+2022,"Housing, Local Government & Heritage Group",AinA,-72562
+2022,"Housing, Local Government & Heritage Group",Capital,2888183
+2022,"Housing, Local Government & Heritage Group",Non Pay,2597255
+2022,"Housing, Local Government & Heritage Group",Pay,181954
+2022,"Housing, Local Government & Heritage Group",Pension,12347
+2022,Justice Group,AinA,-281283
+2022,Justice Group,Capital,300386
+2022,Justice Group,Non Pay,648884
+2022,Justice Group,Pay,1897704
+2022,Justice Group,Pension,404530
+2022,"Public Expenditure, National Development Plan Delivery And Reform Group",AinA,-555795
+2022,"Public Expenditure, National Development Plan Delivery And Reform Group",Capital,249957
+2022,"Public Expenditure, National Development Plan Delivery And Reform Group",Non Pay,273716
+2022,"Public Expenditure, National Development Plan Delivery And Reform Group",Pay,232674
+2022,"Public Expenditure, National Development Plan Delivery And Reform Group",Pension,763530
+2022,Rural & Community Development,AinA,-55667
+2022,Rural & Community Development,Capital,186972
+2022,Rural & Community Development,Non Pay,186676
+2022,Rural & Community Development,Pay,15570
+2022,Rural & Community Development,Pension,24
+2022,Social Protection,AinA,-12164708
+2022,Social Protection,Capital,14511
+2022,Social Protection,Non Pay,24279181
+2022,Social Protection,Pay,334243
+2022,Social Protection,Pension,1450
+2022,Taoiseach's Group,AinA,-5963
+2022,Taoiseach's Group,Non Pay,99962
+2022,Taoiseach's Group,Pay,154927
+2022,Taoiseach's Group,Pension,143
+2022,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",AinA,-237455
+2022,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Capital,188605
+2022,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Non Pay,898555
+2022,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pay,124485
+2022,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pension,16140
+2022,Transport,AinA,-20847
+2022,Transport,Capital,2564961
+2022,Transport,Non Pay,878623
+2022,Transport,Pay,84780
+2022,Transport,Pension,2726
+2023,"Agriculture, Food And The Marine",AinA,-245394
+2023,"Agriculture, Food And The Marine",Capital,415643
+2023,"Agriculture, Food And The Marine",Non Pay,1303616
+2023,"Agriculture, Food And The Marine",Pay,344473
+2023,"Agriculture, Food And The Marine",Pension,53710
+2023,"Children, Equality, Disability, Integration And Youth",AinA,-31323
+2023,"Children, Equality, Disability, Integration And Youth",Capital,215015
+2023,"Children, Equality, Disability, Integration And Youth",Non Pay,5512836
+2023,"Children, Equality, Disability, Integration And Youth",Pay,1401904
+2023,"Children, Equality, Disability, Integration And Youth",Pension,23629
+2023,Defence Group,AinA,-39023
+2023,Defence Group,Capital,208505
+2023,Defence Group,Non Pay,189043
+2023,Defence Group,Pay,508969
+2023,Defence Group,Pension,290838
+2023,Education,AinA,-408779
+2023,Education,Capital,1263522
+2023,Education,Non Pay,1294568
+2023,Education,Pay,6775012
+2023,Education,Pension,1475720
+2023,"Enterprise, Trade And Employment",AinA,-78631
+2023,"Enterprise, Trade And Employment",Capital,529823
+2023,"Enterprise, Trade And Employment",Non Pay,276999
+2023,"Enterprise, Trade And Employment",Pay,202662
+2023,"Enterprise, Trade And Employment",Pension,56289
+2023,"Environment, Climate And Communications",AinA,-17762
+2023,"Environment, Climate And Communications",Capital,861170
+2023,"Environment, Climate And Communications",Non Pay,996335
+2023,"Environment, Climate And Communications",Pay,101385
+2023,"Environment, Climate And Communications",Pension,8882
+2023,Finance Group,AinA,-71167
+2023,Finance Group,Capital,75509
+2023,Finance Group,Non Pay,155785
+2023,Finance Group,Pay,414546
+2023,Foreign Affairs Group,AinA,-76284
+2023,Foreign Affairs Group,Capital,33612
+2023,Foreign Affairs Group,Non Pay,934004
+2023,Foreign Affairs Group,Pay,161678
+2023,"Further & Higher Education, Research, Innovation & Science",AinA,-1005378
+2023,"Further & Higher Education, Research, Innovation & Science",Capital,610303
+2023,"Further & Higher Education, Research, Innovation & Science",Non Pay,1607275
+2023,"Further & Higher Education, Research, Innovation & Science",Pay,1684082
+2023,"Further & Higher Education, Research, Innovation & Science",Pension,330114
+2023,Health Group,AinA,-446374
+2023,Health Group,Capital,1112852
+2023,Health Group,Non Pay,10680993
+2023,Health Group,Pay,9729629
+2023,Health Group,Pension,795874
+2023,"Housing, Local Government & Heritage Group",AinA,-79390
+2023,"Housing, Local Government & Heritage Group",Capital,3682258
+2023,"Housing, Local Government & Heritage Group",Non Pay,2834450
+2023,"Housing, Local Government & Heritage Group",Pay,219427
+2023,"Housing, Local Government & Heritage Group",Pension,7125
+2023,Justice Group,AinA,-314929
+2023,Justice Group,Capital,300924
+2023,Justice Group,Non Pay,722574
+2023,Justice Group,Pay,2052578
+2023,Justice Group,Pension,427130
+2023,"Public Expenditure, National Development Plan Delivery And Reform Group",AinA,-658927
+2023,"Public Expenditure, National Development Plan Delivery And Reform Group",Capital,335308
+2023,"Public Expenditure, National Development Plan Delivery And Reform Group",Non Pay,301853
+2023,"Public Expenditure, National Development Plan Delivery And Reform Group",Pay,254848
+2023,"Public Expenditure, National Development Plan Delivery And Reform Group",Pension,815762
+2023,Rural & Community Development,AinA,-52136
+2023,Rural & Community Development,Capital,227688
+2023,Rural & Community Development,Non Pay,187179
+2023,Rural & Community Development,Pay,16991
+2023,Rural & Community Development,Pension,35
+2023,Social Protection,AinA,-12434333
+2023,Social Protection,Capital,13208
+2023,Social Protection,Non Pay,24558600
+2023,Social Protection,Pay,348778
+2023,Social Protection,Pension,1422
+2023,Taoiseach's Group,AinA,-5792
+2023,Taoiseach's Group,Non Pay,100384
+2023,Taoiseach's Group,Pay,141380
+2023,Taoiseach's Group,Pension,158
+2023,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",AinA,-218153
+2023,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Capital,192788
+2023,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Non Pay,759944
+2023,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pay,140930
+2023,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pension,16774
+2023,Transport,AinA,-22801
+2023,Transport,Capital,2613662
+2023,Transport,Non Pay,853403
+2023,Transport,Pay,94651
+2023,Transport,Pension,2896
+2024,"Agriculture, Food And The Marine",AinA,-476437
+2024,"Agriculture, Food And The Marine",Capital,284062
+2024,"Agriculture, Food And The Marine",Non Pay,1417697
+2024,"Agriculture, Food And The Marine",Pay,366348
+2024,"Agriculture, Food And The Marine",Pension,55730
+2024,"Children, Equality, Disability, Integration And Youth",AinA,-31043
+2024,"Children, Equality, Disability, Integration And Youth",Capital,122714
+2024,"Children, Equality, Disability, Integration And Youth",Non Pay,6142141
+2024,"Children, Equality, Disability, Integration And Youth",Pay,1584590
+2024,"Children, Equality, Disability, Integration And Youth",Pension,25652
+2024,Defence Group,AinA,-37505
+2024,Defence Group,Capital,187631
+2024,Defence Group,Non Pay,216008
+2024,Defence Group,Pay,528507
+2024,Defence Group,Pension,304102
+2024,Education,AinA,-506473
+2024,Education,Capital,1456781
+2024,Education,Non Pay,1468107
+2024,Education,Pay,7420808
+2024,Education,Pension,1562092
+2024,"Enterprise, Trade And Employment",AinA,-91803
+2024,"Enterprise, Trade And Employment",Capital,997063
+2024,"Enterprise, Trade And Employment",Non Pay,122320
+2024,"Enterprise, Trade And Employment",Pay,217458
+2024,"Enterprise, Trade And Employment",Pension,60642
+2024,"Environment, Climate And Communications",AinA,-10530
+2024,"Environment, Climate And Communications",Capital,1004826
+2024,"Environment, Climate And Communications",Non Pay,597658
+2024,"Environment, Climate And Communications",Pay,122479
+2024,"Environment, Climate And Communications",Pension,8849
+2024,Finance Group,AinA,-81341
+2024,Finance Group,Capital,28453
+2024,Finance Group,Non Pay,178503
+2024,Finance Group,Pay,438987
+2024,Foreign Affairs Group,AinA,-87005
+2024,Foreign Affairs Group,Capital,34571
+2024,Foreign Affairs Group,Non Pay,989322
+2024,Foreign Affairs Group,Pay,179172
+2024,"Further & Higher Education, Research, Innovation & Science",AinA,-1085524
+2024,"Further & Higher Education, Research, Innovation & Science",Capital,673626
+2024,"Further & Higher Education, Research, Innovation & Science",Non Pay,1689581
+2024,"Further & Higher Education, Research, Innovation & Science",Pay,1909659
+2024,"Further & Higher Education, Research, Innovation & Science",Pension,297046
+2024,Health Group,AinA,-449414
+2024,Health Group,Capital,1309234
+2024,Health Group,Non Pay,11720605
+2024,Health Group,Pay,10779942
+2024,Health Group,Pension,834638
+2024,"Housing, Local Government & Heritage Group",AinA,-78185
+2024,"Housing, Local Government & Heritage Group",Capital,5053132
+2024,"Housing, Local Government & Heritage Group",Non Pay,3136310
+2024,"Housing, Local Government & Heritage Group",Pay,246184
+2024,"Housing, Local Government & Heritage Group",Pension,6967
+2024,Justice Group,AinA,-342241
+2024,Justice Group,Capital,281297
+2024,Justice Group,Non Pay,854824
+2024,Justice Group,Pay,2212038
+2024,Justice Group,Pension,436822
+2024,"Public Expenditure, National Development Plan Delivery And Reform Group",AinA,-772440
+2024,"Public Expenditure, National Development Plan Delivery And Reform Group",Capital,343433
+2024,"Public Expenditure, National Development Plan Delivery And Reform Group",Non Pay,319476
+2024,"Public Expenditure, National Development Plan Delivery And Reform Group",Pay,281301
+2024,"Public Expenditure, National Development Plan Delivery And Reform Group",Pension,873173
+2024,Rural & Community Development,AinA,-41252
+2024,Rural & Community Development,Capital,236147
+2024,Rural & Community Development,Non Pay,203719
+2024,Rural & Community Development,Pay,18967
+2024,Rural & Community Development,Pension,92
+2024,Social Protection,AinA,-13637218
+2024,Social Protection,Capital,12276
+2024,Social Protection,Non Pay,26595182
+2024,Social Protection,Pay,375963
+2024,Social Protection,Pension,1713
+2024,Taoiseach's Group,AinA,-6456
+2024,Taoiseach's Group,Non Pay,106568
+2024,Taoiseach's Group,Pay,156896
+2024,Taoiseach's Group,Pension,150
+2024,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",AinA,-210891
+2024,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Capital,217050
+2024,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Non Pay,778869
+2024,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pay,151764
+2024,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pension,17858
+2024,Transport,AinA,-22474
+2024,Transport,Capital,2675405
+2024,Transport,Non Pay,920546
+2024,Transport,Pay,104066
+2024,Transport,Pension,3063
+2025,"Agriculture, Food And The Marine",AinA,-418321
+2025,"Agriculture, Food And The Marine",Capital,300674
+2025,"Agriculture, Food And The Marine",Non Pay,1439590
+2025,"Agriculture, Food And The Marine",Pay,390573
+2025,"Agriculture, Food And The Marine",Pension,57960
+2025,"Children, Equality, Disability, Integration And Youth",AinA,-27867
+2025,"Children, Equality, Disability, Integration And Youth",Capital,66574
+2025,"Children, Equality, Disability, Integration And Youth",Non Pay,4387606
+2025,"Children, Equality, Disability, Integration And Youth",Pay,1822801
+2025,"Children, Equality, Disability, Integration And Youth",Pension,29490
+2025,Defence Group,AinA,-33068
+2025,Defence Group,Capital,233844
+2025,Defence Group,Non Pay,254464
+2025,Defence Group,Pay,550805
+2025,Defence Group,Pension,307992
+2025,Education,AinA,-449003
+2025,Education,Capital,1592169
+2025,Education,Non Pay,1525612
+2025,Education,Pay,7974008
+2025,Education,Pension,1640560
+2025,"Enterprise, Trade And Employment",AinA,-88899
+2025,"Enterprise, Trade And Employment",Capital,661341
+2025,"Enterprise, Trade And Employment",Non Pay,221241
+2025,"Enterprise, Trade And Employment",Pay,286758
+2025,"Enterprise, Trade And Employment",Pension,73892
+2025,"Environment, Climate And Communications",AinA,-6776
+2025,"Environment, Climate And Communications",Capital,626752
+2025,"Environment, Climate And Communications",Non Pay,70394
+2025,"Environment, Climate And Communications",Pay,124441
+2025,"Environment, Climate And Communications",Pension,10288
+2025,Finance Group,AinA,-78498
+2025,Finance Group,Capital,35014
+2025,Finance Group,Non Pay,194168
+2025,Finance Group,Pay,466199
+2025,Finance Group,Pension,350
+2025,Foreign Affairs Group,AinA,-79392
+2025,Foreign Affairs Group,Capital,48174
+2025,Foreign Affairs Group,Non Pay,1212661
+2025,Foreign Affairs Group,Pay,199553
+2025,"Further & Higher Education, Research, Innovation & Science",AinA,-1127031
+2025,"Further & Higher Education, Research, Innovation & Science",Capital,689705
+2025,"Further & Higher Education, Research, Innovation & Science",Non Pay,1634909
+2025,"Further & Higher Education, Research, Innovation & Science",Pay,2019215
+2025,"Further & Higher Education, Research, Innovation & Science",Pension,342690
+2025,Health Group,AinA,-449669
+2025,Health Group,Capital,1415597
+2025,Health Group,Non Pay,12349870
+2025,Health Group,Pay,11385874
+2025,Health Group,Pension,882891
+2025,"Housing, Local Government & Heritage Group",AinA,-89022
+2025,"Housing, Local Government & Heritage Group",Capital,5944545
+2025,"Housing, Local Government & Heritage Group",Non Pay,3406149
+2025,"Housing, Local Government & Heritage Group",Pay,324086
+2025,"Housing, Local Government & Heritage Group",Pension,8797
+2025,Justice Group,AinA,-351134
+2025,Justice Group,Capital,472271
+2025,Justice Group,Non Pay,2906779
+2025,Justice Group,Pay,2379691
+2025,Justice Group,Pension,453931
+2025,"Public Expenditure, National Development Plan Delivery And Reform Group",AinA,-866277
+2025,"Public Expenditure, National Development Plan Delivery And Reform Group",Capital,384576
+2025,"Public Expenditure, National Development Plan Delivery And Reform Group",Non Pay,322052
+2025,"Public Expenditure, National Development Plan Delivery And Reform Group",Pay,306061
+2025,"Public Expenditure, National Development Plan Delivery And Reform Group",Pension,914415
+2025,Rural & Community Development,AinA,-63234
+2025,Rural & Community Development,Capital,232287
+2025,Rural & Community Development,Non Pay,267313
+2025,Rural & Community Development,Pay,41188
+2025,Rural & Community Development,Pension,5058
+2025,Social Protection,AinA,-14119625
+2025,Social Protection,Capital,15681
+2025,Social Protection,Non Pay,26980400
+2025,Social Protection,Pay,396192
+2025,Social Protection,Pension,1528
+2025,Taoiseach's Group,AinA,-8007
+2025,Taoiseach's Group,Non Pay,117291
+2025,Taoiseach's Group,Pay,172755
+2025,Taoiseach's Group,Pension,267
+2025,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",AinA,-224296
+2025,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Capital,648104
+2025,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Non Pay,662821
+2025,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pay,102816
+2025,"Tourism, Culture, Arts, Gaeltacht, Sport And Media Group",Pension,4278
+2025,Transport,AinA,-88474
+2025,Transport,Capital,2924999
+2025,Transport,Non Pay,1103164
+2025,Transport,Pay,118404
+2025,Transport,Pension,3058
+2026,"Agriculture, Food And The Marine",AinA,-499131
+2026,"Agriculture, Food And The Marine",Capital,336571
+2026,"Agriculture, Food And The Marine",Non Pay,1501819
+2026,"Agriculture, Food And The Marine",Pay,416728
+2026,"Agriculture, Food And The Marine",Pension,61848
+2026,"Children, Disability And Equality Group",AinA,-26063
+2026,"Children, Disability And Equality Group",Capital,138000
+2026,"Children, Disability And Equality Group",Non Pay,4723469
+2026,"Children, Disability And Equality Group",Pay,2173842
+2026,"Children, Disability And Equality Group",Pension,33292
+2026,"Climate, Energy And The Environment",AinA,-6755
+2026,"Climate, Energy And The Environment",Capital,834850
+2026,"Climate, Energy And The Environment",Non Pay,85062
+2026,"Climate, Energy And The Environment",Pay,136908
+2026,"Climate, Energy And The Environment",Pension,11054
+2026,"Culture, Communications And Sport",AinA,-223768
+2026,"Culture, Communications And Sport",Capital,724880
+2026,"Culture, Communications And Sport",Non Pay,704385
+2026,"Culture, Communications And Sport",Pay,118548
+2026,"Culture, Communications And Sport",Pension,2962
+2026,Defence Group,AinA,-25191
+2026,Defence Group,Capital,300000
+2026,Defence Group,Non Pay,276873
+2026,Defence Group,Pay,597835
+2026,Defence Group,Pension,317027
+2026,Education And Youth,AinA,-459100
+2026,Education And Youth,Capital,1659491
+2026,Education And Youth,Non Pay,1616553
+2026,Education And Youth,Pay,8431188
+2026,Education And Youth,Pension,1748020
+2026,"Enterprise, Tourism And Employment",AinA,-83000
+2026,"Enterprise, Tourism And Employment",Capital,762244
+2026,"Enterprise, Tourism And Employment",Non Pay,235992
+2026,"Enterprise, Tourism And Employment",Pay,312912
+2026,"Enterprise, Tourism And Employment",Pension,80117
+2026,Finance Group,AinA,-72429
+2026,Finance Group,Capital,24000
+2026,Finance Group,Non Pay,203348
+2026,Finance Group,Pay,529863
+2026,Finance Group,Pension,550
+2026,Foreign Affairs And Trade Group,AinA,-71200
+2026,Foreign Affairs And Trade Group,Capital,40000
+2026,Foreign Affairs And Trade Group,Non Pay,1080458
+2026,Foreign Affairs And Trade Group,Pay,229968
+2026,"Further & Higher Education, Research, Innovation & Science",AinA,-1246391
+2026,"Further & Higher Education, Research, Innovation & Science",Capital,841106
+2026,"Further & Higher Education, Research, Innovation & Science",Non Pay,1796971
+2026,"Further & Higher Education, Research, Innovation & Science",Pay,2077479
+2026,"Further & Higher Education, Research, Innovation & Science",Pension,329906
+2026,Health Group,AinA,-409610
+2026,Health Group,Capital,1560000
+2026,Health Group,Non Pay,12807171
+2026,Health Group,Pay,12039052
+2026,Health Group,Pension,943790
+2026,"Housing, Local Government & Heritage Group",AinA,-84879
+2026,"Housing, Local Government & Heritage Group",Capital,7350766
+2026,"Housing, Local Government & Heritage Group",Non Pay,3655823
+2026,"Housing, Local Government & Heritage Group",Pay,376613
+2026,"Housing, Local Government & Heritage Group",Pension,10789
+2026,"Justice, Home Affairs And Migration Group",AinA,-291298
+2026,"Justice, Home Affairs And Migration Group",Capital,390000
+2026,"Justice, Home Affairs And Migration Group",Non Pay,2862196
+2026,"Justice, Home Affairs And Migration Group",Pay,2621575
+2026,"Justice, Home Affairs And Migration Group",Pension,464177
+2026,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",AinA,-145316
+2026,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Capital,413700
+2026,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Non Pay,381784
+2026,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Pay,341874
+2026,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Pension,1012843
+2026,Rural And Community Development And The Gaeltacht,AinA,-36583
+2026,Rural And Community Development And The Gaeltacht,Capital,273450
+2026,Rural And Community Development And The Gaeltacht,Non Pay,286268
+2026,Rural And Community Development And The Gaeltacht,Pay,48216
+2026,Rural And Community Development And The Gaeltacht,Pension,5416
+2026,Social Protection,AinA,-14877612
+2026,Social Protection,Capital,17000
+2026,Social Protection,Non Pay,28499959
+2026,Social Protection,Pay,425322
+2026,Social Protection,Pension,1666
+2026,Taoiseach's Group,AinA,-7006
+2026,Taoiseach's Group,Non Pay,135510
+2026,Taoiseach's Group,Pay,202526
+2026,Taoiseach's Group,Pension,220
+2026,Transport,AinA,-21148
+2026,Transport,Capital,3439967
+2026,Transport,Non Pay,1191987
+2026,Transport,Pay,127228
+2026,Transport,Pension,2185

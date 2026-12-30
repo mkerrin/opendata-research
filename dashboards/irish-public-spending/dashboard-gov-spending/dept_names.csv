@@ -1,0 +1,530 @@
+year,department,name_then
+1994,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+1994,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+1994,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+1994,Defence Group,Defence Group
+1994,Education And Youth,Education & Skills Group
+1994,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+1994,Finance Group,Finance Group
+1994,Foreign Affairs And Trade Group,Foreign Affairs Group
+1994,Health Group,Health Group
+1994,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+1994,"Justice, Home Affairs And Migration Group",Justice Group
+1994,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+1994,Social Protection,Employment Affairs & Social Protection Group
+1994,Taoiseach's Group,Taoiseach's Group
+1994,Transport,Transport Group
+1995,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+1995,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+1995,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+1995,Defence Group,Defence Group
+1995,Education And Youth,Education & Skills Group
+1995,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+1995,Finance Group,Finance Group
+1995,Foreign Affairs And Trade Group,Foreign Affairs Group
+1995,Health Group,Health Group
+1995,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+1995,"Justice, Home Affairs And Migration Group",Justice Group
+1995,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+1995,Social Protection,Employment Affairs & Social Protection Group
+1995,Taoiseach's Group,Taoiseach's Group
+1995,Transport,Transport Group
+1996,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+1996,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+1996,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+1996,Defence Group,Defence Group
+1996,Education And Youth,Education & Skills Group
+1996,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+1996,Finance Group,Finance Group
+1996,Foreign Affairs And Trade Group,Foreign Affairs Group
+1996,Health Group,Health Group
+1996,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+1996,"Justice, Home Affairs And Migration Group",Justice Group
+1996,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+1996,Social Protection,Employment Affairs & Social Protection Group
+1996,Taoiseach's Group,Taoiseach's Group
+1996,Transport,Transport Group
+1997,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+1997,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+1997,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+1997,Defence Group,Defence Group
+1997,Education And Youth,Education & Skills Group
+1997,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+1997,Finance Group,Finance Group
+1997,Foreign Affairs And Trade Group,Foreign Affairs Group
+1997,Health Group,Health Group
+1997,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+1997,"Justice, Home Affairs And Migration Group",Justice Group
+1997,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+1997,Social Protection,Employment Affairs & Social Protection Group
+1997,Taoiseach's Group,Taoiseach's Group
+1997,Transport,Transport Group
+1998,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+1998,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+1998,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+1998,Defence Group,Defence Group
+1998,Education And Youth,Education & Skills Group
+1998,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+1998,Finance Group,Finance Group
+1998,Foreign Affairs And Trade Group,Foreign Affairs Group
+1998,Health Group,Health Group
+1998,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+1998,"Justice, Home Affairs And Migration Group",Justice Group
+1998,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+1998,Social Protection,Employment Affairs & Social Protection Group
+1998,Taoiseach's Group,Taoiseach's Group
+1998,Transport,Transport Group
+1999,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+1999,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+1999,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+1999,Defence Group,Defence Group
+1999,Education And Youth,Education & Skills Group
+1999,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+1999,Finance Group,Finance Group
+1999,Foreign Affairs And Trade Group,Foreign Affairs Group
+1999,Health Group,Health Group
+1999,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+1999,"Justice, Home Affairs And Migration Group",Justice Group
+1999,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+1999,Social Protection,Employment Affairs & Social Protection Group
+1999,Taoiseach's Group,Taoiseach's Group
+1999,Transport,Transport Group
+2000,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2000,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2000,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2000,Defence Group,Defence Group
+2000,Education And Youth,Education & Skills Group
+2000,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2000,Finance Group,Finance Group
+2000,Foreign Affairs And Trade Group,Foreign Affairs Group
+2000,Health Group,Health Group
+2000,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2000,"Justice, Home Affairs And Migration Group",Justice Group
+2000,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2000,Social Protection,Employment Affairs & Social Protection Group
+2000,Taoiseach's Group,Taoiseach's Group
+2000,Transport,Transport Group
+2001,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2001,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2001,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2001,Defence Group,Defence Group
+2001,Education And Youth,Education & Skills Group
+2001,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2001,Finance Group,Finance Group
+2001,Foreign Affairs And Trade Group,Foreign Affairs Group
+2001,Health Group,Health Group
+2001,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2001,"Justice, Home Affairs And Migration Group",Justice Group
+2001,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2001,Social Protection,Employment Affairs & Social Protection Group
+2001,Taoiseach's Group,Taoiseach's Group
+2001,Transport,Transport Group
+2002,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2002,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2002,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2002,Defence Group,Defence Group
+2002,Education And Youth,Education & Skills Group
+2002,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2002,Finance Group,Finance Group
+2002,Foreign Affairs And Trade Group,Foreign Affairs Group
+2002,Health Group,Health Group
+2002,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2002,"Justice, Home Affairs And Migration Group",Justice Group
+2002,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2002,Social Protection,Employment Affairs & Social Protection Group
+2002,Taoiseach's Group,Taoiseach's Group
+2002,Transport,Transport Group
+2003,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2003,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2003,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2003,Defence Group,Defence Group
+2003,Education And Youth,Education & Skills Group
+2003,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2003,Finance Group,Finance Group
+2003,Foreign Affairs And Trade Group,Foreign Affairs Group
+2003,Health Group,Health Group
+2003,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2003,"Justice, Home Affairs And Migration Group",Justice Group
+2003,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2003,Social Protection,Employment Affairs & Social Protection Group
+2003,Taoiseach's Group,Taoiseach's Group
+2003,Transport,Transport Group
+2004,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2004,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2004,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2004,Defence Group,Defence Group
+2004,Education And Youth,Education & Skills Group
+2004,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2004,Finance Group,Finance Group
+2004,Foreign Affairs And Trade Group,Foreign Affairs Group
+2004,Health Group,Health Group
+2004,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2004,"Justice, Home Affairs And Migration Group",Justice Group
+2004,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2004,Social Protection,Employment Affairs & Social Protection Group
+2004,Taoiseach's Group,Taoiseach's Group
+2004,Transport,Transport Group
+2005,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2005,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2005,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2005,Defence Group,Defence Group
+2005,Education And Youth,Education & Skills Group
+2005,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2005,Finance Group,Finance Group
+2005,Foreign Affairs And Trade Group,Foreign Affairs Group
+2005,Health Group,Health Group
+2005,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2005,"Justice, Home Affairs And Migration Group",Justice Group
+2005,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2005,Social Protection,Employment Affairs & Social Protection Group
+2005,Taoiseach's Group,Taoiseach's Group
+2005,Transport,Transport Group
+2006,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2006,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2006,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2006,Defence Group,Defence Group
+2006,Education And Youth,Education & Skills Group
+2006,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2006,Finance Group,Finance Group
+2006,Foreign Affairs And Trade Group,Foreign Affairs Group
+2006,Health Group,Health Group
+2006,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2006,"Justice, Home Affairs And Migration Group",Justice Group
+2006,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2006,Social Protection,Employment Affairs & Social Protection Group
+2006,Taoiseach's Group,Taoiseach's Group
+2006,Transport,Transport Group
+2007,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2007,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2007,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2007,Defence Group,Defence Group
+2007,Education And Youth,Education & Skills Group
+2007,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2007,Finance Group,Finance Group
+2007,Foreign Affairs And Trade Group,Foreign Affairs Group
+2007,Health Group,Health Group
+2007,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2007,"Justice, Home Affairs And Migration Group",Justice Group
+2007,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2007,Social Protection,Employment Affairs & Social Protection Group
+2007,Taoiseach's Group,Taoiseach's Group
+2007,Transport,Transport Group
+2008,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2008,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2008,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2008,Defence Group,Defence Group
+2008,Education And Youth,Education & Skills Group
+2008,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2008,Finance Group,Finance Group
+2008,Foreign Affairs And Trade Group,Foreign Affairs Group
+2008,Health Group,Health Group
+2008,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2008,"Justice, Home Affairs And Migration Group",Justice Group
+2008,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2008,Social Protection,Employment Affairs & Social Protection Group
+2008,Taoiseach's Group,Taoiseach's Group
+2008,Transport,Transport Group
+2009,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2009,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2009,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2009,Defence Group,Defence Group
+2009,Education And Youth,Education & Skills Group
+2009,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2009,Finance Group,Finance Group
+2009,Foreign Affairs And Trade Group,Foreign Affairs Group
+2009,Health Group,Health Group
+2009,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2009,"Justice, Home Affairs And Migration Group",Justice Group
+2009,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2009,Social Protection,Employment Affairs & Social Protection Group
+2009,Taoiseach's Group,Taoiseach's Group
+2009,Transport,Transport Group
+2010,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2010,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2010,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2010,Defence Group,Defence Group
+2010,Education And Youth,Education & Skills Group
+2010,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2010,Finance Group,Finance Group
+2010,Foreign Affairs And Trade Group,Foreign Affairs Group
+2010,Health Group,Health Group
+2010,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2010,"Justice, Home Affairs And Migration Group",Justice Group
+2010,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2010,Social Protection,Employment Affairs & Social Protection Group
+2010,Taoiseach's Group,Taoiseach's Group
+2010,Transport,Transport Group
+2011,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2011,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2011,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2011,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2011,Defence Group,Defence Group
+2011,Education And Youth,Education & Skills Group
+2011,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2011,Finance Group,Finance Group
+2011,Foreign Affairs And Trade Group,Foreign Affairs Group
+2011,Health Group,Health Group
+2011,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2011,"Justice, Home Affairs And Migration Group",Justice Group
+2011,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2011,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2011,Social Protection,Employment Affairs & Social Protection Group
+2011,Taoiseach's Group,Taoiseach's Group
+2011,Transport,Transport Group
+2012,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2012,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2012,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2012,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2012,Defence Group,Defence Group
+2012,Education And Youth,Education & Skills Group
+2012,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2012,Finance Group,Finance Group
+2012,Foreign Affairs And Trade Group,Foreign Affairs Group
+2012,Health Group,Health Group
+2012,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2012,"Justice, Home Affairs And Migration Group",Justice Group
+2012,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2012,Social Protection,Employment Affairs & Social Protection Group
+2012,Taoiseach's Group,Taoiseach's Group
+2012,Transport,Transport Group
+2013,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2013,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2013,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2013,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2013,Defence Group,Defence Group
+2013,Education And Youth,Education & Skills Group
+2013,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2013,Finance Group,Finance Group
+2013,Foreign Affairs And Trade Group,Foreign Affairs Group
+2013,Health Group,Health Group
+2013,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2013,"Justice, Home Affairs And Migration Group",Justice Group
+2013,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2013,Social Protection,Employment Affairs & Social Protection Group
+2013,Taoiseach's Group,Taoiseach's Group
+2013,Transport,Transport Group
+2014,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2014,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2014,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2014,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2014,Defence Group,Defence Group
+2014,Education And Youth,Education & Skills Group
+2014,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2014,Finance Group,Finance Group
+2014,Foreign Affairs And Trade Group,Foreign Affairs Group
+2014,Health Group,Health Group
+2014,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2014,"Justice, Home Affairs And Migration Group",Justice Group
+2014,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2014,Social Protection,Employment Affairs & Social Protection Group
+2014,Taoiseach's Group,Taoiseach's Group
+2014,Transport,Transport Group
+2015,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2015,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2015,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2015,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2015,Defence Group,Defence Group
+2015,Education And Youth,Education & Skills Group
+2015,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2015,Finance Group,Finance Group
+2015,Foreign Affairs And Trade Group,Foreign Affairs Group
+2015,Health Group,Health Group
+2015,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2015,"Justice, Home Affairs And Migration Group",Justice Group
+2015,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2015,Social Protection,Employment Affairs & Social Protection Group
+2015,Taoiseach's Group,Taoiseach's Group
+2015,Transport,Transport Group
+2016,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2016,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2016,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2016,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2016,Defence Group,Defence Group
+2016,Education And Youth,Education & Skills Group
+2016,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2016,Finance Group,Finance Group
+2016,Foreign Affairs And Trade Group,Foreign Affairs Group
+2016,Health Group,Health Group
+2016,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2016,"Justice, Home Affairs And Migration Group",Justice Group
+2016,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2016,Social Protection,Employment Affairs & Social Protection Group
+2016,Taoiseach's Group,Taoiseach's Group
+2016,Transport,Transport Group
+2017,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2017,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2017,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2017,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2017,Defence Group,Defence Group
+2017,Education And Youth,Education & Skills Group
+2017,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2017,Finance Group,Finance Group
+2017,Foreign Affairs And Trade Group,Foreign Affairs Group
+2017,Health Group,Health Group
+2017,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2017,"Justice, Home Affairs And Migration Group",Justice Group
+2017,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2017,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2017,Social Protection,Employment Affairs & Social Protection Group
+2017,Taoiseach's Group,Taoiseach's Group
+2017,Transport,Transport Group
+2018,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2018,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2018,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2018,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2018,Defence Group,Defence Group
+2018,Education And Youth,Education & Skills Group
+2018,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2018,Finance Group,Finance Group
+2018,Foreign Affairs And Trade Group,Foreign Affairs Group
+2018,Health Group,Health Group
+2018,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2018,"Justice, Home Affairs And Migration Group",Justice Group
+2018,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2018,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2018,Social Protection,Employment Affairs & Social Protection Group
+2018,Taoiseach's Group,Taoiseach's Group
+2018,Transport,Transport Group
+2019,"Agriculture, Food And The Marine","Agriculture, Food and the Marine Group"
+2019,"Children, Disability And Equality Group",Children and Youth Affairs Group
+2019,"Climate, Energy And The Environment","Environment, Climate and Communications Group"
+2019,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport and Media Group"
+2019,Defence Group,Defence Group
+2019,Education And Youth,Education & Skills Group
+2019,"Enterprise, Tourism And Employment","Business, Enterprise & Innovation Group"
+2019,Finance Group,Finance Group
+2019,Foreign Affairs And Trade Group,Foreign Affairs Group
+2019,Health Group,Health Group
+2019,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2019,"Justice, Home Affairs And Migration Group",Justice Group
+2019,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure and Reform Group
+2019,Rural And Community Development And The Gaeltacht,Rural & Community Development Group
+2019,Social Protection,Employment Affairs & Social Protection Group
+2019,Taoiseach's Group,Taoiseach's Group
+2019,Transport,Transport Group
+2020,"Agriculture, Food And The Marine","Agriculture, Food And The Marine"
+2020,"Children, Disability And Equality Group","Children, Equality, Disability, Integration And Youth"
+2020,"Climate, Energy And The Environment","Environment, Climate And Communications"
+2020,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport And Media Group"
+2020,Defence Group,Defence Group
+2020,Education And Youth,Education
+2020,"Enterprise, Tourism And Employment","Enterprise, Trade And Employment"
+2020,Finance Group,Finance Group
+2020,Foreign Affairs And Trade Group,Foreign Affairs Group
+2020,"Further & Higher Education, Research, Innovation & Science","Further & Higher Education, Research, Innovation & Science"
+2020,Health Group,Health Group
+2020,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2020,"Justice, Home Affairs And Migration Group",Justice Group
+2020,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group",Public Expenditure And Reform Group
+2020,Rural And Community Development And The Gaeltacht,Rural & Community Development
+2020,Social Protection,Social Protection
+2020,Taoiseach's Group,Taoiseach's Group
+2020,Transport,Transport
+2021,"Agriculture, Food And The Marine","Agriculture, Food And The Marine"
+2021,"Children, Disability And Equality Group","Children, Equality, Disability, Integration And Youth"
+2021,"Climate, Energy And The Environment","Environment, Climate And Communications"
+2021,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport And Media Group"
+2021,Defence Group,Defence Group
+2021,Education And Youth,Education
+2021,"Enterprise, Tourism And Employment","Enterprise, Trade And Employment"
+2021,Finance Group,Finance Group
+2021,Foreign Affairs And Trade Group,Foreign Affairs Group
+2021,"Further & Higher Education, Research, Innovation & Science","Further & Higher Education, Research, Innovation & Science"
+2021,Health Group,Health Group
+2021,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2021,"Justice, Home Affairs And Migration Group",Justice Group
+2021,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group","Public Expenditure, National Development Plan Delivery And Reform Group"
+2021,Rural And Community Development And The Gaeltacht,Rural & Community Development
+2021,Social Protection,Social Protection
+2021,Taoiseach's Group,Taoiseach's Group
+2021,Transport,Transport
+2022,"Agriculture, Food And The Marine","Agriculture, Food And The Marine"
+2022,"Children, Disability And Equality Group","Children, Equality, Disability, Integration And Youth"
+2022,"Climate, Energy And The Environment","Environment, Climate And Communications"
+2022,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport And Media Group"
+2022,Defence Group,Defence Group
+2022,Education And Youth,Education
+2022,"Enterprise, Tourism And Employment","Enterprise, Trade And Employment"
+2022,Finance Group,Finance Group
+2022,Foreign Affairs And Trade Group,Foreign Affairs Group
+2022,"Further & Higher Education, Research, Innovation & Science","Further & Higher Education, Research, Innovation & Science"
+2022,Health Group,Health Group
+2022,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2022,"Justice, Home Affairs And Migration Group",Justice Group
+2022,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group","Public Expenditure, National Development Plan Delivery And Reform Group"
+2022,Rural And Community Development And The Gaeltacht,Rural & Community Development
+2022,Social Protection,Social Protection
+2022,Taoiseach's Group,Taoiseach's Group
+2022,Transport,Transport
+2023,"Agriculture, Food And The Marine","Agriculture, Food And The Marine"
+2023,"Children, Disability And Equality Group","Children, Equality, Disability, Integration And Youth"
+2023,"Climate, Energy And The Environment","Environment, Climate And Communications"
+2023,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport And Media Group"
+2023,Defence Group,Defence Group
+2023,Education And Youth,Education
+2023,"Enterprise, Tourism And Employment","Enterprise, Trade And Employment"
+2023,Finance Group,Finance Group
+2023,Foreign Affairs And Trade Group,Foreign Affairs Group
+2023,"Further & Higher Education, Research, Innovation & Science","Further & Higher Education, Research, Innovation & Science"
+2023,Health Group,Health Group
+2023,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2023,"Justice, Home Affairs And Migration Group",Justice Group
+2023,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group","Public Expenditure, National Development Plan Delivery And Reform Group"
+2023,Rural And Community Development And The Gaeltacht,Rural & Community Development
+2023,Social Protection,Social Protection
+2023,Taoiseach's Group,Taoiseach's Group
+2023,Transport,Transport
+2024,"Agriculture, Food And The Marine","Agriculture, Food And The Marine"
+2024,"Children, Disability And Equality Group","Children, Equality, Disability, Integration And Youth"
+2024,"Climate, Energy And The Environment","Environment, Climate And Communications"
+2024,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport And Media Group"
+2024,Defence Group,Defence Group
+2024,Education And Youth,Education
+2024,"Enterprise, Tourism And Employment","Enterprise, Trade And Employment"
+2024,Finance Group,Finance Group
+2024,Foreign Affairs And Trade Group,Foreign Affairs Group
+2024,"Further & Higher Education, Research, Innovation & Science","Further & Higher Education, Research, Innovation & Science"
+2024,Health Group,Health Group
+2024,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2024,"Justice, Home Affairs And Migration Group",Justice Group
+2024,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group","Public Expenditure, National Development Plan Delivery And Reform Group"
+2024,Rural And Community Development And The Gaeltacht,Rural & Community Development
+2024,Social Protection,Social Protection
+2024,Taoiseach's Group,Taoiseach's Group
+2024,Transport,Transport
+2025,"Agriculture, Food And The Marine","Agriculture, Food And The Marine"
+2025,"Children, Disability And Equality Group","Children, Equality, Disability, Integration And Youth"
+2025,"Climate, Energy And The Environment","Environment, Climate And Communications"
+2025,"Culture, Communications And Sport","Tourism, Culture, Arts, Gaeltacht, Sport And Media Group"
+2025,Defence Group,Defence Group
+2025,Education And Youth,Education
+2025,"Enterprise, Tourism And Employment","Enterprise, Trade And Employment"
+2025,Finance Group,Finance Group
+2025,Foreign Affairs And Trade Group,Foreign Affairs Group
+2025,"Further & Higher Education, Research, Innovation & Science","Further & Higher Education, Research, Innovation & Science"
+2025,Health Group,Health Group
+2025,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2025,"Justice, Home Affairs And Migration Group",Justice Group
+2025,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group","Public Expenditure, National Development Plan Delivery And Reform Group"
+2025,Rural And Community Development And The Gaeltacht,Rural & Community Development
+2025,Social Protection,Social Protection
+2025,Taoiseach's Group,Taoiseach's Group
+2025,Transport,Transport
+2026,"Agriculture, Food And The Marine","Agriculture, Food And The Marine"
+2026,"Children, Disability And Equality Group","Children, Disability And Equality Group"
+2026,"Climate, Energy And The Environment","Climate, Energy And The Environment"
+2026,"Culture, Communications And Sport","Culture, Communications And Sport"
+2026,Defence Group,Defence Group
+2026,Education And Youth,Education And Youth
+2026,"Enterprise, Tourism And Employment","Enterprise, Tourism And Employment"
+2026,Finance Group,Finance Group
+2026,Foreign Affairs And Trade Group,Foreign Affairs And Trade Group
+2026,"Further & Higher Education, Research, Innovation & Science","Further & Higher Education, Research, Innovation & Science"
+2026,Health Group,Health Group
+2026,"Housing, Local Government & Heritage Group","Housing, Local Government & Heritage Group"
+2026,"Justice, Home Affairs And Migration Group","Justice, Home Affairs And Migration Group"
+2026,"Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group","Public Expenditure, Infrastructure, Public Service Reform And Digitalisation Group"
+2026,Rural And Community Development And The Gaeltacht,Rural And Community Development And The Gaeltacht
+2026,Social Protection,Social Protection
+2026,Taoiseach's Group,Taoiseach's Group
+2026,Transport,Transport
