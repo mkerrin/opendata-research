@@ -9324,6 +9324,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-card .note a, .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gs .gs-dl { cursor: pointer; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -9425,7 +9426,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-seg" id="ct-unpick" hidden><button type="button" id="ct-none" title="Clear the sub-sectors chosen">✕ Clear chosen</button></div>
     </div>
     <p class="note">Everything the chosen sectors or sub-sectors used each year, added together, TWh, stacked by fuel and coloured by fuel group. The chosen fuel is solid at the bottom of each column, the other fuels lighter above it; <b>% of its energy</b> gives each fuel's share of that year's total, so the columns reach 100%. Click fuel groups in the legend to choose all their fuels, any number together; click one again to take it out. The sector is the one chosen in the <a href="#sector-fuel">Sectors by fuel</a> grid below (a row or a cell) or by a road bar (all sectors at first), which ticks its sub-sectors under <b>Choose sub-sectors</b>. To compare any sectors and sub-sectors, tick them there (a sector's own box ticks all its parts; a whole sector uses SEAI's own total): the chart then shows just those, added together (<b>Only chosen</b>); the first button shows the sector again. Pick the fuel by clicking a fuel in a column, a fuel in the next card, or a cell in the grid; <b>✕ No fuel</b> unselects it, showing every fuel at full colour. Click elsewhere in a column to choose that year for the whole page, and again to unselect it.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
+    <p class="note gs-src-line">Sources: <a href="#fuel_use">fuel_use</a> (<a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a>), cut from <a href="#src-SEI06">SEI06</a></p>
     <p class="note"><button type="button" class="gs-linkbtn" id="ct-all">See every sector's use of this fuel</button></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -9447,7 +9448,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
     <p class="note">The sector shown above, or the sub-sectors ticked there with <b>Only chosen</b>, broken down by fuel in the chosen year, TWh: a column per fuel coloured by fuel group, largest first. <b>Years</b> shows 3 or 5 years before or around it as columns side by side (older years lighter) with the change over the span above each fuel. Click a fuel to make it the chosen fuel in the chart above; click it again to unselect it.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
+    <p class="note gs-src-line">Sources: <a href="#fuel_use">fuel_use</a> (<a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a>), cut from <a href="#src-SEI06">SEI06</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest fuel, <span id="sft-year">—</span></div><div class="val"><span id="sft-v" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="sft-name">—</b>, <b id="sft-share">—</b> of <span id="sft-of">their energy</span></div></div>
@@ -9474,7 +9475,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="note">Each sector's final energy from each fuel in the chosen year, TWh: the darker the cell, the more energy. <b>Sub-sectors</b> adds industry's sub-sectors, transport's modes and the services activities (from 2009) under their sectors. <b>% of row</b> gives each fuel as a share of that row's energy instead. The coloured strip under the fuel names marks the fuel groups used on the Ireland's energy balance page; fuels no sector used that year are left out. Click a cell to see that use over time in <a href="#sector-fuel-trend">One sector by fuel</a> above, or a fuel's name to see every sector's use of it below.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
+    <p class="note gs-src-line">Sources: <a href="#fuel_use">fuel_use</a> (<a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a>), cut from <a href="#src-SEI06">SEI06</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest single use, <span id="hmt-year">—</span></div><div class="val"><span id="hmt-v" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="hmt-name">—</b>, <b id="hmt-share">—</b> of all final energy</div></div>
@@ -9496,7 +9497,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="note">The chosen fuel (all fuels until one is chosen) each year, TWh, split by the sector that used it; <b>% of the fuel</b> gives each sector's share of that fuel each year instead. Click a column to choose that year for the whole page; click it again to unselect it.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
+    <p class="note gs-src-line">Sources: <a href="#fuel_use">fuel_use</a> (<a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a>), cut from <a href="#src-SEI06">SEI06</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl"><span id="oft-name">—</span>, <span id="oft-year">—</span></div><div class="val"><span id="oft-v" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="oft-chg">—</b> on the year before, <b id="oft-chg15">—</b> since 2015</div></div>
@@ -9517,7 +9518,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="note">Six renewable fuels that SEAI counts separately, TWh each year, all sectors: heat pumps' ambient heat, the two liquid biofuels blended into road fuel, solar thermal, biogas, and renewable waste burnt in industry. Each panel has its own scale so the small ones show; <b>Same scale</b> puts them on one scale to compare sizes. Hover for a year; click a panel to open it in a larger window, with its figures and a <b>See its sectors</b> button for which sectors use that fuel.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
+    <p class="note gs-src-line">Sources: <a href="#fuel_use">fuel_use</a> (<a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a>), cut from <a href="#src-SEI06">SEI06</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Heat pumps (ambient heat), <span id="nrt-year">—</span></div><div class="val"><span id="nrt-hp" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="nrt-x">—</b> its 2015 level; <b id="nrt-homes">—</b> in homes</div></div>
@@ -9547,7 +9548,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="note">Road fuel in the chosen year by vehicle type, TWh, split by fuel: fossil diesel and petrol, the biodiesel and bioethanol blended into them, electricity, and the rest (LPG and natural gas). Unspecified road fuel is diesel and petrol SEAI does not assign to a vehicle type; fuel tourism is road fuel bought in Ireland and used abroad. <b>% of its energy</b> gives each fuel's share of that vehicle type's energy. Click a bar to follow it over time above.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI06">SEI06</a></p>
+    <p class="note gs-src-line">Sources: <a href="#fuel_use">fuel_use</a> (<a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a>), cut from <a href="#src-SEI06">SEI06</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Biofuels in road fuel, <span id="rdt-year">—</span></div><div class="val"><span id="rdt-bio" class="dash-skeleton">—</span></div><div class="sub"><b id="rdt-biotwh">—</b> TWh; <b id="rdt-bio15">—</b> in 2015</div></div>
@@ -9565,6 +9566,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
           <tr id="src-SEI06"><td><a class="gs-src-id" href="#src-SEI06">SEI06</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI06">SEI06 Fuel Consumption (ktoe)</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei06-fuel-consumption-ktoe">data.gov.ie</a></td><td class="gs-src-used"><a href="#sector-fuel-trend">One sector by fuel</a><br><a href="#sector-fuels">Fuels used by the chosen sectors</a><br><a href="#sector-fuel">Sectors by fuel</a><br><a href="#one-fuel">One fuel, every sector</a><br><a href="#new-renewables">The newer renewables</a><br><a href="#road">Road transport by vehicle and fuel</a></td><td>Ireland, annual, 1990 to 2025. Final energy consumption: industry by 14 sub-sectors, transport by 10 modes (4 road vehicle types, unspecified road fuel, fuel tourism, rail, domestic and international aviation, navigation), homes, commercial services by 6 activities and public services by 4 (activities from 2009), agriculture and fisheries; each by SEAI's most detailed fuels (24 used, of 44 listed, the rest being sums or never used by final consumers). SEAI publishes it in thousand tonnes of oil equivalent (ktoe), shown here as TWh (1 ktoe = 11.63 GWh). Cut by make_sei06_data.py, which keeps only the most detailed fuels and checks every sum row against its parts. Downloaded 2026-12-25.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei06-fuel-consumption-ktoe">data.gov.ie record</a>)</span></td></tr>
+          <tr id="fuel_use"><td><a class="gs-src-id" href="#fuel_use">fuel_use</a></td><td>Final energy use by sector and detailed fuel, the data file cut for this page: <a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a></td><td class="gs-src-used"><a href="#sector-fuel-trend">One sector by fuel</a><br><a href="#sector-fuels">Fuels used by the chosen sectors</a><br><a href="#sector-fuel">Sectors by fuel</a><br><a href="#one-fuel">One fuel, every sector</a><br><a href="#new-renewables">The newer renewables</a><br><a href="#road">Road transport by vehicle and fuel</a></td><td>9,162 rows, one per <code>year</code> (1990 to 2025), <code>sector</code>, sub-sector (<code>sub</code>, blank on the sector’s own rows) and <code>fuel</code>: <code>gwh</code>, energy in GWh, converted from thousand tonnes of oil equivalent (ktoe; 1 ktoe = 11.63 GWh). “All fuels” is the table’s own total for the row. Rows that are always zero are left out. Cut from <a href="#src-SEI06">SEI06</a> by <a href="make_sei06_data.py">make_sei06_data.py</a>.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei06-fuel-consumption-ktoe">data.gov.ie record</a>)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -9630,6 +9632,24 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     h.before(wrap);
     wrap.append(h, a);
   }
+})();
+
+// Data file downloads (save-dashboard skill, step 3): makes every <a class="…-dl" data-id="emissions">download CSV</a>
+// on the page save that data file, as emissions.csv. The file comes from the copy build_standalone.py puts inside the
+// page, so the links work offline and on the web with no extra files. Where there is no such copy (the page run on
+// claude.ai), it is written from the loaded rows. A CSV only; a dataset kept as TSV or JSON is saved under its own type.
+// Paste this block after the section anchors in the page's <script>, and set P to the page's class prefix.
+(() => {
+  const P = 'gs';
+  dash.onData(() => {
+    for (const a of document.querySelectorAll(`a.${P}-dl[data-id]:not([href])`)) {
+      const id = a.dataset.id, own = [...document.querySelectorAll('script.dash-data')].find((e) => e.dataset.id === id), D = own ? null : dash.data(id);
+      if (!own && D.status !== 'ok') continue;
+      const type = own?.dataset.format ?? 'csv';
+      a.href = URL.createObjectURL(new Blob([own ? own.textContent : d3.csvFormat(D.data) + '\n'], { type: 'text/plain;charset=utf-8' }));
+      a.download = `${id}.${type}`;
+    }
+  });
 })();
 
 // Fuel groups, one colour each, as on the Ireland's energy balance page, and SEI06's detailed fuels in each
@@ -10535,7 +10555,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here. Data: fuel_use.csv. Built 2026-12-29.</p>
+<p class="sa-foot">Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here. Data: fuel_use.csv. Built 2026-12-30.</p>
 </div>
 </body>
 </html>
