@@ -1,0 +1,37 @@
+sector,id,target,target_year,basis,source,page,note
+Agriculture,agriculture-cut,Agriculture emissions 25% below 2018 by 2030,2030,Irish law,NECP,155,
+Agriculture,agriculture-level,Agriculture emissions down to 17.25 Mt a year by 2030,2030,Irish law,NECP,155,Page 340 of the same plan says 17.38 Mt.
+Agriculture,land-use,Land use emissions cut by 0.626 Mt a year by 2030,2030,Government plan,NECP,72,Below the 2016 to 2018 average.
+Agriculture,organic-land,"450,000 hectares (10% of farmland) organic by 2030",2030,Government plan,NECP,162,
+Agriculture,tillage,"400,000 hectares of tillage by 2030",2030,Government plan,NECP,163,
+Transport,res-transport,29% of transport energy from renewable sources by 2030,2030,EU law,G0705,,"Under the EU's third Renewable Energy Directive, which raised it from 14%."
+Transport,transport-cut,Transport emissions down 50% by 2030,2030,Government plan,NECP,105,Base year not stated on the page.
+Transport,electric-cars,"845,000 electric private cars by 2030, about 30% of the fleet",2030,Government plan,NECP,105,"Page 341 gives 944,600 for all electric vehicles."
+Transport,electric-vehicles-2025,"195,000 electric vehicles by 2025",2025,Government plan,NECP,230,"195,400 on page 341."
+Transport,vehicle-km,Vehicle kilometres 20% below the level expected for 2030,2030,Government plan,NECP,37,"Measured against a 2030 forecast, not a past year."
+Transport,zero-emission-trucks,30% of new trucks and buses zero-emission by 2030,2030,Government plan,NECP,38,Non-binding international agreement (page 229).
+Transport,renewable-fuel-rate,Renewable transport fuel obligation of 49% by 2030,2030,Government plan,NECP,185,Indicative rate.
+Energy industries,res-electricity,80% of electricity from renewable sources by 2030,2030,Government plan,NECP,36,Same in G0705.
+Energy industries,onshore-wind-2025,6 GW of onshore wind by 2025,2025,Government plan,NECP,36,
+Energy industries,solar-2025,Up to 5 GW of solar by 2025,2025,Government plan,NECP,36,
+Energy industries,onshore-wind-2030,9 GW of onshore wind by 2030,2030,Government plan,NECP,36,
+Energy industries,solar-2030,8 GW of solar by 2030,2030,Government plan,NECP,36,
+Energy industries,offshore-wind-2030,At least 5 GW of offshore wind by 2030,2030,Government plan,NECP,176,A further 2 GW for green hydrogen is to be in development by 2030.
+Energy industries,offshore-2040,20 GW of offshore renewable energy by 2040,2040,Government plan,NECP,180,
+Energy industries,offshore-2050,37 GW of offshore renewable energy by 2050,2050,Government plan,NECP,180,
+Energy industries,community-energy,At least 500 MW of community renewable projects by 2030,2030,Government plan,NECP,175,"500 MW, shown in GW."
+Energy industries,micro-generation,1.6 GW of micro-generation by 2030,2030,Government plan,NECP,176,
+Energy industries,biomethane-2025,1 TWh of Irish-made biomethane by 2025,2025,Government plan,NECP,210,
+Energy industries,biomethane-2030,Up to 5.7 TWh of Irish-made biomethane by 2030,2030,Government plan,NECP,210,
+Energy industries,flexible-demand-2025,15% to 20% of electricity demand able to shift in time by 2025,2025,Government plan,NECP,115,
+Energy industries,flexible-demand-2030,20% to 30% of electricity demand able to shift in time by 2030,2030,Government plan,NECP,115,
+Industry,industrial-heat,70% to 75% of industrial heating carbon neutral by 2030,2030,Government plan,NECP,38,
+Residential,retrofits,"500,000 homes upgraded to a B2 energy rating or equivalent by 2030",2030,Government plan,NECP,38,
+Residential,council-homes,"36,500 council homes upgraded to a B2 energy rating or equivalent by 2030",2030,Government plan,NECP,104,
+Residential,heat-pumps,"680,000 heat pumps installed, 2021 to 2030",2030,Government plan,NECP,104,"Page 189 of the same plan says 600,000."
+Residential,heat-pumps-existing,"400,000 of the heat pumps in existing homes, 2021 to 2030",2030,Government plan,NECP,104,
+Residential,district-heating-2025,Up to 0.8 TWh of district heating by 2025,2025,Government plan,NECP,187,
+Residential,district-heating-2030,Up to 2.7 TWh of district heating by 2030,2030,Government plan,NECP,37,
+Services,public-sector,Public sector emissions down 51% by 2030,2030,Government plan,NECP,106,Base period not stated on the page.
+Services,public-efficiency,Public sector 50% more energy efficient by 2030,2030,Government plan,NECP,39,"An energy efficiency gain, not a cut in emissions; base period not stated on the page."
+Services,district-heating-2030,Up to 2.7 TWh of district heating by 2030,2030,Government plan,NECP,37,

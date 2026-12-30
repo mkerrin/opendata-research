@@ -1,0 +1,8 @@
+sector,limit_for,match,limit_2021_2025,limit_2026_2030,cut_2030_pct
+Agriculture,Agriculture,same,106,96,25
+Transport,Transport,same,54,37,50
+Energy industries,Electricity,part,40,20,75
+Industry,Industry,part,30,24,35
+Residential,Residential buildings,same,29,23,40
+Services,Commercial buildings,same,7,5,45
+Waste,Other,part,9,8,50

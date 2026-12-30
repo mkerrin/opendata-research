@@ -1,0 +1,183 @@
+year,sector,scenario,kt_co2e
+2021,Agriculture,existing,23435.75
+2021,Transport,existing,11088.58
+2021,Energy industries,existing,10261.93
+2021,Industry,existing,7830.16
+2021,Residential,existing,6878.72
+2021,Services,existing,1436.54
+2021,Waste,existing,823.43
+2022,Agriculture,existing,23356.81
+2022,Transport,existing,11751.29
+2022,Energy industries,existing,10078.17
+2022,Industry,existing,7331.32
+2022,Residential,existing,5787.38
+2022,Services,existing,1422.04
+2022,Waste,existing,877.87
+2023,Agriculture,existing,22997.21
+2023,Transport,existing,11781.61
+2023,Energy industries,existing,7513.39
+2023,Industry,existing,7073.45
+2023,Residential,existing,5793.3
+2023,Services,existing,1386.09
+2023,Waste,existing,848.74
+2024,Agriculture,existing,23069.24
+2024,Transport,existing,11575.45
+2024,Energy industries,existing,7616.57
+2024,Industry,existing,6964.57
+2024,Residential,existing,5799.21
+2024,Services,existing,1350.14
+2024,Waste,existing,820.23
+2025,Agriculture,existing,23178.62
+2025,Transport,existing,11450.67
+2025,Energy industries,existing,7119.66
+2025,Industry,existing,6933.03
+2025,Residential,existing,5745.72
+2025,Services,existing,1321.89
+2025,Waste,existing,794.01
+2026,Agriculture,existing,23379.0
+2026,Transport,existing,11454.85
+2026,Energy industries,existing,6944.43
+2026,Industry,existing,6902.54
+2026,Residential,existing,5649.87
+2026,Services,existing,1293.75
+2026,Waste,existing,769.36
+2027,Agriculture,existing,23243.07
+2027,Transport,existing,11435.98
+2027,Energy industries,existing,5852.88
+2027,Industry,existing,6867.02
+2027,Residential,existing,5523.78
+2027,Services,existing,1264.42
+2027,Waste,existing,745.8
+2028,Agriculture,existing,23187.37
+2028,Transport,existing,11386.86
+2028,Energy industries,existing,5091.86
+2028,Industry,existing,6822.57
+2028,Residential,existing,5358.26
+2028,Services,existing,1232.84
+2028,Waste,existing,722.67
+2029,Agriculture,existing,23149.98
+2029,Transport,existing,11305.4
+2029,Energy industries,existing,4988.69
+2029,Industry,existing,6792.33
+2029,Residential,existing,5166.02
+2029,Services,existing,1198.36
+2029,Waste,existing,699.87
+2030,Agriculture,existing,23120.95
+2030,Transport,existing,11188.26
+2030,Energy industries,existing,4347.12
+2030,Industry,existing,6774.68
+2030,Residential,existing,4906.69
+2030,Services,existing,1152.81
+2030,Waste,existing,677.31
+2035,Agriculture,existing,23320.74
+2035,Transport,existing,9657.08
+2035,Energy industries,existing,4428.81
+2035,Industry,existing,6694.83
+2035,Residential,existing,3052.13
+2035,Services,existing,962.4
+2035,Waste,existing,585.51
+2040,Agriculture,existing,23551.9
+2040,Transport,existing,7641.92
+2040,Energy industries,existing,3887.13
+2040,Industry,existing,6492.97
+2040,Residential,existing,1895.33
+2040,Services,existing,933.13
+2040,Waste,existing,523.4
+2050,Agriculture,existing,24136.35
+2050,Transport,existing,5057.05
+2050,Energy industries,existing,3998.75
+2050,Industry,existing,6459.18
+2050,Residential,existing,1507.62
+2050,Services,existing,1036.69
+2050,Waste,existing,451.92
+2021,Agriculture,extra,23435.75
+2021,Transport,extra,11088.58
+2021,Energy industries,extra,10261.93
+2021,Industry,extra,7830.16
+2021,Residential,extra,6878.72
+2021,Services,extra,1436.54
+2021,Waste,extra,823.43
+2022,Agriculture,extra,23356.81
+2022,Transport,extra,11751.29
+2022,Energy industries,extra,10078.17
+2022,Industry,extra,7331.32
+2022,Residential,extra,5787.38
+2022,Services,extra,1422.04
+2022,Waste,extra,877.87
+2023,Agriculture,extra,22553.19
+2023,Transport,extra,11772.26
+2023,Energy industries,extra,7513.44
+2023,Industry,extra,7073.5
+2023,Residential,extra,5802.11
+2023,Services,extra,1395.79
+2023,Waste,extra,848.74
+2024,Agriculture,extra,22088.62
+2024,Transport,extra,11545.27
+2024,Energy industries,extra,7563.05
+2024,Industry,extra,6964.56
+2024,Residential,extra,5816.83
+2024,Services,extra,1369.53
+2024,Waste,extra,820.23
+2025,Agriculture,extra,21391.62
+2025,Transport,extra,11389.51
+2025,Energy industries,extra,7036.4
+2025,Industry,extra,6930.44
+2025,Residential,extra,5769.27
+2025,Services,extra,1345.97
+2025,Waste,extra,794.01
+2026,Agriculture,extra,21015.26
+2026,Transport,extra,10896.08
+2026,Energy industries,extra,6857.92
+2026,Industry,extra,6895.47
+2026,Residential,extra,5512.22
+2026,Services,extra,1259.7
+2026,Waste,extra,769.36
+2027,Agriculture,extra,20532.24
+2027,Transport,extra,10391.94
+2027,Energy industries,extra,5809.96
+2027,Industry,extra,6841.31
+2027,Residential,extra,5231.75
+2027,Services,extra,1166.61
+2027,Waste,extra,745.8
+2028,Agriculture,extra,20041.24
+2028,Transport,extra,9868.84
+2028,Energy industries,extra,4902.73
+2028,Industry,extra,6735.41
+2028,Residential,extra,4926.51
+2028,Services,extra,1055.39
+2028,Waste,extra,722.67
+2029,Agriculture,extra,19575.78
+2029,Transport,extra,9320.59
+2029,Energy industries,extra,4321.49
+2029,Industry,extra,6512.54
+2029,Residential,extra,4598.89
+2029,Services,extra,898.03
+2029,Waste,extra,699.87
+2030,Agriculture,extra,19118.28
+2030,Transport,extra,8730.5
+2030,Energy industries,extra,3850.51
+2030,Industry,extra,5905.69
+2030,Residential,extra,4205.23
+2030,Services,extra,611.74
+2030,Waste,extra,677.31
+2035,Agriculture,extra,19050.99
+2035,Transport,extra,7127.06
+2035,Energy industries,extra,3790.72
+2035,Industry,extra,5821.71
+2035,Residential,extra,2091.18
+2035,Services,extra,388.35
+2035,Waste,extra,585.51
+2040,Agriculture,extra,18997.18
+2040,Transport,extra,5656.71
+2040,Energy industries,extra,2835.18
+2040,Industry,extra,5472.49
+2040,Residential,extra,601.67
+2040,Services,extra,232.91
+2040,Waste,extra,523.4
+2050,Agriculture,extra,18911.83
+2050,Transport,extra,4657.62
+2050,Energy industries,extra,2716.72
+2050,Industry,extra,5148.77
+2050,Residential,extra,221.69
+2050,Services,extra,51.66
+2050,Waste,extra,451.92

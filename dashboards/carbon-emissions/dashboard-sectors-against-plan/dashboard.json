@@ -1,0 +1,78 @@
+{
+  "title": "Is Each Sector Following Ireland's Climate Plan?",
+  "summary": "Ireland's greenhouse gas emissions set against the Government's National Energy and Climate Plan. It shows the national total, or any one sector, beside the plan's two paths, how much each sector has changed since the plan's starting year against what the plan expected, where the plan wants each sector by 2030, how much of its legal emission limit each has used, the targets that bear on each sector, and a table of every sector.",
+  "artifact_url": null,
+  "page_version": 8,
+  "saved_at": "2026-12-30",
+  "attribution": "Sources: Environmental Protection Agency via CSO table BIIESGE01, thousand tonnes of CO2 equivalent (https://data.cso.ie/table/BIIESGE01); Government of Ireland, National Energy and Climate Plan 2021-2030, July 2024; Sustainable Energy Authority of Ireland via CSO table G0705; Government of Ireland, Sectoral Emissions Ceilings, September 2022. Licence: CC BY 4.0. The plan's figures are scaled to the current 2022 figures.",
+  "datasets": {
+    "actual": {
+      "title": "Emissions by sector and year",
+      "description": "kt CO2e per year, 1990 to 2024, seven sectors without land use, from CSO BIIESGE01 as downloaded on 2026-12-28.",
+      "local_file": "actual.csv",
+      "derived_from": "../cso-BIIESGE01/2026-12-28.csv",
+      "built_by": "make_sectors_against_plan_data.py"
+    },
+    "plan": {
+      "title": "The plan's emissions by sector",
+      "description": "kt CO2e as published, 2021 to 2030, 2035, 2040 and 2050, for the same sectors, with existing measures and with extra (additional) measures, from tables 40 and 41 of the National Energy and Climate Plan.",
+      "local_file": "plan.csv",
+      "derived_from": "../ec-necp-ireland-2024/2026-12-30.pdf",
+      "built_by": "make_sectors_against_plan_data.py"
+    },
+    "limits": {
+      "title": "Emission limits by sector",
+      "description": "The Government's five-year limits (Mt CO2e) and approximate cut by 2030 on 2018 (%) for each sector, from Sectoral Emissions Ceilings, September 2022.",
+      "local_file": "limits.csv",
+      "derived_from": "../gov-sectoral-emissions-ceilings/2026-12-30.pdf",
+      "built_by": "make_sectors_against_plan_data.py"
+    },
+    "targets": {
+      "title": "Targets by sector",
+      "description": "The targets in ec-necp-ireland-2024/targets.csv that bear on each sector, with year due, who set them, source and page.",
+      "local_file": "targets.csv",
+      "derived_from": [
+        "../ec-necp-ireland-2024/2026-12-30.pdf",
+        "../cso-G0705/2026-12-29.csv"
+      ],
+      "built_by": "make_sectors_against_plan_data.py"
+    }
+  },
+  "licence": "BIIESGE01 (Environmental Protection Agency, via CSO PxStat): CC BY 4.0. G0705 (Sustainable Energy Authority of Ireland, via CSO PxStat): CC BY 4.0. National Energy and Climate Plan (Government of Ireland): CC BY 4.0 as the Irish public sector standard licence (Circular 20/2021); the plan itself states none. Sectoral Emissions Ceilings (Government of Ireland): CC BY 4.0 on the same basis. Changes: the plan's figures scaled to the current 2022 figures, sectors grouped, thousand tonnes shown as million tonnes, changes worked out. Shareable with credit to all of them. Checked 2026-12-30.",
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/carbon-emissions/dashboard-sectors-against-plan/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/carbon-emissions/dashboard-sectors-against-plan/",
+    "published_at": "2026-12-30",
+    "page_version": 8,
+    "topic_title": "Carbon emissions",
+    "sections": [
+      {
+        "id": "total",
+        "heading": "National emissions against the plan"
+      },
+      {
+        "id": "so-far",
+        "heading": "Change so far, by sector"
+      },
+      {
+        "id": "by-2030",
+        "heading": "Where the plan wants each sector by 2030"
+      },
+      {
+        "id": "sector-limits",
+        "heading": "How much of its limit each sector has used"
+      },
+      {
+        "id": "sector-targets",
+        "heading": "What the plan asks of the sector"
+      },
+      {
+        "id": "table",
+        "heading": "Every sector"
+      }
+    ]
+  }
+}
