@@ -2086,6 +2086,7 @@ table.gs-rules td:first-child { font-family: inherit; font-weight: var(--cds-fon
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gs .gs-dl { cursor: pointer; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -2170,7 +2171,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <p class="note">Each band is a flow of energy in the chosen year, its width in TWh. From the left: production in Ireland and net imports, into each fuel; fuels burned in power stations (and wind, hydro and solar power) into electricity generation, which gives electricity and generation losses; then every fuel and electricity to the sectors that use it, own use and other losses, and non-energy use. Bands take the colour of the fuel they carry. Hover over a band or a box to read it; click a box to pick out its flows. <b>⤢ Expand</b> opens the diagram in a larger window.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI01">SEI01</a>, <a href="#src-SEI05">SEI05</a></p>
+    <p class="note gs-src-line">Sources: <a href="#flows">flows</a> (<a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a>; <a href="#totals">totals</a> (<a class="gs-dl" data-id="totals" href="totals.csv" download title="Download totals.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-energy-flow" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Primary energy supply, <span id="skt-year">—</span></div><div class="val"><span id="skt-supply" class="dash-skeleton">—</span> TWh</div><div class="sub"><b id="skt-final">—</b> TWh reached final users (<b id="skt-eff">—</b>)</div></div>
@@ -2190,7 +2191,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="fl-h">Every flow</h2>
     </div>
     <p class="note">The flows in the diagram above for the chosen year, largest first, TWh, with each one's share of what leaves its source. When a box is picked out above, only its flows are listed.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI01">SEI01</a></p>
+    <p class="note gs-src-line">Sources: <a href="#flows">flows</a> (<a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
     <div class="gs-tablewrap gs-flowwrap dash-skeleton" id="fl-table" data-source="flows"></div>
   </section>
 
@@ -2199,7 +2200,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="ck-h">Totals against SEI05</h2>
     </div>
     <p class="note">The diagram is drawn from the detailed energy balance (SEI01). Its totals, added up from the flows, next to the same totals as SEAI publishes them in the supply-to-use table (SEI05), TWh, for the chosen year. They differ only by rounding: at most 3 ktoe (0.03 TWh) in any year.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI05">SEI05</a>, <a href="#src-SEI01">SEI01</a></p>
+    <p class="note gs-src-line">Sources: <a href="#totals">totals</a> (<a class="gs-dl" data-id="totals" href="totals.csv" download title="Download totals.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a>, <a href="#src-SEI01">SEI01</a></p>
     <div class="gs-tablewrap dash-skeleton" id="ck-table" data-source="totals"></div>
   </section>
 
@@ -2233,7 +2234,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </table>
     </div>
     <p class="note"><b>To re-run it</b> after a new download, from the workspace folder: <code>python3 -I data/energy/dashboard-energy-flow/make_energy_flow_data.py</code>, then rebuild this page with the save-dashboard skill's <code>build_standalone.py</code>. The script prints which snapshots it used, the largest balancing item for each fuel and the largest gap to SEI05.</p>
-    <p class="note gs-src-line">Sources: <a href="#src-SEI01">SEI01</a>, <a href="#src-SEI05">SEI05</a></p>
+    <p class="note gs-src-line">Sources: <a href="#flows">flows</a> (<a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a>; <a href="#totals">totals</a> (<a class="gs-dl" data-id="totals" href="totals.csv" download title="Download totals.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a>, <a href="#src-SEI01">SEI01</a></p>
   </section>
 
   <section class="gs-card gs-sources" id="sources">
@@ -2244,6 +2245,8 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <tbody>
           <tr id="src-SEI01"><td><a class="gs-src-id" href="#src-SEI01">SEI01</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI01">SEI01 Energy Balance</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei01-energy-balance">data.gov.ie</a></td><td class="gs-src-used"><a href="#energy-flow">Energy flow</a><br><a href="#every-flow">Every flow</a><br><a href="#check">Totals against SEI05</a><br><a href="#method">How this was calculated</a></td><td>Ireland, annual, 1990 to 2025. The full national energy balance: production, imports, exports, stock changes, transformation input and output by plant type, exchanges and transfers, own use and distribution losses, non-energy use and final consumption by sector, by fuel. Used here at the level of SEAI's fuel groups (oil, natural gas, renewables, coal, peat, non-renewable waste, electricity) and five sectors. SEAI publishes it in thousand tonnes of oil equivalent (ktoe), shown here as TWh (1 ktoe = 11.63 GWh). Cut into flows by <a href="make_energy_flow_data.py">make_energy_flow_data.py</a> (<a href="#method">how</a>). Downloaded 2026-11-20.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei01-energy-balance">data.gov.ie record</a>)</span></td></tr>
           <tr id="src-SEI05"><td><a class="gs-src-id" href="#src-SEI05">SEI05</a></td><td>Sustainable Energy Authority of Ireland (SEAI), <a href="https://data.cso.ie/table/SEI05">SEI05 Gross Energy Consumption</a>, published on the Central Statistics Office's PxStat service and on <a href="https://data.gov.ie/dataset/sei05-gross-energy-consumption">data.gov.ie</a></td><td class="gs-src-used"><a href="#energy-flow">Energy flow</a><br><a href="#check">Totals against SEI05</a><br><a href="#method">How this was calculated</a></td><td>Ireland, annual, 1990 to 2025. Seven aggregates of the energy balance; five are used here: primary energy supply including non-energy use, transformation input, own use and distribution losses, non-energy consumption and final energy consumption. They give the highlight figures for supply and final use, and check the totals of the flows. SEAI publishes it in ktoe, shown here as TWh (1 ktoe = 11.63 GWh). Cut by <a href="make_energy_flow_data.py">make_energy_flow_data.py</a> (<a href="#method">how</a>). Downloaded 2026-12-25.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei05-gross-energy-consumption">data.gov.ie record</a>)</span></td></tr>
+          <tr id="flows"><td><a class="gs-src-id" href="#flows">flows</a></td><td>Every flow in the diagram, the data file cut for this page: <a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a></td><td class="gs-src-used"><a href="#energy-flow">Energy flow</a><br><a href="#every-flow">Every flow</a><br><a href="#method">How this was calculated</a></td><td>1,735 rows, one per <code>year</code> (1990 to 2025), <code>source</code> and <code>target</code>: <code>gwh</code>, energy in GWh, converted from thousand tonnes of oil equivalent (ktoe; 1 ktoe = 11.63 GWh). Only flows above zero. Cut from <a href="#src-SEI01">SEI01</a> by <a href="make_energy_flow_data.py">make_energy_flow_data.py</a>.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei01-energy-balance">data.gov.ie record</a>)</span></td></tr>
+          <tr id="totals"><td><a class="gs-src-id" href="#totals">totals</a></td><td>Stage totals, published and added up from the flows, the data file cut for this page: <a class="gs-dl" data-id="totals" href="totals.csv" download title="Download totals.csv">download CSV</a></td><td class="gs-src-used"><a href="#energy-flow">Energy flow</a><br><a href="#check">Totals against SEI05</a><br><a href="#method">How this was calculated</a></td><td>180 rows, one per <code>year</code> (1990 to 2025) and <code>stage</code>: <code>sei05_gwh</code>, the total SEI05 publishes, and <code>flows_gwh</code>, the same total added up from the SEI01 flows, both in GWh (1 ktoe = 11.63 GWh). Cut from <a href="#src-SEI05">SEI05</a>, <a href="#src-SEI01">SEI01</a> by <a href="make_energy_flow_data.py">make_energy_flow_data.py</a>.</td><td class="gs-src-date">2026-11-16</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Sustainable Energy Authority of Ireland; credit SEAI (<a href="https://data.gov.ie/dataset/sei05-gross-energy-consumption">data.gov.ie record</a>)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -2295,6 +2298,24 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     h.before(wrap);
     wrap.append(h, a);
   }
+})();
+
+// Data file downloads (save-dashboard skill, step 3): makes every <a class="…-dl" data-id="emissions">download CSV</a>
+// on the page save that data file, as emissions.csv. The file comes from the copy build_standalone.py puts inside the
+// page, so the links work offline and on the web with no extra files. Where there is no such copy (the page run on
+// claude.ai), it is written from the loaded rows. A CSV only; a dataset kept as TSV or JSON is saved under its own type.
+// Paste this block after the section anchors in the page's <script>, and set P to the page's class prefix.
+(() => {
+  const P = 'gs';
+  dash.onData(() => {
+    for (const a of document.querySelectorAll(`a.${P}-dl[data-id]:not([href])`)) {
+      const id = a.dataset.id, own = [...document.querySelectorAll('script.dash-data')].find((e) => e.dataset.id === id), D = own ? null : dash.data(id);
+      if (!own && D.status !== 'ok') continue;
+      const type = own?.dataset.format ?? 'csv';
+      a.href = URL.createObjectURL(new Blob([own ? own.textContent : d3.csvFormat(D.data) + '\n'], { type: 'text/plain;charset=utf-8' }));
+      a.download = `${id}.${type}`;
+    }
+  });
 })();
 
 // Fuel colours follow the other energy dashboards: oil, gas, electricity, renewables, coal and peat, waste.
@@ -2583,7 +2604,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01) and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the balance rearranged into flows here. Data: flows.csv, totals.csv. Built 2026-12-27.</p>
+<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01) and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the balance rearranged into flows here. Data: flows.csv, totals.csv. Built 2026-12-30.</p>
 </div>
 </body>
 </html>
