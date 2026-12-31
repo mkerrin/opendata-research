@@ -2,8 +2,8 @@
   "title": "Ireland's Greenhouse Gas Emissions by Sector",
   "summary": "Ireland's greenhouse gas emissions by sector, year by year. It shows the national total since 1990 stacked by sector, any one year broken down by sector, on its own or beside the years around it, each sector's own trend, how much each sector has changed since a chosen year, and a table of every year that also gives land use.",
   "artifact_url": null,
-  "page_version": 10,
-  "saved_at": "2026-12-30",
+  "page_version": 11,
+  "saved_at": "2026-12-31",
   "attribution": "Source: Environmental Protection Agency via CSO table BIIESGE01, Greenhouse Gas Emissions by Common Reporting Format sector, thousand tonnes of CO2 equivalent (https://data.cso.ie/table/BIIESGE01). Licence: CC BY 4.0.",
   "datasets": {
     "emissions_by_sector": {
@@ -21,8 +21,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/carbon-emissions/dashboard-emissions-by-sector/",
-    "published_at": "2026-12-30",
-    "page_version": 10,
+    "published_at": "2026-12-31",
+    "page_version": 11,
     "topic_title": "Carbon emissions",
     "sections": [
       {
