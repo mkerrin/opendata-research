@@ -34685,9 +34685,6 @@ H11,H,Agency & Recoupable Services
 .gs-choose-list label span { margin-left: auto; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .gs-pick { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .gs-pick select { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
-.gs-card ul.gs-cardnotes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); padding-left: 1.2em; max-width: 75ch; line-height: 1.5; }
-.gs-card ul.gs-cardnotes li { margin-bottom: 2px; }
-.gs-card ul.gs-cardnotes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-legend button { font: inherit; display: inline-flex; align-items: center; gap: var(--cds-gap-xs); background: none; border: 0; padding: 2px 0; color: var(--color-fg-muted); cursor: pointer; }
 .gs-legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
 .gs-legend button:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: 2px; }
@@ -34723,6 +34720,14 @@ H11,H,Agency & Recoupable Services
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs .gs-points { padding-left: 1.2em; line-height: 1.5; }
+.gs .gs-points li { margin-bottom: 2px; }
+.gs .gs-points li::marker { color: var(--color-fg-muted); }
+.gs .gs-points li:empty { display: none; }
+.gs .gs-points b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.gs .gs-points a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gs-sources .gs-notes-h, .gs-sources .gs-notes, .gs-sources .gs-notes li { scroll-margin-top: var(--cds-gap-lg); }
+.gs-sources .gs-notes-h:target, .gs-sources li:target { background: var(--cds-surface-popover); }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
@@ -34769,15 +34774,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2>All councils' budgets by division</h2>
     </div>
-    <p class="note">The day-to-day spending every council adopted in its budget for each year, € billion, split into the eight service divisions. Click a column to choose that year for the charts below.</p>
-    <ul class="gs-cardnotes">
-      <li><b>Budgets, not what was spent:</b> each figure is the adopted budget for the year, set the November before.</li>
-      <li><b>Day-to-day (revenue) spending only:</b> building council homes, roads and other capital projects is not in these budgets.</li>
-      <li><b>Income</b> is what a council budgets to receive for a service: rents, charges, and grants and recoupments from government departments. The rest (net) is met mainly from commercial rates and the local property tax.</li>
-      <li><b>Some money is counted twice in the all-councils totals:</b> what councils pay each other and the regional assemblies (about €171m in 2026) is spending of the payer and again of the body paid.</li>
-      <li><b>2013 and 2014 include the town and borough councils</b> abolished in 2014, and Limerick, Waterford and North and South Tipperary before their councils merged.</li>
+    <ul class="note gs-points">
+      <li>The day-to-day spending councils adopted in their budgets each year, € billion, split into eight service divisions.</li>
+      <li>Click a column to choose that year for the charts below.</li>
     </ul>
-    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a> · <a href="#notes-all-years">Notes</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Budgeted spending, <span id="at-year">—</span></div><div class="val">€<span id="at-total" class="dash-skeleton">—</span>bn</div><div class="sub"><b id="at-chg">—</b> on the year before</div></div>
@@ -34795,8 +34796,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="cs-h">Budgets by council</h2>
       <label class="gs-pick">Year <select id="cs-year" aria-label="Year"></select></label>
     </div>
-    <p class="note">Each council's adopted budget for the year, € million, split into the eight divisions. Click a council to see its budget over time, its divisions and its services below; click it again to go back to all councils.</p>
-    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <ul class="note gs-points">
+      <li>Each council's adopted budget for the year, € million, split into the eight divisions.</li>
+      <li>Click a council to see it in the charts below; click it again for all councils.</li>
+    </ul>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a> · <a href="#notes-councils">Notes</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest budget, <span id="ct-year">—</span></div><div class="val">€<span id="ct-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="ct-name">—</b>, <b id="ct-share">—</b> of all councils</div></div>
@@ -34814,7 +34818,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Council <select id="cn-council" aria-label="Council"></select></label>
       <label class="gs-pick">Year <select id="cn-year" aria-label="Year"></select></label>
     </div>
-    <p class="note">The council's adopted budget each year, € million, split into the eight divisions; choose All councils for the total. Click a column, or choose a year, to see that year's divisions and services below.</p>
+    <ul class="note gs-points">
+      <li>The council's adopted budget each year, € million, split into the eight divisions.</li>
+      <li><b>All councils</b>: the total.</li>
+      <li>Click a column, or choose a year, to set the year for the divisions and services below.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -34834,8 +34842,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
-    <p class="note">The council chosen above, in the year chosen there: its budget for each of the eight service divisions, € million. Click a division to list only its services below; click it again to list them all. Choose more <b>Years</b> to put each division's budget beside the 3 or 5 years before it, or either side of it with the chosen year in the centre: the chosen year is solid, the others lighter, earliest lightest, with the change from the first year to the last above each group. The choice also applies to the services below.</p>
-    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <ul class="note gs-points">
+      <li>The budget for each division, € million, of the council and year chosen above.</li>
+      <li><b>Years</b>: each division beside the 3 or 5 years before it, or either side. The chosen year is solid; the figure above is the change from the first year to the last. Shared with the services below.</li>
+      <li>Click a division to list only its services below; click it again to list them all.</li>
+    </ul>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a> · <a href="#notes-divisions">Notes</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest division, <span id="dvt-year">—</span></div><div class="val">€<span id="dvt-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="dvt-name">—</b>, <b id="dvt-share">—</b> of the budget</div></div>
@@ -34866,8 +34878,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
       <div class="gs-seg" id="sv-unpick" hidden><button type="button" id="sv-none" title="Clear the services chosen">✕ Clear chosen</button></div>
     </div>
-    <p class="note">The council chosen above, in the year chosen there: its budget for each service, € million, coloured by division. Services are the lines of a council budget, the same for every council (A01 is the maintenance and improvement of council homes, for example). Hover a column for its income and net cost. Click columns, or tick them under <b>Choose services</b> (a division's box ticks all its services), to choose services, then <b>Only chosen</b> to show just those, whatever their division. Choose more <b>Years</b> to put each service beside the 3 or 5 years before it, or either side of it with the chosen year in the centre (the chosen year solid, the others lighter); the services are still those of the year chosen, in its order. The choice also applies to the divisions above.</p>
-    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>) and <a href="#service_names">service_names</a> (<a class="gs-dl" data-id="service_names" href="service_names.csv" download title="Download service_names.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a></p>
+    <ul class="note gs-points">
+      <li>The budget for each service, € million, of the council and year chosen above, coloured by division.</li>
+      <li><b>Choose services</b>: tick some, or click columns, then <b>Only chosen</b> shows just those. A division's box ticks all its services.</li>
+      <li><b>Years</b>: other years beside each column, for the same services in the same order. Shared with the divisions above.</li>
+      <li>Hover a column for its income and net cost.</li>
+    </ul>
+    <p class="note gs-src-line">Sources: <a href="#budgets">budgets</a> (<a class="gs-dl" data-id="budgets" href="budgets.csv" download title="Download budgets.csv">download CSV</a>) and <a href="#service_names">service_names</a> (<a class="gs-dl" data-id="service_names" href="service_names.csv" download title="Download service_names.csv">download CSV</a>), cut from <a href="#src-local-authority-and-regional-assembly-annual-budgets">Council budgets</a> · <a href="#notes-services">Notes</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest service, <span id="svt-year">—</span></div><div class="val">€<span id="svt-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="svt-name">—</b>, <b id="svt-share">—</b> <span id="svt-of">of the budget</span></div></div>
@@ -34893,14 +34910,28 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <dl>
       <dt>Notes</dt>
       <dd>
+        <p class="gs-notes-h" id="notes-all-years"><a href="#all-years">All councils' budgets by division</a></p>
         <ul class="gs-notes">
-          <li><b>Adopted budgets, not outturn:</b> what each council planned at its budget meeting; what it spent can differ.</li>
-          <li><b>Revenue account only:</b> capital spending (building homes, roads, water and other projects) is in separate capital programmes, not here.</li>
-          <li><b>Names follow the latest year:</b> a service whose name changed (A07 "RAS Programme", now "RAS and Leasing Programme") is shown under its latest name.</li>
+          <li><b>Adopted budgets, not what was spent.</b> Each figure is what the council planned at its budget meeting the November before; what it spent can differ.</li>
+          <li><b>Day-to-day (revenue) spending only.</b> Building council homes, roads, water and other capital projects is in separate capital programmes, not here.</li>
+          <li><b>Income</b> is what a council budgets to receive for a service: rents, charges, and grants and recoupments from government departments. The rest (net) is met mainly from commercial rates and the local property tax.</li>
+          <li><b>Some money is counted twice in the all-councils totals.</b> What councils pay each other and the regional assemblies (about €171m in 2026) is spending of the payer and again of the body paid.</li>
+          <li><b>2013 and 2014 include the town and borough councils</b> abolished in 2014, and Limerick, Waterford and North and South Tipperary before their councils merged.</li>
           <li><b>Negative lines are kept as published</b> (18 small ones, mostly in 2013 and 2014) and count towards the totals; charts draw only positive amounts.</li>
-          <li><b>Years either side stop at the ends of the data:</b> for 2026, the latest budget, there are no later years, and before 2016 or 2018 there are fewer earlier ones, so the chosen year is not always in the centre.</li>
-          <li><b>Trends start in 2013, and councils that merged have none before 2015:</b> Limerick City and County, Waterford City and County and Tipperary County Council budgets begin in 2015, so their earlier years show no column. A service that a council added or stopped shows a gap the same way.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-councils"><a href="#councils">Budgets by council</a></p>
+        <ul class="gs-notes">
           <li><b>The regional assemblies</b> are shown as one body, "Regional Assemblies", as in the workbooks.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-divisions"><a href="#divisions">Divisions</a></p>
+        <ul class="gs-notes">
+          <li><b>Years either side stop at the ends of the data.</b> For 2026, the latest budget, there are no later years, and before 2016 or 2018 there are fewer earlier ones, so the chosen year is not always in the centre.</li>
+          <li><b>Trends start in 2013, and councils that merged have none before 2015.</b> Limerick City and County, Waterford City and County and Tipperary County Council budgets begin in 2015, so their earlier years show no column. A service that a council added or stopped shows a gap the same way.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-services"><a href="#services">Services</a></p>
+        <ul class="gs-notes">
+          <li><b>Services are the lines of a council budget,</b> the same for every council: A01, for example, is the maintenance and improvement of council homes.</li>
+          <li><b>Names follow the latest year.</b> A service whose name changed (A07 "RAS Programme", now "RAS and Leasing Programme") is shown under its latest name.</li>
         </ul>
       </dd>
       <dt>Licence</dt>
@@ -35533,7 +35564,7 @@ document.getElementById('sv-clear').addEventListener('click', () => dash.setPara
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike). Data: budgets.csv, service_names.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: Department of Housing, Local Government and Heritage, local authority and regional assembly annual budgets (https://data.gov.ie/dataset/local-authority-and-regional-assembly-annual-budgets), €. Licence: CC BY-SA 4.0 (share-alike). Data: budgets.csv, service_names.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
