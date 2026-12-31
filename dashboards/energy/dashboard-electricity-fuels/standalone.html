@@ -845,6 +845,9 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs-card .gs-points { padding-left: 1.2em; }
+.gs-card .gs-points li::marker { color: var(--color-fg-muted); }
+.gs-card .gs-points li:empty { display: none; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -909,7 +912,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="ay-pct" aria-pressed="false">% of total</button>
       </div>
     </div>
-    <p class="note">Everything that went into making electricity each year, TWh, by fuel group, with net electricity imports as their own series. In the years Ireland exported more electricity than it imported, net imports are negative and drawn below the zero line. <b>% of total</b> gives each group as a share of that year's total. Click a column to choose that year for the charts below; click it again to unselect it.</p>
+    <ul class="note gs-points">
+      <li>Everything that went into making electricity each year, TWh, by fuel group.</li>
+      <li><b>Net imports</b>: electricity bought in less electricity sold. They drop below the zero line in years Ireland sold more than it bought.</li>
+      <li><b>% of total</b>: each group's share of that year's total.</li>
+      <li><b>Click a column</b> to choose that year for the charts below; click it again to unselect it.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#electricity_fuels">electricity_fuels</a> (<a class="gs-dl" data-id="electricity_fuels" href="electricity_fuels.csv" download title="Download electricity_fuels.csv">download CSV</a>), cut from <a href="#src-SEI04">SEI04</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -931,7 +939,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
       <button type="button" class="gs-expand" id="yd-expand" aria-haspopup="dialog" aria-controls="yd-modal" title="Open the chart in a larger window">⤢ Expand</button>
     </div>
-    <p class="note">Each fuel used to make electricity in the chosen year, TWh, a column coloured by fuel group, largest first, then a table of every fuel group and its fuels with its share of the total and the change on the year before. <b>Years</b> shows 3 or 5 years before or around it as columns side by side (older years lighter) with the change over the span above each fuel, and a column for each year in the table. <b>⤢ Expand</b> opens the chart in a larger window.</p>
+    <ul class="note gs-points">
+      <li>Each fuel used to make electricity in the chosen year, TWh, largest first, coloured by fuel group.</li>
+      <li><b>Table</b>: every fuel group and its fuels, with shares and the change on the year before.</li>
+      <li><b>Years</b>: 3 or 5 years before or around the chosen one, side by side, older years lighter, with the change over the span above each fuel. The table gets a column for each year.</li>
+      <li><b>⤢ Expand</b>: opens the chart in a larger window.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#electricity_fuels">electricity_fuels</a> (<a class="gs-dl" data-id="electricity_fuels" href="electricity_fuels.csv" download title="Download electricity_fuels.csv">download CSV</a>), cut from <a href="#src-SEI04">SEI04</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -959,7 +972,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="po-pct" aria-pressed="false">% of total</button>
       </div>
     </div>
-    <p class="note">Coal, peat and oil used to make electricity each year, TWh, or as a share of that year's total input with <b>% of total</b>. Hover to read a year; click to choose it, and again to unselect it.</p>
+    <ul class="note gs-points">
+      <li>Coal, peat and oil used to make electricity each year, TWh.</li>
+      <li><b>% of total</b>: each fuel's share of that year's total input.</li>
+      <li><b>Click a year</b> to choose it; click it again to unselect it.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#electricity_fuels">electricity_fuels</a> (<a class="gs-dl" data-id="electricity_fuels" href="electricity_fuels.csv" download title="Download electricity_fuels.csv">download CSV</a>), cut from <a href="#src-SEI04">SEI04</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -981,7 +998,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="rn-pct" aria-pressed="false">% of total</button>
       </div>
     </div>
-    <p class="note">Renewable energy used to make electricity each year, TWh, by kind. <b>% of total</b> gives each kind as a share of that year's total input, all fuels and net imports. Click a column to choose that year; click it again to unselect it.</p>
+    <ul class="note gs-points">
+      <li>Renewable energy used to make electricity each year, TWh, by kind.</li>
+      <li><b>% of total</b>: each kind's share of that year's total input, all fuels and net imports.</li>
+      <li><b>Click a column</b> to choose that year; click it again to unselect it.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#electricity_fuels">electricity_fuels</a> (<a class="gs-dl" data-id="electricity_fuels" href="electricity_fuels.csv" download title="Download electricity_fuels.csv">download CSV</a>), cut from <a href="#src-SEI04">SEI04</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -1544,7 +1565,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI04 Fuels Used in Electricity Production (https://data.cso.ie/table/SEI04), fuel inputs and net electricity imports, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and shares worked out here. Data: electricity_fuels.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: SEAI, SEI04 Fuels Used in Electricity Production (https://data.cso.ie/table/SEI04), fuel inputs and net electricity imports, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and shares worked out here. Data: electricity_fuels.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
