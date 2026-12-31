@@ -345,9 +345,6 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-legend i.band { opacity: .35; }
 .gs-pick { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .gs-pick select { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
-.gs-card ul.gs-cardnotes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); padding-left: 1.2em; max-width: 75ch; line-height: 1.5; }
-.gs-card ul.gs-cardnotes li { margin-bottom: 2px; }
-.gs-card ul.gs-cardnotes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-legend button { font: inherit; display: inline-flex; align-items: center; gap: var(--cds-gap-xs); background: none; border: 0; padding: 2px 0; color: var(--color-fg-muted); cursor: pointer; }
 .gs-legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
 .gs-legend button:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: 2px; }
@@ -387,6 +384,14 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs .gs-points { padding-left: 1.2em; line-height: 1.5; }
+.gs .gs-points li { margin-bottom: 2px; }
+.gs .gs-points li::marker { color: var(--color-fg-muted); }
+.gs .gs-points li:empty { display: none; }
+.gs .gs-points b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.gs .gs-points a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gs-sources .gs-notes-h, .gs-sources .gs-notes, .gs-sources .gs-notes li { scroll-margin-top: var(--cds-gap-lg); }
+.gs-sources .gs-notes-h:target, .gs-sources li:target { background: var(--cds-surface-popover); }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
@@ -430,8 +435,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-card-top">
       <div class="gs-card-main">
     <h2>Debt and interest</h2>
-    <p class="note">Government debt at the end of each quarter, € billion. Gross debt is the EU (Maastricht) measure, at face value; net debt subtracts the cash and other financial assets held against it. Debt quadrupled between 2007 and 2013 with the banking crash and bailout, and has edged down since its 2022 peak.</p>
-    <p class="note gs-src-line">Sources: <a href="#gfq13_debt">gfq13_debt</a> (<a class="gs-dl" data-id="gfq13_debt" href="gfq13_debt.csv" download title="Download gfq13_debt.csv">download CSV</a>), cut from <a href="#src-GFQ13">GFQ13</a>, <a href="#src-GFQ12">GFQ12</a>; <a href="#gfq04_interest">gfq04_interest</a> (<a class="gs-dl" data-id="gfq04_interest" href="gfq04_interest.csv" download title="Download gfq04_interest.csv">download CSV</a>), cut from <a href="#src-GFQ04">GFQ04</a></p>
+    <ul class="note gs-points">
+      <li><b>Gross debt</b>: the EU (Maastricht) measure, at face value, at the end of each quarter.</li>
+      <li><b>Net debt</b>: gross debt minus the cash and other financial assets held against it.</li>
+    </ul>
+    <p class="note gs-src-line">Sources: <a href="#gfq13_debt">gfq13_debt</a> (<a class="gs-dl" data-id="gfq13_debt" href="gfq13_debt.csv" download title="Download gfq13_debt.csv">download CSV</a>), cut from <a href="#src-GFQ13">GFQ13</a>, <a href="#src-GFQ12">GFQ12</a>; <a href="#gfq04_interest">gfq04_interest</a> (<a class="gs-dl" data-id="gfq04_interest" href="gfq04_interest.csv" download title="Download gfq04_interest.csv">download CSV</a>), cut from <a href="#src-GFQ04">GFQ04</a> · <a href="#notes-debt">Notes</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-debt" aria-label="Highlights">
         <div class="gs-hl gs-tile">
@@ -453,7 +461,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <div>
         <h3 class="gs-detail-h">Debt as a share of GDP</h3>
-        <p class="note">Gross debt as a % of GDP over the four quarters to each quarter end. Irish GDP is inflated by multinationals' profits and assets: it jumped about 25% in 2015, which cut the ratio from 101% to 74% that year with little change in the debt. Against modified national income (GNI*), the Department of Finance's preferred measure, the ratio is much higher; the CSO does not publish that quarterly.</p>
+    <ul class="note gs-points">
+      <li>Gross debt as a % of GDP over the four quarters to each quarter end.</li>
+      <li><b>2015</b>: the ratio fell from 101% to 74% because GDP jumped by about 25%, with little change in the debt.</li>
+    </ul>
       </div>
     </div>
       </div>
@@ -513,8 +524,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <dt>Notes</dt>
       <dd>
         <ul class="gs-notes">
-          <li><b>The average rate is calculated here,</b> not published by the CSO: interest over four quarters (GFQ04) divided by the average of gross debt at the five quarter ends spanning them (GFQ13).</li>
-          <li><b>GDP overstates Ireland's economy,</b> so debt as a % of GDP looks low; against GNI* it is much higher, but the CSO does not publish that quarterly.</li>
+          <li id="notes-debt"><b>Debt quadrupled between 2007 and 2013</b> with the banking crash and bailout, and has edged down since its 2022 peak.</li>
+          <li><b>GDP overstates Ireland's economy,</b> as multinationals' profits and assets inflate it, so debt as a % of GDP looks low. Against modified national income (GNI*), the Department of Finance's preferred measure, it is much higher, but the CSO does not publish that quarterly.</li>
+          <li><b>The average rate is calculated here,</b> not published by the CSO: interest over four quarters (GFQ04) divided by the average of gross debt at the five quarter ends spanning them (GFQ13). It fell as bailout-era loans were refinanced at lower rates, so interest fell even while debt stayed high.</li>
         </ul>
       </dd>
       <dt>Licence</dt>
@@ -802,7 +814,7 @@ function setIntMode(next) {
   document.getElementById('int-rate').setAttribute('aria-pressed', String(next === 'rate'));
   document.getElementById('int-note').textContent = next === 'bn'
     ? 'Interest paid by government over the latest four quarters, € billion.'
-    : 'Average interest rate on the debt: interest paid over the latest four quarters divided by average gross debt over the same period. It fell as bailout-era loans were refinanced at lower rates, so interest fell even while debt stayed high.';
+    : 'Average interest rate on the debt: interest paid over the latest four quarters divided by average gross debt over the same period.';
   render();
 }
 
@@ -850,7 +862,7 @@ document.getElementById('int-rate').addEventListener('click', () => setIntMode('
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: CSO tables GFQ13 (General Government gross and net debt), GFQ12 (gross debt as % of GDP) and GFQ04 (interest paid), € million (https://data.cso.ie/table/GFQ13, https://data.cso.ie/table/GFQ12, https://data.cso.ie/table/GFQ04). Licence: CSO data, CC BY 4.0. Data: gfq13_debt.csv, gfq04_interest.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: CSO tables GFQ13 (General Government gross and net debt), GFQ12 (gross debt as % of GDP) and GFQ04 (interest paid), € million (https://data.cso.ie/table/GFQ13, https://data.cso.ie/table/GFQ12, https://data.cso.ie/table/GFQ04). Licence: CSO data, CC BY 4.0. Data: gfq13_debt.csv, gfq04_interest.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
