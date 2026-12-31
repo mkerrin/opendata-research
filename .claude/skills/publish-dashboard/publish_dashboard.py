@@ -73,7 +73,7 @@ from pathlib import Path
 BRANCH = "public"
 REMOTE = "origin"
 SITE_DIR = "dashboards"
-SITE_TITLE = "opendata research"  # the home page heading and the first breadcrumb
+SITE_TITLE = "Ireland in numbers"  # the home page heading and the first breadcrumb
 CRUMBS_CLASS = "pub-crumbs"
 ABOUT_CLASS = "pub-about"     # the About link, at the right-hand end of every page's breadcrumb row
 ABOUT_PAGE = "about.html"     # at the site root, rendered from about.org at the repository root
