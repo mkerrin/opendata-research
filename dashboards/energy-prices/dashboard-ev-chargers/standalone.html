@@ -1640,6 +1640,9 @@ table.ev-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 .ev-table th:first-child, .ev-table td:first-child { text-align: left; }
 .ev-table tr.ev-row-hl td { font-weight: var(--cds-font-weight-medium); }
 .ev .ev-note:has(+ .ev-src-line) { margin-bottom: 0; }
+.ev .ev-points { padding-left: 1.2em; }
+.ev .ev-points li::marker { color: var(--color-fg-muted); }
+.ev .ev-points li:empty { display: none; }
 .ev-src-line { margin-top: 2px; }
 .ev-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .ev-src-wrap { margin-top: var(--cds-gap-sm); }
@@ -1708,7 +1711,12 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <div class="ev-card-head">
           <h2 id="ev-op-title">What every operator charges without an account</h2>
         </div>
-        <p class="ev-note" id="ev-op-note"></p>
+        <ul class="ev-note ev-points">
+          <li><b>Dots</b>: each operator's typical daytime price per kWh without an account or membership, in euro including VAT.</li>
+          <li><b>Bars</b>: from its cheapest price, often at night, to its dearest.</li>
+          <li id="ev-op-note"></li>
+          <li><b>Rows</b>: cheapest first; hover a row to read it.</li>
+        </ul>
         <p class="ev-note ev-src-line">Sources: <a href="#tii_tariffs">tii_tariffs</a> (<a class="ev-dl" data-id="tii_tariffs" href="tii_tariffs.csv" download title="Download tii_tariffs.csv">download CSV</a>) and <a href="#meta">meta</a> (<a class="ev-dl" data-id="meta" href="meta.csv" download title="Download meta.csv">download CSV</a>), cut from <a href="#src-dxp-ocpi-tariffs">tii-dxp-tariffs</a>; <a href="#tii_locations">tii_locations</a> (<a class="ev-dl" data-id="tii_locations" href="tii_locations.csv" download title="Download tii_locations.csv">download CSV</a>), cut from <a href="#src-dxp-ocpi">tii-dxp</a>; <a href="#home">home</a> (<a class="ev-dl" data-id="home" href="home.csv" download title="Download home.csv">download CSV</a>), cut from <a href="#src-nrg_pc_204">nrg_pc_204</a></p>
       </div>
       <div class="ev-card-tiles" id="ev-tiles-op" aria-label="Highlights"></div>
@@ -1729,7 +1737,12 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <div class="ev-card-head">
           <h2 id="ev-all-title">All public charging in Ireland, by county and operator</h2>
         </div>
-        <p class="ev-note" id="ev-all-note"></p>
+        <ul class="ev-note ev-points">
+          <li id="ev-all-note"></li>
+          <li><b>Colours</b>: ESB first, then the larger operators; those with under 30 locations share grey.</li>
+          <li><b>Hover a bar</b>: each operator's count.</li>
+          <li><b>Table</b>: adds charging points and the CSO's count a year earlier.</li>
+        </ul>
         <p class="ev-note ev-src-line">Sources: <a href="#tii_locations">tii_locations</a> (<a class="ev-dl" data-id="tii_locations" href="tii_locations.csv" download title="Download tii_locations.csv">download CSV</a>), cut from <a href="#src-dxp-ocpi">tii-dxp</a>, <a href="#src-counties-national-statutory-boundaries-2019-generalised-20m">tailte-counties</a>; <a href="#meta">meta</a> (<a class="ev-dl" data-id="meta" href="meta.csv" download title="Download meta.csv">download CSV</a>), cut from <a href="#src-dxp-ocpi">tii-dxp</a>; <a href="#cso_counties">cso_counties</a> (<a class="ev-dl" data-id="cso_counties" href="cso_counties.csv" download title="Download cso_counties.csv">download CSV</a>), cut from <a href="#src-PCIEV03">PCIEV03</a> (the CSO count a year earlier, in the table and hover)</p>
       </div>
       <div class="ev-card-tiles" id="ev-tiles-all" aria-label="Highlights"></div>
@@ -1753,7 +1766,12 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
             <label class="ev-label">Show <select id="ev-type" aria-label="Operator"></select></label>
           </div>
         </div>
-        <p class="ev-note" id="ev-map-note"></p>
+        <ul class="ev-note ev-points">
+          <li id="ev-map-note"></li>
+          <li id="ev-map-faint"></li>
+          <li><b>Hover a dot</b>: the operator, address, charging points, most powerful connector and the price without an account.</li>
+          <li><b>Zoom</b>: the + button, a double-click, a pinch or Ctrl (⌘ on a Mac) and the scroll wheel; drag to move around.</li>
+        </ul>
         <p class="ev-note ev-src-line">Sources: <a href="#tii_locations">tii_locations</a> (<a class="ev-dl" data-id="tii_locations" href="tii_locations.csv" download title="Download tii_locations.csv">download CSV</a>) and <a href="#meta">meta</a> (<a class="ev-dl" data-id="meta" href="meta.csv" download title="Download meta.csv">download CSV</a>), cut from <a href="#src-dxp-ocpi">tii-dxp</a>; <a href="#tii_tariffs">tii_tariffs</a> (<a class="ev-dl" data-id="tii_tariffs" href="tii_tariffs.csv" download title="Download tii_tariffs.csv">download CSV</a>), cut from <a href="#src-dxp-ocpi-tariffs">tii-dxp-tariffs</a> (prices in the hover); <a href="#cso_counties">cso_counties</a> (<a class="ev-dl" data-id="cso_counties" href="cso_counties.csv" download title="Download cso_counties.csv">download CSV</a>), cut from <a href="#src-PCIEV03">PCIEV03</a> (tile)</p>
       </div>
       <div class="ev-card-tiles" id="ev-tiles-map" aria-label="Highlights"></div>
@@ -1895,7 +1913,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   function renderOpPrices(T, Tar, homeV, homeP, tarDate) {
     const O = opPrices(T, Tar);
     const day = longDay(pDay(tarDate));
-    root.querySelector('#ev-op-note').textContent = `The price per kWh a driver pays at each operator's public chargers without an account or membership, from Transport Infrastructure Ireland's tariffs feed (downloaded ${day}), in euro including VAT. The dot is the operator's typical daytime price (half its connectors cost that or less); the bar runs from its cheapest price, often at night, to its dearest. Against the average household price of ${eur(homeV, 3)} per kWh (${half(homeP)}, dashed line). Session fees and overstay fees are not included. Cheapest first; hover a row to read it.`;
+    point('#ev-op-note', 'Dashed line', `the average household price, ${eur(homeV, 3)} per kWh (${half(homeP)}).`);
     root.querySelector('#ev-op-legend').replaceChildren(
       item(el('i', 'ev-sw ev-sw-dot'), 'Typical daytime price'), item(el('i', 'ev-sw ev-sw-bar'), 'Lowest to highest price'), item(el('i', 'ev-sw ev-sw-dash'), 'Home electricity'));
     const box = root.querySelector('#ev-op');
@@ -1958,6 +1976,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const swatch = (color) => { const s = el('i', 'ev-sw'); s.style.background = color; return s; };
+  const point = (sel, lead, text) => { const li = root.querySelector(sel); if (text == null) li.replaceChildren(); else li.replaceChildren(el('b', null, lead), `: ${text}`); };
   const item = (k, label) => { const sp = el('span'); sp.append(k, label); return sp; };
   const failLine = (box) => { box.classList.remove('dash-skeleton'); box.replaceChildren(el('div', 'ev-fail', 'Failed to load')); };
   const eur = (v, d = 2) => (v == null ? '—' : '€' + d3.format(`,.${d}f`)(v));
@@ -2027,7 +2046,7 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     for (const r of rows) r.by = GROUPS.map((g) => d3.sum(g.ids, (id) => byCounty.get(r.county)?.get(id) ?? 0));
     const pc = (v) => d3.format('.0%')(v);
     const day = longDay(pDay(tiiDate));
-    root.querySelector('#ev-all-note').textContent = `Public charging locations from every operator that shares data with Transport Infrastructure Ireland, in each county of Ireland, on ${day}, most first, split by operator: ESB first, then the larger operators, with those under 30 locations together in grey. Each location is placed in a county by its coordinates. Hover a bar for each operator's count; the table adds charging points and the CSO's count a year earlier.`;
+    point('#ev-all-note', 'Bars', `public charging locations in each county on ${day}, most first, from every operator that shares data with Transport Infrastructure Ireland.`);
     root.querySelector('#ev-all-legend').replaceChildren(...GROUPS.map((g, k) => item(swatch(g.color), `${g.long ?? g.name} ${d3.format(',')(d3.sum(rows, (r) => r.by[k]))}`)));
     const box = root.querySelector('#ev-all');
     box.classList.remove('dash-skeleton');
@@ -2108,7 +2127,8 @@ table.ev-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     const shown = op === 'all' ? T : T.filter((l) => l.idro_id === op);
     const day = longDay(pDay(tiiDate));
     root.querySelector('#ev-map-title').textContent = op === 'all' ? `Where all ${d3.format(',')(T.length)} public charging locations are` : `Where the ${d3.format(',')(shown.length)} ${OPS[op]?.name ?? op} public charging locations are`;
-    root.querySelector('#ev-map-note').textContent = `Each dot is one public charging location in Ireland, from Transport Infrastructure Ireland's national feed of every operator that shares its data (downloaded ${day}), coloured by operator${op === 'all' ? '' : '; the other operators\' locations are shown faintly for context'}. The dots are placed by latitude and longitude with no coastline drawn. Hover a dot for the operator, address, charging points, most powerful connector and the price without an account (from TII's tariffs feed). To look at one part of the map, zoom in with the + button, a double-click, a pinch or Ctrl (⌘ on a Mac) and the scroll wheel, and drag to move around.`;
+    point('#ev-map-note', 'Dots', `one per public charging location, from Transport Infrastructure Ireland's feed of every operator that shares its data (downloaded ${day}), coloured by operator.`);
+    point('#ev-map-faint', 'Faint dots', op === 'all' ? null : 'the other operators\' locations, for context.');
     const colored = opsByN.filter((id) => OPS[id]?.c != null), others = opsByN.filter((id) => OPS[id]?.c == null);
     const lg = [...colored.map((id) => item(swatch(opColor(id)), `${OPS[id].name} ${counts.get(id)}`))];
     if (others.length) lg.push(item(swatch(OTHER_COLOR), `Other: ${others.map((id) => `${OPS[id]?.name ?? id} ${counts.get(id)}`).join(', ')}`));
