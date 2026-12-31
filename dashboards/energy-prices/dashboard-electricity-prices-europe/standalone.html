@@ -19723,6 +19723,9 @@ table.pe-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 .pe-table th:first-child, .pe-table td:first-child { text-align: left; }
 .pe-table tr.pe-row-hl td { font-weight: var(--cds-font-weight-medium); }
 .pe .pe-note:has(+ .pe-src-line) { margin-bottom: 0; }
+.pe .pe-points { padding-left: 1.2em; }
+.pe .pe-points li::marker { color: var(--color-fg-muted); }
+.pe .pe-points li:empty { display: none; }
 .pe-src-line { margin-top: 2px; }
 .pe .pe-dl { cursor: pointer; }
 .pe-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -19792,7 +19795,13 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <label class="pe-label">Taxes <select id="pe-tax" aria-label="Taxes"></select></label>
         </div>
       </div>
-      <p class="pe-note" id="pe-ie-note"></p>
+      <ul class="pe-note pe-points">
+        <li id="pe-ie-note"></li>
+        <li id="pe-ie-note-credits"></li>
+        <li id="pe-ie-note-band"></li>
+        <li><b>Period</b>: the half-year in the tile, marked on the chart.</li>
+        <li>Hover to read each half-year; click a legend entry to hide or show it, or add up to five more countries.</li>
+      </ul>
       <p class="pe-note pe-src-line">Sources: <a href="#eu_prices">eu_prices</a> (<a class="pe-dl" data-id="eu_prices" href="eu_prices.csv" download title="Download eu_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_204">nrg_pc_204</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-ie" aria-label="Highlights"></div>
@@ -19811,7 +19820,12 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <label class="pe-label">Business size <select id="pe-band" aria-label="Business consumption band"></select></label>
         </div>
       </div>
-      <p class="pe-note" id="pe-biz-note"></p>
+      <ul class="pe-note pe-points">
+        <li id="pe-biz-note"></li>
+        <li id="pe-biz-note-band"></li>
+        <li><b>Table</b>: every size band in the half-year set by Period, marked on the chart. Larger users pay less per kWh.</li>
+        <li>Hover to read each half-year; click a legend entry to hide or show it, or add up to five more countries.</li>
+      </ul>
       <p class="pe-note pe-src-line">Sources: <a href="#business_prices">business_prices</a> (<a class="pe-dl" data-id="business_prices" href="business_prices.csv" download title="Download business_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-biz" aria-label="Highlights"></div>
@@ -19834,7 +19848,13 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <label class="pe-label">Taxes <select id="pe-tax2" aria-label="Taxes for the household ranking"></select></label>
       </div>
     </div>
-    <p class="pe-note" id="pe-rank-hh-note"></p>
+    <ul class="pe-note pe-points">
+      <li id="pe-rank-hh-note"></li>
+      <li><b>Tinted band</b>: one standard deviation either side of the mean of countries (solid line), edged by dotted lines.</li>
+      <li><b>Taxes</b>: also set by the Taxes selector in the household price section.</li>
+      <li id="pe-rank-hh-note-latest"></li>
+      <li>Hover a bar to read its value.</li>
+    </ul>
     <p class="pe-note pe-src-line">Sources: <a href="#eu_prices">eu_prices</a> (<a class="pe-dl" data-id="eu_prices" href="eu_prices.csv" download title="Download eu_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_204">nrg_pc_204</a></p>
     <div class="pe-stats" id="pe-rank-hh-stats" aria-live="polite"></div>
     <div class="pe-legend" id="pe-rank-hh-legend"></div>
@@ -19849,7 +19869,13 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <label class="pe-label">Business size <select id="pe-band2" aria-label="Business size for the business ranking"></select></label>
       </div>
     </div>
-    <p class="pe-note" id="pe-rank-biz-note"></p>
+    <ul class="pe-note pe-points">
+      <li id="pe-rank-biz-note"></li>
+      <li><b>Tinted band</b>: one standard deviation either side of the mean of countries (solid line), edged by dotted lines.</li>
+      <li><b>Business size</b>: also set by the Business size selector in the business price section.</li>
+      <li id="pe-rank-biz-note-latest"></li>
+      <li>Hover a bar to read its value.</li>
+    </ul>
     <p class="pe-note pe-src-line">Sources: <a href="#business_prices">business_prices</a> (<a class="pe-dl" data-id="business_prices" href="business_prices.csv" download title="Download business_prices.csv">download CSV</a>), cut from <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
     <div class="pe-stats" id="pe-rank-biz-stats" aria-live="polite"></div>
     <div class="pe-legend" id="pe-rank-biz-legend"></div>
@@ -19867,7 +19893,13 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <label class="pe-label">Compare with <select id="pe-ccmp" aria-label="Compare Ireland's price components with"></select></label>
         </div>
       </div>
-      <p class="pe-note" id="pe-comp-note"></p>
+      <ul class="pe-note pe-points">
+        <li id="pe-comp-note"></li>
+        <li id="pe-comp-note-neg"></li>
+        <li><b>Both charts</b>: the same scale.</li>
+        <li><b>Shaded year</b>: set by the Year selector; it is the year in the table and the tile.</li>
+        <li>Hover to read each part.</li>
+      </ul>
       <p class="pe-note pe-src-line">Sources: <a href="#household_components">household_components</a> (<a class="pe-dl" data-id="household_components" href="household_components.csv" download title="Download household_components.csv">download CSV</a>), cut from <a href="#src-nrg_pc_204_c">nrg_pc_204_c</a>, <a href="#src-nrg_pc_204">nrg_pc_204</a>; <a href="#business_components">business_components</a> (<a class="pe-dl" data-id="business_components" href="business_components.csv" download title="Download business_components.csv">download CSV</a>), cut from <a href="#src-nrg_pc_205_c">nrg_pc_205_c</a>, <a href="#src-nrg_pc_205">nrg_pc_205</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-comp" aria-label="Highlights"></div>
@@ -19894,7 +19926,11 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <label class="pe-label">To <select id="pe-to" aria-label="End month"></select></label>
       </div>
     </div>
-    <p class="pe-note" id="pe-trend-note"></p>
+    <ul class="pe-note pe-points">
+      <li id="pe-trend-note"></li>
+      <li id="pe-trend-note-ref"></li>
+      <li>Hover to read each month; click a legend entry to hide or show its line, or add up to five more countries.</li>
+    </ul>
     <p class="pe-note pe-src-line">Sources: <a href="#hicp">hicp</a> (<a class="pe-dl" data-id="hicp" href="hicp.csv" download title="Download hicp.csv">download CSV</a>), cut from <a href="#src-prc_hicp_minr">prc_hicp_minr</a></p>
     <div class="pe-legend" id="pe-trend-legend"></div>
     <div class="pe-chart dash-skeleton" id="pe-trend" data-source="hicp"></div>
@@ -19909,7 +19945,12 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <label class="pe-label">Rank by <select id="pe-rank-by" aria-label="Rank countries by"></select></label>
         </div>
       </div>
-      <p class="pe-note" id="pe-rank-note"></p>
+      <ul class="pe-note pe-points">
+        <li id="pe-rank-note"></li>
+        <li id="pe-rank-note-eu"></li>
+        <li><b>From</b> and <b>To</b>: the selectors in the section above set the period.</li>
+        <li>Hover a bar to read its value; the table gives all three measures.</li>
+      </ul>
       <p class="pe-note pe-src-line">Sources: <a href="#hicp">hicp</a> (<a class="pe-dl" data-id="hicp" href="hicp.csv" download title="Download hicp.csv">download CSV</a>), cut from <a href="#src-prc_hicp_minr">prc_hicp_minr</a></p>
       </div>
       <div class="pe-card-tiles" id="pe-tiles-ranking" aria-label="Highlights"></div>
@@ -19948,14 +19989,15 @@ table.pe-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <p class="pe-notes-h"><a href="#ireland-eu">Household</a> and <a href="#business">business prices</a>, and the <a href="#ranking-households">EU rankings</a></p>
         <ul class="pe-notes">
           <li><b>Consumption bands:</b> household prices are for band DC (2,500 to 4,999 kWh a year); business prices are for the band chosen on the page. A band with no value for a country in a half-year is left out (Ireland has few values for band IG).</li>
-          <li><b>Government credits count as negative taxes.</b> Eurostat treats Ireland's government electricity credits this way, so Ireland's price with taxes is below its price without them in the half-years when credits were paid, and its net taxes are negative in those years.</li>
+          <li><b>Government credits count as negative taxes.</b> Eurostat treats Ireland's government electricity credits this way, so Ireland's price with taxes is below its price without them in the half-years when credits were paid, and its net taxes are negative in those years. On the household price chart the uneven dips in Ireland's price with taxes follow when the credits were paid, and the rise after that is mostly the credits ending; the price excluding taxes removes their effect.</li>
           <li><b>Mean, median and spread are worked out here.</b> The mean, median and standard deviation on the EU price rankings, and the mean ± 1 standard deviation bands on the household and business price charts, are across the countries reporting in each half-year, each country counted once (the population standard deviation, since every reporting country is included). The band is drawn only where at least 10 report.</li>
-          <li><b>The EU-27 average is Eurostat's own,</b> weighted by consumption.</li>
+          <li><b>The EU-27 average is Eurostat's own,</b> weighted by consumption, so it differs from the simple mean of countries.</li>
         </ul>
         <p class="pe-notes-h"><a href="#components">What the price is made of</a></p>
         <ul class="pe-notes">
           <li><b>Annual components are weighted by consumption</b> (Eurostat's own), so they differ from the simple half-year average by up to €0.01 per kWh.</li>
           <li><b>The PSO levy shows only within taxes,</b> as Eurostat's renewable taxes within taxes and levies; CRU's own figures are on the separate PSO levy dashboard.</li>
+          <li><b>The business bar below zero in 2023 is the PSO levy refund:</b> high 2022 wholesale prices meant renewable generators paid back more than their support, and the regulator (CRU) passed the surplus back to customers for October 2022 to September 2023 (see the separate PSO levy dashboard).</li>
         </ul>
         <p class="pe-notes-h"><a href="#trend">Prices over time</a> and <a href="#ranking">Change across the EU</a></p>
         <ul class="pe-notes">
@@ -20124,6 +20166,8 @@ dash.calc('hicpSeries', {
   const longMonth = d3.timeFormat('%B %Y');
 
   const root = document.querySelector('.pe');
+  // Fill a card-description list item: a bold lead-in and its text, or nothing (li:empty hides it).
+  const setNote = (id, lead, text) => root.querySelector('#' + id).replaceChildren(...(text ? (lead ? [el('b', null, lead), ': ' + text] : [text]) : []));
   const selMeasure = root.querySelector('#pe-measure');
   const selFrom = root.querySelector('#pe-from');
   const selTo = root.querySelector('#pe-to');
@@ -20238,11 +20282,16 @@ dash.calc('hicpSeries', {
     root.querySelector('#pe-trend-title').textContent = measure === 'rate'
       ? `Electricity prices · annual rate of change, %`
       : `${M.name} · ${monthFmt(pMonth(start))} = 100`;
-    root.querySelector('#pe-trend-note').textContent = {
-      index: `How far consumer electricity prices have moved since ${from}${upTo}, from the harmonised index of consumer prices (HICP), which is built the same way in every EU country. The index tracks the prices households pay, including taxes; it shows change, not the price level. Hover to read each month; click a legend entry to hide or show its line, or add up to five more countries.`,
-      real: `Electricity prices divided by all consumer prices, so a line above 100 means electricity has risen faster than prices in general since ${from}, and below 100 slower, shown${upTo}. Hover to read each month; click a legend entry to hide or show its line, or add up to five more countries.`,
-      rate: `How much electricity prices changed on the same month a year earlier, as Eurostat publishes it, from ${from} to ${monthFmt(pMonth(last))}. Above zero, prices were rising; below, falling. Hover to read each month; click a legend entry to hide or show its line, or add up to five more countries.`,
-    }[measure];
+    setNote('pe-trend-note', 'Lines', {
+      index: `how far consumer electricity prices have moved since ${from}${upTo}, as an index (${monthFmt(pMonth(start))} = 100), from the harmonised index of consumer prices (HICP). It tracks the prices households pay, including taxes.`,
+      real: `electricity prices divided by all consumer prices, as an index (${monthFmt(pMonth(start))} = 100), shown${upTo}.`,
+      rate: `the change in electricity prices on the same month a year earlier, in %, as Eurostat publishes it, from ${from} to ${monthFmt(pMonth(last))}.`,
+    }[measure]);
+    setNote('pe-trend-note-ref', ...{
+      index: [null, ''],
+      real: ['Above 100', `electricity has risen faster than prices in general since ${from}; below 100, slower.`],
+      rate: ['Above zero', 'prices were rising; below, falling.'],
+    }[measure]);
     toggleLegend(root.querySelector('#pe-trend-legend'), 'trend', lines.map((l) => ({ id: l.id, key: lineKey(l.color, l.dash), label: l.name })), render, { codes: xCodes });
     drawLines(root.querySelector('#pe-trend'), 'trend', lines, measure === 'rate'
       ? { unit: '% on a year earlier', yFmt: (t) => d3.format('+d')(t).replace('-', '−') + '%', tipFmt: pp, tipDate: (d) => `${monthFmt(d)} · on a year earlier`, ref: 0 }
@@ -20263,7 +20312,8 @@ dash.calc('hicpSeries', {
       rate: `Electricity prices, annual rate of change, ${to}`,
     }[rankBy];
     const what = { index: 'the rise in the electricity price index', real: 'how much faster (or slower) electricity rose than all consumer prices', rate: 'the change on a year earlier' }[rankBy];
-    root.querySelector('#pe-rank-note').textContent = `All ${rows.length} EU countries ranked by ${what}, largest first. Ireland is ${ord(pos)} and highlighted; the dashed line is the EU-27 average (${fmt(euAvg)}). The From and To selectors above set the period. Hover a bar to read its value; the table gives all three measures.`;
+    setNote('pe-rank-note', 'Bars', `all ${rows.length} EU countries ranked by ${what}, largest first. Ireland, ${ord(pos)}, is highlighted.`);
+    setNote('pe-rank-note-eu', 'Dashed line', `the EU-27 average (${fmt(euAvg)}).`);
     const box = root.querySelector('#pe-rank');
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
@@ -20529,7 +20579,7 @@ dash.calc('compSeries', {
     const band = { name: '± 1 standard deviation', color: sdColor(), values: stats.map((d) => [d.t, d.m - d.sd, d.m + d.sd]) };
     const meanLine = { name: 'Mean of countries', color: 'var(--color-fg-muted)', dash: '1 3', values: stats.map((d) => [d.t, d.m]) };
     const last = stats.at(-1);
-    const note = ' The tinted band spans one standard deviation either side of the mean of the reporting countries in each half-year (dotted line), a simple average unlike the consumption-weighted EU-27 average.'
+    const note = 'one standard deviation either side of the mean of the reporting countries in each half-year (dotted line).'
       + (last && latest && last.p === latest[0] ? ` In ${half(latest[0])} that is ${eur(last.m - last.sd)} to ${eur(last.m + last.sd)}, and Ireland is ${d3.format('+.1f')((latest[1] - last.m) / last.sd)} standard deviations from the mean.` : '');
     return { band, meanLine, note, key: item(bandKey(band.color), 'Mean ± 1 standard deviation'), has: stats.length > 0 };
   }
@@ -20543,6 +20593,8 @@ dash.calc('compSeries', {
   const pDay = d3.timeParse('%Y-%m-%d');
 
   const root = document.querySelector('.pe');
+  // Fill a card-description list item: a bold lead-in and its text, or nothing (li:empty hides it).
+  const setNote = (id, lead, text) => root.querySelector('#' + id).replaceChildren(...(text ? (lead ? [el('b', null, lead), ': ' + text] : [text]) : []));
   const selTax = root.querySelector('#pe-tax');
   selTax.replaceChildren(...TAXES.map((t) => new Option(t.name, t.key)));
   selTax.addEventListener('change', () => dash.setParams({ tax: selTax.value }));
@@ -20707,11 +20759,11 @@ dash.calc('compSeries', {
     const xt = new Map(E.X_TAX.IE);
     const credits = E.I_TAX.IE.filter(([p, v]) => xt.has(p) && v < xt.get(p)).map(([p]) => half(p));
     const span = credits.length ? `every half-year from ${credits[0]} to ${credits.at(-1)}` : 'no half-year';
-    root.querySelector('#pe-ie-note').textContent = (tax === 'I_TAX'
-      ? `What a typical household (2,500 to 4,999 kWh a year) pays per kWh, with taxes, levies and VAT, after any government credits. In Ireland, credits outweighed all taxes in ${span} (${credits.length} half-years); the uneven dips follow when the credits were paid, and the rise after that is mostly the credits ending.`
-      : 'The price before taxes, levies, VAT and credits: energy, supply and network costs only. This removes the effect of the government credits.')
-      + (sp.has ? sp.note : '')
-      + ` The tile shows ${period === latest ? 'the latest half-year' : half(period)}, marked on the chart (set by the Period selector). Hover to read each half-year; click a legend entry to hide or show it, or add up to five more countries.`;
+    setNote('pe-ie-note', 'Lines', tax === 'I_TAX'
+      ? 'what a typical household (2,500 to 4,999 kWh a year) pays, € per kWh, with taxes, levies and VAT, after any government credits.'
+      : 'what a typical household (2,500 to 4,999 kWh a year) pays, € per kWh, before taxes, levies, VAT and credits: energy, supply and network costs only.');
+    setNote('pe-ie-note-credits', 'Ireland’s dips', tax === 'I_TAX' && credits.length ? `government credits outweighed all taxes in ${span} (${credits.length} half-years).` : '');
+    setNote('pe-ie-note-band', 'Tinted band', sp.has ? sp.note : '');
     toggleLegend(root.querySelector('#pe-ie-legend'), 'ie', [...lines.map((l) => ({ id: l.id, key: lineKey(l.color, l.dash), label: l.name })), ...(sp.has ? [{ id: 'band', key: bandKey(sp.band.color), label: 'Mean ± 1 standard deviation' }] : [])], renderLevels, { codes: xCodes });
     drawLines(root.querySelector('#pe-ie'), 'ie', lines, { unit: '€ per kWh', yFmt: (t) => '€' + d3.format('.2f')(t), tipFmt: eur, tipDate: (d) => `${d.getFullYear()} ${d.getMonth() < 6 ? 'Jan–Jun' : 'Jul–Dec'} · € per kWh`, band: sp.has ? sp.band : null, mark: { date: halfDate(period), label: half(period) } });
     // Tile: Ireland's price, EU rank and the EU-27 average in the chosen half-year, with the chosen taxes.
@@ -20734,7 +20786,8 @@ dash.calc('compSeries', {
     if (sp.has && hasIE) lines.push({ ...sp.meanLine, id: 'mean' });
     const box = root.querySelector('#pe-biz');
     root.querySelector('#pe-biz-title').textContent = `Business price per kWh · excluding VAT, ${bandShort(band)}`;
-    root.querySelector('#pe-biz-note').textContent = `What businesses using ${bandShort(band)} pay per kWh, excluding VAT and other taxes they can reclaim (non-recoverable levies are included). Larger users pay less per kWh.${sp.has && hasIE ? sp.note : ''} The table compares every size band in ${period === latest ? 'the latest half-year' : half(period)}, marked on the chart (set by the Period selector). Hover to read each half-year; click a legend entry to hide or show it, or add up to five more countries.`;
+    setNote('pe-biz-note', 'Lines', `what businesses using ${bandShort(band)} pay, € per kWh, excluding VAT and other taxes they can reclaim (levies they cannot reclaim are included).`);
+    setNote('pe-biz-note-band', 'Tinted band', sp.has && hasIE ? sp.note : '');
     toggleLegend(root.querySelector('#pe-biz-legend'), 'biz', [...lines.map((l) => ({ id: l.id, key: lineKey(l.color, l.dash), label: l.name })), ...(sp.has && hasIE ? [{ id: 'band', key: bandKey(sp.band.color), label: 'Mean ± 1 standard deviation' }] : [])], renderLevels, { codes: xCodes });
     if (!hasIE) { box.classList.remove('dash-skeleton'); box.replaceChildren(el('div', 'pe-fail', 'No data for Ireland in this band')); }
     else drawLines(box, 'biz', lines, { unit: '€ per kWh excl. VAT', yFmt: (t) => '€' + d3.format('.2f')(t), tipFmt: eur, tipDate: (d) => `${d.getFullYear()} ${d.getMonth() < 6 ? 'Jan–Jun' : 'Jul–Dec'} · € per kWh excl. VAT`, band: sp.has ? sp.band : null, mark: { date: halfDate(period), label: half(period) } });
@@ -20786,7 +20839,8 @@ dash.calc('compSeries', {
       item(lineKey('var(--color-fg)', '4 3'), 'EU-27 average'),
     );
     root.querySelector(`#pe-rank-${key}-title`).textContent = `${title}, ${half(lp)} · € per kWh`;
-    root.querySelector(`#pe-rank-${key}-note`).textContent = `${lp !== latest ? `Showing ${half(lp)}; the latest is ${half(latest)}. ` : ''}All ${rows.length} EU countries reporting, ${note}, dearest first. ${rows.some((r) => r.g === 'IE') ? 'Ireland is highlighted.' : 'Ireland has no figure for this half-year.'} The tinted band between the dotted lines spans one standard deviation either side of the mean of countries (solid line); the dashed line is the EU-27 average, which Eurostat weights by consumption, so it differs from the simple mean. Hover a bar to read its value.`;
+    setNote(`pe-rank-${key}-note`, 'Bars', `all ${rows.length} EU countries reporting, ${note}, dearest first. ${rows.some((r) => r.g === 'IE') ? 'Ireland is highlighted.' : 'Ireland has no figure for this half-year.'}`);
+    setNote(`pe-rank-${key}-note-latest`, 'Period', lp !== latest ? `showing ${half(lp)}; the latest is ${half(latest)}.` : '');
     const box = root.querySelector(`#pe-rank-${key}`);
     box.classList.remove('dash-skeleton');
     box.replaceChildren();
@@ -20887,12 +20941,13 @@ dash.calc('compSeries', {
     }
   }
 
-  function renderComponents(C, keys, { title, note, year, who, cmp, unit }) {
+  function renderComponents(C, keys, { title, note, neg, year, who, cmp, unit }) {
     const cName = NAMES[cmp], cShort = cmp === 'EU27_2020' ? 'EU-27' : NAMES[cmp];
     root.querySelector('#pe-comp-cmp-h').textContent = cName;
     const col = compColors(keys);
     root.querySelector('#pe-comp-title').textContent = title;
-    root.querySelector('#pe-comp-note').textContent = note + ` Both charts use the same scale. The shaded year, ${year} (set by the Year selector), is the one in the table and the tile. Hover to read each part.`;
+    setNote('pe-comp-note', 'Bars', note);
+    setNote('pe-comp-note-neg', ...neg);
     root.querySelector('#pe-comp-legend').replaceChildren(...keys.map((k) => item(swatch(col[k]), k)));
     const all = [...C.IE, ...C[cmp]];
     const lo = Math.min(0, d3.min(all, (r) => d3.sum(keys, (k) => Math.min(0, r[k] ?? 0))));
@@ -20939,9 +20994,9 @@ dash.calc('compSeries', {
     if (ok(B)) renderBusiness(B.data[0], band, bp.period, bp.latest); else if (bad(B)) failLine(root.querySelector('#pe-biz'));
     const taxName = TAXES.find((t) => t.key === tax).name.toLowerCase();
     const pick = (sel, T, want) => { const ps = fillPeriods(sel, T); const v = ps.includes(want) ? want : ps[0]; sel.value = v; return { period: v, latest: ps[0] }; };
-    if (ok(E)) renderRanking(E.data[0][tax], { ...pick(selHHP, E.data[0][tax], p.hhp), key: 'hh', unit: '€ per kWh', title: 'EU household electricity prices', note: `households using 2,500 to 4,999 kWh a year, ${taxName} (also set by the Taxes selector in the household price section)` });
+    if (ok(E)) renderRanking(E.data[0][tax], { ...pick(selHHP, E.data[0][tax], p.hhp), key: 'hh', unit: '€ per kWh', title: 'EU household electricity prices', note: `households using 2,500 to 4,999 kWh a year, ${taxName}` });
     else if (bad(E)) failLine(root.querySelector('#pe-rank-hh'));
-    if (ok(B) && B.data[0][band]?.IE?.length) renderRanking(B.data[0][band], { ...pick(selBizP, B.data[0][band], p.bizp), key: 'biz', unit: '€ per kWh excl. VAT', title: 'EU business electricity prices', note: `businesses using ${bandShort(band)}, excluding VAT (also set by the Business size selector in the business price section)` });
+    if (ok(B) && B.data[0][band]?.IE?.length) renderRanking(B.data[0][band], { ...pick(selBizP, B.data[0][band], p.bizp), key: 'biz', unit: '€ per kWh excl. VAT', title: 'EU business electricity prices', note: `businesses using ${bandShort(band)}, excluding VAT` });
     else if (ok(B)) { const bx = root.querySelector('#pe-rank-biz'); bx.classList.remove('dash-skeleton'); bx.replaceChildren(el('div', 'pe-fail', 'No data for Ireland in this band')); }
     else if (bad(B)) failLine(root.querySelector('#pe-rank-biz'));
     const cwho = p.cwho === 'business' ? 'business' : 'households';
@@ -20962,12 +21017,14 @@ dash.calc('compSeries', {
     if (cwho === 'business' && ok(BC) && BC.data[0][band]?.IE?.length && BC.data[0][band]?.EU27_2020?.length) {
       renderComponents(BC.data[0][band], BIZ_COMPONENTS, { ...pickYear(BC.data[0][band]),
         title: `What a business pays for · € per kWh, ${bandShort(band)}`, unit: '€ per kWh excl. VAT',
-        note: `Average business price excluding VAT, for ${bandShort(band)} (set by the Business size selector above), split into energy and supply (generation, supplier costs and margin), network charges (transmission and distribution), and the taxes and levies a business cannot reclaim. The bar below zero in 2023 is the PSO levy refund: high 2022 wholesale prices meant renewable generators paid back more than their support, and the regulator (CRU) passed the surplus back to customers for October 2022 to September 2023 (see the separate PSO levy dashboard).`,
+        note: `the average business price each year, € per kWh excluding VAT, for ${bandShort(band)} (set by the Business size selector in the business price section), split into energy and supply (generation, supplier costs and margin), network charges (transmission and distribution), and the taxes and levies a business cannot reclaim.`,
+        neg: ['Bar below zero in 2023', 'the PSO levy refund.'],
       });
     } else if (cwho === 'households' && ok(C)) {
       renderComponents(C.data[0], COMPONENTS, { ...pickYear(C.data[0]),
         title: 'What a household pays for · € per kWh', unit: '€ per kWh',
-        note: 'Average household price (band DC, 2,500 to 4,999 kWh a year) split into energy and supply (generation, supplier costs and margin), network charges (transmission and distribution), and taxes and levies after credits. Bars below zero are years when government credits exceeded all taxes.',
+        note: 'the average household price each year (band DC, 2,500 to 4,999 kWh a year), € per kWh, split into energy and supply (generation, supplier costs and margin), network charges (transmission and distribution), and taxes and levies after credits.',
+        neg: ['Bars below zero', 'years when government credits exceeded all taxes.'],
       });
     } else if (bad(C) || bad(BC) || cwho === 'business') root.querySelectorAll('#components .pe-chart').forEach(failLine);
     if (ok(B)) bizTile(B.data[0], band, bp.period);
@@ -20977,7 +21034,7 @@ dash.calc('compSeries', {
 })();
 </script>
 
-<p class="sa-foot">Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit. Data: hicp.csv, eu_prices.csv, household_components.csv, business_prices.csv, business_components.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: Eurostat, Harmonised index of consumer prices (HICP), prc_hicp_minr, electricity (CP0451) and all items, index 2025=100 and annual rate of change, EU-27 countries, EU-27 and euro area (https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table). Eurostat nrg_pc_204 (household electricity prices, EUR/kWh, band DC, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table), nrg_pc_205 (non-household prices excl. VAT, EUR/kWh, bands IA-IG, https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table), nrg_pc_204_c and nrg_pc_205_c (price components). Licence: © European Union, reused under Decision 2011/833/EU, modified here (Eurostat not responsible for the changes); shareable with this credit. Data: hicp.csv, eu_prices.csv, household_components.csv, business_prices.csv, business_components.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
