@@ -907,6 +907,9 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs-card .gs-points { padding-left: 1.2em; }
+.gs-card .gs-points li::marker { color: var(--color-fg-muted); }
+.gs-card .gs-points li:empty { display: none; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -956,7 +959,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="bf-pct" aria-pressed="false">% of total</button>
       </div>
     </div>
-    <p class="note">Imports less exports each year, TWh, split by fuel group. A fuel Ireland exports more of than it imports shows below the line. <b>% of total</b> gives each fuel group as a share of that year's net imports, and the change in percentage points in the tooltip. Click a column to choose that year for the charts below.</p>
+    <ul class="note gs-points">
+      <li>Imports less exports each year, TWh, by fuel group.</li>
+      <li><b>Below the line</b>: a fuel Ireland exported more of than it imported.</li>
+      <li><b>% of total</b>: each group's share of that year's net imports.</li>
+      <li><b>Click a column</b> to choose that year for the charts below.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -973,7 +981,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="dp-h">Net imports as a share of primary energy supply</h2>
     </div>
-    <p class="note">Net imports each year as a percentage of all the primary energy Ireland supplied that year, including oil and gas used as raw materials: a measure of how much of its energy Ireland buys from abroad. Hover to read a year; click to choose it.</p>
+    <ul class="note gs-points">
+      <li>How much of its energy Ireland buys from abroad: net imports as a percentage of all primary energy supplied, including oil and gas used as raw materials.</li>
+      <li><b>Click a year</b> to choose it.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a>; <a href="#primary_supply">primary_supply</a> (<a class="gs-dl" data-id="primary_supply" href="primary_supply.csv" download title="Download primary_supply.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -990,7 +1001,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="op-h">Oil products</h2>
       <label class="gs-pick">Year <select id="op-year" aria-label="Year"></select></label>
     </div>
-    <p class="note">Each oil product's net imports in the chosen year, TWh: crude oil goes to Ireland's one refinery, at Whitegate, and the rest are finished fuels. Bars to the left are net exports, mostly fuel oil from the refinery.</p>
+    <ul class="note gs-points">
+      <li>Each oil product's net imports in the chosen year, TWh.</li>
+      <li><b>Crude oil</b>: goes to Ireland's one refinery, at Whitegate; the rest are finished fuels.</li>
+      <li><b>Bars to the left</b>: net exports, mostly fuel oil from the refinery.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -1012,7 +1027,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="ot-pct" aria-pressed="false">% of oil</button>
       </div>
     </div>
-    <p class="note">Net imports of each oil product every year, TWh, net exports below the line. <b>% of oil</b> gives each product as a share of that year's oil net imports. Click a column to choose that year.</p>
+    <ul class="note gs-points">
+      <li>Net imports of each oil product every year, TWh, with net exports below the line.</li>
+      <li><b>% of oil</b>: each product's share of that year's oil net imports.</li>
+      <li><b>Click a column</b> to choose that year.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -1028,7 +1047,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="ge-h">Natural gas and electricity</h2>
     </div>
-    <p class="note">Net imports of natural gas and of electricity each year, TWh. Gas imports fell sharply in 2016, when gas from the Corrib field came ashore, and have climbed back since as Corrib's output declines. Electricity imports over the interconnectors have risen sharply since 2023. Hover to read a year; click to choose it.</p>
+    <ul class="note gs-points">
+      <li>Net imports of natural gas and of electricity each year, TWh.</li>
+      <li><b>Click a year</b> to choose it.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -1045,7 +1067,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="af-h">Every fuel</h2>
       <label class="gs-pick">Year <select id="af-year" aria-label="Year"></select></label>
     </div>
-    <p class="note">Net imports of every fuel in the chosen year and the year before, TWh, largest first within each group. A minus sign is a net export.</p>
+    <ul class="note gs-points">
+      <li>Net imports of every fuel in the chosen year and the year before, TWh, largest first within each group.</li>
+      <li><b>Minus sign</b>: a net export.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
     <div class="gs-tablewrap dash-skeleton" id="af-table" data-source="net_imports"></div>
   </section>
@@ -1086,7 +1111,8 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <p class="gs-notes-h"><a href="#oil-products">Oil products</a>, <a href="#gas-electricity">natural gas and electricity</a>, <a href="#all-fuels">every fuel</a></p>
         <ul class="gs-notes">
           <li><b>Crude oil and refinery feedstock</b> are refined at Whitegate, Ireland's only refinery; its output of fuel oil is more than Ireland uses, so the surplus is exported.</li>
-          <li><b>Gas imports are zero before 1995</b>, when the Kinsale field met Irish demand; the Corrib field, from 2016, cut imports for some years.</li>
+          <li><b>Gas imports are zero before 1995</b>, when the Kinsale field met Irish demand; gas from the Corrib field came ashore from 2016 and cut imports sharply. They have climbed back since as Corrib's output declines.</li>
+          <li><b>Electricity imports have risen sharply since 2023</b> over the interconnectors.</li>
           <li><b>Peat briquettes</b> are listed by SEAI among coal products (as "Briquettes") and counted in its coal total.</li>
         </ul>
       </dd>
@@ -1551,7 +1577,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI03 Net Energy Imports (https://data.cso.ie/table/SEI03), net imports by fuel, and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), primary energy supply, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the share imported worked out here. Data: net_imports.csv, primary_supply.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: SEAI, SEI03 Net Energy Imports (https://data.cso.ie/table/SEI03), net imports by fuel, and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), primary energy supply, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the share imported worked out here. Data: net_imports.csv, primary_supply.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
