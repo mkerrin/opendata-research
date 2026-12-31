@@ -22,8 +22,9 @@ Writes, next to the page:
   plan.csv     year, sector, scenario, kt_co2e, as published: 2021 to 2030, 2035, 2040 and 2050. scenario "existing" is the
                plan's With Existing Measures (WEM), "extra" its With Additional Measures (WAM). 2021 and 2022 are the
                emissions known when it was written; projections start in 2023.
-  limits.csv   sector, limit_for, match, limit_2021_2025, limit_2026_2030, cut_2030_pct: each sector's limits in Mt CO2e over five
-               years, and the cut wanted by 2030 on 2018, in %. limit_for is the sector as the Government names it; match is
+  limits.csv   sector, limit_for, match, limit_2021_2025, limit_2026_2030, cut_2030_pct, level_2030: each sector's limits in Mt
+               CO2e over five years, the cut wanted by 2030 on 2018, in %, and the Government's own figure for 2030 in Mt
+               CO2e, rounded and based on the 2018 emissions known in 2022. limit_for is the sector as the Government names it; match is
                "same" when it covers the same emissions as the sector here, else "part": electricity, industry and other are
                split differently, but together they cover what energy industries, industry and waste cover here.
   targets.csv  sector, id, target, target_year, basis, source, page, note: the listed targets that bear on each sector.
@@ -123,7 +124,8 @@ LIMIT = {"Agriculture": ("Agriculture", "same"), "Transport": ("Transport", "sam
 print("read gov-sectoral-emissions-ceilings/sector_targets.csv")
 ceil = {r["sector"]: r for r in csv.DictReader(open(HERE / "gov-sectoral-emissions-ceilings" / "sector_targets.csv", encoding="utf-8"))}
 assert {r for r, v in ceil.items() if v["limit_2021_2025"] and v["kind"] == "sector"} == {v[0] for v in LIMIT.values()}, "a limit has no sector here"
-limits = [[s, *LIMIT[s], *(ceil[LIMIT[s][0]][k] for k in ("limit_2021_2025", "limit_2026_2030", "cut_2030_pct"))] for s in ORDER]
+limits = [[s, *LIMIT[s], *(ceil[LIMIT[s][0]][k] for k in ("limit_2021_2025", "limit_2026_2030", "cut_2030_pct", "level_2030"))] for s in ORDER]
+assert all(all(r) for r in limits), "a limit is blank"
 # Matching sectors should have had about the same emissions in 2018 (the source rounds, and agriculture has been revised).
 for s in ORDER:
     if LIMIT[s][1] == "same":
@@ -137,7 +139,7 @@ print(f"checked {len(years)} years of emissions (largest gap {gap:.2f} kt) and {
       f"(largest gap {worst:.2f} kt)\n2022, current figures against the plan's: " + ", ".join(f"{s} {d:+.1%}" for s, d in diff.items()))
 write("actual.csv", ["year", "sector", "kt_co2e"], [[y, s, round(actual[y, s], 2)] for y in years for s in ORDER])
 write("plan.csv", ["year", "sector", "scenario", "kt_co2e"], [[y, s, n, round(plan[y, s, n], 2)] for n in scen for y in YEARS for s in ORDER])
-write("limits.csv", ["sector", "limit_for", "match", "limit_2021_2025", "limit_2026_2030", "cut_2030_pct"], limits)
+write("limits.csv", ["sector", "limit_for", "match", "limit_2021_2025", "limit_2026_2030", "cut_2030_pct", "level_2030"], limits)
 write("targets.csv", ["sector", "id", "target", "target_year", "basis", "source", "page", "note"], tg)
 last = years[-1]
 for s in ORDER:

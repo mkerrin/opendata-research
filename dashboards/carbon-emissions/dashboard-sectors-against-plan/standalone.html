@@ -487,14 +487,14 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 2050,Services,extra,51.66
 2050,Waste,extra,451.92
 </script>
-<script type="text/plain" class="dash-data" data-id="limits" data-format="csv">sector,limit_for,match,limit_2021_2025,limit_2026_2030,cut_2030_pct
-Agriculture,Agriculture,same,106,96,25
-Transport,Transport,same,54,37,50
-Energy industries,Electricity,part,40,20,75
-Industry,Industry,part,30,24,35
-Residential,Residential buildings,same,29,23,40
-Services,Commercial buildings,same,7,5,45
-Waste,Other,part,9,8,50
+<script type="text/plain" class="dash-data" data-id="limits" data-format="csv">sector,limit_for,match,limit_2021_2025,limit_2026_2030,cut_2030_pct,level_2030
+Agriculture,Agriculture,same,106,96,25,17.25
+Transport,Transport,same,54,37,50,6
+Energy industries,Electricity,part,40,20,75,3
+Industry,Industry,part,30,24,35,4
+Residential,Residential buildings,same,29,23,40,4
+Services,Commercial buildings,same,7,5,45,1
+Waste,Other,part,9,8,50,1
 </script>
 <script type="text/plain" class="dash-data" data-id="targets" data-format="csv">sector,id,target,target_year,basis,source,page,note
 Agriculture,agriculture-cut,Agriculture emissions 25% below 2018 by 2030,2030,Irish law,NECP,155,
@@ -617,6 +617,7 @@ Services,district-heating-2030,Up to 2.7 TWh of district heating by 2030,2030,Go
 .sp select:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
 .sp-table-wrap { overflow-x: auto; }
 .sp-chart + .sp-table-wrap { margin-top: var(--cds-gap-lg); }
+#sp-total-table-note { margin: var(--cds-gap-lg) 0 var(--cds-gap-sm); }
 table.sp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
 .sp-table th { text-align: right; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
 .sp-table td { text-align: right; padding: var(--cds-pad-xs) var(--cds-pad-sm); white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
@@ -713,13 +714,20 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
             <button type="button" id="sp-t-2050" aria-pressed="false">To 2050</button>
           </div>
         </div>
-        <p class="sp-note">Actual emissions each year since 2018, the base year of the national target, without land use, in million tonnes of CO2 equivalent (Mt CO2e), and the two paths in the plan. <b>Existing measures</b> is what it expected from policies already in place; <b>extra measures</b> adds the ones it promises. Both start from 2022, the last year known when it was written. The plan's percentage changes are applied to today's 2022 figures, so <a href="#sources">later revisions</a> don't look like progress. The outlined column is the level the Government wants by 2030: its cut on 2018, applied to today's 2018 figure. Choose a sector to see it alone. <span id="sp-total-note"></span></p>
+        <p class="sp-note">Actual emissions each year since 2018, the base year of the national target, without land use, in million tonnes of CO2 equivalent (Mt CO2e), and the two paths in the plan. <b>Existing measures</b> is what it expected from policies already in place; <b>extra measures</b> adds the ones it promises. Both start from 2022, the last year known when it was written. The plan's percentage changes are applied to today's 2022 figures, so <a href="#sources">later revisions</a> don't look like progress. The outlined column estimates the 2030 target: the Government's cut on 2018 applied to today's 2018 figure. The line across it is the Government's own figure, which is rounded and was set on older data. Choose a sector to see it alone. <span id="sp-total-note"></span></p>
         <p class="sp-note sp-src-line">Sources: <a href="#actual">actual</a> (<a class="sp-dl" data-id="actual" href="actual.csv" download title="Download actual.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a>; <a href="#plan">plan</a> (<a class="sp-dl" data-id="plan" href="plan.csv" download title="Download plan.csv">download CSV</a>), cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a>; <a href="#limits">limits</a> (<a class="sp-dl" data-id="limits" href="limits.csv" download title="Download limits.csv">download CSV</a>), cut from <a href="#src-sectoral-emissions-ceilings">sectoral-emissions-ceilings</a></p>
       </div>
       <div class="sp-card-tiles" id="sp-tiles-total" aria-label="Highlights"></div>
     </div>
     <div class="sp-legend" id="sp-total-legend"></div>
     <div class="sp-chart dash-skeleton" id="sp-total" data-source="sectors"></div>
+    <p class="sp-note" id="sp-total-table-note">The figures in the chart, latest year first, in Mt CO2e to the nearest thousand tonnes. <b>Drawn</b> is the plan's path matched to today's 2022 figure, as in the chart; <b>published</b> is the plan's own figure. The full files are under Sources above.</p>
+    <div class="sp-table-wrap">
+      <table class="sp-table" id="sp-total-table" aria-describedby="sp-total-table-note" data-source="sectors" data-row-key="year">
+        <thead><tr><th data-field="year">Year</th><th data-field="actual">Actual</th><th data-field="path_existing">Existing measures, drawn</th><th data-field="path_extra">Extra measures, drawn</th><th data-field="pub_existing">Existing measures, published</th><th data-field="pub_extra">Extra measures, published</th><th data-field="goal">Target, estimated</th><th data-field="gov">Target, Government</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="sp-card" id="so-far">
@@ -799,10 +807,10 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <tr id="src-BIIESGE01"><td><a class="sp-src-id" href="#src-BIIESGE01">BIIESGE01</a></td><td>Environmental Protection Agency (EPA), published by the Central Statistics Office, <a href="https://data.cso.ie/table/BIIESGE01">Greenhouse Gas Emissions</a></td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#so-far">Change so far, by sector</a><br><a href="#by-2030">Where the plan wants each sector by 2030</a><br><a href="#sector-limits">How much of its limit each sector has used</a><br><a href="#table">Every sector</a></td><td>Greenhouse gas emissions in thousand tonnes of CO2 equivalent, yearly, 1990 to 2024, Ireland, by sector, without land use. Commercial and public services are added together here as services. Downloaded 2026-12-28 from the CSO PxStat API.</td><td class="sp-src-date">2026-12-07</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Copyright Environmental Protection Agency. Credit the EPA and state changes (<a href="https://data.gov.ie/dataset/biiesge01-greenhouse-gas-emissions">data.gov.ie record</a>).</span></td></tr>
           <tr id="src-G0705"><td><a class="sp-src-id" href="#src-G0705">G0705</a></td><td>Sustainable Energy Authority of Ireland (SEAI), published by the Central Statistics Office, <a href="https://data.cso.ie/table/G0705">Progress towards overall renewable energy share targets</a></td><td class="sp-src-used"><a href="#sector-targets">What the plan asks of the sector</a></td><td>One figure: the target for renewable energy in transport by 2030, in %. Downloaded 2026-12-29 from the CSO PxStat API.</td><td class="sp-src-date">2025-07-23</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Copyright Sustainable Energy Authority of Ireland. Credit SEAI and state changes (<a href="https://data.gov.ie/dataset/g0705-sdg-721-irelands-progress-towards-overall-renewable-energy-share-res-targets">data.gov.ie record</a>).</span></td></tr>
           <tr id="src-necp-ireland-2024"><td><a class="sp-src-id" href="#src-necp-ireland-2024">necp-ireland-2024</a></td><td>Government of Ireland, published by the European Commission, <a href="https://commission.europa.eu/document/download/2f11d301-7386-4078-957f-4a82c9b77efe_en?filename=IE_FINAL+UPDATED+NECP+2021-2030+%28English%29.pdf">National Energy and Climate Plan 2021-2030</a></td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#so-far">Change so far, by sector</a><br><a href="#by-2030">Where the plan wants each sector by 2030</a><br><a href="#sector-targets">What the plan asks of the sector</a><br><a href="#table">Every sector</a></td><td>Ireland's plan as updated in July 2024 (PDF, 455 pages). Emissions by sector come from tables 40 and 41 (PDF pages 344 and 345): 2021 to 2030, 2035, 2040 and 2050, checked against tables 4 to 7. The targets are typed in by hand and checked against their pages. Downloaded 2026-12-30.</td><td class="sp-src-date">2024-07-22</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Contains Irish Public Sector Data. The plan states no licence; this is the standard one for Irish public bodies (<a href="https://assets.gov.ie/212217/bd5cd126-1954-4d65-8b3d-dd5a8398b453.pdf">Circular 20/2021</a>). Credit the Government of Ireland and state changes.</span></td></tr>
-          <tr id="src-sectoral-emissions-ceilings"><td><a class="sp-src-id" href="#src-sectoral-emissions-ceilings">sectoral-emissions-ceilings</a></td><td>Government of Ireland, <a href="https://assets.gov.ie/234926/2ebb2431-d558-4a54-a15c-605817c37b2f.pdf">Sectoral Emissions Ceilings</a>, September 2022</td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#sector-limits">How much of its limit each sector has used</a></td><td>The table on PDF page 5, as approved on 28 July 2022: each sector's limit for 2021 to 2025 and 2026 to 2030, in Mt CO2e, and the approximate cut wanted by 2030 on 2018. Checked against the <a href="https://assets.gov.ie/static/documents/c491032e/DECC_Climate_Action_Plan_2025_Main_Report_-_Final_Web.pdf">Climate Action Plan 2025</a>, which repeats the limits. Downloaded 2026-12-30.</td><td class="sp-src-date">2022-09-20</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Contains Irish Public Sector Data. The document states no licence; this is the standard one for Irish public bodies (<a href="https://assets.gov.ie/212217/bd5cd126-1954-4d65-8b3d-dd5a8398b453.pdf">Circular 20/2021</a>). Credit the Government of Ireland and state changes.</span></td></tr>
+          <tr id="src-sectoral-emissions-ceilings"><td><a class="sp-src-id" href="#src-sectoral-emissions-ceilings">sectoral-emissions-ceilings</a></td><td>Government of Ireland, <a href="https://assets.gov.ie/234926/2ebb2431-d558-4a54-a15c-605817c37b2f.pdf">Sectoral Emissions Ceilings</a>, September 2022</td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#sector-limits">How much of its limit each sector has used</a></td><td>The table on PDF page 5, as approved on 28 July 2022: each sector's limit for 2021 to 2025 and 2026 to 2030, in Mt CO2e, the approximate cut wanted by 2030 on 2018, and the level that gives in 2030. Checked against the <a href="https://assets.gov.ie/static/documents/c491032e/DECC_Climate_Action_Plan_2025_Main_Report_-_Final_Web.pdf">Climate Action Plan 2025</a>, which repeats the limits. Downloaded 2026-12-30.</td><td class="sp-src-date">2022-09-20</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Contains Irish Public Sector Data. The document states no licence; this is the standard one for Irish public bodies (<a href="https://assets.gov.ie/212217/bd5cd126-1954-4d65-8b3d-dd5a8398b453.pdf">Circular 20/2021</a>). Credit the Government of Ireland and state changes.</span></td></tr>
           <tr id="actual"><td><a class="sp-src-id" href="#actual">actual</a></td><td>Actual emissions by sector, the data file cut for this page: <a class="sp-dl" data-id="actual" href="actual.csv" download title="Download actual.csv">download CSV</a></td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#so-far">Change so far, by sector</a><br><a href="#by-2030">Where the plan wants each sector by 2030</a><br><a href="#sector-limits">How much of its limit each sector has used</a><br><a href="#table">Every sector</a></td><td>245 rows, one per <code>year</code> (1990 to 2024) and <code>sector</code>: <code>kt_co2e</code>, thousand tonnes of CO2 equivalent. Cut from <a href="#src-BIIESGE01">BIIESGE01</a> by <a href="make_sectors_against_plan_data.py">make_sectors_against_plan_data.py</a>.</td><td class="sp-src-date">2026-12-07</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Credit the Environmental Protection Agency and state changes.</span></td></tr>
           <tr id="plan"><td><a class="sp-src-id" href="#plan">plan</a></td><td>The plan’s emissions by sector, the data file cut for this page: <a class="sp-dl" data-id="plan" href="plan.csv" download title="Download plan.csv">download CSV</a></td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#so-far">Change so far, by sector</a><br><a href="#by-2030">Where the plan wants each sector by 2030</a><br><a href="#table">Every sector</a></td><td>182 rows, one per <code>year</code> (2021 to 2030, 2035, 2040, 2050), <code>sector</code> and <code>scenario</code> (existing or extra measures): <code>kt_co2e</code> as the plan published it, before it is matched to today’s figures. Cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a> by <a href="make_sectors_against_plan_data.py">make_sectors_against_plan_data.py</a>.</td><td class="sp-src-date">2024-07-22</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Credit the Government of Ireland and state changes.</span></td></tr>
-          <tr id="limits"><td><a class="sp-src-id" href="#limits">limits</a></td><td>Emission limits by sector, the data file cut for this page: <a class="sp-dl" data-id="limits" href="limits.csv" download title="Download limits.csv">download CSV</a></td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#sector-limits">How much of its limit each sector has used</a></td><td>7 rows, one per <code>sector</code>: the Government's name for it (<code>limit_for</code>), whether that covers the same emissions (<code>match</code>), its two five-year limits in Mt CO2e and <code>cut_2030_pct</code>. Cut from <a href="#src-sectoral-emissions-ceilings">sectoral-emissions-ceilings</a> by <a href="make_sectors_against_plan_data.py">make_sectors_against_plan_data.py</a>.</td><td class="sp-src-date">2022-09-20</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Credit the Government of Ireland and state changes.</span></td></tr>
+          <tr id="limits"><td><a class="sp-src-id" href="#limits">limits</a></td><td>Emission limits by sector, the data file cut for this page: <a class="sp-dl" data-id="limits" href="limits.csv" download title="Download limits.csv">download CSV</a></td><td class="sp-src-used"><a href="#total">National emissions against the plan</a><br><a href="#sector-limits">How much of its limit each sector has used</a></td><td>7 rows, one per <code>sector</code>: the Government's name for it (<code>limit_for</code>), whether that covers the same emissions (<code>match</code>), its two five-year limits in Mt CO2e, <code>cut_2030_pct</code>, and <code>level_2030</code>, the Government's own figure for 2030 in Mt CO2e. Cut from <a href="#src-sectoral-emissions-ceilings">sectoral-emissions-ceilings</a> by <a href="make_sectors_against_plan_data.py">make_sectors_against_plan_data.py</a>.</td><td class="sp-src-date">2022-09-20</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Credit the Government of Ireland and state changes.</span></td></tr>
           <tr id="targets"><td><a class="sp-src-id" href="#targets">targets</a></td><td>Targets by sector, the data file cut for this page: <a class="sp-dl" data-id="targets" href="targets.csv" download title="Download targets.csv">download CSV</a></td><td class="sp-src-used"><a href="#sector-targets">What the plan asks of the sector</a></td><td>36 rows: the targets that bear on each sector, with year due, who set them, source and page. Cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a>, <a href="#src-G0705">G0705</a> by <a href="make_sectors_against_plan_data.py">make_sectors_against_plan_data.py</a>.</td><td class="sp-src-date">2025-07-23</td><td class="sp-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="sp-src-sub">Credit the Government of Ireland and SEAI, and state changes.</span></td></tr>
         </tbody>
       </table>
@@ -816,7 +824,7 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <li><b>Even the extra measures miss the national target.</b> Ireland has to cut emissions, counted with land use, by 51% between 2018 and 2030. See the <a href="../dashboard-climate-targets/standalone.html">climate targets dashboard</a>.</li>
           <li><b>Two years is a short time.</b> A mild winter or a year of imported electricity can move a sector by several percent, so a sector ahead of its path now may not stay there.</li>
           <li><b>Some limits cover different emissions.</b> The Government's “electricity” is only part of energy industries, its “industry” leaves out F-gases, and refining, F-gases and waste are one group. Together they cover the same emissions as energy industries, industry and waste do here, so their limits are added together. When one sector is chosen, the 2030 cut for electricity and for industry is applied to the whole sector, so those two are approximate, and waste has none. For all sectors together, waste is counted at the cut set for its group.</li>
-          <li><b>The 2030 levels are worked out here.</b> The Government gives approximate cuts, such as 25% for agriculture, and they are applied to the current 2018 figures. Its own levels differ a little: agriculture's is 17.25 Mt, based on an older, higher figure for 2018.</li>
+          <li><b>Each 2030 target is shown twice.</b> The estimate applies the Government's approximate cut, such as 25% for agriculture, to the current 2018 figure, so it matches the columns beside it. The Government's own figure was set in 2022 on the 2018 emissions known then, and most are rounded to a whole number. Agriculture differs most: 16.05 Mt estimated against the Government's 17.25, because the EPA has since lowered its figure for 2018.</li>
           <li><b>The limits were set on older figures.</b> The EPA has since lowered agriculture's emissions for past years, which makes its limit easier to meet.</li>
           <li><b>The figures for all sectors are sums, not official targets.</b> The national target, 51% below 2018 by 2030, and the national carbon budgets count land use, which has no limit of its own and is left out here. See the <a href="../dashboard-climate-targets/standalone.html">climate targets dashboard</a> for those.</li>
           <li><b>Meeting every sector's target would not be enough.</b> The Government has still to give any sector 26 Mt of the cuts needed for 2026 to 2030, 5.25 Mt of them in 2030. The sums here leave those out, so the level really needed is lower.</li>
@@ -990,6 +998,8 @@ dash.calc('sectors', {
   const goal2030 = (r, L) => { const l = L.data.find((q) => q.sector === r.sector); return !l || r.sector === 'Waste' ? null : r.actual[2018] * (1 - Number(l.cut_2030_pct) / 100); };
   // The sectors' own levels added up, waste included at the cut set for its group (other): not an official target.
   const goalAll = (rows, L) => d3.sum(rows, (r) => r.actual[2018] * (1 - Number(L.data.find((q) => q.sector === r.sector).cut_2030_pct) / 100));
+  // The Government's own figure for 2030, rounded and set on the 2018 emissions known in 2022; for all sectors, their sum.
+  const gov2030 = (r, rows, L) => { const v = (s) => Number(L.data.find((q) => q.sector === s).level_2030); return r.sector === 'All sectors' ? d3.sum(rows, (q) => v(q.sector)) : r.sector === 'Waste' ? null : v(r.sector); };
   const last = (r) => Math.max(...Object.keys(r.actual).map(Number));
   const change = (o, y) => o[y] / o[BASE] - 1;
   const split = (D) => { const total = D.data.find((r) => r.sector === 'All sectors'), y = last(total), rows = D.data.filter((r) => r !== total).sort((a, b) => b.actual[y] - a.actual[y]); return { total, rows, y }; };
@@ -998,19 +1008,23 @@ dash.calc('sectors', {
   function key(id, lines, actualName, goal) {
     const item = (s, t) => { const sp = el('span'); sp.append(s, t); return sp; };
     const out = [item(swatch(ACT), actualName), ...SC.map((s) => item(lines ? lineKey(s.color) : swatch(s.color), s.name))];
-    if (goal) { const g = swatch('transparent'); g.style.border = '1.5px dashed var(--color-fg)'; out.push(item(g, goal)); }
+    if (goal) { const g = swatch('transparent'); g.style.border = '1.5px dashed var(--color-fg)'; out.push(item(g, goal), item(lineKey('var(--color-fg)'), '2030 target, Government’s own figure')); }
     $(id).replaceChildren(...out);
   }
 
   // One row's actual emissions as columns and the plan's paths as lines, from 2018 (the base year of the national target) to 2030 or 2050; goal: an outlined column for 2030.
-  function renderPath(box, r, goal) {
+  function renderPath(box, r, goal, gov) {
     const from = 2018, end = dash.params().to === '2050' ? 2050 : 2030, W0 = box.clientWidth, keys = d3.range(from, end + 1);
     const shown = (s) => Object.entries(r.path[s]).map(([y, v]) => ({ y: Number(y), v })).filter((d) => d.y >= BASE && d.y <= end);
     const top = Math.max(d3.max(keys, (y) => r.actual[y] ?? 0), ...SC.flatMap((s) => shown(s.key).map((d) => d.v)));
     const f = frame(box, { keys, max: top, unit: 'Mt CO2e', aria: `${r.sector}: emissions each year and the plan's two paths to ${end}, Mt CO2e`, ticks: keys.filter((k) => (keys.length <= 13 ? W0 >= 560 || (end - k) % 3 === 0 : k % (end === 2050 && W0 < 560 ? 10 : 5) === 0)) });
     const w = f.x.bandwidth();
     for (const y of keys) if (r.actual[y] != null) column(f, f.x(y), w, r.actual[y], ACT);
-    if (goal) { goalColumn(f, f.x(2030), w, goal); figure(f, f.x(2030) - 6, f.y(goal) + 16, `${r.sector === 'All sectors' ? 'Sum of targets' : 'Target'} ${mt(goal)}`, 'end'); }
+    if (goal) { goalColumn(f, f.x(2030), w, goal); 
+      f.svg.append('line').attr('class', 'sp-gov').attr('x1', f.x(2030) - 3).attr('x2', f.x(2030) + w + 3).attr('y1', f.y(gov)).attr('y2', f.y(gov)).attr('stroke', 'var(--color-fg)').attr('stroke-width', 2.5);
+      figure(f, f.x(2030) - 6, f.y(goal) + 16, `Estimate ${mt(goal)}`, 'end');
+      figure(f, f.x(2030) - 6, f.y(goal) + 30, `Government ${d3.format('~r')(gov)}`, 'end');
+    }
     const ends = [];
     for (const s of SC) {
       const pts = shown(s.key), d = d3.line((p) => f.mid(p.y), (p) => f.y(p.v))(pts), e = pts.at(-1);
@@ -1027,23 +1041,35 @@ dash.calc('sectors', {
       const a = r.actual[y], p = SC.filter((s) => y >= BASE && r.path[s.key][y] != null);
       if (a == null && !p.length) continue;
       hit(f, box, y, () => [el('div', 'sp-tip-q', `${r.sector} · ${y} · Mt CO2e`), ...(a != null ? [tipRow(swatch(ACT), 'Actual', y > BASE ? `${mt(a)} · ${pct(change(r.actual, y))} on ${BASE}` : mt(a))] : []),
-        ...p.map((s) => tipRow(swatch(s.color), s.name, y > BASE ? `${mt(r.path[s.key][y])} · ${pct(change(r.path[s.key], y))}` : mt(r.path[s.key][y]))), ...(goal && y === 2030 ? [tipRow(null, r.sector === 'All sectors' ? 'Sectors’ targets, added up' : 'Wanted by 2030', mt(goal), 'sp-tip-total')] : [])]);
+        ...p.map((s) => tipRow(swatch(s.color), s.name, y > BASE ? `${mt(r.path[s.key][y])} · ${pct(change(r.path[s.key], y))}` : mt(r.path[s.key][y]))), ...(goal && y === 2030 ? [tipRow(null, 'Target, estimated on today’s figures', mt(goal), 'sp-tip-total'), tipRow(null, 'Target, the Government’s own figure', d3.format('~r')(gov))] : [])]);
     }
   }
   const ahead = (r, y) => (change(r.actual, y) <= change(r.path.extra, y) ? 'extra' : change(r.actual, y) <= change(r.path.existing, y) ? 'existing' : null);
 
+  // The figures renderPath draws for one row, and the plan's own as published; only years that have any.
+  function renderPathTable(r, goal, gov, end) {
+    const m3 = (v) => (v == null ? '—' : d3.format('.3f')(v)), at = (o, y) => (y >= BASE ? o[y] : null);
+    $('sp-total-table').querySelector('tbody').replaceChildren(...d3.range(end, 2017, -1).filter((y) => r.actual[y] != null || r.pub.extra[y] != null).map((y) => {
+      const tr = el('tr');
+      tr.dataset.key = y;
+      tr.append(el('td', null, y), el('td', 'sp-total', m3(r.actual[y])), ...[r.path.existing, r.path.extra, r.pub.existing, r.pub.extra].map((o) => el('td', null, m3(at(o, y)))), el('td', null, y === 2030 ? m3(goal) : '—'), el('td', null, y === 2030 && gov != null ? d3.format('~r')(gov) : '—'));
+      return tr;
+    }));
+  }
+
   // All sectors together, or the chosen one with the level wanted by 2030.
   function renderTotal(D, L) {
     const box = $('sp-total'), tiles = $('sp-tiles-total');
-    if (!ready(box, D) || L.status !== 'ok') { tiles.replaceChildren(); return; }
-    const { rows, total, y } = split(D), one = chosen(rows), r = one ?? total, goal = one ? goal2030(one, L) : goalAll(rows, L), long = dash.params().to === '2050', end = long ? 2050 : 2030;
+    if (!ready(box, D) || L.status !== 'ok') { tiles.replaceChildren(); $('sp-total-table').querySelector('tbody').replaceChildren(); return; }
+    const { rows, total, y } = split(D), one = chosen(rows), r = one ?? total, goal = one ? goal2030(one, L) : goalAll(rows, L), gov = gov2030(r, rows, L), long = dash.params().to === '2050', end = long ? 2050 : 2030;
     if (!pick.options.length) pick.append(new Option('All sectors', ''), ...rows.map((q) => new Option(q.sector, q.sector)));
     pick.value = one?.sector ?? '';
     press('sp-t-2050', 'sp-t-2030', long);
-    key('sp-total-legend', true, 'Actual', goal && (one ? 'Wanted by 2030' : 'Sectors’ 2030 targets, added up'));
+    key('sp-total-legend', true, 'Actual', goal && (one ? '2030 target, estimated' : 'Sectors’ 2030 targets added up, estimated'));
     $('sp-total-title').textContent = `${one?.sector ?? 'National emissions'} against the plan`;
-    $('sp-total-note').textContent = { 'Energy industries': 'Here the cut is the one set for electricity alone, so the level is approximate.', Industry: 'Here the cut is the one set for industry without F-gases, so the level is approximate.', Waste: 'Waste has none: its target is shared with F-gases and refining.' }[r.sector] ?? `For all sectors it is their levels added up, ${d3.format('.0%')(1 - goal / r.actual[2018])} below 2018: a guide, not the national target, which counts land use.`;
-    renderPath(box, r, goal);
+    $('sp-total-note').textContent = !one ? `For all sectors it is their levels added up, ${d3.format('.0%')(1 - goal / r.actual[2018])} below 2018: a guide, not the national target, which counts land use.` : { 'Energy industries': 'Here the cut is the one set for electricity alone, so the estimate is approximate; the Government\'s 3 Mt is for electricity alone too.', Industry: 'Here the cut is the one set for industry without F-gases, so the estimate is approximate; the Government\'s 4 Mt leaves them out too.', Waste: 'Waste has none: its target is shared with F-gases and refining.' }[r.sector] ?? '';
+    renderPath(box, r, goal, gov);
+    renderPathTable(r, goal, gov, end);
     const a = change(r.actual, y), x = change(r.path.extra, y);
     if (!one) {
       tiles.replaceChildren(
@@ -1125,16 +1151,17 @@ dash.calc('sectors', {
       return { name, names, pick: rr[0].sector, limit, used, share: used / limit * 100, left: limit - used, now: d3.sum(rr, (r) => r.actual[y]), next: sum('limit_2026_2030') };
     };
     const same = L.data.filter((l) => l.match === 'same').map((l) => l.sector), part = L.data.filter((l) => l.match !== 'same').map((l) => l.sector);
-    const G = [...rows.filter((r) => same.includes(r.sector)).map((r) => make(r.sector, [r.sector], [r.sector])), make('Energy, industry and waste', box.clientWidth < 420 ? ['Energy,', 'industry', 'and waste'] : ['Energy, industry', 'and waste'], part)].sort((a, b) => b.share - a.share);
-    const all = { ...make('All sectors', box.clientWidth < 420 ? ['All', 'sectors'] : ['All sectors'], rows.map((r) => r.sector)), pick: null }, bars = [all, ...G];
+    const G = [...rows.filter((r) => same.includes(r.sector)).map((r) => make(r.sector, [r.sector], [r.sector])), make('Energy, industry and waste', ['Energy, industry', 'and waste'], part)].sort((a, b) => b.share - a.share);
+    const all = { ...make('All sectors', ['All sectors'], rows.map((r) => r.sector)), pick: null }, bars = [all, ...G];
     const pace = (y - from + 1) / 5 * 100, on = chosen(rows)?.sector ?? null, isOn = (g) => g.pick === on || (g.names.length > 1 && part.includes(on));
     $('sp-lim-title').textContent = `How much of its ${from} to ${to} limit each sector has used by ${y}`;
-    const f = frame(box, { keys: bars.map((g) => g.name), max: Math.max(100, d3.max(bars, (g) => g.share)), unit: `% of the ${from} to ${to} limit`, pad: 0.4, ticks: [], mb: 54, aria: `Share of each sector's ${from} to ${to} emission limit used by ${y}, %` });
+    const f = frame(box, { keys: bars.map((g) => g.name), max: Math.max(100, d3.max(bars, (g) => g.share)), unit: `% of the ${from} to ${to} limit`, pad: 0.4, ticks: [], mb: box.clientWidth < 420 ? 84 : 40, aria: `Share of each sector's ${from} to ${to} emission limit used by ${y}, %` });
     const w = f.x.bandwidth();
     for (const g of bars) {
       column(f, f.x(g.name), w, g.share, ACT);
       f.svg.append('text').attr('class', 'sp-in').attr('x', f.mid(g.name)).attr('y', f.y(0) - 10).attr('text-anchor', 'middle').text(d3.format('.0f')(g.share) + '%');
-      g.names.forEach((t, i) => f.svg.append('text').attr('class', 'sp-end' + (isOn(g) ? ' sp-chosen' : '')).attr('x', f.mid(g.name)).attr('y', f.y(0) + 18 + i * 14).attr('text-anchor', 'middle').style('font-size', f.narrow ? '10px' : null).text(t));
+      if (f.W < 420) f.svg.append('text').attr('class', 'sp-end' + (isOn(g) ? ' sp-chosen' : '')).attr('transform', `translate(${f.mid(g.name) + 5},${f.y(0) + 14}) rotate(-35)`).attr('text-anchor', 'end').style('font-size', '10px').text(g.names.join(' ').replace(' and', ','));
+      else g.names.forEach((t, i) => f.svg.append('text').attr('class', 'sp-end' + (isOn(g) ? ' sp-chosen' : '')).attr('x', f.mid(g.name)).attr('y', f.y(0) + 18 + i * 14).attr('text-anchor', 'middle').style('font-size', f.narrow ? '10px' : null).text(t));
     }
     const rule = (v, dash_) => f.svg.append('line').attr('x1', f.ml).attr('x2', f.W).attr('y1', f.y(v)).attr('y2', f.y(v)).attr('stroke', 'var(--color-fg)').attr('stroke-width', dash_ ? 1.5 : 2).attr('stroke-dasharray', dash_).style('pointer-events', 'none');
     rule(100, null); rule(pace, '5 4');
