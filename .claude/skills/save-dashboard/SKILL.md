@@ -121,6 +121,28 @@ Examples (a made-up topic): `data/ferry-fares/dashboard-fares/`,
      its narrower reading width. Never a sentence that describes every linked
      dashboard: the spending dashboard's header had grown into 300 words of
      links that said nothing about the page itself (fixed 2026-12-13).
+   **Card descriptions**: short, with one point per line. Under each card's
+   heading, say only what a reader needs to read the chart or table.
+   - Two or more points go in a list, a sentence or two per item:
+     `<ul class="…-note …-points"><li>…</li></ul>`. A single point stays one
+     short sentence in a `<p class="…-note">`. Never one long paragraph.
+   - Start an item with the thing it explains, in bold, named as the reader
+     sees it: a mark (`<b>Dashed line</b>: where an even pace would be.`), a
+     column, or a selector option (`<b>% of total</b>: each sector's share.`).
+     What the chart shows, with its unit, comes first; what a click does comes
+     near the end.
+   - Leave out what the legend, axis or selector already makes plain. Reasons,
+     caveats and methods go in the Notes (step 3), not here.
+   - A sentence that script changes with a selector gets its own
+     `<li id="…">`, left empty when there is nothing to say
+     (`.…-points li:empty { display: none; }`).
+   - Style: `padding-left: 1.2em` on the list and muted markers. Keep the
+     `…-note` class, so its size, colour and spacing still apply.
+   - When shortening an older one, keep its links, and check that no fact a
+     reader needs is lost from the page.
+   Example: the cards in
+   `data/carbon-emissions/dashboard-sectors-against-plan/index.html`. Asked for
+   2026-12-31; apply it to an older page when that page is next changed.
 3. **Sources section at the bottom**: every report ends with a "Sources"
    card (`<section id="sources">`), after the last chart, and every chart
    section points to it. Take its facts from each dataset's `source.json`,
