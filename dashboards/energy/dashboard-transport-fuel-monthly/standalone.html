@@ -786,6 +786,9 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs-card .gs-points { padding-left: 1.2em; }
+.gs-card .gs-points li::marker { color: var(--color-fg-muted); }
+.gs-card .gs-points li:empty { display: none; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -842,7 +845,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="mo-3y" aria-pressed="true">Last 3 years</button><button type="button" id="mo-all" aria-pressed="false">All, from 2016</button>
       </div>
     </div>
-    <p class="note">Each month's fuel use by road and air transport, by fuel: energy in GWh (SEAI publishes terajoules; 1 GWh = 3.6 TJ), volume in million litres, or greenhouse gas emissions in kt CO2 equivalent. Diesel and petrol are the fossil fuels alone; the biodiesel and bioethanol blended into them are shown separately. The Measure buttons change every chart on the page. One column a month, named under the chart where there is room, with the year below. Hover a column to read a month.</p>
+    <ul class="note gs-points">
+      <li>Each month's fuel use by road and air transport, by fuel.</li>
+      <li><b>Energy, volume or emissions</b>: GWh, million litres, or kt CO2 equivalent. The Measure buttons change every chart on the page.</li>
+      <li><b>Diesel and petrol</b>: the fossil fuels alone. The biodiesel and bioethanol blended into them are shown separately.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#transport_fuel">transport_fuel</a> (<a class="gs-dl" data-id="transport_fuel" href="transport_fuel.csv" download title="Download transport_fuel.csv">download CSV</a>), cut from <a href="#src-SEI07">SEI07</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-monthly" aria-label="Highlights"></div>
@@ -878,7 +885,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" data-m="" aria-pressed="true">Energy</button><button type="button" data-m="ml" aria-pressed="false">Volume</button><button type="button" data-m="kt" aria-pressed="false">Emissions</button>
       </div>
     </div>
-    <p class="note">One line a year, January to December, for all fuels or the fuel chosen: the latest year in dark, the year before it in grey, earlier years faint. It shows the seasons (more fuel in summer, most of all for flights) and the 2020 and 2021 Covid drop, deepest for aviation. Hover a month to read every year.</p>
+    <ul class="note gs-points">
+      <li>One line a year, January to December, for all fuels or the fuel chosen.</li>
+      <li><b>Dark line</b>: the latest year. <b>Grey line</b>: the year before it. <b>Faint lines</b>: earlier years.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#transport_fuel">transport_fuel</a> (<a class="gs-dl" data-id="transport_fuel" href="transport_fuel.csv" download title="Download transport_fuel.csv">download CSV</a>), cut from <a href="#src-SEI07">SEI07</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-same" aria-label="Highlights"></div>
@@ -896,7 +906,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" data-m="" aria-pressed="true">Energy</button><button type="button" data-m="ml" aria-pressed="false">Volume</button><button type="button" data-m="kt" aria-pressed="false">Emissions</button>
       </div>
     </div>
-    <p class="note">Each fuel's total over the 12 months to each month, which smooths out the seasons, from the 12 months to December 2016: energy in TWh, volume in million litres, or emissions in kt CO2 equivalent. Hover to read a month.</p>
+    <ul class="note gs-points">
+      <li>Each fuel's total over the 12 months to each month, which smooths out the seasons.</li>
+      <li><b>Units</b>: TWh, million litres or kt CO2 equivalent, following the Measure buttons.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#transport_fuel">transport_fuel</a> (<a class="gs-dl" data-id="transport_fuel" href="transport_fuel.csv" download title="Download transport_fuel.csv">download CSV</a>), cut from <a href="#src-SEI07">SEI07</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-rolling" aria-label="Highlights"></div>
@@ -914,7 +927,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="bl-roll" aria-pressed="true">12-month rolling</button><button type="button" id="bl-mo" aria-pressed="false">Each month</button>
       </div>
     </div>
-    <p class="note">Biodiesel's share of the energy in road diesel (biodiesel ÷ (diesel + biodiesel)), and bioethanol's share of the energy in petrol (bioethanol ÷ (petrol + bioethanol)). The biodiesel figure jumps about from month to month, so the 12-month rolling share is shown by default. Hover to read a month.</p>
+    <ul class="note gs-points">
+      <li><b>Biodiesel</b>: its share of the energy in road diesel, biodiesel ÷ (diesel + biodiesel).</li>
+      <li><b>Bioethanol</b>: its share of the energy in petrol, bioethanol ÷ (petrol + bioethanol).</li>
+      <li><b>12-month rolling share</b>: shown at first, because the biodiesel figure jumps about from month to month.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#transport_fuel">transport_fuel</a> (<a class="gs-dl" data-id="transport_fuel" href="transport_fuel.csv" download title="Download transport_fuel.csv">download CSV</a>), cut from <a href="#src-SEI07">SEI07</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-blend" aria-label="Highlights"></div>
@@ -943,6 +960,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <li><b>Road and air only.</b> SEI07 covers road diesel and petrol, the biofuels blended into them, and jet kerosene for aviation (domestic and international flights leaving Ireland). Rail, shipping, LPG, natural gas and electricity for transport are not in it; the <a href="../dashboard-energy-use-ireland/standalone.html">Ireland's energy balance</a> has them, by year.</li>
           <li><b>No electricity.</b> Electric cars, buses, vans and rail are not in SEI07. SEAI's annual fuel consumption table (<a href="#src-SEI06">SEI06</a>) has transport electricity: 582 GWh in 2025 (private cars 488, rail 58), about 1% of the liquid fuel here; see <a href="../dashboard-fuel-consumption/standalone.html#one-fuel">electricity, every sector</a>.</li>
           <li><b>Diesel and petrol here are the fossil part only</b>; the biodiesel and bioethanol blended into them are counted separately. Checked in the data: diesel's energy per litre is a fixed 36.6 MJ (fossil diesel's), and its emissions stay at fossil diesel's 74 to 75 t CO2eq per TJ, while the biodiesel blended into road diesel grew from about 2% to over 14% of its energy. A figure that included the blend would fall as the blend grew. The same holds for petrol (a fixed 33.0 MJ per litre and about 70 t per TJ).</li>
+          <li><b>Energy is converted here</b> from the terajoules SEAI publishes (1 GWh = 3.6 TJ).</li>
           <li><b>Fixed conversion factors.</b> Energy and emissions are worked out from volumes with fixed factors for diesel, petrol and jet kerosene (jet kerosene's emissions are exactly 71.92 t per TJ every month), so energy, volume and emissions move together for those fuels.</li>
           <li><b>Biofuel emissions are small but not zero</b> (biodiesel 3 to 5 t per TJ, bioethanol under 1): the carbon dioxide from burning biofuel is not counted, but other greenhouse gases from burning it are.</li>
           <li><b>Monthly figures may be revised</b> when SEAI publishes its annual energy balance.</li>
@@ -950,6 +968,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <p class="gs-notes-h"><a href="#year-to-date">Year to date</a>, <a href="#same-month">each month against earlier years</a></p>
         <ul class="gs-notes">
           <li><b>The year to date</b> runs from January to the latest month published, against the same months a year earlier.</li>
+          <li><b>Fuel use has seasons</b>: more in summer, most of all for flights.</li>
           <li><b>The 2020 and 2021 drop</b> is the Covid lockdowns. In April 2020 jet kerosene fell to 13% of April 2019's, petrol to 28% and diesel to 44%; jet kerosene stayed at about a third of its 2019 level or less until July 2021.</li>
         </ul>
         <p class="gs-notes-h"><a href="#blend">Biofuel blend</a></p>
@@ -1458,7 +1477,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI07 Monthly Fuel Consumption for Transport (https://data.cso.ie/table/SEI07), road diesel, petrol, biodiesel, bioethanol and aviation jet kerosene, monthly from January 2016; energy in TJ shown as GWh, volume in kilolitres shown as million litres, emissions in kt CO2eq. Licence: CC BY 4.0; units converted and totals, changes and blend shares worked out here. Data: transport_fuel.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: SEAI, SEI07 Monthly Fuel Consumption for Transport (https://data.cso.ie/table/SEI07), road diesel, petrol, biodiesel, bioethanol and aviation jet kerosene, monthly from January 2016; energy in TJ shown as GWh, volume in kilolitres shown as million litres, emissions in kt CO2eq. Licence: CC BY 4.0; units converted and totals, changes and blend shares worked out here. Data: transport_fuel.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>

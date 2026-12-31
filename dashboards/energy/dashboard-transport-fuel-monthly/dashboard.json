@@ -2,8 +2,8 @@
   "title": "Transport fuel by month",
   "summary": "The fuel Ireland's road and air transport uses each month, from 2016: each month's use by fuel (diesel, petrol, the biodiesel and bioethanol blended into them, and jet kerosene), the year so far against the same months a year earlier, each month against the same month in earlier years (seasons and the Covid drop), 12-month rolling totals, and the share of biofuel in road diesel and petrol. Every chart switches between energy, volume and greenhouse gas emissions, and the page leads with the latest month.",
   "artifact_url": null,
-  "page_version": 4,
-  "saved_at": "2026-12-30",
+  "page_version": 5,
+  "saved_at": "2026-12-31",
   "attribution": "Source: SEAI, SEI07 Monthly Fuel Consumption for Transport (https://data.cso.ie/table/SEI07), road diesel, petrol, biodiesel, bioethanol and aviation jet kerosene, monthly from January 2016; energy in TJ shown as GWh, volume in kilolitres shown as million litres, emissions in kt CO2eq. Licence: CC BY 4.0; units converted and totals, changes and blend shares worked out here.",
   "datasets": {
     "transport_fuel": {
@@ -21,8 +21,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy/dashboard-transport-fuel-monthly/",
-    "published_at": "2026-12-30",
-    "page_version": 4,
+    "published_at": "2026-12-31",
+    "page_version": 5,
     "topic_title": "Energy",
     "sections": [
       {
