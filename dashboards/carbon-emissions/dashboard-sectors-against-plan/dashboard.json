@@ -2,8 +2,8 @@
   "title": "Is Each Sector Following Ireland's Climate Plan?",
   "summary": "Ireland's greenhouse gas emissions set against the Government's National Energy and Climate Plan. It shows the national total, or any one sector, beside the plan's two paths, how much each sector has changed since the plan's starting year against what the plan expected, where the plan wants each sector by 2030, how much of its legal emission limit each has used, the targets that bear on each sector, and a table of every sector.",
   "artifact_url": null,
-  "page_version": 10,
-  "saved_at": "2026-12-30",
+  "page_version": 11,
+  "saved_at": "2026-12-31",
   "attribution": "Sources: Environmental Protection Agency via CSO table BIIESGE01, thousand tonnes of CO2 equivalent (https://data.cso.ie/table/BIIESGE01); Government of Ireland, National Energy and Climate Plan 2021-2030, July 2024; Sustainable Energy Authority of Ireland via CSO table G0705; Government of Ireland, Sectoral Emissions Ceilings, September 2022. Licence: CC BY 4.0. The plan's figures are scaled to the current 2022 figures.",
   "datasets": {
     "actual": {
@@ -46,7 +46,7 @@
     "branch": "public",
     "path": "dashboards/carbon-emissions/dashboard-sectors-against-plan/",
     "published_at": "2026-12-31",
-    "page_version": 10,
+    "page_version": 11,
     "topic_title": "Carbon emissions",
     "sections": [
       {
