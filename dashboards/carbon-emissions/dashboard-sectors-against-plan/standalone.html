@@ -625,6 +625,9 @@ table.sp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 .sp-table td.sp-total { font-weight: var(--cds-font-weight-medium); }
 .sp-table tr.sp-partial td { font-style: italic; }
 .sp .sp-note:has(+ .sp-src-line) { margin-bottom: 0; }
+.sp .sp-points { padding-left: 1.2em; }
+.sp .sp-points li::marker { color: var(--color-fg-muted); }
+.sp .sp-points li:empty { display: none; }
 .sp-src-line { margin-top: 2px; }
 .sp .sp-dl { cursor: pointer; }
 .sp-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -650,6 +653,11 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 .sp-sources .sp-notes { margin: 0 0 var(--cds-gap-xs); padding-left: 1.2em; }
 .sp-sources .sp-notes li { margin-bottom: 4px; }
 .sp-sources .sp-notes li::marker { color: var(--color-fg-muted); }
+.sp-sources ol.sp-notes { padding-left: 2em; }
+.sp-notes li[id] { scroll-margin-top: var(--cds-gap-lg); }
+.sp-notes li:target { background: var(--cds-surface-popover); outline: 1px solid var(--color-border-line); outline-offset: 2px; border-radius: 2px; }
+.sp-fn { line-height: 0; margin-left: 1px; }
+.sp-fn + .sp-fn { margin-left: 4px; }
 .sp-sources dt { font-weight: var(--cds-font-weight-medium); }
 .sp-sources a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 560px) { .sp-chart { min-height: 260px; } .sp-sources dl { grid-template-columns: 1fr; } .sp-src-table thead { display: none; } .sp-src-table td:nth-child(4) { width: auto; } .sp-src-table td.sp-src-used { min-width: 0; } .sp-src-table td.sp-src-used::before { content: "Used in: "; color: var(--color-fg-muted); } .sp-src-table td.sp-src-used br { display: none; } .sp-src-table td.sp-src-used a { margin-right: 0.75em; } .sp-src-table tr, .sp-src-table td { display: block; } .sp-src-table td { border-bottom: 0; padding: 0 0 var(--cds-gap-xs); } .sp-src-table td:nth-child(2) { min-width: 0; font-weight: var(--cds-font-weight-medium); } .sp-src-table td.sp-src-date { white-space: normal; } .sp-src-table td.sp-src-date::before { content: "Last updated: "; color: var(--color-fg-muted); } .sp-src-table td.sp-src-lic { min-width: 0; } .sp-src-table td.sp-src-lic::before { content: "Licence: "; color: var(--color-fg-muted); } .sp-src-table tr { border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs) 0; } .sp-sources dd { margin-bottom: var(--cds-gap-xs); } }
@@ -714,14 +722,25 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
             <button type="button" id="sp-t-2050" aria-pressed="false">To 2050</button>
           </div>
         </div>
-        <p class="sp-note">Actual emissions each year since 2018, the base year of the national target, without land use, in million tonnes of CO2 equivalent (Mt CO2e), and the two paths in the plan. <b>Existing measures</b> is what it expected from policies already in place; <b>extra measures</b> adds the ones it promises. Both start from 2022, the last year known when it was written. The plan's percentage changes are applied to today's 2022 figures, so <a href="#sources">later revisions</a> don't look like progress. The outlined column estimates the 2030 target: the Government's cut on 2018 applied to today's 2018 figure. The line across it is the Government's own figure, which is rounded and was set on older data. Choose a sector to see it alone. <span id="sp-total-note"></span></p>
+        <ul class="sp-note sp-points">
+          <li><b>Columns</b>: emissions each year since 2018, without land use,<sup class="sp-fn"><a href="#note-land-use" aria-label="Note 1">1</a></sup> in million tonnes of CO2 equivalent (Mt CO2e).</li>
+          <li><b>Existing measures</b>: the plan's forecast with policies already in place.<sup class="sp-fn"><a href="#note-forecasts" aria-label="Note 2">2</a></sup></li>
+          <li><b>Extra measures</b>: its forecast with the ones it promises as well.<sup class="sp-fn"><a href="#note-plan-date" aria-label="Note 3">3</a></sup> Both paths start from today's 2022 figure.<sup class="sp-fn"><a href="#note-matched" aria-label="Note 4">4</a></sup></li>
+          <li><b>Outlined column</b>: the 2030 target, estimated from today's 2018 figure.<sup class="sp-fn"><a href="#note-two-targets" aria-label="Note 5">5</a></sup></li>
+          <li><b>Line across it</b>: the Government's own figure, rounded and set on older data.<sup class="sp-fn"><a href="#note-industry-targets" aria-label="Note 6">6</a></sup></li>
+          <li id="sp-total-note"></li>
+        </ul>
         <p class="sp-note sp-src-line">Sources: <a href="#actual">actual</a> (<a class="sp-dl" data-id="actual" href="actual.csv" download title="Download actual.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a>; <a href="#plan">plan</a> (<a class="sp-dl" data-id="plan" href="plan.csv" download title="Download plan.csv">download CSV</a>), cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a>; <a href="#limits">limits</a> (<a class="sp-dl" data-id="limits" href="limits.csv" download title="Download limits.csv">download CSV</a>), cut from <a href="#src-sectoral-emissions-ceilings">sectoral-emissions-ceilings</a></p>
       </div>
       <div class="sp-card-tiles" id="sp-tiles-total" aria-label="Highlights"></div>
     </div>
     <div class="sp-legend" id="sp-total-legend"></div>
     <div class="sp-chart dash-skeleton" id="sp-total" data-source="sectors"></div>
-    <p class="sp-note" id="sp-total-table-note">The figures in the chart, latest year first, in Mt CO2e to the nearest thousand tonnes. <b>Drawn</b> is the plan's path matched to today's 2022 figure, as in the chart; <b>published</b> is the plan's own figure. The full files are under Sources above.</p>
+    <ul class="sp-note sp-points" id="sp-total-table-note">
+      <li>The figures in the chart, latest year first, in Mt CO2e.</li>
+      <li><b>Drawn</b>: the plan's path matched to today's 2022 figure, as in the chart.</li>
+      <li><b>Published</b>: the plan's own figure.</li>
+    </ul>
     <div class="sp-table-wrap">
       <table class="sp-table" id="sp-total-table" aria-describedby="sp-total-table-note" data-source="sectors" data-row-key="year">
         <thead><tr><th data-field="year">Year</th><th data-field="actual">Actual</th><th data-field="path_existing">Existing measures, drawn</th><th data-field="path_extra">Extra measures, drawn</th><th data-field="pub_existing">Existing measures, published</th><th data-field="pub_extra">Extra measures, published</th><th data-field="goal">Target, estimated</th><th data-field="gov">Target, Government</th></tr></thead>
@@ -734,7 +753,10 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="sp-card-top">
       <div class="sp-card-main">
         <h2 id="sp-far-title">Change so far, by sector</h2>
-        <p class="sp-note">How much each sector's emissions have changed since 2022, beside the change the plan expected by the same year. A blue column that goes lower than the green one means a bigger fall than the plan's extra measures.</p>
+        <ul class="sp-note sp-points">
+          <li>Each sector's change in emissions since 2022, beside the change the plan expected by the same year.<sup class="sp-fn"><a href="#note-matched" aria-label="Note 4">4</a></sup><sup class="sp-fn"><a href="#note-short-time" aria-label="Note 9">9</a></sup></li>
+          <li><b>Blue column lower than the green</b>: a bigger fall than the plan's extra measures.</li>
+        </ul>
         <p class="sp-note sp-src-line">Sources: <a href="#actual">actual</a> (<a class="sp-dl" data-id="actual" href="actual.csv" download title="Download actual.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a>; <a href="#plan">plan</a> (<a class="sp-dl" data-id="plan" href="plan.csv" download title="Download plan.csv">download CSV</a>), cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a></p>
       </div>
       <div class="sp-card-tiles" id="sp-tiles-so-far" aria-label="Highlights"></div>
@@ -747,7 +769,7 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="sp-card-top">
       <div class="sp-card-main">
         <h2 id="sp-2030-title">Where the plan wants each sector by 2030</h2>
-        <p class="sp-note">Each sector's latest emissions beside its level in 2030 on the plan's two paths, in Mt CO2e.</p>
+        <p class="sp-note">Each sector's latest emissions beside its 2030 level on the plan's two paths, in Mt CO2e.<sup class="sp-fn"><a href="#note-forecasts" aria-label="Note 2">2</a></sup><sup class="sp-fn"><a href="#note-matched" aria-label="Note 4">4</a></sup><sup class="sp-fn"><a href="#note-national-target" aria-label="Note 10">10</a></sup></p>
         <p class="sp-note sp-src-line">Sources: <a href="#actual">actual</a> (<a class="sp-dl" data-id="actual" href="actual.csv" download title="Download actual.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a>; <a href="#plan">plan</a> (<a class="sp-dl" data-id="plan" href="plan.csv" download title="Download plan.csv">download CSV</a>), cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a></p>
       </div>
       <div class="sp-card-tiles" id="sp-tiles-by-2030" aria-label="Highlights"></div>
@@ -760,7 +782,13 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="sp-card-top">
       <div class="sp-card-main">
         <h2 id="sp-lim-title">How much of its limit each sector has used</h2>
-        <p class="sp-note">The Government has set the most each sector may emit over five years. Each column is the share of that limit used so far; the dashed line is where an even pace would be. Energy, industry and waste are shown together, because the limits split them differently from the emissions figures. <b>All sectors</b> adds up their limits, so it leaves out land use. Click a sector to choose it.</p>
+        <ul class="sp-note sp-points">
+          <li><b>Columns</b>: the share used so far of the most each sector may emit over five years, set by the Government.<sup class="sp-fn"><a href="#note-older-limits" aria-label="Note 11">11</a></sup></li>
+          <li><b>Dashed line</b>: where an even pace would be.</li>
+          <li><b>Energy, industry and waste</b>: shown together, because the limits split them differently.<sup class="sp-fn"><a href="#note-coverage" aria-label="Note 12">12</a></sup></li>
+          <li><b>All sectors</b>: their limits added up, without land use.<sup class="sp-fn"><a href="#note-sums" aria-label="Note 7">7</a></sup></li>
+          <li>Click a sector to choose it.</li>
+        </ul>
         <p class="sp-note sp-src-line">Sources: <a href="#actual">actual</a> (<a class="sp-dl" data-id="actual" href="actual.csv" download title="Download actual.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a>; <a href="#limits">limits</a> (<a class="sp-dl" data-id="limits" href="limits.csv" download title="Download limits.csv">download CSV</a>), cut from <a href="#src-sectoral-emissions-ceilings">sectoral-emissions-ceilings</a></p>
       </div>
       <div class="sp-card-tiles" id="sp-tiles-limits" aria-label="Highlights"></div>
@@ -776,7 +804,7 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 
   <section class="sp-card" id="sector-targets">
     <h2 id="sp-targets-title">What the plan asks of the sector</h2>
-    <p class="sp-note">The targets that bear on the chosen sector, or on every sector when none is chosen, with the page each was read from.</p>
+    <p class="sp-note">Targets for the chosen sector, or for every sector when none is chosen, with the page each was read from.<sup class="sp-fn"><a href="#note-plan-disagrees" aria-label="Note 13">13</a></sup></p>
     <p class="sp-note sp-src-line">Sources: <a href="#targets">targets</a> (<a class="sp-dl" data-id="targets" href="targets.csv" download title="Download targets.csv">download CSV</a>), cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a>, <a href="#src-G0705">G0705</a></p>
     <div class="sp-table-wrap">
       <table class="sp-table sp-all" id="sp-targets" data-source="targets" data-row-key="id">
@@ -788,7 +816,10 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 
   <section class="sp-card" id="table">
     <h2>Every sector</h2>
-    <p class="sp-note">Emissions in Mt CO2e, largest first. The last two columns are the plan's own figures for 2030 as published, before they are matched to today's 2022 figures.</p>
+    <ul class="sp-note sp-points">
+      <li>Emissions in Mt CO2e, largest first.<sup class="sp-fn"><a href="#note-land-use" aria-label="Note 1">1</a></sup></li>
+      <li><b>Last two columns</b>: the plan's 2030 figures as published, not matched to today's 2022 figures.<sup class="sp-fn"><a href="#note-matched" aria-label="Note 4">4</a></sup></li>
+    </ul>
     <p class="sp-note sp-src-line">Sources: <a href="#actual">actual</a> (<a class="sp-dl" data-id="actual" href="actual.csv" download title="Download actual.csv">download CSV</a>), cut from <a href="#src-BIIESGE01">BIIESGE01</a>; <a href="#plan">plan</a> (<a class="sp-dl" data-id="plan" href="plan.csv" download title="Download plan.csv">download CSV</a>), cut from <a href="#src-necp-ireland-2024">necp-ireland-2024</a></p>
     <div class="sp-table-wrap">
       <table class="sp-table" id="sp-table" data-source="sectors" data-row-key="sector">
@@ -818,20 +849,37 @@ table.sp-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <dl>
       <dt>Notes</dt>
       <dd>
-        <ul class="sp-notes">
-          <li><b>The plan's paths are moved to match today's figures.</b> The EPA revises past years, so 2022 is not the same now as when the plan was written: agriculture is 6.8% lower, the other sectors within 3%. Each path is the plan's percentage change since 2022 applied to the current 2022 figure. The <a href="#table">table</a> also gives the plan's published figures for 2030.</li>
-          <li><b>The plan's paths are forecasts, not limits.</b> They are what the EPA expected to happen. The limits the Government has set are in <a href="#sector-limits">their own section</a>.</li>
-          <li><b>Even the extra measures miss the national target.</b> Ireland has to cut emissions, counted with land use, by 51% between 2018 and 2030. See the <a href="../dashboard-climate-targets/standalone.html">climate targets dashboard</a>.</li>
-          <li><b>Two years is a short time.</b> A mild winter or a year of imported electricity can move a sector by several percent, so a sector ahead of its path now may not stay there.</li>
-          <li><b>Some limits cover different emissions.</b> The Government's “electricity” is only part of energy industries, its “industry” leaves out F-gases, and refining, F-gases and waste are one group. Together they cover the same emissions as energy industries, industry and waste do here, so their limits are added together. When one sector is chosen, the 2030 cut for electricity and for industry is applied to the whole sector, so those two are approximate, and waste has none. For all sectors together, waste is counted at the cut set for its group.</li>
-          <li><b>Each 2030 target is shown twice.</b> The estimate applies the Government's approximate cut, such as 25% for agriculture, to the current 2018 figure, so it matches the columns beside it. The Government's own figure was set in 2022 on the 2018 emissions known then, and most are rounded to a whole number. Agriculture differs most: 16.05 Mt estimated against the Government's 17.25, because the EPA has since lowered its figure for 2018.</li>
-          <li><b>Industry's two targets differ almost as much</b>, 5.17 Mt estimated against the Government's 4, mainly because they count different things. Industry here includes F-gases (refrigerants and similar), which the Government puts under "Other", so its 2018 figure is higher: 7.95 Mt against about 7. The rest is rounding. Agriculture's estimate is below the Government's figure and industry's is above, so the two gaps nearly cancel out in the total for all sectors.</li>
-          <li><b>The limits were set on older figures.</b> The EPA has since lowered agriculture's emissions for past years, which makes its limit easier to meet.</li>
-          <li><b>The figures for all sectors are sums, not official targets.</b> The national target, 51% below 2018 by 2030, and the national carbon budgets count land use, which has no limit of its own and is left out here. See the <a href="../dashboard-climate-targets/standalone.html">climate targets dashboard</a> for those.</li>
-          <li><b>Meeting every sector's target would not be enough.</b> The Government has still to give any sector 26 Mt of the cuts needed for 2026 to 2030, 5.25 Mt of them in 2030. The sums here leave those out, so the level really needed is lower.</li>
-          <li><b>Land use is left out,</b> because the plan's tables by sector omit it.</li>
-          <li><b>The plan dates from July 2024.</b> Newer projections exist, but not under an open licence.</li>
-        </ul>
+        <p class="sp-notes-h">The whole page</p>
+        <ol class="sp-notes" start="1">
+          <li id="note-land-use"><b>Land use is left out,</b> because the plan's tables by sector omit it.</li>
+          <li id="note-forecasts"><b>The plan's paths are forecasts, not limits.</b> They are what the EPA expected to happen. The limits the Government has set are in <a href="#sector-limits">their own section</a>.</li>
+          <li id="note-plan-date"><b>The plan dates from July 2024.</b> Newer projections exist, but not under an open licence.</li>
+          <li id="note-matched"><b>The plan's paths are moved to match today's figures.</b> The EPA revises past years, so 2022 is not the same now as when the plan was written: agriculture is 6.8% lower, the other sectors within 3%. Each path is the plan's percentage change since 2022 applied to the current 2022 figure. The <a href="#table">table</a> also gives the plan's published figures for 2030.</li>
+        </ol>
+        <p class="sp-notes-h"><a href="#total">National emissions against the plan</a></p>
+        <ol class="sp-notes" start="5">
+          <li id="note-two-targets"><b>Each 2030 target is shown twice.</b> The estimate applies the Government's approximate cut, such as 25% for agriculture, to the current 2018 figure, so it matches the columns beside it. The Government's own figure was set in 2022 on the 2018 emissions known then, and most are rounded to a whole number. Agriculture differs most: 16.05 Mt estimated against the Government's 17.25, because the EPA has since lowered its figure for 2018.</li>
+          <li id="note-industry-targets"><b>Industry's two targets differ almost as much</b>, 5.17 Mt estimated against the Government's 4, mainly because they count different things. Industry here includes F-gases (refrigerants and similar), which the Government puts under "Other", so its 2018 figure is higher: 7.95 Mt against about 7. The rest is rounding. Agriculture's estimate is below the Government's figure and industry's is above, so the two gaps nearly cancel out in the total for all sectors.</li>
+          <li id="note-sums"><b>The figures for all sectors are sums, not official targets.</b> The national target, 51% below 2018 by 2030, and the national carbon budgets count land use, which has no limit of its own and is left out here. See the <a href="../dashboard-climate-targets/standalone.html">climate targets dashboard</a> for those.</li>
+          <li id="note-unassigned-cuts"><b>Meeting every sector's target would not be enough.</b> The Government has still to give any sector 26 Mt of the cuts needed for 2026 to 2030, 5.25 Mt of them in 2030. The sums here leave those out, so the level really needed is lower.</li>
+        </ol>
+        <p class="sp-notes-h"><a href="#so-far">Change so far, by sector</a></p>
+        <ol class="sp-notes" start="9">
+          <li id="note-short-time"><b>Two years is a short time.</b> A mild winter or a year of imported electricity can move a sector by several percent, so a sector ahead of its path now may not stay there.</li>
+        </ol>
+        <p class="sp-notes-h"><a href="#by-2030">Where the plan wants each sector by 2030</a></p>
+        <ol class="sp-notes" start="10">
+          <li id="note-national-target"><b>Even the extra measures miss the national target.</b> Ireland has to cut emissions, counted with land use, by 51% between 2018 and 2030. See the <a href="../dashboard-climate-targets/standalone.html">climate targets dashboard</a>.</li>
+        </ol>
+        <p class="sp-notes-h"><a href="#sector-limits">How much of its limit each sector has used</a></p>
+        <ol class="sp-notes" start="11">
+          <li id="note-older-limits"><b>The limits were set on older figures.</b> The EPA has since lowered agriculture's emissions for past years, which makes its limit easier to meet.</li>
+          <li id="note-coverage"><b>Some limits cover different emissions.</b> The Government's “electricity” is only part of energy industries, its “industry” leaves out F-gases, and refining, F-gases and waste are one group. Together they cover the same emissions as energy industries, industry and waste do here, so their limits are added together. When one sector is chosen, the 2030 cut for electricity and for industry is applied to the whole sector, so those two are approximate, and waste has none. For all sectors together, waste is counted at the cut set for its group.</li>
+        </ol>
+        <p class="sp-notes-h"><a href="#sector-targets">What the plan asks of the sector</a></p>
+        <ol class="sp-notes" start="13">
+          <li id="note-plan-disagrees"><b>The plan does not always agree with itself.</b> A few targets have a different figure on another page: 680,000 heat pumps by 2030 on page 104 but 600,000 on page 189, and agriculture at 17.25 Mt on page 155 but 17.38 on page 340. The table gives the figure from the page it names, with the other one under the target.</li>
+        </ol>
       </dd>
       <dt>Licence</dt>
       <dd>
@@ -936,6 +984,14 @@ dash.calc('sectors', {
     const r = el('div', 'sp-tip-row' + (cls ? ' ' + cls : ''));
     r.append(glyph || el('i', 'sp-sw'), el('span', null, label), el('span', null, value));
     return r;
+  };
+  // A footnote link to a note under Sources, numbered from the list there, for sentences the script writes.
+  const noteRef = (key) => {
+    const n = [...root.querySelectorAll('ol.sp-notes > li')].findIndex((li) => li.id === `note-${key}`) + 1;
+    const sup = el('sup', 'sp-fn'), a = el('a', null, n);
+    a.href = `#note-${key}`; a.setAttribute('aria-label', `Note ${n}`);
+    sup.append(a);
+    return sup;
   };
   const hideTip = (box) => { const t = box.querySelector('.sp-tip'); if (t) t.hidden = true; };
 
@@ -1068,7 +1124,8 @@ dash.calc('sectors', {
     press('sp-t-2050', 'sp-t-2030', long);
     key('sp-total-legend', true, 'Actual', goal && (one ? '2030 target, estimated' : 'Sectors’ 2030 targets added up, estimated'));
     $('sp-total-title').textContent = `${one?.sector ?? 'National emissions'} against the plan`;
-    $('sp-total-note').textContent = !one ? `For all sectors it is their levels added up, ${d3.format('.0%')(1 - goal / r.actual[2018])} below 2018: a guide, not the national target, which counts land use.` : { 'Energy industries': 'Here the cut is the one set for electricity alone, so the estimate is approximate; the Government\'s 3 Mt is for electricity alone too.', Industry: 'Here the cut is the one set for industry without F-gases, so the estimate is approximate; the Government\'s 4 Mt leaves them out too.', Waste: 'Waste has none: its target is shared with F-gases and refining.' }[r.sector] ?? '';
+    $('sp-total-note').textContent = !one ? `All sectors’ targets added up are ${d3.format('.0%')(1 - goal / r.actual[2018])} below 2018: a guide, not the national target.` : { 'Energy industries': 'The cut was set for electricity alone, so the 2030 targets are only a guide here.', Industry: 'The cut was set without F-gases, which are counted here, so the 2030 targets are only a guide.', Waste: 'Waste has no target of its own: it shares one with F-gases and refining.' }[r.sector] ?? '';
+    $('sp-total-note').append(...(!one ? ['sums', 'unassigned-cuts'] : ['Energy industries', 'Industry', 'Waste'].includes(r.sector) ? ['coverage'] : []).map(noteRef));
     renderPath(box, r, goal, gov);
     renderPathTable(r, goal, gov, end);
     const a = change(r.actual, y), x = change(r.path.extra, y);
