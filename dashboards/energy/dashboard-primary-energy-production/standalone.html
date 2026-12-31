@@ -493,6 +493,9 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs-card .gs-points { padding-left: 1.2em; }
+.gs-card .gs-points li::marker { color: var(--color-fg-muted); }
+.gs-card .gs-points li:empty { display: none; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -542,7 +545,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="pr-pct" aria-pressed="false">% of total</button>
       </div>
     </div>
-    <p class="note">All primary energy produced in Ireland each year, TWh, split into renewables, natural gas, coal and peat, and non-renewable waste. <b>% of total</b> gives each group as a share of that year's production. Click a column to choose that year for the charts below.</p>
+    <ul class="note gs-points">
+      <li>All primary energy produced in Ireland each year, TWh, by fuel group.</li>
+      <li><b>% of total</b>: each group's share of that year's production.</li>
+      <li><b>Click a column</b> to choose that year for the charts below.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#production_by_fuel">production_by_fuel</a> (<a class="gs-dl" data-id="production_by_fuel" href="production_by_fuel.csv" download title="Download production_by_fuel.csv">download CSV</a>), cut from <a href="#src-SEI02">SEI02</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-production" aria-label="Highlights">
@@ -562,7 +569,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="rn-pct" aria-pressed="false">% of renewables</button>
       </div>
     </div>
-    <p class="note">The renewable energy produced in Ireland each year, TWh, by kind: wind, biomass, solar, geothermal (mostly heat pumps), hydro, liquid biofuel, biogas and landfill gas. <b>% of renewables</b> gives each kind as a share of that year's renewables. Click a column to choose that year.</p>
+    <ul class="note gs-points">
+      <li>The renewable energy produced in Ireland each year, TWh, by kind.</li>
+      <li><b>Geothermal</b>: mostly heat pumps.</li>
+      <li><b>% of renewables</b>: each kind's share of that year's renewables.</li>
+      <li><b>Click a column</b> to choose that year.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#production_by_fuel">production_by_fuel</a> (<a class="gs-dl" data-id="production_by_fuel" href="production_by_fuel.csv" download title="Download production_by_fuel.csv">download CSV</a>), cut from <a href="#src-SEI02">SEI02</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-renewables" aria-label="Highlights">
@@ -579,7 +591,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="rs-h">Renewables' share of indigenous production</h2>
     </div>
-    <p class="note">Renewables, wind on its own, and natural gas as a percentage of all the primary energy produced in Ireland each year. Hover to read a year; click to choose it.</p>
+    <ul class="note gs-points">
+      <li>Renewables, wind on its own, and natural gas as a percentage of all the primary energy produced in Ireland each year.</li>
+      <li><b>Click a year</b> to choose it.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#production_by_fuel">production_by_fuel</a> (<a class="gs-dl" data-id="production_by_fuel" href="production_by_fuel.csv" download title="Download production_by_fuel.csv">download CSV</a>), cut from <a href="#src-SEI02">SEI02</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-renewable-share" aria-label="Highlights">
@@ -604,7 +619,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" id="yf-pct" aria-pressed="false">% of total</button>
       </div>
     </div>
-    <p class="note">Each fuel produced in Ireland in the chosen year (<b>Year</b> here, the same year as the charts above), TWh, coloured by fuel group. <b>% of total</b> gives each fuel as a share of that year's production. <b>Years</b> shows 3 or 5 years before or around it as columns side by side (the chosen year solid, the others lighter the further they are from it), with the change over the span above each fuel (in percentage points with % of total). Click a fuel for its figures in the tile; click it again to go back to the largest.</p>
+    <ul class="note gs-points">
+      <li>Each fuel produced in Ireland in the chosen year, TWh, coloured by fuel group.</li>
+      <li><b>% of total</b>: each fuel's share of that year's production. With more years, the change is in percentage points.</li>
+      <li><b>Years</b>: 3 or 5 years before or around the chosen one, side by side, the others lighter, with the change over the span above each fuel.</li>
+      <li><b>Click a fuel</b> for its figures in the tile; click it again to go back to the largest.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#production_by_fuel">production_by_fuel</a> (<a class="gs-dl" data-id="production_by_fuel" href="production_by_fuel.csv" download title="Download production_by_fuel.csv">download CSV</a>), cut from <a href="#src-SEI02">SEI02</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-year-fuels" aria-label="Highlights">
@@ -1093,7 +1113,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI02 Primary Energy Production (https://data.cso.ie/table/SEI02), indigenous primary energy production by fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here. Data: production_by_fuel.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: SEAI, SEI02 Primary Energy Production (https://data.cso.ie/table/SEI02), indigenous primary energy production by fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here. Data: production_by_fuel.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>

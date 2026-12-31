@@ -2,8 +2,8 @@
   "title": "Primary energy production in Ireland",
   "summary": "The energy Ireland produces from its own resources, from 1990: all indigenous production each year by fuel group (renewables, natural gas, coal and peat, non-renewable waste), the renewables by kind (wind, biomass, solar, geothermal, hydro, liquid biofuel, biogas, landfill gas), renewables', wind's and natural gas's share of production over time, and every fuel in a chosen year, alone or beside the 3 or 5 years before or around it. Clicking a year chooses it for the charts below, the stacked charts and the year's fuels can show TWh or each part's percentage of the total, and clicking a fuel gives its figures.",
   "artifact_url": null,
-  "page_version": 2,
-  "saved_at": "2026-12-30",
+  "page_version": 3,
+  "saved_at": "2026-12-31",
   "attribution": "Source: SEAI, SEI02 Primary Energy Production (https://data.cso.ie/table/SEI02), indigenous primary energy production by fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here.",
   "datasets": {
     "production_by_fuel": {
@@ -21,8 +21,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy/dashboard-primary-energy-production/",
-    "published_at": "2026-12-30",
-    "page_version": 2,
+    "published_at": "2026-12-31",
+    "page_version": 3,
     "topic_title": "Energy",
     "sections": [
       {
