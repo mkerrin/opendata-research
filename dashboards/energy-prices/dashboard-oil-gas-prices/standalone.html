@@ -123506,6 +123506,9 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-pick select { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
 .gs-card ul.gs-cardnotes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); padding-left: 1.2em; max-width: 75ch; line-height: 1.5; }
 .gs-card ul.gs-cardnotes li { margin-bottom: 2px; }
+.gs .gs-points { padding-left: 1.2em; }
+.gs .gs-points li::marker { color: var(--color-fg-muted); }
+.gs .gs-points li:empty { display: none; }
 .gs-card ul.gs-cardnotes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-legend button { font: inherit; display: inline-flex; align-items: center; gap: var(--cds-gap-xs); background: none; border: 0; padding: 2px 0; color: var(--color-fg-muted); cursor: pointer; }
 .gs-legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
@@ -123621,7 +123624,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-seg" role="group" aria-label="Fuel" id="wk-prod"></div>
       <details class="gs-choose gs-cc"><summary>Compare countries</summary><div class="gs-choose-list"></div></details>
     </div>
-    <p class="note">The price of a litre of petrol, diesel and heating oil in Ireland each week, as reported to the European Commission, in euro. Without taxes leaves out excise, carbon tax and VAT; the tax share is the part of the price that is tax. Tick EU average to add the EU's weighted average as dashed lines. Choose one fuel to see it alone; choose countries to add a line for each (one fuel at a time). Hover to read a week.</p>
+    <ul class="note gs-points">
+      <li><b>Lines</b>: the price of a litre of petrol, diesel and heating oil in Ireland each week, in euro.</li>
+      <li><b>Price without taxes</b>: leaves out excise, carbon tax and VAT. <b>Tax share of the price</b>: the part of the price that is tax.</li>
+      <li><b>EU average</b>: adds the EU's weighted average as dashed lines.</li>
+      <li><b>Fuel</b>: choose one to see it alone. <b>Compare countries</b>: adds a line for each country chosen, one fuel at a time.</li>
+      <li>Hover to read a week.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#oil">oil</a> (<a class="gs-dl" data-id="oil" href="oil.csv" download title="Download oil.csv">download CSV</a>), cut from <a href="#src-weekly-oil-bulletin">oil-bulletin</a></p>
       </div>
       <div class="gs-card-tiles" id="wk-tiles" aria-label="Highlights"></div>
@@ -123642,7 +123651,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead gs-svpick">
       <details class="gs-choose gs-cc"><summary>Compare countries</summary><div class="gs-choose-list"></div></details>
     </div>
-    <p class="note">The price of a litre in each EU country in the chosen week, split into the price before tax and the taxes on it, sorted by the full price. Ireland is outlined, and countries chosen under Compare countries are outlined in their colour; the line is the EU's weighted average. Weeks go back to January 2005.</p>
+    <ul class="note gs-points">
+      <li><b>Columns</b>: the price of a litre in each EU country in the chosen week, split into the price before tax and the taxes on it, sorted by the full price.</li>
+      <li><b>Outlined</b>: Ireland, and countries chosen under Compare countries, in their colour.</li>
+      <li><b>Line</b>: the EU's weighted average.</li>
+      <li><b>Week</b>: goes back to January 2005.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#oil">oil</a> (<a class="gs-dl" data-id="oil" href="oil.csv" download title="Download oil.csv">download CSV</a>), cut from <a href="#src-weekly-oil-bulletin">oil-bulletin</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -123665,7 +123679,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <details class="gs-choose gs-cc"><summary>Compare countries</summary><div class="gs-choose-list"></div></details>
       <label class="gs-pick">Taxes <select id="gh-tax" aria-label="Taxes"><option value="I_TAX">All taxes included</option><option value="X_VAT">Excluding VAT and recoverable taxes</option><option value="X_TAX">Excluding all taxes</option></select></label>
     </div>
-    <p class="note">The average price of a kWh of natural gas for households in Ireland and across the EU-27 for each half-year, in euro, for the chosen yearly use and taxes. The middle band (20–199 GJ, about 5,600–55,000 kWh a year) is a typical gas-heated home. These settings also apply to the two gas sections below when they show households. Compare countries adds a line for each country chosen; the choice is shared by every section. Hover to read a half-year.</p>
+    <ul class="note gs-points">
+      <li><b>Lines</b>: the average price of a kWh of natural gas for households in Ireland and the EU-27 each half-year, in euro, for the chosen yearly use and taxes.</li>
+      <li><b>Yearly use</b>: the middle band (20–199 GJ, about 5,600–55,000 kWh a year) is a typical gas-heated home.</li>
+      <li><b>Yearly use and Taxes</b>: also apply to the two gas sections below when they show households.</li>
+      <li><b>Compare countries</b>: adds a line for each country chosen; the choice is shared by every section.</li>
+      <li>Hover to read a half-year.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#gas">gas</a> (<a class="gs-dl" data-id="gas" href="gas.csv" download title="Download gas.csv">download CSV</a>), cut from <a href="#src-nrg_pc_202">nrg_pc_202</a></p>
       </div>
       <div class="gs-card-tiles" id="gh-tiles" aria-label="Highlights"></div>
@@ -123686,7 +123706,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <details class="gs-choose gs-cc"><summary>Compare countries</summary><div class="gs-choose-list"></div></details>
       <label class="gs-pick">Taxes <select id="gb-tax" aria-label="Taxes"><option value="I_TAX">All taxes included</option><option value="X_VAT">Excluding VAT and recoverable taxes</option><option value="X_TAX">Excluding all taxes</option></select></label>
     </div>
-    <p class="note">The average price of a kWh of natural gas for businesses in Ireland and across the EU-27 for each half-year, in euro, for the chosen yearly use and taxes. Businesses usually reclaim VAT, so prices excluding VAT are shown first. These settings also apply to the two gas sections below when they show businesses. Compare countries adds a line for each country chosen. Hover to read a half-year.</p>
+    <ul class="note gs-points">
+      <li><b>Lines</b>: the average price of a kWh of natural gas for businesses in Ireland and the EU-27 each half-year, in euro, for the chosen yearly use and taxes.</li>
+      <li><b>Taxes</b>: prices excluding VAT are shown first.</li>
+      <li><b>Yearly use and Taxes</b>: also apply to the two gas sections below when they show businesses.</li>
+      <li><b>Compare countries</b>: adds a line for each country chosen.</li>
+      <li>Hover to read a half-year.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#gas">gas</a> (<a class="gs-dl" data-id="gas" href="gas.csv" download title="Download gas.csv">download CSV</a>), cut from <a href="#src-nrg_pc_203">nrg_pc_203</a></p>
       </div>
       <div class="gs-card-tiles" id="gb-tiles" aria-label="Highlights"></div>
@@ -123707,7 +123733,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead gs-svpick">
       <details class="gs-choose gs-cc"><summary>Compare countries</summary><div class="gs-choose-list"></div></details>
     </div>
-    <p class="note">The price of a kWh of gas in each EU country in the chosen half-year, for households or businesses, with the yearly use and taxes chosen for them <a href="#gas-households">above</a>, sorted from dearest. Ireland is outlined, and countries chosen under Compare countries are outlined in their colour; the line is the EU-27 average. Countries with no figure for that band are left out; Cyprus and Malta have no piped gas.</p>
+    <ul class="note gs-points">
+      <li><b>Columns</b>: the price of a kWh of gas in each EU country in the chosen half-year, in euro, for households or businesses, with the yearly use and taxes chosen for them <a href="#gas-households">above</a>, sorted from dearest.</li>
+      <li><b>Outlined</b>: Ireland, and countries chosen under Compare countries, in their colour.</li>
+      <li><b>Line</b>: the EU-27 average.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#gas">gas</a> (<a class="gs-dl" data-id="gas" href="gas.csv" download title="Download gas.csv">download CSV</a>), cut from <a href="#src-nrg_pc_202">nrg_pc_202</a>, <a href="#src-nrg_pc_203">nrg_pc_203</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -123726,7 +123756,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-seg" role="group" aria-label="Customer"><button type="button" id="gp-hh" aria-pressed="true">Households</button><button type="button" id="gp-biz" aria-pressed="false">Businesses</button></div>
       <details class="gs-choose gs-cc"><summary>Compare countries</summary><div class="gs-choose-list"></div></details>
     </div>
-    <p class="note">Each year's average price of a kWh of gas split into the gas and its supply, the network, carbon and other environmental taxes, other taxes and levies, and VAT, in euro, for households or businesses, with the yearly use chosen for them <a href="#gas-households">above</a>. Each year has a column for Ireland, the EU-27 and every country chosen under Compare countries, labelled under the column. Business prices leave out VAT. Eurostat weights the year by consumption, so the total is a little above the average of the two half-years. Hover to read a year.</p>
+    <ul class="note gs-points">
+      <li><b>Columns</b>: each year's average price of a kWh of gas, in euro, split into what it pays for, for households or businesses, with the yearly use chosen for them <a href="#gas-households">above</a>.</li>
+      <li><b>Labels under the columns</b>: one column a year each for Ireland, the EU-27 and every country chosen under Compare countries.</li>
+      <li><b>Businesses</b>: prices leave out VAT.</li>
+      <li>Hover to read a year.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#gas_parts">gas_parts</a> (<a class="gs-dl" data-id="gas_parts" href="gas_parts.csv" download title="Download gas_parts.csv">download CSV</a>), cut from <a href="#src-nrg_pc_202_c">nrg_pc_202_c</a>, <a href="#src-nrg_pc_203_c">nrg_pc_203_c</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -123769,6 +123804,8 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <ul class="gs-notes">
           <li><b>Bands are yearly use in gigajoules</b> (1 GJ ≈ 278 kWh): households D1 under 20 GJ, D2 20–199 GJ, D3 200 GJ or more; businesses I1 under 1,000 GJ up to I6 4 million GJ or more.</li>
           <li><b>Some figures are estimates or provisional</b> in Eurostat's data; they are shown as published.</li>
+          <li><b>Business prices leave out VAT at first</b>: businesses usually reclaim it, so business prices excluding VAT are shown first, and the breakdown of a kWh leaves VAT out for them.</li>
+          <li><b>Countries with no figure for a band are left out</b> of <a href="#gas-europe">gas prices across the EU</a>; Cyprus and Malta have no piped gas.</li>
           <li><b>Components are yearly and weighted by consumption</b>, so a year's total is a little above the mean of its two half-yearly prices (up to about 1c a kWh in Ireland).</li>
         </ul>
       </dd>
