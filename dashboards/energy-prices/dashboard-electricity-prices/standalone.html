@@ -651,6 +651,9 @@ table.ep-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 .ep-table td:first-child { display: flex; align-items: center; gap: var(--cds-gap-xs); }
 .ep-table tr.ep-total td { font-weight: var(--cds-font-weight-medium); }
 .ep .ep-note:has(+ .ep-src-line) { margin-bottom: 0; }
+.ep .ep-points { padding-left: 1.2em; }
+.ep .ep-points li::marker { color: var(--color-fg-muted); }
+.ep .ep-points li:empty { display: none; }
 .ep-src-line { margin-top: 2px; }
 .ep-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .ep-src-wrap { margin-top: var(--cds-gap-sm); }
@@ -705,7 +708,14 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="ep-card-top">
       <div class="ep-card-main">
       <div class="ep-card-head"><h2>Wholesale and retail electricity prices · January 2021 = 100</h2><button type="button" class="ep-expand" id="ep-rw-expand" aria-haspopup="dialog" aria-controls="ep-rw-modal" title="Open the chart in a larger view where you can zoom into a period">⤢ Expand and zoom</button></div>
-      <p class="ep-note">How far each price has moved since January 2021. The day-ahead spot price (dashed) is what electricity traded for in the next-day auction; the CSO wholesale index follows it almost exactly, so the two lines mostly overlap, and both swing hard from month to month. Retail prices follow slowly, months later, as suppliers change their tariffs. All items is the overall consumer price index, for comparison. Click a series below to show or hide it; the scale adjusts to the lines shown. Hover to read each month.</p>
+      <ul class="ep-note ep-points">
+        <li>How far each price has moved since January 2021, as an index (January 2021 = 100).</li>
+        <li><b>Spot price (day-ahead)</b>: what electricity traded for in the next-day auction (dashed).</li>
+        <li><b>Wholesale electricity</b>: the CSO index, which follows the spot price almost exactly, so the two lines mostly overlap.</li>
+        <li><b>Retail electricity</b>: follows slowly, months later.</li>
+        <li><b>All items</b>: the overall consumer price index, for comparison.</li>
+        <li><b>Series buttons</b>: click one to show or hide it; the scale adjusts to the lines shown. Hover to read each month.</li>
+      </ul>
       <p class="ep-note ep-src-line">Sources: <a href="#monthly">monthly</a> (<a class="ep-dl" data-id="monthly" href="monthly.csv" download title="Download monthly.csv">download CSV</a>), cut from <a href="#src-CPM24">CPM24</a>, <a href="#src-WPM37">WPM37</a>, <a href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></p>
       </div>
       <div class="ep-card-tiles" id="ep-tiles-rw" aria-label="Highlights"></div>
@@ -714,7 +724,10 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="ep-chart dash-skeleton" id="ep-rw" data-source="monthly"></div>
     <div class="ep-rw-data" id="retail-wholesale-data">
       <div class="ep-rw-data-head"><h3>Latest months in the data</h3><a id="ep-rw-csv" href="#" download="electricity-prices-ireland-monthly.csv">Download all months (CSV)</a></div>
-      <p class="ep-note">The values behind the chart, newest first, as published: the CSO indices on their own base periods and the spot price in euro per MWh (the chart rebases all four to January 2021 = 100). A dash means no figure for that month yet, or before the series starts.</p>
+      <ul class="ep-note ep-points">
+        <li>The values behind the chart, newest first, as published rather than rebased.</li>
+        <li><b>—</b>: no figure for that month yet, or before the series starts.</li>
+      </ul>
       <div class="ep-table-wrap"><table class="ep-table dash-skeleton" id="ep-rw-table" data-source="monthly"></table></div>
       <div class="ep-rw-data-foot"><span id="ep-rw-count"></span><button type="button" class="ep-toggle-all" id="ep-rw-more"></button><button type="button" class="ep-toggle-all" id="ep-rw-less" hidden>Show fewer</button></div>
     </div>
@@ -730,7 +743,11 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         </div>
       </div>
       <div class="ep-chart ep-modal-chart" id="ep-rw-big" tabindex="0" aria-label="Zoomable chart: scroll or pinch to zoom, drag or use the arrow keys to move along the period"></div>
-      <p class="ep-note">Scroll or pinch over the chart to zoom into a period, drag (or use the arrow keys) to move along it, and double-click to zoom in. Zoomed in, the scale fits the months shown and need not start at zero; the index stays January 2021 = 100.</p>
+      <ul class="ep-note ep-points">
+        <li><b>Scroll or pinch</b>: zoom into a period; double-click also zooms in.</li>
+        <li><b>Drag or arrow keys</b>: move along the period.</li>
+        <li><b>Zoomed in</b>: the scale fits the months shown and need not start at zero; the index stays January 2021 = 100.</li>
+      </ul>
     </dialog>
   </section>
 
@@ -742,8 +759,8 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <tbody>
           <tr id="src-CPM24"><td><a class="ep-src-id" href="#src-CPM24">CPM24</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/CPM24">Consumer Price Index detailed sub-indices</a> (retail prices)</td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Electricity (COICOP 04.5.1) and All items, monthly index, base December 2023 = 100, shown here from January 2015 to November 2026. Downloaded 2026-12-10.</td><td class="ep-src-date">2026-12-10</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-WPM37"><td><a class="ep-src-id" href="#src-WPM37">WPM37</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/WPM37">Wholesale Price Index (excluding VAT)</a></td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Electricity, monthly index, base 2021 = 100, January 2021 to November 2026. Downloaded 2026-12-25.</td><td class="ep-src-date">2026-12-22</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
-          <tr id="src-european-wholesale-electricity-price-data-monthly"><td><a class="ep-src-id" href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></td><td>Ember, <a href="https://ember-energy.org/data/european-wholesale-electricity-price-data">European Wholesale Electricity Price Data</a> (spot prices)</td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Ireland's day-ahead price in the Single Electricity Market (from SEMOpx), monthly average weighted by demand, euro per MWh, October 2018 to November 2026 (a month is added once it is complete). Downloaded 2026-12-06. On the chart it is rebased to January 2021 = 100 like the other lines; the tile gives the price itself. See the separate spot prices dashboard for daily prices and other countries.</td><td class="ep-src-date">2026-12-06</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Ember Energy Research; credit Ember and ENTSO-E, EMR and SEMOpx</span></td></tr>
-          <tr id="monthly"><td><a class="ep-src-id" href="#monthly">monthly</a></td><td>Monthly retail, wholesale and spot electricity prices, the data file cut for this page: <a class="ep-dl" data-id="monthly" href="monthly.csv" download title="Download monthly.csv">download CSV</a></td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>455 rows, one per <code>month</code> and <code>series</code>: <code>value</code>, an index for Retail electricity and All items (CPI, December 2023 = 100, January 2015 to November 2026) and Wholesale electricity (2021 = 100, January 2021 to November 2026), and euro per MWh for Spot price (day-ahead) (full months, October 2018 to November 2026). Cut from <a href="#src-CPM24">CPM24</a>, <a href="#src-WPM37">WPM37</a>, <a href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a> by <a href="make_electricity_prices_data.py">make_electricity_prices_data.py</a>.</td><td class="ep-src-date">2026-12-22</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>). © Ember Energy Research; credit Ember and ENTSO-E, EMR and SEMOpx</span></td></tr>
+          <tr id="src-european-wholesale-electricity-price-data-monthly"><td><a class="ep-src-id" href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a></td><td>Ember, <a href="https://ember-energy.org/data/european-wholesale-electricity-price-data">European Wholesale Electricity Price Data</a> (spot prices)</td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>Ireland's day-ahead price in the Single Electricity Market (from SEMOpx), monthly average weighted by demand, euro per MWh, October 2018 to November 2026 (a month is added once it is complete). Downloaded 2026-12-31. On the chart it is rebased to January 2021 = 100 like the other lines; the tile gives the price itself. See the separate spot prices dashboard for daily prices and other countries.</td><td class="ep-src-date">2026-12-31</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Ember Energy Research; credit Ember and ENTSO-E, EMR and SEMOpx</span></td></tr>
+          <tr id="monthly"><td><a class="ep-src-id" href="#monthly">monthly</a></td><td>Monthly retail, wholesale and spot electricity prices, the data file cut for this page: <a class="ep-dl" data-id="monthly" href="monthly.csv" download title="Download monthly.csv">download CSV</a></td><td class="ep-src-used"><a href="#retail-wholesale">Wholesale and retail electricity prices · January 2021 = 100</a></td><td>455 rows, one per <code>month</code> and <code>series</code>: <code>value</code>, an index for Retail electricity and All items (CPI, December 2023 = 100, January 2015 to November 2026) and Wholesale electricity (2021 = 100, January 2021 to November 2026), and euro per MWh for Spot price (day-ahead) (full months, October 2018 to November 2026). Cut from <a href="#src-CPM24">CPM24</a>, <a href="#src-WPM37">WPM37</a>, <a href="#src-european-wholesale-electricity-price-data-monthly">ember-wholesale</a> by <a href="make_electricity_prices_data.py">make_electricity_prices_data.py</a>.</td><td class="ep-src-date">2026-12-31</td><td class="ep-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="ep-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>). © Ember Energy Research; credit Ember and ENTSO-E, EMR and SEMOpx</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -751,7 +768,8 @@ table.ep-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <dt>Notes</dt>
       <dd>
         <ul class="ep-notes">
-          <li><b>Both indices are rebased.</b> They have different base periods, so <a href="#retail-wholesale">the first chart</a> rebases each to January 2021 = 100 to compare how far they have moved.</li>
+          <li><b>Both indices are rebased.</b> They have different base periods, so <a href="#retail-wholesale">the first chart</a> rebases each to January 2021 = 100 to compare how far they have moved. <a href="#retail-wholesale-data">The table under it</a> gives the values as published: the CSO indices on their own base periods and the spot price in euro per MWh.</li>
+          <li><b>Retail prices lag wholesale.</b> On <a href="#retail-wholesale">the first chart</a> the spot price and the wholesale index swing hard from month to month; retail prices follow slowly, months later, as suppliers change their tariffs.</li>
           <li><b>Wholesale is not what households pay.</b> The wholesale index excludes VAT and covers electricity sold by generators.</li>
           <li><b>EU comparisons are on a separate dashboard.</b> How Ireland's prices compare with other EU countries (household and business prices per kWh, EU rankings and what the price is made of, from Eurostat) is on the "Electricity prices in Ireland and Europe" dashboard.</li>
         </ul>
@@ -1145,7 +1163,7 @@ dash.calc('monthlySeries', {
 </script>
 
 
-<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Sources: CSO tables CPM24 (Consumer Price Index, electricity and all items, Dec 2023=100, https://data.cso.ie/table/CPM24) and WPM37 (Wholesale Price Index excl. VAT, electricity, 2021=100, https://data.cso.ie/table/WPM37); Ember European Wholesale Electricity Price Data, Ireland day-ahead price (https://ember-energy.org/data/european-wholesale-electricity-price-data). Licence: CSO and Ember data CC BY 4.0. Shareable with these credits. Data: monthly.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
