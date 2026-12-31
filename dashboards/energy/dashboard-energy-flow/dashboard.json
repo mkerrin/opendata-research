@@ -2,8 +2,8 @@
   "title": "Energy flow in Ireland",
   "summary": "A Sankey diagram of the energy Ireland produces and imports, for any year from 1990: from production and net imports into each fuel, through electricity generation into electricity and generation losses, to the sectors that use it (transport, homes, industry, commercial and public services, agriculture and fisheries), own use and other losses and non-energy use. Clicking a box picks out its flows. Every flow is listed in a table, the diagram's totals are checked against the published supply-to-use figures, and a last card explains how it was calculated, step by step and flow by flow, with links to the data files and the Python script.",
   "artifact_url": null,
-  "page_version": 2,
-  "saved_at": "2026-12-30",
+  "page_version": 3,
+  "saved_at": "2026-12-31",
   "attribution": "Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01) and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the balance rearranged into flows here.",
   "datasets": {
     "flows": {
@@ -31,8 +31,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy/dashboard-energy-flow/",
-    "published_at": "2026-12-30",
-    "page_version": 2,
+    "published_at": "2026-12-31",
+    "page_version": 3,
     "topic_title": "Energy",
     "sections": [
       {

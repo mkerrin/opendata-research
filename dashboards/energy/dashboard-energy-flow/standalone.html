@@ -2087,6 +2087,9 @@ table.gs-rules td:first-child { font-family: inherit; font-weight: var(--cds-fon
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs-card .gs-points { padding-left: 1.2em; }
+.gs-card .gs-points li::marker { color: var(--color-fg-muted); }
+.gs-card .gs-points li:empty { display: none; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -2170,7 +2173,14 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <button type="button" class="gs-expand" id="sk-expand" aria-haspopup="dialog" aria-controls="sk-modal" title="Open the diagram in a larger window">⤢ Expand</button>
       </div>
     </div>
-    <p class="note">Each band is a flow of energy in the chosen year, its width in TWh. From the left: production in Ireland and net imports, into each fuel; fuels burned in power stations (and wind, hydro and solar power) into electricity generation, which gives electricity and generation losses; then every fuel and electricity to the sectors that use it, own use and other losses, and non-energy use. Bands take the colour of the fuel they carry. Hover over a band or a box to read it; click a box to pick out its flows. <b>⤢ Expand</b> opens the diagram in a larger window.</p>
+    <ul class="note gs-points">
+      <li><b>Each band</b>: a flow of energy in the chosen year. Its width is the amount in TWh, and its colour is the fuel it carries.</li>
+      <li><b>Left</b>: production in Ireland and net imports, into each fuel.</li>
+      <li><b>Middle</b>: fuels burned in power stations, with wind, hydro and solar power, become electricity and generation losses.</li>
+      <li><b>Right</b>: the sectors that use the energy, own use and other losses, and non-energy use.</li>
+      <li><b>Click a box</b> to pick out its flows; hover over a band or a box to read it.</li>
+      <li><b>⤢ Expand</b>: opens the diagram in a larger window.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#flows">flows</a> (<a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a>; <a href="#totals">totals</a> (<a class="gs-dl" data-id="totals" href="totals.csv" download title="Download totals.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-energy-flow" aria-label="Highlights">
@@ -2190,7 +2200,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="fl-h">Every flow</h2>
     </div>
-    <p class="note">The flows in the diagram above for the chosen year, largest first, TWh, with each one's share of what leaves its source. When a box is picked out above, only its flows are listed.</p>
+    <ul class="note gs-points">
+      <li>The flows in the diagram above for the chosen year, TWh, largest first.</li>
+      <li><b>Share</b>: how much of what leaves its source each flow carries.</li>
+      <li>When a box is picked out above, only its flows are listed.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#flows">flows</a> (<a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
     <div class="gs-tablewrap gs-flowwrap dash-skeleton" id="fl-table" data-source="flows"></div>
   </section>
@@ -2199,7 +2213,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="ck-h">Totals against SEI05</h2>
     </div>
-    <p class="note">The diagram is drawn from the detailed energy balance (SEI01). Its totals, added up from the flows, next to the same totals as SEAI publishes them in the supply-to-use table (SEI05), TWh, for the chosen year. They differ only by rounding: at most 3 ktoe (0.03 TWh) in any year.</p>
+    <ul class="note gs-points">
+      <li>The diagram's totals, added up from the detailed energy balance (SEI01), beside the totals SEAI publishes in its supply-to-use table (SEI05), TWh, for the chosen year.</li>
+      <li>They differ only by rounding: at most 3 ktoe (0.03 TWh) in any year.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#totals">totals</a> (<a class="gs-dl" data-id="totals" href="totals.csv" download title="Download totals.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a>, <a href="#src-SEI01">SEI01</a></p>
     <div class="gs-tablewrap dash-skeleton" id="ck-table" data-source="totals"></div>
   </section>
@@ -2208,7 +2225,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="me-h">How this was calculated</h2>
     </div>
-    <p class="note">From SEAI's published energy balance to the diagram in four steps. The files below are the ones this page was built from; the script re-creates them from fresh downloads.</p>
+    <p class="note">From SEAI's published energy balance to the diagram in four steps, with the files this page was built from.</p>
     <ol class="gs-steps">
       <li><b>Download.</b> SEAI's energy balance (<a href="#src-SEI01">SEI01</a>) and its supply-to-use totals (<a href="#src-SEI05">SEI05</a>), as CSV from the CSO's PxStat service: <a href="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SEI01/CSV/1.0/en">SEI01 CSV</a>, <a href="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SEI05/CSV/1.0/en">SEI05 CSV</a>. Each download is kept unedited as a dated snapshot (SEI01 2026-11-20, SEI05 2026-12-25). Both are in whole thousand tonnes of oil equivalent (ktoe).</li>
       <li><b>Cut into flows.</b> The Python script <a href="make_energy_flow_data.py"><code>make_energy_flow_data.py</code></a> reads the latest snapshot of each and, for every year and every fuel group, turns the rows of the balance into flows from a source to a target, using the rules in the table below. It converts ktoe to GWh (1 ktoe = 11.63 GWh), keeps the flows above zero and writes <a href="flows.csv"><code>flows.csv</code></a> (year, source, target, GWh). It stops rather than write the file if any flow comes out negative, if power stations give out more electricity than goes into them, or if SEAI starts publishing values for heat, which it does not model.</li>
@@ -2604,7 +2621,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01) and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the balance rearranged into flows here. Data: flows.csv, totals.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01) and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the balance rearranged into flows here. Data: flows.csv, totals.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
