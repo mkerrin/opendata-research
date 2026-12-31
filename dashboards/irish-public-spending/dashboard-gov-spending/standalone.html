@@ -27668,6 +27668,22 @@ Taoiseach's Group,contract-notices-published-on-etenders,eTenders contract notic
 .gs-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
 .gs-card .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-md); max-width: 75ch; }
 .gs-cardhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm); }
+.gs-svpick { margin-top: var(--cds-gap-xs); }
+.gs-choose { position: relative; font-size: var(--cds-font-size-caption); }
+.gs-choose summary { cursor: pointer; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); color: var(--color-fg); list-style-position: inside; }
+.gs-choose summary:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: 1px; }
+.gs-choose-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: min(28rem, 85vw); max-height: 22rem; overflow-y: auto; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); box-shadow: 0 4px 16px rgb(0 0 0 / 0.15); }
+.gs-choose-list .gs-choose-h { cursor: pointer; margin: var(--cds-gap-xs) 0 2px; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); display: flex; align-items: center; gap: 6px; }
+.gs-choose-list label:not(.gs-choose-h) { padding-left: 1.25rem !important; }
+.gs-choose-list label { display: flex; gap: 6px; align-items: baseline; padding: 1px 0; color: var(--color-fg); cursor: pointer; }
+.gs-choose-list label span { margin-left: auto; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gs-choose-find { position: sticky; top: calc(-1 * var(--cds-pad-xs)); z-index: 1; background: var(--color-bg); padding: var(--cds-pad-xs) 0; }
+.gs-choose-find input { font: inherit; width: 100%; box-sizing: border-box; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 3px var(--cds-pad-xs); }
+.gs-choose-list .gs-choose-h button { font: inherit; flex: 1; display: flex; gap: 6px; text-align: left; background: none; border: 0; padding: 2px 0; color: inherit; cursor: pointer; }
+.gs-choose-list .gs-choose-h button span { margin-left: auto; color: var(--color-fg-muted); font-weight: normal; white-space: nowrap; }
+.gs-choose-list .gs-choose-h button:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: 1px; }
+.gs-choose-list input[type="checkbox"] { flex: none; }
+.gs-choose-list label small { display: block; font-size: inherit; color: var(--color-fg-muted); }
 .gs-seg[hidden] { display: none; }
 .gs-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
 .gs-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg-muted); border: 0; padding: var(--cds-pad-xs) var(--cds-pad-sm); cursor: pointer; }
@@ -27684,9 +27700,6 @@ Taoiseach's Group,contract-notices-published-on-etenders,eTenders contract notic
 .gs-pick { min-width: 0; max-width: 100%; display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 @media (max-width: 560px) { .gs-pick { display: flex; align-items: baseline; gap: 4px; } .gs-pick select { min-width: 0; flex: 0 1 auto; } }
 .gs-pick select { max-width: 100%; font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
-.gs-card ul.gs-cardnotes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); padding-left: 1.2em; max-width: 75ch; line-height: 1.5; }
-.gs-card ul.gs-cardnotes li { margin-bottom: 2px; }
-.gs-card ul.gs-cardnotes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-legend button { font: inherit; display: inline-flex; align-items: center; gap: var(--cds-gap-xs); background: none; border: 0; padding: 2px 0; color: var(--color-fg-muted); cursor: pointer; }
 .gs-legend button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
 .gs-legend button:focus-visible { outline: 2px solid var(--cds-chart-reference); outline-offset: 2px; }
@@ -27724,6 +27737,14 @@ Taoiseach's Group,contract-notices-published-on-etenders,eTenders contract notic
 .gs-card .note:has(+ .gs-src-line) { margin-bottom: 0; }
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs .gs-points { padding-left: 1.2em; line-height: 1.5; }
+.gs .gs-points li { margin-bottom: 2px; }
+.gs .gs-points li::marker { color: var(--color-fg-muted); }
+.gs .gs-points li:empty { display: none; }
+.gs .gs-points b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.gs .gs-points a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.gs-sources .gs-notes-h, .gs-sources .gs-notes, .gs-sources .gs-notes li { scroll-margin-top: var(--cds-gap-lg); }
+.gs-sources .gs-notes-h:target, .gs-sources li:target { background: var(--cds-surface-popover); }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
@@ -27777,9 +27798,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <div>
         <h2>Spending and revenue</h2>
-        <p class="note" id="bal-note">Sum of the latest four quarters, € billion. The shading is the gap: a surplus when revenue is above spending, a deficit when spending is above revenue.</p>
-        <p class="note">Both come from the government accounts on the same EU basis (ESA 2010), so revenue minus spending is the general government surplus or deficit. Revenue is taxes, social contributions and other income such as sales and investment income: broader than the monthly Exchequer tax receipts in the news. The 2010 deficit is mostly bank recapitalisation.</p>
-        <p class="note gs-src-line">Sources: <a href="#gfq04_spending">gfq04_spending</a> (<a class="gs-dl" data-id="gfq04_spending" href="gfq04_spending.csv" download title="Download gfq04_spending.csv">download CSV</a>), cut from <a href="#src-GFQ04">GFQ04</a>; <a href="#gfq03_revenue">gfq03_revenue</a> (<a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a>), cut from <a href="#src-GFQ03">GFQ03</a></p>
+    <ul class="note gs-points">
+      <li id="bal-note">Sum of the latest four quarters, € billion. The shading is the gap: a surplus when revenue is above spending, a deficit when spending is above revenue.</li>
+      <li><b>Revenue</b>: taxes, social contributions and other income such as sales and investment income. Broader than the monthly Exchequer tax receipts in the news.</li>
+    </ul>
+        <p class="note gs-src-line">Sources: <a href="#gfq04_spending">gfq04_spending</a> (<a class="gs-dl" data-id="gfq04_spending" href="gfq04_spending.csv" download title="Download gfq04_spending.csv">download CSV</a>), cut from <a href="#src-GFQ04">GFQ04</a>; <a href="#gfq03_revenue">gfq03_revenue</a> (<a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a>), cut from <a href="#src-GFQ03">GFQ03</a> · <a href="#notes-revenue-spending">Notes</a></p>
       </div>
       <div class="gs-seg" role="group" aria-label="Period">
         <button type="button" id="bal-rolling" aria-pressed="true">Last 4 quarters</button>
@@ -27815,13 +27838,14 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2>Where the money comes from</h2>
       <label class="gs-pick">Four quarters to <select id="rev-period" aria-label="Four quarters to"></select></label>
     </div>
-    <p class="note">Sum of four quarters by source of revenue, € billion. Corporation tax, on top, is the most volatile part: it has grown from a few billion a year to rival income tax. Pick a period to mark it on the chart and see the other taxes and other revenue item by item below.</p>
-    <ul class="gs-cardnotes">
-      <li><b>Income tax and CGT</b> is every tax on income and profits except corporation tax, so it includes USC and capital gains tax. The CSO's own income-tax line leaves about €7bn of 2026Q1 unallocated, so it is not used.</li>
-      <li><b>Other taxes</b> are excise and other taxes on products (fuel, alcohol and tobacco excise, carbon tax, vehicle registration tax, stamp duties, customs, betting duty); taxes on production (commercial rates, local property tax, business motor tax, the National Training Fund levy, bank levies); capital taxes (mainly capital acquisitions tax); and other direct taxes such as household motor tax.</li>
-      <li><b>Other revenue</b> is fees and charges for public services, investment income (interest and dividends), and transfers received. Its 2024 jump is the €14.4bn Apple state-aid money, a capital transfer in 2024Q3.</li>
+    <ul class="note gs-points">
+      <li>Government revenue by source, the sum of four quarters, € billion.</li>
+      <li><b>Income tax and CGT</b>: every tax on income and profits except corporation tax, so it includes USC and capital gains tax.</li>
+      <li><b>Other taxes</b>: excise, stamp duties, commercial rates, motor tax, capital taxes and others.</li>
+      <li><b>Other revenue</b>: fees and charges, investment income and transfers received. Its 2024 jump is the €14.4bn Apple state-aid money.</li>
+      <li>Pick a period to mark it on the chart and list the other taxes and other revenue item by item below.</li>
     </ul>
-    <p class="note gs-src-line">Sources: <a href="#gfq03_revenue">gfq03_revenue</a> (<a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a>), cut from <a href="#src-GFQ03">GFQ03</a></p>
+    <p class="note gs-src-line">Sources: <a href="#gfq03_revenue">gfq03_revenue</a> (<a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a>), cut from <a href="#src-GFQ03">GFQ03</a> · <a href="#notes-revenue-mix">Notes</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-revenue-mix" aria-label="Highlights">
         <div class="gs-hl gs-tile">
@@ -27850,8 +27874,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <div>
         <h2>Revenue sources over time</h2>
-        <p class="note" id="trend-note">Each source of revenue as a line, sum of the latest four quarters, € billion. Click a name in the legend to hide or show its line.</p>
-        <p class="note">The same six sources as the chart above, unstacked so each one's trend is easy to follow. Corporation tax has been above VAT and social contributions since 2022 and is second only to income tax; other revenue's 2024 spike is the Apple money.</p>
+    <ul class="note gs-points">
+      <li id="trend-note">Each source of revenue as a line, sum of the latest four quarters, € billion. Click a name in the legend to hide or show its line.</li>
+      <li><b>Corporation tax</b>: above VAT and social contributions since 2022, and second only to income tax.</li>
+      <li><b>Other revenue</b>: the 2024 spike is the Apple money.</li>
+    </ul>
         <p class="note gs-src-line">Sources: <a href="#gfq03_revenue">gfq03_revenue</a> (<a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a>), cut from <a href="#src-GFQ03">GFQ03</a></p>
       </div>
       <div class="gs-seg" role="group" aria-label="Measure">
@@ -27866,7 +27893,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <div>
         <h2>Where the money flows</h2>
-        <p class="note">Revenue by source on the left, flowing into total revenue and out to spending by type on the right, over four quarters, € billion. Each band's width is its amount. When revenue is above spending the rest leaves as the surplus; in a deficit year borrowing joins on the left to make up the gap. Hover a band for its amount and share.</p>
+    <ul class="note gs-points">
+      <li>Revenue by source on the left, flowing through total revenue to spending by type on the right, over four quarters, € billion.</li>
+      <li><b>Band width</b>: its amount.</li>
+      <li><b>Surplus or borrowing</b>: a surplus leaves on the right; in a deficit year borrowing joins on the left to make up the gap.</li>
+      <li>Hover a band for its amount and share.</li>
+    </ul>
         <p class="note gs-src-line">Sources: <a href="#gfq04_spending">gfq04_spending</a> (<a class="gs-dl" data-id="gfq04_spending" href="gfq04_spending.csv" download title="Download gfq04_spending.csv">download CSV</a>), cut from <a href="#src-GFQ04">GFQ04</a>; <a href="#gfq03_revenue">gfq03_revenue</a> (<a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a>), cut from <a href="#src-GFQ03">GFQ03</a></p>
       </div>
       <label class="gs-pick">Four quarters to <select id="flow-period" aria-label="Four quarters to"></select></label>
@@ -27878,7 +27910,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-card-top">
       <div class="gs-card-main">
     <h2>Where the money goes</h2>
-    <p class="note">Sum of the latest four quarters by type of spending, € billion. The jump in 2010–2011 is bank recapitalisation, recorded as capital transfers.</p>
+    <ul class="note gs-points">
+      <li>Sum of the latest four quarters by type of spending, € billion.</li>
+      <li><b>2010–2011</b>: the jump is bank recapitalisation, recorded as capital transfers.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#gfq04_spending">gfq04_spending</a> (<a class="gs-dl" data-id="gfq04_spending" href="gfq04_spending.csv" download title="Download gfq04_spending.csv">download CSV</a>), cut from <a href="#src-GFQ04">GFQ04</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -27893,13 +27928,14 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <div>
         <h2>How each department's money is spent</h2>
-        <p class="note">Gross voted spending by department on the left, flowing into what it is spent on, on the right: pay, non-pay (welfare payments, grants, services), public-service staff pensions and capital, € billion. Each band's width is its amount. Past years are outturn; the latest year is the allocation.</p>
-        <ul class="gs-cardnotes">
-          <li><b>Hover a department</b> to see how much of its spending is paid for by its own receipts (appropriations-in-aid, mainly PRSI for Social Protection) rather than the Exchequer.</li>
-          <li><b>Every department is shown;</b> the smallest are spaced out so their names fit, but each band's width is still its amount.</li>
-          <li><b>The year is shared</b> with the department bars and one department below: changing one changes all three.</li>
-        </ul>
-        <p class="note gs-src-line">Sources: <a href="#dept_kind">dept_kind</a> (<a class="gs-dl" data-id="dept_kind" href="dept_kind.csv" download title="Download dept_kind.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a></p>
+    <ul class="note gs-points">
+      <li>Gross voted spending by department on the left, flowing into what it is spent on, on the right, € billion.</li>
+      <li><b>Band width</b>: its amount. The smallest departments are spaced out so their names fit.</li>
+      <li><b>Non-pay</b>: welfare payments, grants and services.</li>
+      <li><b>Latest year</b>: the allocation. Past years are what was spent.</li>
+      <li>Hover a department for how much of its spending its own receipts pay for.</li>
+    </ul>
+        <p class="note gs-src-line">Sources: <a href="#dept_kind">dept_kind</a> (<a class="gs-dl" data-id="dept_kind" href="dept_kind.csv" download title="Download dept_kind.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a> · <a href="#notes-dept-flows">Notes</a></p>
       </div>
       <label class="gs-pick">Year <select id="dsk-year" aria-label="Year"></select></label>
     </div>
@@ -27913,14 +27949,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2>Spending by department</h2>
       <label class="gs-pick">Year <select id="dept-year" aria-label="Year"></select></label>
     </div>
-    <p class="note">Gross voted spending by government department, € billion: what the Dáil votes each year, split into pay, non-pay (welfare payments including state pensions, grants, services), public-service staff pensions and capital. Past years are what was spent; the current year is the allocation. Hover a department for its parts; click one to explore it below. The year is shared with the sections above and below.</p>
-    <ul class="gs-cardnotes">
-      <li><b>Voted spending only:</b> leaves out the Central Fund (debt interest, the EU budget contribution) and councils' own spending, so it is smaller than the totals above.</li>
-      <li><b>Gross includes spending funded by the department's own receipts</b> (appropriations-in-aid): Social Protection's includes the €14-15bn Social Insurance Fund, paid for mostly by PRSI.</li>
-      <li><b>Departments are shown under their 2026 names.</b> Earlier years are the department that did most of the same work under its name then (for example Employment Affairs and Social Protection to 2019). Functions also move between departments, so a jump can be a transfer rather than new spending.</li>
-      <li><b>Public procurement</b> (tender notices by buyer, competition for contracts, suppliers and a contract search) is on the <a href="../dashboard-etenders/standalone.html">eTenders procurement dashboard</a>.</li>
+    <ul class="note gs-points">
+      <li>What the Dáil votes each government department, gross, € billion, split by kind of spending.</li>
+      <li><b>Non-pay</b>: welfare payments including state pensions, grants and services.</li>
+      <li><b>Latest year</b>: the allocation. Past years are what was spent.</li>
+      <li>Hover a department for its parts; click one to explore it below.</li>
     </ul>
-    <p class="note gs-src-line">Sources: <a href="#dept_kind">dept_kind</a> (<a class="gs-dl" data-id="dept_kind" href="dept_kind.csv" download title="Download dept_kind.csv">download CSV</a>), <a href="#voted_departments">voted_departments</a> (<a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a>) and <a href="#dept_names">dept_names</a> (<a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a></p>
+    <p class="note gs-src-line">Sources: <a href="#dept_kind">dept_kind</a> (<a class="gs-dl" data-id="dept_kind" href="dept_kind.csv" download title="Download dept_kind.csv">download CSV</a>), <a href="#voted_departments">voted_departments</a> (<a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a>) and <a href="#dept_names">dept_names</a> (<a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a> · <a href="#notes-departments">Notes</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-departments" aria-label="Highlights">
         <div class="gs-hl gs-tile">
@@ -27952,9 +27987,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Department <select id="dp-dept" aria-label="Department"></select></label>
       <label class="gs-pick">Year <select id="dp-year" aria-label="Year"></select></label>
     </div>
-    <p class="note">Gross voted spending of the department each year, € billion, split into pay, non-pay, staff pensions and capital. Past years are what was spent; the latest year is the allocation. Click a column, or choose a year, to see that year's programmes and subheads in the charts below.</p>
-    <p class="note gs-detail-link" id="dp-detail" hidden></p>
-    <p class="note" id="dp-names"></p>
+    <ul class="note gs-points">
+      <li>The department's gross voted spending each year, € billion, split by kind of spending.</li>
+      <li><b>Latest year</b>: the allocation. Past years are what was spent.</li>
+      <li>Click a column, or choose a year, to see that year's programmes and subheads below.</li>
+      <li class="gs-detail-link" id="dp-detail" hidden></li>
+      <li id="dp-names"></li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#voted_departments">voted_departments</a> (<a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a>) and <a href="#dept_names">dept_names</a> (<a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-department" aria-label="Highlights">
@@ -27974,13 +28013,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
-    <p class="note">Gross voted spending on each programme of the department chosen above, in the year chosen there, € million, split into pay, non-pay, staff pensions and capital. A programme is one of the department's main areas of work; its subheads are charted below. Hover a column for its vote and the change on the year before; click one to show only its subheads below, and click it again to show them all.</p>
-    <ul class="gs-cardnotes">
-      <li><b>Years</b> puts each column beside the 3 or 5 years before it, or either side of it with the chosen year in the centre: the chosen year is solid, the others lighter, earliest lightest, with the change from the first year to the last above each group. The choice also applies to the subheads below.</li>
-      <li><b>Lines are matched by name.</b> Departments, votes and programmes are often renamed or reorganised, so a line with no column in an earlier year may have been under another name then. The latest year is the allocation, earlier years are what was spent.</li>
+    <ul class="note gs-points">
+      <li>The chosen department's gross voted spending on each programme, its main areas of work, € million.</li>
+      <li><b>Years</b>: each programme beside the 3 or 5 years before it, or either side. The chosen year is solid; the figure above is the change from the first year to the last. Shared with the subheads below.</li>
+      <li id="pc-sif" style="display: none"><b>Social Insurance Fund</b>: one line here, from 2020; see <a href="#note-sif">where its schemes are listed</a>.</li>
+      <li>Hover a column for its vote and the change on the year before. Click one to show only its subheads below; click it again to show them all.</li>
     </ul>
-    <p class="note gs-src-line">Sources: <a href="#voted_departments">voted_departments</a> (<a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a>) and <a href="#dept_names">dept_names</a> (<a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a></p>
-    <p class="note" id="pc-sif" style="display: none"><b>Social Insurance Fund:</b> this data has the fund's spending as one line, from 2020, not split by scheme. Its spending on each scheme (the contributory State Pension, Jobseeker's Benefit, Illness Benefit, Invalidity Pension and the rest) is in the Department of Social Protection's <a href="https://www.gov.ie/en/department-of-social-protection/collections/annual-statistics-report-tables-2025/">Annual Statistics Report tables</a>: table A1 splits each programme into social assistance (this vote) and social insurance (the fund), and tables C1 to H1 list the schemes. <a href="https://www.whereyourmoneygoes.gov.ie/en/socialprotection/2025/">Where Your Money Goes</a> shows the vote and the fund together, by programme. In 2021 the vote paid €2.6bn into the fund, so that money is in both columns for 2021.</p>
+    <p class="note gs-src-line">Sources: <a href="#voted_departments">voted_departments</a> (<a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a>) and <a href="#dept_names">dept_names</a> (<a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a> · <a href="#notes-programmes">Notes</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-programmes" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest programme, <span id="pct-year">—</span></div><div class="val">€<span id="pct-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="pct-name">—</b>, <b id="pct-share">—</b> of the department, across <b id="pct-n">—</b> programmes</div></div>
@@ -28005,17 +28044,31 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
       <div class="gs-seg" id="sb-filter" hidden><button type="button" id="sb-clear" title="Show the subheads of every programme">✕ <span id="sb-prog"></span></button></div>
     </div>
-    <p class="note">Gross voted spending on each subhead of the department chosen above, in the year chosen there, € million, split into pay, non-pay, staff pensions and capital. Subheads are the lines of the Estimates: a scheme, an agency's grant or an office's running costs. Click a programme above to show only its subheads. Hover a column for its programme and the change on the year before. With many subheads the chart scrolls sideways. <b>Years</b> works as in the programmes chart above, and the choice applies to both.</p>
-    <p class="note gs-src-line">Sources: <a href="#voted_departments">voted_departments</a> (<a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a>) and <a href="#dept_names">dept_names</a> (<a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a></p>
+    <div class="gs-cardhead gs-svpick">
+      <details class="gs-choose" id="sb-choose"><summary>Choose subheads</summary><div class="gs-choose-list"><div class="gs-choose-find"><input type="search" id="sb-find" placeholder="Search subheads, programmes or departments" aria-label="Search subheads"></div><div id="sb-list"></div></div></details>
+      <div class="gs-seg" role="group" aria-label="Subheads charted">
+        <button type="button" id="sb-every" aria-pressed="true">Department's subheads</button>
+        <button type="button" id="sb-only" aria-pressed="false" disabled>Only chosen (<span id="sb-n">0</span>)</button>
+      </div>
+      <div class="gs-seg" id="sb-unpick" hidden><button type="button" id="sb-none" title="Clear the subheads chosen">✕ Clear chosen</button></div>
+    </div>
+    <ul class="note gs-points">
+      <li>The chosen department's gross voted spending on each subhead, € million. Subheads are the lines of the Estimates: a scheme, an agency's grant or an office's running costs.</li>
+      <li><b>Choose subheads</b>: tick any, from one department or several, to chart just those. A department's box ticks all of its subheads.</li>
+      <li><b>Years</b>: as in the programmes chart above, and shared with it.</li>
+      <li>Hover a column for its programme and the change on the year before.</li>
+    </ul>
+    <p class="note gs-src-line">Sources: <a href="#voted_departments">voted_departments</a> (<a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a>) and <a href="#dept_names">dept_names</a> (<a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a>), cut from <a href="#src-voted-public-expenditure">Voted expenditure</a> · <a href="#notes-subheads">Notes</a></p>
       </div>
       <div class="gs-card-tiles" id="gs-tiles-subheads" aria-label="Highlights">
         <div class="gs-hl gs-tile"><div class="lbl">Largest subhead, <span id="sbt-year">—</span></div><div class="val">€<span id="sbt-top" class="dash-skeleton">—</span>m</div><div class="sub"><b id="sbt-name">—</b>, <b id="sbt-share">—</b> <span id="sbt-of">of the department</span></div></div>
-        <div class="gs-hl gs-tile"><div class="lbl">Top five subheads</div><div class="val"><span id="sbt-five" class="dash-skeleton">—</span></div><div class="sub"><span id="sbt-of2">of the department's spending</span>, across <b id="sbt-n">—</b> subheads</div></div>
+        <div class="gs-hl gs-tile"><div class="lbl" id="sbt-lab2">Top five subheads</div><div class="val"><span id="sbt-five" class="dash-skeleton">—</span></div><div class="sub"><span id="sbt-of2">of the department's spending</span>, across <b id="sbt-n">—</b> subheads</div></div>
       </div>
     </div>
     <div class="gs-legend" id="sb-legend"></div>
     <div class="gs-chart dash-skeleton" id="sb-plot" data-source="voted_departments" style="min-height: 0"></div>
     <p class="note" id="sb-gaps" hidden></p>
+    <p class="note" id="sb-missing" hidden></p>
   </section>
 
   <section class="gs-card" id="datasets">
@@ -28023,8 +28076,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="ds-h">More detail on this department's spending</h2>
       <label class="gs-pick"><input type="checkbox" id="ds-all"> All departments</label>
     </div>
-    <p class="note">Open datasets that break a department's spending down further than its subheads: by scheme, recipient, county or supplier. Found by searching data.gov.ie and the CSO on 12 December 2026; none of these are downloaded here unless the last column says so.</p>
-    <p class="note gs-src-line">Sources: <a href="#datasets_catalogue">datasets_catalogue</a> (<a class="gs-dl" data-id="datasets_catalogue" href="datasets_catalogue.csv" download title="Download datasets_catalogue.csv">download CSV</a>), cut from <a href="#src-catalogue">Dataset search</a></p>
+    <ul class="note gs-points">
+      <li>Open datasets that break a department's spending down further than its subheads: by scheme, recipient, county or supplier.</li>
+      <li><b>Here</b>: whether these dashboards use its data.</li>
+    </ul>
+    <p class="note gs-src-line">Sources: <a href="#datasets_catalogue">datasets_catalogue</a> (<a class="gs-dl" data-id="datasets_catalogue" href="datasets_catalogue.csv" download title="Download datasets_catalogue.csv">download CSV</a>), cut from <a href="#src-catalogue">Dataset search</a> · <a href="#notes-datasets">Notes</a></p>
     <p class="note" id="ds-note"></p>
     <div class="gs-tablewrap">
       <table class="gs-table gs-ds-table" data-source="datasets_catalogue">
@@ -28054,6 +28110,46 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </table>
     </div>
     <dl>
+      <dt>Notes</dt>
+      <dd>
+        <p class="gs-notes-h" id="notes-revenue-spending"><a href="#revenue-spending">Spending and revenue</a></p>
+        <ul class="gs-notes">
+          <li><b>Both are from the government accounts</b> on the same EU basis (ESA 2010), so revenue minus spending is the general government surplus or deficit.</li>
+          <li><b>The 2010 deficit</b> is mostly bank recapitalisation.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-revenue-mix"><a href="#revenue-mix">Where the money comes from</a></p>
+        <ul class="gs-notes">
+          <li><b>Corporation tax is the most volatile part.</b> It has grown from a few billion a year to rival income tax.</li>
+          <li><b>The CSO's own income-tax line is not used,</b> because it leaves about €7bn of 2026Q1 unallocated.</li>
+          <li><b>Other taxes in full:</b> excise and other taxes on products (fuel, alcohol and tobacco excise, carbon tax, vehicle registration tax, stamp duties, customs, betting duty); taxes on production (commercial rates, local property tax, business motor tax, the National Training Fund levy, bank levies); capital taxes (mainly capital acquisitions tax); and other direct taxes such as household motor tax.</li>
+          <li><b>Other revenue in full:</b> fees and charges for public services, investment income (interest and dividends), and transfers received. The Apple money is a capital transfer in 2024Q3.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-dept-flows"><a href="#dept-flows">How each department's money is spent</a></p>
+        <ul class="gs-notes">
+          <li><b>A department's own receipts</b> (appropriations-in-aid) pay for part of its spending instead of the Exchequer; the largest are PRSI, for Social Protection.</li>
+          <li><b>The year is shared</b> with <a href="#departments">Spending by department</a> and <a href="#department">One department</a>: changing one changes all three.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-departments"><a href="#departments">Spending by department</a></p>
+        <ul class="gs-notes">
+          <li><b>Voted spending only.</b> It leaves out the Central Fund (debt interest, the EU budget contribution) and councils' own spending, so it is smaller than the totals above.</li>
+          <li><b>Gross includes spending funded by the department's own receipts</b> (appropriations-in-aid): Social Protection's includes the €14-15bn Social Insurance Fund, paid for mostly by PRSI.</li>
+          <li><b>Departments are shown under their 2026 names.</b> Earlier years are the department that did most of the same work under its name then (for example Employment Affairs and Social Protection to 2019). Functions also move between departments, so a jump can be a transfer rather than new spending.</li>
+          <li><b>Public procurement</b> (tender notices by buyer, competition for contracts, suppliers and a contract search) is on the <a href="../dashboard-etenders/standalone.html">eTenders procurement dashboard</a>.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-programmes"><a href="#programmes">Programmes of the department</a></p>
+        <ul class="gs-notes">
+          <li><b>Lines are matched by name.</b> Departments, votes and programmes are often renamed or reorganised, so a line with no column in an earlier year may have been under another name then.</li>
+          <li id="note-sif"><b>Social Insurance Fund:</b> this data has the fund's spending as one line, not split by scheme. Its spending on each scheme (the contributory State Pension, Jobseeker's Benefit, Illness Benefit, Invalidity Pension and the rest) is in the Department of Social Protection's <a href="https://www.gov.ie/en/department-of-social-protection/collections/annual-statistics-report-tables-2025/">Annual Statistics Report tables</a>: table A1 splits each programme into social assistance (this vote) and social insurance (the fund), and tables C1 to H1 list the schemes. <a href="https://www.whereyourmoneygoes.gov.ie/en/socialprotection/2025/">Where Your Money Goes</a> shows the vote and the fund together, by programme. In 2021 the vote paid €2.6bn into the fund, so that money is in both columns for 2021.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-subheads"><a href="#subheads">Subheads of the department</a></p>
+        <ul class="gs-notes">
+          <li><b>Older spending is less detailed.</b> Up to 2010, 5% to 19% of each year's spending is filed under "Retired Expenditure", shown here only in broad lines such as Programme Expenditure.</li>
+        </ul>
+        <p class="gs-notes-h" id="notes-datasets"><a href="#datasets">More detail on this department's spending</a></p>
+        <ul class="gs-notes">
+          <li><b>How the datasets were found:</b> by searching data.gov.ie and the CSO on 12 December 2026.</li>
+        </ul>
+      </dd>
       <dt>Licence</dt>
       <dd>
         <p><b>Shareable with credit.</b> All the data shown are openly licensed (CSO and DPENDR), so the page can be shared with these credits.</p>
@@ -29170,7 +29266,7 @@ function renderDeptOverview() {
     s.append(i, document.createTextNode(k.name)); leg.appendChild(s);
   }
   deptBars(el, yr.map((r) => ({ key: r.department, label: r.department, r })), {
-    selected: dept, onClick: (d) => setLinked({ dd: d.key, py: year }),
+    selected: dept, onClick: (d) => setLinked({ dd: d.key, py: year, so: '' }),
     tip: (t, d) => {
       const w = document.createElement('div'); w.className = 'when';
       w.textContent = `${nm.status === 'ok' ? nameThen(nm.data, d.key, year) : d.key}, ${year}`; t.appendChild(w);
@@ -29321,6 +29417,7 @@ function renderProgrammes() {
     onClick: (d) => {
       pcSel = pcSel === d.key ? null : d.key;
       sbSel = null;
+      if (params().so) dash.setParams({ so: '' });
       renderProgrammes(); renderSubheads();
       if (pcSel) document.getElementById('subheads').scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
@@ -29344,6 +29441,113 @@ function renderProgrammes() {
 }
 
 let sbAll = false, sbSel = null;
+// Choose subheads: tick boxes for any department's subheads, grouped by department. Params: sp, the ids of the ticked
+// lines joined by ~ (an id is a hash of the line's names, as the names are long); so = 1 while only those are charted.
+const SB_FIELDS = ['subhead', 'programme', 'vote'];
+const hashId = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0; return h.toString(36); };
+let SBL = null;  // every line of the data: byId (id -> names) and byYear (year -> department -> [line])
+function subheadLines(data) {
+  if (SBL && SBL.data === data) return SBL;
+  const byId = new Map(), all = new Map();
+  for (const r of data) {
+    if (r.kind === 'AinA') continue;
+    const key = SB_FIELDS.map((f) => r[f]).join('|'), k = r.department + '|' + key;
+    if (!all.has(r.year)) all.set(r.year, new Map());
+    const m = all.get(r.year);
+    if (!m.has(k)) {
+      const id = hashId(k);
+      m.set(k, { id, key, department: r.department, subhead: r.subhead, programme: r.programme, vote: r.vote });
+      if (!byId.has(id)) byId.set(id, m.get(k));
+    }
+    const o = m.get(k); o[r.kind] = (o[r.kind] || 0) + Number(r.eur_k) / 1000;
+  }
+  const byYear = new Map();
+  for (const [y, m] of all) {
+    const rows = [...m.values()];
+    for (const o of rows) o.total = d3.sum(DEPT_KINDS, (k) => Math.max(0, o[k.key] || 0));
+    byYear.set(y, d3.group(rows.filter((o) => o.total >= 0.05).sort((a, b) => b.total - a.total), (o) => o.department));
+  }
+  return (SBL = { data, byId, byYear });
+}
+const pickedIds = () => new Set((params().sp || '').split('~').filter((i) => i && (!SBL || SBL.byId.has(i))));
+// Whether a line was the only one of its department with its subhead name in the latest year it was used.
+const soleName = (want) => {
+  const y = [...SBL.byYear.keys()].sort().reverse().find((yr) => (SBL.byYear.get(yr).get(want.department) || []).some((r) => r.id === want.id));
+  return !!y && SBL.byYear.get(y).get(want.department).filter((r) => plain(r.subhead) === plain(want.subhead)).length === 1;
+};
+// The ticked lines as they are in one year: the same names; or the only line with the same subhead and programme, when the
+// vote was renamed; or the only one with the same subhead, when it moved programme. Those with no such line are returned
+// apart, by name.
+function chosenLines(year) {
+  const found = new Map(), missing = [];
+  for (const id of pickedIds()) {
+    const want = SBL.byId.get(id), rows = SBL.byYear.get(year)?.get(want.department) || [];
+    let o = rows.find((r) => r.id === id);
+    if (!o) {
+      const named = rows.filter((r) => plain(r.subhead) === plain(want.subhead)), like = named.filter((r) => plain(r.programme) === plain(want.programme));
+      if (like.length === 1) o = like[0];
+      else if (named.length === 1 && soleName(want)) o = named[0];
+    }
+    if (o) found.set(o.id, { o, id }); else missing.push(want);
+  }
+  return { found, missing };
+}
+const setPicked = (ids) => { pcSel = null; sbSel = null; dash.setParams({ sp: [...ids].sort().join('~'), so: ids.size ? '1' : '' }); };
+const sbOpen = new Set();  // departments unfolded in the list
+let sbOpened = false;
+function renderChooser(year, dept, names) {
+  const ids = pickedIds(), n = ids.size, only = params().so === '1' && n > 0;
+  document.getElementById('sb-n').textContent = n;
+  document.getElementById('sb-only').disabled = !n;
+  document.getElementById('sb-every').setAttribute('aria-pressed', String(!only));
+  document.getElementById('sb-only').setAttribute('aria-pressed', String(only));
+  document.getElementById('sb-unpick').hidden = !n;
+  const box = document.getElementById('sb-choose');
+  box.querySelector('summary').textContent = n ? `Choose subheads (${n} chosen)` : 'Choose subheads';
+  if (!box.open) { sbOpened = false; return; }
+  if (!sbOpened) { sbOpened = true; sbOpen.clear(); sbOpen.add(dept); }
+  const list = document.getElementById('sb-list'), scroller = list.parentNode, scroll = scroller.scrollTop;
+  const focus = list.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+  const words = document.getElementById('sb-find').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const { found } = chosenLines(year);
+  const fm = (v) => '€' + d3.format(',.1f')(v) + 'm';
+  const change = (lines, on) => {
+    const p = pickedIds();
+    for (const o of lines) { if (on) { if (!found.has(o.id)) p.add(o.id); } else p.delete(found.has(o.id) ? found.get(o.id).id : o.id); }
+    setPicked(p);
+  };
+  list.textContent = '';
+  const groups = [...(SBL.byYear.get(year) || new Map())].sort((a, b) => d3.sum(b[1], (o) => o.total) - d3.sum(a[1], (o) => o.total));
+  for (const [d, lines] of groups) {
+    const label = names(d);
+    const mine = words.length ? lines.filter((o) => { const t = `${o.subhead} ${o.programme} ${label} ${d}`.toLowerCase(); return words.every((w) => t.includes(w)); }) : lines;
+    if (!mine.length) continue;
+    const k = mine.filter((o) => found.has(o.id)).length, open = words.length > 0 || sbOpen.has(d);
+    // The department's own box ticks or clears all its subheads listed; part-ticked shows as a dash.
+    const h = document.createElement('div'); h.className = 'gs-choose-h';
+    const all = document.createElement('input'); all.type = 'checkbox'; all.dataset.k = 'all|' + d;
+    all.checked = k === mine.length; all.indeterminate = k > 0 && k < mine.length;
+    all.setAttribute('aria-label', `All ${mine.length} subheads of ${label}${words.length ? ' that match the search' : ''}`);
+    all.addEventListener('change', () => change(mine, k < mine.length));
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.k = 'open|' + d; b.setAttribute('aria-expanded', String(open));
+    const c = document.createElement('span'); c.textContent = (k ? `${k} of ` : '') + mine.length;
+    b.append(document.createTextNode(`${open ? '▾' : '▸'} ${label}`), c);
+    b.addEventListener('click', () => { if (sbOpen.has(d)) sbOpen.delete(d); else sbOpen.add(d); renderSubheads(); });
+    h.append(all, b); list.appendChild(h);
+    if (!open) continue;
+    for (const o of mine) {
+      const lab = document.createElement('label'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.dataset.k = o.id;
+      cb.checked = found.has(o.id);
+      cb.addEventListener('change', () => change([o], cb.checked));
+      const t = document.createElement('div'), sm = document.createElement('small'), v = document.createElement('span');
+      sm.textContent = o.programme; t.append(document.createTextNode(o.subhead), sm); v.textContent = fm(o.total);
+      lab.append(cb, t, v); list.appendChild(lab);
+    }
+  }
+  if (!list.childElementCount) { const e = document.createElement('p'); e.className = 'note'; e.textContent = `No subhead in ${year} matches.`; list.appendChild(e); }
+  scroller.scrollTop = scroll;
+  if (focus) [...list.querySelectorAll('[data-k]')].find((e) => e.dataset.k === focus)?.focus({ preventScroll: true });
+}
 // One bar per subhead of the chosen department and year, stacked by kind, € million.
 function renderSubheads() {
   const dy = dash.data('deptyears'), vd = dash.data('voted_departments'), nm = dash.data('dept_names');
@@ -29355,46 +29559,67 @@ function renderSubheads() {
   const dyears = dy.data.filter((r) => r.department === dept && r.total > 0).map((r) => r.year);
   const year = dyears.includes(params().py) ? params().py : latest;
   const prevY = String(+year - 1), lab = yearLabel(year, latest), yrs = trendYears(dyears, year);
-  const { cur, prev, vals } = linesByYear(vd.data, dept, year, yrs, ['subhead', 'programme', 'vote']);
-  const rows = [...cur.values()];
-  let all = rows.filter((o) => o.total >= 0.05).sort((a, b) => b.total - a.total);
+  subheadLines(vd.data);
+  const thenName = (d) => (nm.status === 'ok' ? nameThen(nm.data, d, year) : d);
+  const only = params().so === '1' && pickedIds().size > 0;
+  renderChooser(year, dept, thenName);
+  let all, prevOf, valsOf;  // the lines charted, each one's line the year before, and its line in each of the years
+  const missing = document.getElementById('sb-missing');
+  missing.hidden = true;
+  if (only) {
+    const C = chosenLines(year);
+    all = [...C.found.values()].map((x) => x.o).sort((a, b) => b.total - a.total);
+    const by = new Map([...new Set(all.map((o) => o.department))].map((d) => [d, linesByYear(vd.data, d, year, yrs, SB_FIELDS)]));
+    prevOf = (o) => by.get(o.department).prev.get(o.key); valsOf = (o) => by.get(o.department).vals(o.key);
+    missing.hidden = !C.missing.length;
+    missing.textContent = `Chosen but with no spending under that name in ${year}: ${C.missing.slice(0, 5).map((o) => o.subhead).join('; ')}${C.missing.length > 5 ? ` and ${C.missing.length - 5} more` : ''}. It may be new since, renamed, or part of a broader line that year, such as Programme Expenditure.`;
+  } else {
+    const { cur, prev, vals } = linesByYear(vd.data, dept, year, yrs, SB_FIELDS);
+    all = [...cur.values()].filter((o) => o.total >= 0.05).sort((a, b) => b.total - a.total);
+    prevOf = (o) => prev.get(o.key); valsOf = (o) => vals(o.key);
+  }
   // A programme clicked in #programmes shows only its subheads (forgotten when that programme has none this year).
   const inProg = (o) => o.programme + '|' + o.vote === pcSel;
-  if (pcSel && !all.some(inProg)) pcSel = null;
+  if (pcSel && (only || !all.some(inProg))) pcSel = null;
   const prog = pcSel ? all.find(inProg).programme : null;
   if (prog) all = all.filter(inProg);
   const deptTot = d3.sum(all, (o) => o.total);
-  const name = nm.status === 'ok' ? nameThen(nm.data, dept, year) : dept;
+  const depts = new Set(all.map((o) => o.department));
+  const name = !only ? thenName(dept) : all.length === 1 ? all[0].subhead : `${all.length} chosen${depts.size === 1 ? ', ' + thenName([...depts][0]) : ''}`;
   document.getElementById('sb-h').textContent = `Subheads: ${prog || name}, ${yrs ? spanOf(yrs) : lab}`;
   document.getElementById('sb-filter').hidden = !prog;
   document.getElementById('sb-prog').textContent = prog || '';
-  const of = prog ? 'programme' : 'department';
+  const of = only ? 'chosen subheads' : prog ? 'programme' : 'department';
   document.getElementById('sbt-of').textContent = `of the ${of}`;
-  document.getElementById('sbt-of2').textContent = `of the ${of}'s spending`;
+  document.getElementById('sbt-of2').textContent = only ? 'gross' : `of the ${of}'s spending`;
+  document.getElementById('sbt-lab2').textContent = only ? 'Chosen subheads together' : 'Top five subheads';
   const leg = document.getElementById('sb-legend');
   if (!leg.childElementCount) for (const k of DEPT_KINDS) {
     const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = dash.colors[k.c];
     s.append(i, document.createTextNode(k.name)); leg.appendChild(s);
   }
   const N = 20;
-  let shown = sbAll ? all : all.slice(0, N);
-  const items = shown.map((o) => ({ key: o.key, label: o.subhead, o, r: o, vals: yrs && vals(o.key) }));
-  if (!sbAll && all.length > N) {
+  const whole = sbAll || only, shown = whole ? all : all.slice(0, N);
+  // Chosen subheads can share a name ("Salaries, wages and allowances"): add the department, or the programme, to tell them apart.
+  const same = (o) => shown.filter((x) => x.subhead === o.subhead);
+  const labelOf = (o) => { const g = only ? same(o) : [o]; return g.length < 2 ? o.subhead : `${o.subhead} (${g.every((x) => x === o || x.department !== o.department) ? thenName(o.department) : o.programme})`; };
+  const items = shown.map((o) => ({ key: o.id || o.key, label: labelOf(o), o, r: o, vals: yrs && valsOf(o) }));
+  if (!whole && all.length > N) {
     const rest = all.slice(N);
     const sum = (os) => ({ total: d3.sum(os, (o) => o.total), ...Object.fromEntries(DEPT_KINDS.map((k) => [k.key, d3.sum(os, (o) => Math.max(0, o[k.key] || 0))])) });
     // In other years: the same subheads, where they can be matched.
-    const past = yrs && rest.map((o) => vals(o.key));
+    const past = yrs && rest.map(valsOf);
     items.push({ key: '', label: `Other ${rest.length} subheads`, other: rest.length, r: sum(rest),
       partial: !!yrs && past.some((v) => v.some((o) => !o)),
       vals: yrs && yrs.map((_, i) => { const os = past.map((v) => v[i]).filter(Boolean); return os.length ? sum(os) : null; }) });
   }
   document.getElementById('sb-all').textContent = `All ${all.length}`;
-  document.getElementById('sb-all').parentNode.hidden = all.length <= N;
+  document.getElementById('sb-all').parentNode.hidden = only || all.length <= N;
   const pct = (v) => (deptTot ? (v / deptTot * 100).toFixed(1) + '%' : '–');
   gapNote('sb-gaps', items.filter((d) => !d.other), yrs, year, 'subheads');
   stackCols(el, items, {
     years: yrs, current: year, yearName: (y) => yearLabel(y, latest),
-    selected: sbSel, label: `${prog || name}, ${year}: gross voted spending by subhead, € million`,
+    selected: sbSel, ...(only ? { maxStep: 140, flatMin: 84, maxLines: 4 } : {}), label: `${prog || name}, ${year}: gross voted spending by subhead, € million`,
     short: (v) => (v >= 1000 ? '€' + (v / 1000).toFixed(2) + 'bn' : '€' + Math.round(v) + 'm'),
     onClick: (d) => {
       if (d.other) { sbAll = true; setSbMode(); return; }
@@ -29404,11 +29629,12 @@ function renderSubheads() {
     tip: (t, d) => {
       const w = document.createElement('div'); w.className = 'when';
       w.textContent = d.other ? `${d.label}, ${year}` : `${d.o.subhead}, ${year}`; t.appendChild(w);
+      if (only) tipRow(t, null, 'Department', thenName(d.o.department));
       if (!d.other) tipRow(t, null, 'Programme', d.o.programme);
       for (const k of [...DEPT_KINDS].reverse()) if (d.r[k.key] > 0) tipRow(t, dash.colors[k.c], k.name, '€' + d3.format(',.1f')(d.r[k.key]) + 'm');
       tipRow(t, null, 'Gross', '€' + d3.format(',.1f')(d.r.total) + 'm');
-      tipRow(t, null, `Share of ${of}`, pct(d.r.total));
-      const p = d.other ? null : prev.get(d.key);
+      tipRow(t, null, `Share of ${only ? 'chosen' : of}`, pct(d.r.total));
+      const p = d.other ? null : prevOf(d.o);
       if (!d.other) tipRow(t, null, `Change on ${prevY}`, p && p.total > 0.05 ? chg(d.r.total, p.total) : 'no line by this name');
       if (yrs) trendTip(t, yrs, d.vals, (v) => '€' + d3.format(',.1f')(v) + 'm', d.partial);
       if (d.other) tipRow(t, null, 'Click', 'to show them all');
@@ -29417,7 +29643,7 @@ function renderSubheads() {
   setText('sbt-year', lab);
   if (all.length) {
     setText('sbt-top', d3.format(',.1f')(all[0].total)); setText('sbt-name', all[0].subhead); setText('sbt-share', pct(all[0].total));
-    setText('sbt-five', pct(d3.sum(all.slice(0, 5), (o) => o.total))); setText('sbt-n', String(all.length));
+    setText('sbt-five', only ? '€' + d3.format(',.1f')(deptTot) + 'm' : pct(d3.sum(all.slice(0, 5), (o) => o.total))); setText('sbt-n', String(all.length));
   } else for (const id of ['sbt-top', 'sbt-name', 'sbt-share', 'sbt-five', 'sbt-n']) setText(id, '–');
 }
 function setSbMode() {
@@ -29703,12 +29929,19 @@ function linkPeriods(groups) {
 const setLinked = linkPeriods([[["rq", "rev-period"], ["fq", "flow-period"]], [["dy", "dept-year"], ["py", "dp-year"]]]);
 document.getElementById('dsk-year').addEventListener('change', (ev) => setLinked({ dy: ev.target.value }));
 document.getElementById('dept-year').addEventListener('change', (ev) => setLinked({ dy: ev.target.value }));
-document.getElementById('dp-dept').addEventListener('change', (ev) => { sbSel = null; pcSel = null; setLinked({ dd: ev.target.value, py: null }); });
+document.getElementById('dp-dept').addEventListener('change', (ev) => { sbSel = null; pcSel = null; setLinked({ dd: ev.target.value, py: null, so: '' }); });
 for (const id of ['pc-years', 'sb-years']) document.getElementById(id).addEventListener('change', (ev) => dash.setParams({ tr: ev.target.value }));
 document.getElementById('dp-year').addEventListener('change', (ev) => setLinked({ py: ev.target.value }));
 document.getElementById('ds-all').addEventListener('change', renderDatasets);
 document.getElementById('sb-top').addEventListener('click', () => { sbAll = false; setSbMode(); });
 document.getElementById('sb-all').addEventListener('click', () => { sbAll = true; setSbMode(); });
+document.getElementById('sb-every').addEventListener('click', () => { sbSel = null; dash.setParams({ so: '' }); });
+document.getElementById('sb-only').addEventListener('click', () => { pcSel = null; sbSel = null; dash.setParams({ so: '1' }); });
+document.getElementById('sb-none').addEventListener('click', () => { sbSel = null; dash.setParams({ sp: '', so: '' }); });
+document.getElementById('sb-choose').addEventListener('toggle', (ev) => { renderSubheads(); if (ev.target.open) document.getElementById('sb-find').focus({ preventScroll: true }); });
+document.getElementById('sb-find').addEventListener('input', () => { renderSubheads(); document.querySelector('#sb-choose .gs-choose-list').scrollTop = 0; });
+document.addEventListener('click', (ev) => { const d = document.getElementById('sb-choose'); if (d.open && !ev.composedPath().includes(d)) d.open = false; });
+document.addEventListener('keydown', (ev) => { const d = document.getElementById('sb-choose'); if (ev.key === 'Escape' && d.open) { ev.preventDefault(); d.open = false; d.querySelector('summary').focus(); } });
 document.getElementById('sb-clear').addEventListener('click', () => { pcSel = null; sbSel = null; renderProgrammes(); renderSubheads(); });
 document.getElementById('trend-bn').addEventListener('click', () => setTrendMode('bn'));
 document.getElementById('trend-share').addEventListener('click', () => setTrendMode('share'));
@@ -29718,7 +29951,7 @@ document.getElementById('rev-period').addEventListener('change', (ev) => setLink
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026. Data: gfq04_spending.csv, gfq03_revenue.csv, dept_kind.csv, voted_departments.csv, dept_names.csv, datasets_catalogue.csv. Built 2026-12-30. Online version: <a href="https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp">claude.ai artifact</a>.</p>
+<p class="sa-foot">Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026. Data: gfq04_spending.csv, gfq03_revenue.csv, dept_kind.csv, voted_departments.csv, dept_names.csv, datasets_catalogue.csv. Built 2026-12-31. Online version: <a href="https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp">claude.ai artifact</a>.</p>
 </div>
 </body>
 </html>
