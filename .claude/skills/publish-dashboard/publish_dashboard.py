@@ -491,7 +491,7 @@ def home_index(topics: dict[str, list[dict]], repo_name: str) -> str:
     repo = f'<a href="https://github.com/{esc(repo_name)}">github.com/{esc(repo_name)}</a>' if re.fullmatch(r"[\w.-]+/[\w.-]+", repo_name) else "this repository"
     out = [crumbs("", []),
            f"<h1>{esc(SITE_TITLE)}</h1>",
-           f'<p class="lede">Dashboards in {plural(len(topics), "topic")}, made from open data sources,\n'
+           '<p class="lede">Dashboards made from open data sources,\n'
            f"mostly about Ireland. All were made with <a href=\"https://claude.com/claude-code\">Claude Code</a>, guided by\n"
            f"{repo} (the repository behind this site), to find interesting datasets, combine them and chart them.</p>",
            '<ul class="toc">']
