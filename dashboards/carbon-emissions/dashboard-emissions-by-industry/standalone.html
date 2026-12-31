@@ -1256,6 +1256,9 @@ table.ei-table { width: 100%; border-collapse: collapse; font-size: var(--cds-fo
 .ei-table td.ei-total { font-weight: var(--cds-font-weight-medium); }
 .ei-table tr.ei-partial td { font-style: italic; }
 .ei .ei-note:has(+ .ei-src-line) { margin-bottom: 0; }
+.ei .ei-points { padding-left: 1.2em; }
+.ei .ei-points li::marker { color: var(--color-fg-muted); }
+.ei .ei-points li:empty { display: none; }
 .ei-src-line { margin-top: 2px; }
 .ei .ei-dl { cursor: pointer; }
 .ei-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -1343,7 +1346,12 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
             <button type="button" id="ei-u-pct" aria-pressed="false">% of total</button>
           </div>
         </div>
-        <p class="ei-note">Million tonnes of CO2 equivalent (Mt CO2e) each year, stacked, so the top of a column is the total. It is higher than the national total because it counts flights by Irish airlines wherever they fly. <b>% of total</b> gives each group's share. Click a column to choose that year for the <a href="#year-detail">breakdown below</a> and the rest of the page; click it again to unselect it.</p>
+        <ul class="ei-note ei-points">
+          <li><b>Columns</b>: emissions each year, stacked by group, in million tonnes of CO2 equivalent (Mt CO2e).</li>
+          <li>Higher than the national total, because flights by Irish airlines count wherever they fly.</li>
+          <li><b>% of total</b>: each group's share.</li>
+          <li>Click a column to choose that year for the <a href="#year-detail">breakdown below</a> and the rest of the page; click again to undo.</li>
+        </ul>
         <p class="ei-note ei-src-line">Sources: <a href="#emissions_by_industry">emissions_by_industry</a> (<a class="ei-dl" data-id="emissions_by_industry" href="emissions_by_industry.csv" download title="Download emissions_by_industry.csv">download CSV</a>) and <a href="#industries">industries</a> (<a class="ei-dl" data-id="industries" href="industries.csv" download title="Download industries.csv">download CSV</a>), cut from <a href="#src-EAA17">EAA17</a></p>
       </div>
       <div class="ei-card-tiles" id="ei-tiles-by-group" aria-label="Highlights"></div>
@@ -1361,7 +1369,12 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           <label class="ei-label">Years <select id="ei-years" aria-label="Years shown">
             <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option><option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
         </div>
-        <p class="ei-note">Each broad group's emissions in the chosen year, in Mt CO2e, largest first, with its share of the total. <b>Years</b> adds the 3 or 5 years before it, or either side of it, as bars side by side: the chosen year solid, the others lighter, and each group's change from the first year shown to the last. The scale is the same for every year, so bars can be compared as you change it. Click a group to limit the <a href="#largest">largest emitters</a> below to it and tick its emitters in <a href="#gases">their gases</a>, and again to undo both; Year and Years set that chart too.</p>
+        <ul class="ei-note ei-points">
+          <li>Each group's emissions in the chosen year, in Mt CO2e, with its share of the total, largest first.</li>
+          <li><b>Years</b>: adds nearby years in lighter bars, with the change from the first year shown to the last. It sets the <a href="#largest">chart below</a> too.</li>
+          <li>Click a group to show only its <a href="#largest">largest emitters</a> and tick them in <a href="#gases">their gases</a>; click again to undo.</li>
+          <li>The scale is the same for every year.</li>
+        </ul>
         <p class="ei-note ei-src-line">Sources: <a href="#emissions_by_industry">emissions_by_industry</a> (<a class="ei-dl" data-id="emissions_by_industry" href="emissions_by_industry.csv" download title="Download emissions_by_industry.csv">download CSV</a>) and <a href="#industries">industries</a> (<a class="ei-dl" data-id="industries" href="industries.csv" download title="Download industries.csv">download CSV</a>), cut from <a href="#src-EAA17">EAA17</a></p>
       </div>
       <div class="ei-card-tiles" id="ei-tiles-year-detail" aria-label="Highlights"></div>
@@ -1376,7 +1389,13 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="ei-label">Years <select id="ei-lyears" aria-label="Years shown in largest emitters">
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option><option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
     </div>
-    <p class="ei-note">The 15 largest of the table's industries and household activities in the chosen year, in Mt CO2e, split by gas. <b>Group</b> limits them to one broad group and ticks its emitters in the <a href="#gases">gases below</a>, as does clicking the group in the <a href="#year-detail">card above</a>. The figure with each bar is its emissions and its share of the total, all groups together. <b>Years</b> adds the 3 or 5 years before it, or either side of it, as one bar a year, earliest first: the chosen year solid, the others lighter, and the figure becomes the change from the first year shown to the last. It is the same setting as in the card above. The scale fits the group and is the same for every year. Click an industry to see <a href="#gases">its gases below</a>.</p>
+    <ul class="ei-note ei-points">
+      <li>The 15 largest industries and household activities in the chosen year, in Mt CO2e, split by gas, with each one's share of the total for all groups.</li>
+      <li><b>Group</b>: shows one group only, and ticks its emitters in the <a href="#gases">gases below</a>, like clicking it in the <a href="#year-detail">card above</a>.</li>
+      <li><b>Years</b>: adds nearby years in lighter bars, with the change from the first year shown to the last. Same setting as in the card above.</li>
+      <li>Click an industry to see <a href="#gases">its gases below</a>.</li>
+      <li>The scale fits the group and is the same for every year.</li>
+    </ul>
     <p class="ei-note ei-src-line">Sources: <a href="#emissions_by_industry">emissions_by_industry</a> (<a class="ei-dl" data-id="emissions_by_industry" href="emissions_by_industry.csv" download title="Download emissions_by_industry.csv">download CSV</a>) and <a href="#industries">industries</a> (<a class="ei-dl" data-id="industries" href="industries.csv" download title="Download industries.csv">download CSV</a>), cut from <a href="#src-EAA17">EAA17</a></p>
     <div class="ei-legend" id="ei-largest-legend"></div>
     <div class="ei-legend" id="ei-largest-years"></div>
@@ -1399,7 +1418,13 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
           </div>
           <div class="ei-seg" id="ei-unpick" hidden><button type="button" id="ei-none" title="Clear the emitters chosen">✕ Clear chosen</button></div>
         </div>
-        <p class="ei-note">What the emitters you choose gave off in the chosen year, added together, one column per gas, with each gas's share of their total. Tick one or more under <b>Choose emitters</b> (a group's own box ticks everything in it), or click one in the <a href="#largest">chart above</a>. Choosing a broad group in the cards above ticks its emitters here; you can then add or remove any. <b>Everything</b> shows all emitters again and keeps your ticks; <b>Only chosen</b> goes back to them. <b>Years</b> adds the years around it, with each gas's change from the first year shown to the last. The axis fits the choice and is in kt CO2e (thousand tonnes) for small ones, and stays the same from year to year. Gases are compared by their warming effect, not their weight.</p>
+        <ul class="ei-note ei-points">
+          <li>The chosen emitters' gases in the chosen year, added together, with each gas's share. Gases are compared by warming effect, not weight.</li>
+          <li><b>Choose emitters</b>: tick one or more, or a whole group, or click one in the <a href="#largest">chart above</a>. Choosing a group in the cards above ticks its emitters here.</li>
+          <li><b>Everything</b>: shows all emitters and keeps your ticks. <b>Only chosen</b> goes back to them.</li>
+          <li><b>Years</b>: adds nearby years, with each gas's change from the first year shown to the last.</li>
+          <li>The axis fits the choice, in kt CO2e (thousand tonnes) for small ones, and is the same for every year.</li>
+        </ul>
         <p class="ei-note ei-src-line">Sources: <a href="#emissions_by_industry">emissions_by_industry</a> (<a class="ei-dl" data-id="emissions_by_industry" href="emissions_by_industry.csv" download title="Download emissions_by_industry.csv">download CSV</a>) and <a href="#industries">industries</a> (<a class="ei-dl" data-id="industries" href="industries.csv" download title="Download industries.csv">download CSV</a>), cut from <a href="#src-EAA17">EAA17</a></p>
       </div>
       <div class="ei-card-tiles" id="ei-tiles-gases" aria-label="Highlights"></div>
@@ -1413,7 +1438,11 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <h2 id="ei-explore-title">Pick an industry</h2>
       <label class="ei-label">Industry <select id="ei-pick" aria-label="Industry or group"></select></label>
     </div>
-    <p class="ei-note">Yearly emissions by gas for everything, a broad group, one industry, or the emitters ticked in the <a href="#gases">card above</a>: the two cards share one choice. The axis fits the choice and is in kt CO2e (thousand tonnes) for small emitters, so compare heights only within one chart. Click a column to choose a year, and again to unselect it.</p>
+    <ul class="ei-note ei-points">
+      <li>Yearly emissions by gas for everything, a group, one industry, or the emitters ticked in the <a href="#gases">card above</a>. The two cards share one choice.</li>
+      <li>The axis fits the choice, in kt CO2e (thousand tonnes) for small emitters, so compare heights only within one chart.</li>
+      <li>Click a column to choose a year; click again to undo.</li>
+    </ul>
     <p class="ei-note ei-src-line">Sources: <a href="#emissions_by_industry">emissions_by_industry</a> (<a class="ei-dl" data-id="emissions_by_industry" href="emissions_by_industry.csv" download title="Download emissions_by_industry.csv">download CSV</a>) and <a href="#industries">industries</a> (<a class="ei-dl" data-id="industries" href="industries.csv" download title="Download industries.csv">download CSV</a>), cut from <a href="#src-EAA17">EAA17</a></p>
     <div class="ei-legend" id="ei-explore-legend"></div>
     <div class="ei-chart dash-skeleton" id="ei-explore" data-source="cats"></div>
@@ -1421,7 +1450,10 @@ table.ei-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 
   <section class="ei-card" id="table">
     <h2 id="ei-table-title">Every industry</h2>
-    <p class="ei-note">The chosen year, in kt CO2e (1,000 kt is 1 Mt), largest first. CO2 from biomass, such as wood, is outside the total, as in the CSO's own figures.</p>
+    <ul class="ei-note ei-points">
+      <li>The chosen year, in kt CO2e (1,000 kt is 1 Mt), largest first.</li>
+      <li>CO2 from biomass, such as wood, is outside the total, as in the CSO's own figures.</li>
+    </ul>
     <p class="ei-note ei-src-line">Sources: <a href="#emissions_by_industry">emissions_by_industry</a> (<a class="ei-dl" data-id="emissions_by_industry" href="emissions_by_industry.csv" download title="Download emissions_by_industry.csv">download CSV</a>) and <a href="#industries">industries</a> (<a class="ei-dl" data-id="industries" href="industries.csv" download title="Download industries.csv">download CSV</a>), cut from <a href="#src-EAA17">EAA17</a></p>
     <div class="ei-table-wrap">
       <table class="ei-table" id="ei-table" data-source="cats" data-row-key="code">
@@ -2025,7 +2057,7 @@ dash.calc('cats', {
 })();
 </script>
 
-<p class="sa-foot">Source: Central Statistics Office, Air Emissions Accounts, table EAA17, Greenhouse Gas Emissions by NACE Rev. 2 sector, thousand tonnes of CO2 equivalent (https://data.cso.ie/table/EAA17). Licence: CC BY 4.0. Data: emissions_by_industry.csv, industries.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: Central Statistics Office, Air Emissions Accounts, table EAA17, Greenhouse Gas Emissions by NACE Rev. 2 sector, thousand tonnes of CO2 equivalent (https://data.cso.ie/table/EAA17). Licence: CC BY 4.0. Data: emissions_by_industry.csv, industries.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>

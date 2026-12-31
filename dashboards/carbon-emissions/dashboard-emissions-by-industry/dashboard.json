@@ -2,8 +2,8 @@
   "title": "Ireland's Greenhouse Gas Emissions by Industry and Gas",
   "summary": "Greenhouse gas emissions of Irish businesses and households, by industry and by gas, including what Irish airlines and ships emit abroad. It shows the yearly total by broad group, any one year broken down by group, on its own or beside the years around it, the largest emitters, overall or in one broad group, split by gas, also for one year or several, the gases of that group or of any emitters you pick, one or several added together, in one year and as a trend, and a table of every industry.",
   "artifact_url": null,
-  "page_version": 15,
-  "saved_at": "2026-12-30",
+  "page_version": 16,
+  "saved_at": "2026-12-31",
   "attribution": "Source: Central Statistics Office, Air Emissions Accounts, table EAA17, Greenhouse Gas Emissions by NACE Rev. 2 sector, thousand tonnes of CO2 equivalent (https://data.cso.ie/table/EAA17). Licence: CC BY 4.0.",
   "datasets": {
     "emissions_by_industry": {
@@ -28,8 +28,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/carbon-emissions/dashboard-emissions-by-industry/",
-    "published_at": "2026-12-30",
-    "page_version": 15,
+    "published_at": "2026-12-31",
+    "page_version": 16,
     "topic_title": "Carbon emissions",
     "sections": [
       {
