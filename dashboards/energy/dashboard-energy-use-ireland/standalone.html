@@ -5721,6 +5721,9 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-card .gs-src-line { margin-top: 2px; }
 .gs-src-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .gs .gs-dl { cursor: pointer; }
+.gs-card .gs-points { padding-left: 1.2em; }
+.gs-card .gs-points li::marker { color: var(--color-fg-muted); }
+.gs-card .gs-points li:empty { display: none; }
 .gs-src-wrap { margin-top: var(--cds-gap-sm); max-width: 100%; overflow-x: auto; }
 table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); line-height: 1.5; }
 .gs-src-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
@@ -5780,7 +5783,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-seg gs-subchip" hidden><button type="button" class="gs-subclear" title="Show the whole sector">✕ <span class="gs-subname"></span></button></div>
       <div class="gs-seg gs-fchip" hidden><button type="button" class="gs-fclear" title="Show every fuel">✕ <span class="gs-fname"></span> only</button></div>
     </div>
-    <p class="note">The chosen sector, or the sub-sector chosen below, each year, TWh, split by fuel group; choose All sectors for the total. Click a column, or choose a year, to see that year's sub-sectors and fuels below.</p>
+    <ul class="note gs-points">
+      <li>The chosen sector, or the sub-sector chosen below, each year, TWh, split by fuel group.</li>
+      <li><b>All sectors</b>: the total.</li>
+      <li><b>Click a column</b>, or choose a year, to see that year's sub-sectors and fuels below.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#energy_use">energy_use</a> (<a class="gs-dl" data-id="energy_use" href="energy_use.csv" download title="Download energy_use.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -5802,7 +5809,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
       <div class="gs-seg gs-fchip" hidden><button type="button" class="gs-fclear" title="Show every fuel">✕ <span class="gs-fname"></span> only</button></div>
     </div>
-    <p class="note">Each sector's final energy in the year, TWh, a column split by fuel group. <b>Years</b> shows 3 or 5 years before or around it as columns side by side, each split by fuel group (older years lighter); it is the same setting as in Sub-sectors and Fuels below. Click a sector to see it over time in One sector above, and its sub-sectors (all ticked in <b>Choose sub-sectors</b>) and fuels below; click it again to go back to all sectors.</p>
+    <ul class="note gs-points">
+      <li>Each sector's final energy in the chosen year, TWh, split by fuel group.</li>
+      <li><b>Years</b>: 3 or 5 years before or around the chosen one, side by side, older years lighter. Sub-sectors and Fuels below share this setting.</li>
+      <li><b>Click a sector</b> to see it over time above, and its sub-sectors and fuels below; click it again for all sectors.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#energy_use">energy_use</a> (<a class="gs-dl" data-id="energy_use" href="energy_use.csv" download title="Download energy_use.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -5841,7 +5852,14 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
       <div class="gs-seg" id="sb-unpick" hidden><button type="button" id="sb-none" title="Clear the sub-sectors chosen">✕ Clear chosen</button></div>
     </div>
-    <p class="note">The chosen sector's parts in the chosen year (<b>Year</b> here, the same year as the charts above), TWh, split by fuel group: industries, transport modes, or commercial and public services activities (from 2009); with All sectors, every part of every sector. Click a column to see its fuels below; click it again for the whole sector. <b>⤢ Expand</b> opens the chart in a larger window. To compare any sub-sectors, from one sector or several, tick them under <b>Choose sub-sectors</b> (a sector's box ticks all its parts): this chart then shows just those (<b>Sector's sub-sectors</b> shows the sector again), and <b>One sector</b> and <b>Fuels</b> show them added together. Choose more <b>Years</b> to put each column beside the years before it, or either side of it, each year split by fuel group, the chosen year solid and the others lighter. The Years setting is shared with Fuels. <b>% of total</b> gives each sub-sector as a share of the sector's energy in that year (of all energy with All sectors, or of the chosen sub-sectors added together), its fuel groups scaled to match; with more <b>Years</b>, each year's share of that year's total, and the change in percentage points.</p>
+    <ul class="note gs-points">
+      <li>The chosen sector's industries, transport modes or services activities in the chosen year, TWh, split by fuel group. With All sectors, every part of every sector.</li>
+      <li><b>Choose sub-sectors</b>: tick any, from one sector or several. This chart then shows just those, and One sector and Fuels add them together. <b>Sector's sub-sectors</b> goes back.</li>
+      <li><b>% of total</b>: each one's share of the energy of the sector, of all sectors, or of the ones you ticked. With more years, the change is in percentage points.</li>
+      <li><b>Years</b>: 3 or 5 years before or around the chosen one, side by side. Fuels below shares this setting.</li>
+      <li><b>Click a column</b> to see its fuels below; click it again for the whole sector.</li>
+      <li><b>⤢ Expand</b>: opens the chart in a larger window.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#energy_use">energy_use</a> (<a class="gs-dl" data-id="energy_use" href="energy_use.csv" download title="Download energy_use.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -5872,7 +5890,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
       <div class="gs-seg gs-subchip" hidden><button type="button" class="gs-subclear" title="Show the whole sector">✕ <span class="gs-subname"></span></button></div>
     </div>
-    <p class="note">The chosen sector or sub-sector in the chosen year (<b>Year</b> here, the same year as the charts above), TWh, by fuel, coloured by fuel group. <b>% of its energy</b> gives each fuel as a share of the sector's or sub-sector's final energy in that year instead (with more <b>Years</b>, each year's share of that year's total, and the change in percentage points). Click a fuel to follow only that fuel in every chart above (which sectors use it, and how much over time); click it again for all fuels. Choose more <b>Years</b> for a trend; the setting is shared with Sub-sectors, so changing it in either section changes both.</p>
+    <ul class="note gs-points">
+      <li>The fuels the chosen sector or sub-sector used in the chosen year, TWh, coloured by fuel group.</li>
+      <li><b>% of its energy</b>: each fuel's share of that sector's or sub-sector's energy. With more years, the change is in percentage points.</li>
+      <li><b>Years</b>: 3 or 5 years before or around the chosen one, side by side. Sub-sectors above shares this setting.</li>
+      <li><b>Click a fuel</b> to follow only that fuel in every chart above; click it again for all fuels.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#energy_use">energy_use</a> (<a class="gs-dl" data-id="energy_use" href="energy_use.csv" download title="Download energy_use.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -5889,7 +5912,10 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="dc-h">Data centres and the largest industries</h2>
     </div>
-    <p class="note">Information and communication, a commercial services activity that is mostly data centres, beside the three industries that used the most energy in the chosen year, TWh, all fuels, 2009 to 2025 (SEAI splits services by activity from 2009). Hover to read a year; click to choose it.</p>
+    <ul class="note gs-points">
+      <li>Information and communication, which is mostly data centres, beside the three industries that used the most energy in the chosen year, TWh, all fuels, from 2009.</li>
+      <li><b>Click a year</b> to choose it.</li>
+    </ul>
     <p class="note gs-src-line">Sources: <a href="#energy_use">energy_use</a> (<a class="gs-dl" data-id="energy_use" href="energy_use.csv" download title="Download energy_use.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
       </div>
       <div class="gs-card-tiles" aria-label="Highlights">
@@ -6700,7 +6726,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01), total final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here. Data: energy_use.csv. Built 2026-12-30.</p>
+<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01), total final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here. Data: energy_use.csv. Built 2026-12-31.</p>
 </div>
 </body>
 </html>
