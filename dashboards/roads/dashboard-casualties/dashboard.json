@@ -1,0 +1,75 @@
+{
+  "title": "Road Casualties in Ireland",
+  "summary": "Everyone recorded as killed or injured on Ireland's roads: how many each year, month by month against earlier years, the hours, days and months when it happens and how deadly each is, how counties compare once their population is allowed for, each county over time, and a table of every year.",
+  "artifact_url": null,
+  "page_version": 2,
+  "saved_at": "2027-01-01",
+  "attribution": "Sources: Road Safety Authority via CSO tables ROA15, ROA17, ROA18 and ROA19, numbers of people killed and injured and of collisions (https://data.cso.ie/table/ROA17); Central Statistics Office population estimates PEA08. Licence: CC BY 4.0. Rates and five-year totals worked out here.",
+  "licence": "Road tables ROA15, ROA17, ROA18 and ROA19 (Road Safety Authority, via CSO PxStat): CC BY 4.0, credit the RSA and the CSO. PEA08 (CSO): CC BY 4.0, credit the CSO. Changes: five-year totals, averages, ratios and rates per 100,000 people worked out. Shareable with these credits. Checked 2027-01-01 (road tables) and 2026-11-20 (population).",
+  "datasets": {
+    "casualties_by_year": {
+      "title": "Casualties and collisions each year",
+      "description": "20 rows, one per year: killed and injured, people, and fatal_collisions and injury_collisions, numbers.",
+      "local_file": "casualties_by_year.csv",
+      "derived_from": "../cso-ROA17/2027-01-01.csv",
+      "built_by": "make_casualties_data.py"
+    },
+    "casualties_by_time": {
+      "title": "Casualties and collisions by hour, weekday and month",
+      "description": "395 rows, one per kind of slot (by), slot and year: killed and injured, people, and collisions, those that killed or injured someone.",
+      "local_file": "casualties_by_time.csv",
+      "derived_from": [
+        "../cso-ROA17/2027-01-01.csv",
+        "../cso-ROA19/2027-01-01.csv",
+        "../cso-ROA18/2027-01-01.csv"
+      ],
+      "built_by": "make_casualties_data.py"
+    },
+    "casualties_by_county": {
+      "title": "Casualties and population by county",
+      "description": "650 rows, one per county and year: killed and injured, people (injured is blank where not published), and population, in persons, for the years used for rates.",
+      "local_file": "casualties_by_county.csv",
+      "derived_from": [
+        "../cso-ROA15/2027-01-01.csv",
+        "../../population/cso-PEA08/2026-10-23.csv"
+      ],
+      "built_by": "make_casualties_data.py"
+    }
+  },
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/roads/dashboard-casualties/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/roads/dashboard-casualties/",
+    "published_at": "2027-01-01",
+    "page_version": 2,
+    "topic_title": "Roads",
+    "sections": [
+      {
+        "id": "years",
+        "heading": "Road casualties each year"
+      },
+      {
+        "id": "months",
+        "heading": "Road casualties by month"
+      },
+      {
+        "id": "when",
+        "heading": "Road casualties by hour of the day"
+      },
+      {
+        "id": "counties",
+        "heading": "Road casualties by county"
+      },
+      {
+        "id": "one-county",
+        "heading": "One county over time"
+      },
+      {
+        "id": "table",
+        "heading": "Every year"
+      }
+    ]
+  }
+}
