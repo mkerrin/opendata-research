@@ -1,0 +1,281 @@
+country,by,slot,deaths,period
+Belgium,travel,Car,1062,2020-2024
+Belgium,travel,On foot,370,2020-2024
+Belgium,travel,Motorcycle or moped,386,2020-2024
+Belgium,travel,Bicycle,467,2020-2024
+Belgium,travel,Unknown,42,2020-2024
+Belgium,travel,Other,199,2020-2024
+Belgium,road,Rural road,1222,2020-2024
+Belgium,road,Urban road,904,2020-2024
+Belgium,road,Motorway,394,2020-2024
+Belgium,road,Unknown,6,2020-2024
+Bulgaria,travel,Car,1461,2020-2024
+Bulgaria,travel,On foot,490,2020-2024
+Bulgaria,travel,Motorcycle or moped,224,2020-2024
+Bulgaria,travel,Bicycle,93,2020-2024
+Bulgaria,travel,Unknown,14,2020-2024
+Bulgaria,travel,Other,276,2020-2024
+Bulgaria,road,Rural road,1587,2020-2024
+Bulgaria,road,Urban road,772,2020-2024
+Bulgaria,road,Motorway,199,2020-2024
+Bulgaria,road,Unknown,0,2020-2024
+Czechia,travel,Car,1265,2020-2024
+Czechia,travel,On foot,453,2020-2024
+Czechia,travel,Motorcycle or moped,391,2020-2024
+Czechia,travel,Bicycle,269,2020-2024
+Czechia,travel,Unknown,11,2020-2024
+Czechia,travel,Other,184,2020-2024
+Czechia,road,Rural road,1621,2020-2024
+Czechia,road,Urban road,799,2020-2024
+Czechia,road,Motorway,153,2020-2024
+Czechia,road,Unknown,0,2020-2024
+Denmark,travel,Car,335,2020-2024
+Denmark,travel,On foot,131,2020-2024
+Denmark,travel,Motorcycle or moped,107,2020-2024
+Denmark,travel,Bicycle,125,2020-2024
+Denmark,travel,Unknown,0,2020-2024
+Denmark,travel,Other,56,2020-2024
+Denmark,road,Rural road,461,2020-2024
+Denmark,road,Urban road,241,2020-2024
+Denmark,road,Motorway,52,2020-2024
+Denmark,road,Unknown,0,2020-2024
+Germany,travel,Car,5837,2020-2024
+Germany,travel,On foot,1951,2020-2024
+Germany,travel,Motorcycle or moped,2734,2020-2024
+Germany,travel,Bicycle,2163,2020-2024
+Germany,travel,Unknown,60,2020-2024
+Germany,travel,Other,933,2020-2024
+Germany,road,Rural road,7889,2020-2024
+Germany,road,Urban road,4254,2020-2024
+Germany,road,Motorway,1535,2020-2024
+Germany,road,Unknown,0,2020-2024
+Estonia,travel,Car,97,2020-2024
+Estonia,travel,On foot,67,2020-2024
+Estonia,travel,Motorcycle or moped,25,2020-2024
+Estonia,travel,Bicycle,18,2020-2024
+Estonia,travel,Unknown,55,2020-2024
+Estonia,travel,Other,29,2020-2024
+Estonia,road,Rural road,212,2020-2024
+Estonia,road,Urban road,79,2020-2024
+Estonia,road,Motorway,0,2020-2024
+Estonia,road,Unknown,0,2020-2024
+Ireland,travel,Car,393,2020-2024
+Ireland,travel,On foot,173,2020-2024
+Ireland,travel,Motorcycle or moped,101,2020-2024
+Ireland,travel,Bicycle,44,2020-2024
+Ireland,travel,Unknown,7,2020-2024
+Ireland,travel,Other,58,2020-2024
+Ireland,road,Rural road,511,2020-2024
+Ireland,road,Urban road,224,2020-2024
+Ireland,road,Motorway,41,2020-2024
+Ireland,road,Unknown,0,2020-2024
+Greece,travel,Car,1173,2020-2024
+Greece,travel,On foot,467,2020-2024
+Greece,travel,Motorcycle or moped,1192,2020-2024
+Greece,travel,Bicycle,61,2020-2024
+Greece,travel,Unknown,15,2020-2024
+Greece,travel,Other,264,2020-2024
+Greece,road,Rural road,1364,2020-2024
+Greece,road,Urban road,1604,2020-2024
+Greece,road,Motorway,204,2020-2024
+Greece,road,Unknown,0,2020-2024
+Spain,travel,Car,3237,2020-2024
+Spain,travel,On foot,1582,2020-2024
+Spain,travel,Motorcycle or moped,2140,2020-2024
+Spain,travel,Bicycle,395,2020-2024
+Spain,travel,Unknown,5,2020-2024
+Spain,travel,Other,881,2020-2024
+Spain,road,Rural road,4353,2020-2024
+Spain,road,Urban road,2297,2020-2024
+Spain,road,Motorway,1590,2020-2024
+Spain,road,Unknown,0,2020-2024
+France,travel,Car,7252,2020-2024
+France,travel,On foot,2141,2020-2024
+France,travel,Motorcycle or moped,3391,2020-2024
+France,travel,Bicycle,1095,2020-2024
+France,travel,Unknown,1,2020-2024
+France,travel,Other,1184,2020-2024
+France,road,Rural road,8959,2020-2024
+France,road,Urban road,4876,2020-2024
+France,road,Motorway,1229,2020-2024
+France,road,Unknown,0,2020-2024
+Croatia,travel,Car,613,2020-2024
+Croatia,travel,On foot,203,2020-2024
+Croatia,travel,Motorcycle or moped,316,2020-2024
+Croatia,travel,Bicycle,75,2020-2024
+Croatia,travel,Unknown,11,2020-2024
+Croatia,travel,Other,99,2020-2024
+Croatia,road,Rural road,430,2020-2024
+Croatia,road,Urban road,727,2020-2024
+Croatia,road,Motorway,160,2020-2024
+Croatia,road,Unknown,0,2020-2024
+Italy,travel,Car,6169,2020-2024
+Italy,travel,On foot,2320,2020-2024
+Italy,travel,Motorcycle or moped,3951,2020-2024
+Italy,travel,Bicycle,997,2020-2024
+Italy,travel,Unknown,94,2020-2024
+Italy,travel,Other,967,2020-2024
+Italy,road,Rural road,6979,2020-2024
+Italy,road,Urban road,6288,2020-2024
+Italy,road,Motorway,1231,2020-2024
+Italy,road,Unknown,0,2020-2024
+Cyprus,travel,Car,81,2020-2024
+Cyprus,travel,On foot,42,2020-2024
+Cyprus,travel,Motorcycle or moped,53,2020-2024
+Cyprus,travel,Bicycle,8,2020-2024
+Cyprus,travel,Unknown,0,2020-2024
+Cyprus,travel,Other,21,2020-2024
+Cyprus,road,Rural road,56,2020-2024
+Cyprus,road,Urban road,126,2020-2024
+Cyprus,road,Motorway,23,2020-2024
+Cyprus,road,Unknown,0,2020-2024
+Latvia,travel,Car,282,2020-2024
+Latvia,travel,On foot,184,2020-2024
+Latvia,travel,Motorcycle or moped,71,2020-2024
+Latvia,travel,Bicycle,62,2020-2024
+Latvia,travel,Unknown,0,2020-2024
+Latvia,travel,Other,56,2020-2024
+Latvia,road,Rural road,349,2020-2024
+Latvia,road,Urban road,306,2020-2024
+Latvia,road,Motorway,0,2020-2024
+Latvia,road,Unknown,0,2020-2024
+Lithuania,travel,Car,353,2020-2024
+Lithuania,travel,On foot,180,2020-2024
+Lithuania,travel,Motorcycle or moped,81,2020-2024
+Lithuania,travel,Bicycle,49,2020-2024
+Lithuania,travel,Unknown,2,2020-2024
+Lithuania,travel,Other,61,2020-2024
+Lithuania,road,Rural road,418,2020-2024
+Lithuania,road,Urban road,274,2020-2024
+Lithuania,road,Motorway,34,2020-2024
+Lithuania,road,Unknown,0,2020-2024
+Luxembourg,travel,Car,65,2020-2024
+Luxembourg,travel,On foot,19,2020-2024
+Luxembourg,travel,Motorcycle or moped,32,2020-2024
+Luxembourg,travel,Bicycle,6,2020-2024
+Luxembourg,travel,Unknown,0,2020-2024
+Luxembourg,travel,Other,8,2020-2024
+Luxembourg,road,Rural road,80,2020-2024
+Luxembourg,road,Urban road,33,2020-2024
+Luxembourg,road,Motorway,17,2020-2024
+Luxembourg,road,Unknown,0,2020-2024
+Hungary,travel,Car,1261,2020-2024
+Hungary,travel,On foot,526,2020-2024
+Hungary,travel,Motorcycle or moped,290,2020-2024
+Hungary,travel,Bicycle,225,2020-2024
+Hungary,travel,Unknown,2,2020-2024
+Hungary,travel,Other,206,2020-2024
+Hungary,road,Rural road,1435,2020-2024
+Hungary,road,Urban road,848,2020-2024
+Hungary,road,Motorway,227,2020-2024
+Hungary,road,Unknown,0,2020-2024
+Malta,travel,Car,15,2020-2024
+Malta,travel,On foot,31,2020-2024
+Malta,travel,Motorcycle or moped,28,2020-2024
+Malta,travel,Bicycle,0,2020-2024
+Malta,travel,Unknown,0,2020-2024
+Malta,travel,Other,3,2020-2024
+Malta,road,Rural road,77,2020-2024
+Malta,road,Urban road,0,2020-2024
+Malta,road,Motorway,0,2020-2024
+Malta,road,Unknown,0,2020-2024
+Netherlands,travel,Car,1024,2020-2024
+Netherlands,travel,On foot,268,2020-2024
+Netherlands,travel,Motorcycle or moped,401,2020-2024
+Netherlands,travel,Bicycle,900,2020-2024
+Netherlands,travel,Unknown,57,2020-2024
+Netherlands,travel,Other,203,2020-2024
+Netherlands,road,Rural road,1329,2020-2024
+Netherlands,road,Urban road,1214,2020-2024
+Netherlands,road,Motorway,300,2020-2024
+Netherlands,road,Unknown,10,2020-2024
+Austria,travel,Car,812,2020-2024
+Austria,travel,On foot,237,2020-2024
+Austria,travel,Motorcycle or moped,410,2020-2024
+Austria,travel,Bicycle,208,2020-2024
+Austria,travel,Unknown,0,2020-2024
+Austria,travel,Other,162,2020-2024
+Austria,road,Rural road,1186,2020-2024
+Austria,road,Urban road,490,2020-2024
+Austria,road,Motorway,153,2020-2024
+Austria,road,Unknown,0,2020-2024
+Poland,travel,Car,4999,2020-2024
+Poland,travel,On foot,2504,2020-2024
+Poland,travel,Motorcycle or moped,1301,2020-2024
+Poland,travel,Bicycle,927,2020-2024
+Poland,travel,Unknown,0,2020-2024
+Poland,travel,Other,690,2020-2024
+Poland,road,Rural road,5976,2020-2024
+Poland,road,Urban road,4133,2020-2024
+Poland,road,Motorway,312,2020-2024
+Poland,road,Unknown,0,2020-2024
+Portugal,travel,Car,1067,2020-2024
+Portugal,travel,On foot,528,2020-2024
+Portugal,travel,Motorcycle or moped,843,2020-2024
+Portugal,travel,Bicycle,147,2020-2024
+Portugal,travel,Unknown,3,2020-2024
+Portugal,travel,Other,387,2020-2024
+Portugal,road,Rural road,1045,2020-2024
+Portugal,road,Urban road,1675,2020-2024
+Portugal,road,Motorway,255,2020-2024
+Portugal,road,Unknown,0,2020-2024
+Romania,travel,Car,3410,2020-2024
+Romania,travel,On foot,2654,2020-2024
+Romania,travel,Motorcycle or moped,459,2020-2024
+Romania,travel,Bicycle,789,2020-2024
+Romania,travel,Unknown,66,2020-2024
+Romania,travel,Other,701,2020-2024
+Romania,road,Rural road,2740,2020-2024
+Romania,road,Urban road,5148,2020-2024
+Romania,road,Motorway,191,2020-2024
+Romania,road,Unknown,0,2020-2024
+Slovenia,travel,Car,137,2020-2024
+Slovenia,travel,On foot,55,2020-2024
+Slovenia,travel,Motorcycle or moped,95,2020-2024
+Slovenia,travel,Bicycle,46,2020-2024
+Slovenia,travel,Unknown,63,2020-2024
+Slovenia,travel,Other,35,2020-2024
+Slovenia,road,Rural road,203,2020-2024
+Slovenia,road,Urban road,161,2020-2024
+Slovenia,road,Motorway,67,2020-2024
+Slovenia,road,Unknown,0,2020-2024
+Slovakia,travel,Car,639,2020-2024
+Slovakia,travel,On foot,321,2020-2024
+Slovakia,travel,Motorcycle or moped,159,2020-2024
+Slovakia,travel,Bicycle,99,2020-2024
+Slovakia,travel,Unknown,5,2020-2024
+Slovakia,travel,Other,65,2020-2024
+Slovakia,road,Rural road,693,2020-2024
+Slovakia,road,Urban road,508,2020-2024
+Slovakia,road,Motorway,87,2020-2024
+Slovakia,road,Unknown,0,2020-2024
+Finland,travel,Car,557,2020-2024
+Finland,travel,On foot,120,2020-2024
+Finland,travel,Motorcycle or moped,118,2020-2024
+Finland,travel,Bicycle,111,2020-2024
+Finland,travel,Unknown,0,2020-2024
+Finland,travel,Other,104,2020-2024
+Finland,road,Rural road,700,2020-2024
+Finland,road,Urban road,280,2020-2024
+Finland,road,Motorway,30,2020-2024
+Finland,road,Unknown,0,2020-2024
+Sweden,travel,Car,531,2020-2024
+Sweden,travel,On foot,131,2020-2024
+Sweden,travel,Motorcycle or moped,171,2020-2024
+Sweden,travel,Bicycle,106,2020-2024
+Sweden,travel,Unknown,1,2020-2024
+Sweden,travel,Other,143,2020-2024
+Sweden,road,Rural road,746,2020-2024
+Sweden,road,Urban road,260,2020-2024
+Sweden,road,Motorway,65,2020-2024
+Sweden,road,Unknown,12,2020-2024
+EU 27,travel,Car,44127,2020-2024
+EU 27,travel,On foot,18148,2020-2024
+EU 27,travel,Motorcycle or moped,19470,2020-2024
+EU 27,travel,Bicycle,9485,2020-2024
+EU 27,travel,Unknown,514,2020-2024
+EU 27,travel,Other,7975,2020-2024
+EU 27,road,Rural road,52621,2020-2024
+EU 27,road,Urban road,38521,2020-2024
+EU 27,road,Motorway,8549,2020-2024
+EU 27,road,Unknown,28,2020-2024

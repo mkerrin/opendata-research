@@ -1,0 +1,79 @@
+{
+  "title": "Road Fatalities: Ireland and the EU",
+  "summary": "How Ireland's roads compare with the rest of the EU: road deaths per million people in every EU country, the rates since 1999, how the people killed were travelling and on what type of road, deaths by age and sex, people injured per million, and a table of every country.",
+  "artifact_url": null,
+  "page_version": 5,
+  "saved_at": "2027-01-01",
+  "attribution": "Source: Eurostat tables tran_sf_roadus, tran_sf_roadro, tran_sf_roadve and tran_r_acci, people killed and injured on the roads (https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table). Reuse allowed with credit. Shares, groups and five-year figures worked out here; Eurostat is not responsible for them.",
+  "licence": "Eurostat tables tran_sf_roadus, tran_sf_roadro, tran_sf_roadve and tran_r_acci: free reuse, commercial or not, with credit to Eurostat (Commission Decision 2011/833/EU). Only EU countries are shown, so the non-commercial limit for other countries does not apply. Changes: five years added or averaged, vehicles grouped, shares, ranks and medians worked out; Eurostat is not responsible for the modified data. Shareable with this credit. Checked 2027-01-01.",
+  "datasets": {
+    "eu_death_rates": {
+      "title": "Road deaths and death rates by country",
+      "description": "728 rows, one per country and year: deaths, people killed, and per_million, killed per million people. EU 27 is the EU total.",
+      "local_file": "eu_death_rates.csv",
+      "derived_from": "../eurostat-tran_sf_roadus/2027-01-01.csv",
+      "built_by": "make_eu_comparison_data.py"
+    },
+    "eu_deaths_by": {
+      "title": "Road deaths by way of travelling and type of road",
+      "description": "280 rows, one per country, breakdown (by) and slot: deaths, people killed over the five years in period.",
+      "local_file": "eu_deaths_by.csv",
+      "derived_from": [
+        "../eurostat-tran_sf_roadve/2027-01-01.csv",
+        "../eurostat-tran_sf_roadus/2027-01-01.csv",
+        "../eurostat-tran_sf_roadro/2027-01-01.csv"
+      ],
+      "built_by": "make_eu_comparison_data.py"
+    },
+    "eu_age_sex": {
+      "title": "Road death rates by age and sex",
+      "description": "504 rows, one per country, sex and age: per_million, killed per million people of that age and sex, the average of the five yearly rates in period, and deaths, people killed in those five years. EU 27 is the EU total.",
+      "local_file": "eu_age_sex.csv",
+      "derived_from": "../eurostat-tran_sf_roadus/2027-01-01.csv",
+      "built_by": "make_eu_comparison_data.py"
+    },
+    "eu_injured": {
+      "title": "People injured by country",
+      "description": "269 rows, one per country and year: injured, people, and per_million, injured per million people.",
+      "local_file": "eu_injured.csv",
+      "derived_from": "../eurostat-tran_r_acci/2027-01-01.csv",
+      "built_by": "make_eu_comparison_data.py"
+    }
+  },
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/roads/dashboard-eu-comparison/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/roads/dashboard-eu-comparison/",
+    "published_at": "2027-01-01",
+    "page_version": 5,
+    "topic_title": "Roads",
+    "sections": [
+      {
+        "id": "death-rates",
+        "heading": "Road deaths per million people"
+      },
+      {
+        "id": "over-time",
+        "heading": "Road deaths per million people since 1999"
+      },
+      {
+        "id": "who-and-where",
+        "heading": "How people killed were travelling"
+      },
+      {
+        "id": "age-and-sex",
+        "heading": "Road deaths by age"
+      },
+      {
+        "id": "injured-rates",
+        "heading": "People injured per million people"
+      },
+      {
+        "id": "table",
+        "heading": "Every EU country"
+      }
+    ]
+  }
+}
