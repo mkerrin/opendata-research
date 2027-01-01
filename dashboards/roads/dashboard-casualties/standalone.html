@@ -1304,13 +1304,13 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <h2 id="rc-years-title">Road casualties each year</h2>
         <ul class="rc-note rc-points">
           <li><b>Columns</b>: people killed and injured on the roads each year.</li>
-          <li><b>Killed per 100 casualties</b>: how deadly the collisions were. <b>Casualties per collision</b>: people killed or injured in each one.</li>
+          <li><b>Fatal per 100 casualties</b>: how deadly the collisions were. <b>Casualties per collision</b>: people killed or injured in each one.</li>
         </ul>
         <p class="rc-note rc-src-line">Sources: <a href="#casualties_by_year">casualties_by_year</a> (<a class="rc-dl" data-id="casualties_by_year" href="casualties_by_year.csv" download title="Download casualties_by_year.csv">download CSV</a>), cut from <a href="#src-ROA17">ROA17</a></p>
       </div>
       <div class="rc-card-tiles" id="rc-tiles-years" aria-label="Highlights"></div>
     </div>
-    <div class="rc-tools"><div class="rc-seg" id="rc-ym" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Killed and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Killed</button><button type="button" data-v="deadly" aria-pressed="false">Killed per 100 casualties</button><button type="button" data-v="per" aria-pressed="false">Casualties per collision</button></div></div>
+    <div class="rc-tools"><div class="rc-seg" id="rc-ym" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Fatal and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Fatal</button><button type="button" data-v="deadly" aria-pressed="false">Fatal per 100 casualties</button><button type="button" data-v="per" aria-pressed="false">Casualties per collision</button></div></div>
     <div class="rc-legend" id="rc-years-legend"></div>
     <div class="rc-chart dash-skeleton" id="rc-years" data-source="casualties_by_year"></div>
   </section>
@@ -1328,7 +1328,7 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
       <div class="rc-card-tiles" id="rc-tiles-months" aria-label="Highlights"></div>
     </div>
-    <div class="rc-tools"><label class="rc-label">Year <select id="rc-year" aria-label="Year"></select></label><div class="rc-seg" id="rc-mm" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Killed and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Killed</button></div></div>
+    <div class="rc-tools"><label class="rc-label">Year <select id="rc-year" aria-label="Year"></select></label><div class="rc-seg" id="rc-mm" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Fatal and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Fatal</button></div></div>
     <div class="rc-legend" id="rc-months-legend"></div>
     <div class="rc-chart dash-skeleton" id="rc-months" data-source="casualties_by_time"></div>
   </section>
@@ -1339,13 +1339,13 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <h2 id="rc-when-title">Road casualties by hour of the day</h2>
         <ul class="rc-note rc-points">
           <li><b>Columns</b>: casualties over the latest five years added together.</li>
-          <li><b>Killed per 100 casualties</b>: how deadly the collisions were. <b>Casualties per collision</b>: people killed or injured in each one.</li>
+          <li><b>Fatal per 100 casualties</b>: how deadly the collisions were. <b>Casualties per collision</b>: people killed or injured in each one.</li>
         </ul>
         <p class="rc-note rc-src-line">Sources: <a href="#casualties_by_time">casualties_by_time</a> (<a class="rc-dl" data-id="casualties_by_time" href="casualties_by_time.csv" download title="Download casualties_by_time.csv">download CSV</a>), cut from <a href="#src-ROA19">ROA19</a>, <a href="#src-ROA18">ROA18</a>, <a href="#src-ROA17">ROA17</a></p>
       </div>
       <div class="rc-card-tiles" id="rc-tiles-when" aria-label="Highlights"></div>
     </div>
-    <div class="rc-tools"><div class="rc-seg" id="rc-when-by" role="group" aria-label="Time"><button type="button" data-v="hour" aria-pressed="true">Hour</button><button type="button" data-v="weekday" aria-pressed="false">Day of week</button><button type="button" data-v="month" aria-pressed="false">Month</button></div><div class="rc-seg" id="rc-wm" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Killed and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Killed</button><button type="button" data-v="deadly" aria-pressed="false">Killed per 100 casualties</button><button type="button" data-v="per" aria-pressed="false">Casualties per collision</button></div></div>
+    <div class="rc-tools"><div class="rc-seg" id="rc-when-by" role="group" aria-label="Time"><button type="button" data-v="hour" aria-pressed="true">Hour</button><button type="button" data-v="weekday" aria-pressed="false">Day of week</button><button type="button" data-v="month" aria-pressed="false">Month</button></div><div class="rc-seg" id="rc-wm" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Fatal and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Fatal</button><button type="button" data-v="deadly" aria-pressed="false">Fatal per 100 casualties</button><button type="button" data-v="per" aria-pressed="false">Casualties per collision</button></div></div>
     <div class="rc-legend" id="rc-when-legend"></div>
     <div class="rc-chart dash-skeleton" id="rc-when" data-source="casualties_by_time"></div>
   </section>
@@ -1357,19 +1357,19 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <ul class="rc-note rc-points">
           <li><b>Per 100,000 people</b>: the yearly average over five years, for the number of people living in the county.</li>
           <li><b>Number</b>: the five-year total.</li>
-          <li><b>Killed</b> runs a year later than <b>Injured</b>, so the two cover different years.</li>
+          <li><b>Fatal</b> runs a year later than <b>Injured</b>, so the two cover different years.</li>
           <li><b>Table</b>: every county on both, highest injured rate first.</li>
         </ul>
         <p class="rc-note rc-src-line">Sources: <a href="#casualties_by_county">casualties_by_county</a> (<a class="rc-dl" data-id="casualties_by_county" href="casualties_by_county.csv" download title="Download casualties_by_county.csv">download CSV</a>), cut from <a href="#src-ROA15">ROA15</a>, <a href="#src-PEA08">PEA08</a></p>
       </div>
       <div class="rc-card-tiles" id="rc-tiles-counties" aria-label="Highlights"></div>
     </div>
-    <div class="rc-tools"><div class="rc-seg" id="rc-cm" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Killed and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Killed</button></div><div class="rc-seg" id="rc-cu" role="group" aria-label="Unit"><button type="button" data-v="rate" aria-pressed="true">Per 100,000 people</button><button type="button" data-v="number" aria-pressed="false">Number</button></div></div>
+    <div class="rc-tools"><div class="rc-seg" id="rc-cm" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Fatal and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Fatal</button></div><div class="rc-seg" id="rc-cu" role="group" aria-label="Unit"><button type="button" data-v="rate" aria-pressed="true">Per 100,000 people</button><button type="button" data-v="number" aria-pressed="false">Number</button></div></div>
     <div class="rc-legend" id="rc-counties-legend"></div>
     <div class="rc-chart dash-skeleton" id="rc-counties" data-source="casualties_by_county"></div>
     <div class="rc-table-wrap">
       <table class="rc-table" id="rc-county-table" data-source="casualties_by_county" data-row-key="county">
-        <thead><tr><th data-field="county">County</th><th data-field="injured_last" id="rc-th-il">Injured, latest</th><th data-field="injured" id="rc-th-i">Injured, five years</th><th data-field="injured_rate">Per 100,000 a year</th><th data-field="killed_last" id="rc-th-kl">Killed, latest</th><th data-field="killed" id="rc-th-k">Killed, five years</th><th data-field="killed_rate">Per 100,000 a year</th></tr></thead>
+        <thead><tr><th data-field="county">County</th><th data-field="injured_last" id="rc-th-il">Injured, latest</th><th data-field="injured" id="rc-th-i">Injured, five years</th><th data-field="injured_rate">Per 100,000 a year</th><th data-field="killed_last" id="rc-th-kl">Fatal, latest</th><th data-field="killed" id="rc-th-k">Fatal, five years</th><th data-field="killed_rate">Per 100,000 a year</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -1381,13 +1381,13 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <h2 id="rc-county-title">One county over time</h2>
         <ul class="rc-note rc-points">
           <li><b>Columns</b>: people killed and injured in the chosen county each year.</li>
-          <li><b>Latest year</b>: only deaths are published so far, so it is shown under Killed alone.</li>
+          <li><b>Latest year</b>: only deaths are published so far, so it is shown under Fatal alone.</li>
         </ul>
         <p class="rc-note rc-src-line">Sources: <a href="#casualties_by_county">casualties_by_county</a> (<a class="rc-dl" data-id="casualties_by_county" href="casualties_by_county.csv" download title="Download casualties_by_county.csv">download CSV</a>), cut from <a href="#src-ROA15">ROA15</a></p>
       </div>
       <div class="rc-card-tiles" id="rc-tiles-county" aria-label="Highlights"></div>
     </div>
-    <div class="rc-tools"><label class="rc-label">County <select id="rc-county-pick" aria-label="County"></select></label><div class="rc-seg" id="rc-om" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Killed and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Killed</button></div></div>
+    <div class="rc-tools"><label class="rc-label">County <select id="rc-county-pick" aria-label="County"></select></label><div class="rc-seg" id="rc-om" role="group" aria-label="Measure"><button type="button" data-v="both" aria-pressed="true">Fatal and injured</button><button type="button" data-v="injured" aria-pressed="false">Injured</button><button type="button" data-v="killed" aria-pressed="false">Fatal</button></div></div>
     <div class="rc-legend" id="rc-county-legend"></div>
     <div class="rc-chart dash-skeleton" id="rc-county" data-source="casualties_by_county"></div>
   </section>
@@ -1398,7 +1398,7 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <p class="rc-note rc-src-line">Sources: <a href="#casualties_by_year">casualties_by_year</a> (<a class="rc-dl" data-id="casualties_by_year" href="casualties_by_year.csv" download title="Download casualties_by_year.csv">download CSV</a>), cut from <a href="#src-ROA17">ROA17</a></p>
     <div class="rc-table-wrap">
       <table class="rc-table" id="rc-table" data-source="casualties_by_year" data-row-key="year">
-        <thead><tr><th data-field="year">Year</th><th data-field="killed">Killed</th><th data-field="injured">Injured</th><th data-field="casualties">All casualties</th><th data-field="fatal_collisions">Fatal collisions</th><th data-field="injury_collisions">Injury collisions</th><th data-field="deadly">Killed per 100 casualties</th><th data-field="per">Casualties per collision</th></tr></thead>
+        <thead><tr><th data-field="year">Year</th><th data-field="killed">Fatal</th><th data-field="injured">Injured</th><th data-field="casualties">All casualties</th><th data-field="fatal_collisions">Fatal collisions</th><th data-field="injury_collisions">Injury collisions</th><th data-field="deadly">Fatal per 100 casualties</th><th data-field="per">Casualties per collision</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -1437,7 +1437,7 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <p class="rc-notes-h"><a href="#when">Road casualties by hour of the day</a></p>
         <ul class="rc-notes">
           <li><b>Hours, days and months come from three tables</b>, which differ by a few people in 2023.</li>
-          <li><b>Few people are killed in any one hour</b>, so deaths by hour, and the number killed per 100 casualties, can move by chance.</li>
+          <li><b>Few people are killed in any one hour</b>, so deaths by hour, and the number fatal per 100 casualties, can move by chance.</li>
         </ul>
         <p class="rc-notes-h"><a href="#counties">Road casualties by county</a> and <a href="#one-county">One county over time</a></p>
         <ul class="rc-notes">
@@ -1450,7 +1450,7 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <p><b>Shareable with credit.</b> Every source is openly licensed under CC BY 4.0, so the page can be shared with credit to the Road Safety Authority and the Central Statistics Office.</p>
         <p>Changes made here:</p>
         <ul class="rc-notes">
-          <li>Five-year totals, averages, changes, killed per 100 casualties and casualties per collision worked out.</li>
+          <li>Five-year totals, averages, changes, fatal per 100 casualties and casualties per collision worked out.</li>
           <li>Rates per 100,000 people worked out from the CSO's population estimates.</li>
         </ul>
       </dd>
@@ -1582,18 +1582,18 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
   // What each measure shows: its name, the y-axis unit, its value for {k: killed, i: injured, c: collisions} and how to write it.
   const MEAS = {
     both: { name: 'killed or injured', cap: 'Road casualties', unit: 'People killed or injured', v: (d) => d.k + d.i, f: int }, injured: { name: 'injured', cap: 'People injured on the roads', unit: 'People injured', v: (d) => d.i, f: int },
-    killed: { name: 'killed', cap: 'People killed on the roads', unit: 'People killed', v: (d) => d.k, f: int }, deadly: { cap: 'People killed per 100 casualties', unit: 'Killed per 100 casualties', v: (d) => d.k / (d.k + d.i) * 100, f: f1 },
+    killed: { name: 'killed', cap: 'People killed on the roads', unit: 'People killed', v: (d) => d.k, f: int }, deadly: { cap: 'People fatal per 100 casualties', unit: 'Fatal per 100 casualties', v: (d) => d.k / (d.k + d.i) * 100, f: f1 },
     per: { cap: 'Casualties per collision', unit: 'People killed or injured per collision', v: (d) => (d.k + d.i) / d.c, f: f2 } };
   const ratio = (m) => m === 'deadly' || m === 'per';
-  const keyFor = (id, m) => legend(id, ratio(m) ? [] : [...(m !== 'killed' ? [[swatch(INJ), 'Injured']] : []), ...(m !== 'injured' ? [[swatch(KIL), 'Killed']] : [])]);
+  const keyFor = (id, m) => legend(id, ratio(m) ? [] : [...(m !== 'killed' ? [[swatch(INJ), 'Injured']] : []), ...(m !== 'injured' ? [[swatch(KIL), 'Fatal']] : [])]);
   // One column for a measure; killed and injured together are stacked.
   function bar(f, x0, w, d, m) {
     if (m !== 'both') { const v = MEAS[m].v(d); if (v) column(f, x0, w, v, m === 'killed' ? KIL : m === 'injured' ? INJ : 'var(--color-fg-muted)'); return; }
     if (d.i) column(f, x0, w, d.i, INJ, 0, !d.k);
     if (d.k) { const gap = d.i ? f.y.invert(f.y(d.i) - 1) : 0; if (d.i + d.k > gap) column(f, x0, w, d.i + d.k, KIL, gap); }
   }
-  const rowsOf = (d) => [tipRow(swatch(INJ), 'Injured', d.i == null ? 'not published' : int(d.i)), tipRow(swatch(KIL), 'Killed', int(d.k))];
-  const extra = (d) => [tipRow(null, 'Collisions', int(d.c)), tipRow(null, 'Killed per 100 casualties', f1(MEAS.deadly.v(d))), tipRow(null, 'Casualties per collision', f2(MEAS.per.v(d)))];
+  const rowsOf = (d) => [tipRow(swatch(INJ), 'Injured', d.i == null ? 'not published' : int(d.i)), tipRow(swatch(KIL), 'Fatal', int(d.k))];
+  const extra = (d) => [tipRow(null, 'Collisions', int(d.c)), tipRow(null, 'Fatal per 100 casualties', f1(MEAS.deadly.v(d))), tipRow(null, 'Casualties per collision', f2(MEAS.per.v(d)))];
   const add = (v) => ({ k: d3.sum(v, (r) => +r.killed), i: d3.sum(v, (r) => +r.injured), c: d3.sum(v, (r) => +r.collisions) });
   const some = (box, keys) => { const end = keys.at(-1), n = box.clientWidth < 560 ? 5 : box.clientWidth < 900 ? 2 : 1; return keys.filter((k) => (end - k) % n === 0); };
 
@@ -1608,7 +1608,7 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     $('rc-years-title').textContent = `${S.cap} each year`;
     const f = frame(box, { keys, max: d3.max(rows, S.v), unit: S.unit, ticks: some(box, keys), aria: `${S.cap} each year` });
     for (const r of rows) { bar(f, f.x(r.y), f.x.bandwidth(), r, m); if (f.x.bandwidth() >= 32 || r === L || (r === A && !f.narrow)) yearFig(f, r.y, S.v(r), S.f(S.v(r)), r === L); hit(f, box, r.y, () => [tipHead(String(r.y)), ...rowsOf(r), ...extra(r)]); }
-    tiles.replaceChildren(tileEl(`Injured · ${L.y}`, int(L.i), 'people', [[pct(L.i / B.i - 1), `on ${B.y}`], [pct(L.i / A.i - 1), `on ${A.y}`]]), tileEl(`Killed · ${L.y}`, int(L.k), 'people', [[pct(L.k / B.k - 1), `on ${B.y}`], [pct(L.k / A.k - 1), `on ${A.y}`]]),
+    tiles.replaceChildren(tileEl(`Injured · ${L.y}`, int(L.i), 'people', [[pct(L.i / B.i - 1), `on ${B.y}`], [pct(L.i / A.i - 1), `on ${A.y}`]]), tileEl(`Fatal · ${L.y}`, int(L.k), 'people', [[pct(L.k / B.k - 1), `on ${B.y}`], [pct(L.k / A.k - 1), `on ${A.y}`]]),
       tileEl(`Casualties per collision · ${L.y}`, f2(MEAS.per.v(L)), 'people', [[f2(MEAS.per.v(A)), `in ${A.y}`]]));
   }
 
@@ -1620,7 +1620,7 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     const Y = Number(dash.params().year ?? last), prev = Y - 1, five = d3.range(Y - 5, Y), keys = d3.range(1, 13), at = (y, k) => S.v(by.get(y).get(k)), avg = (k) => d3.mean(five, (y) => at(y, k));
     sel.value = Y;
     $('rc-months-title').textContent = `${S.cap} by month, ${Y}`;
-    legend('rc-months-legend', [...(m !== 'killed' ? [[swatch(INJ), `Injured, ${Y}`]] : []), ...(m !== 'injured' ? [[swatch(KIL), `Killed, ${Y}`]] : []), [swatch(GREY), `${prev}`], [lineKey('var(--color-fg)'), `Average, ${Y - 5} to ${prev}`]]);
+    legend('rc-months-legend', [...(m !== 'killed' ? [[swatch(INJ), `Injured, ${Y}`]] : []), ...(m !== 'injured' ? [[swatch(KIL), `Fatal, ${Y}`]] : []), [swatch(GREY), `${prev}`], [lineKey('var(--color-fg)'), `Average, ${Y - 5} to ${prev}`]]);
     // The y-axis covers the highest month of every year, so it stays put when the year changes.
     const f = frame(box, { keys, max: d3.max(by.keys(), (y) => d3.max(keys, (k) => at(y, k))), unit: S.unit, label: (k) => MON[k - 1].slice(0, box.clientWidth < 560 ? 1 : 3), aria: `${S.cap} each month in ${Y} and ${prev}` }), w = f.x.bandwidth(), half = w / 2 - 1;
     for (const k of keys) {
@@ -1645,7 +1645,7 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     $('rc-when-title').textContent = `${S.cap} by ${K.word}, ${y0} to ${y1}`;
     const f = frame(box, { keys, max: d3.max(slots, S.v), unit: ratio(m) ? S.unit : `${S.unit}, ${y0} to ${y1}`, label: (k) => (nw && by === 'month' ? MON[k - 1][0] : K.tick(k)), ticks: keys.filter((k) => by !== 'hour' || !nw || k % 3 === 0), aria: `${S.cap} by ${K.word}` });
     for (const q of slots) { bar(f, f.x(q.s), f.x.bandwidth(), q, m); if (f.x.bandwidth() >= 30) figure(f, f.mid(q.s), f.y(S.v(q)) - 6, S.f(S.v(q))); hit(f, box, q.s, () => [tipHead(`${K.name(q.s)} · ${y0} to ${y1}`), ...rowsOf(q), ...extra(q)]); }
-    const top = d3.greatest(slots, (q) => q.k + q.i), worst = d3.greatest(slots, MEAS.deadly.v), out = [tileEl('Most casualties', int(top.k + top.i), 'in five years', [[K.name(top.s), '']]), tileEl('Most deadly', f1(MEAS.deadly.v(worst)), 'killed per 100 casualties', [[K.name(worst.s), ''], [f1(MEAS.deadly.v(T)), 'overall']])];
+    const top = d3.greatest(slots, (q) => q.k + q.i), worst = d3.greatest(slots, MEAS.deadly.v), out = [tileEl('Most casualties', int(top.k + top.i), 'in five years', [[K.name(top.s), '']]), tileEl('Most deadly', f1(MEAS.deadly.v(worst)), 'fatal per 100 casualties', [[K.name(worst.s), ''], [f1(MEAS.deadly.v(T)), 'overall']])];
     const share = (label, test) => { const g = slots.filter((q) => test(q.s)); return tileEl(label, p0(d3.sum(g, (q) => q.k) / T.k), 'of those killed', [[p0(d3.sum(g, (q) => q.i) / T.i), 'of those injured']]); };
     if (by === 'hour') out.unshift(share('Night, 22:00 to 05:59', (k) => k >= 22 || k < 6));
     if (by === 'weekday') out.unshift(share('Saturday and Sunday', (k) => k > 5));
@@ -1671,11 +1671,11 @@ table.rc-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     const wide = f.x.bandwidth() >= 24;
     if (wide) for (const r of rows) { const t = f.y(v(r)), l = f.y(all); figure(f, f.mid(r.n), rate && l < t + 2 && l > t - 20 ? l - 6 : t - 6, show(r)); }
     if (rate) figure(f, f.W, f.y(all) - (wide ? 24 : 7), `Ireland ${show(T)}`, 'end');
-    for (const r of rows) hit(f, box, r.n, () => [tipHead(`${r.n} · ${a} to ${b}`), ...(m !== 'killed' ? [tipRow(swatch(INJ), 'Injured', int(r.i))] : []), ...(m !== 'injured' ? [tipRow(swatch(KIL), 'Killed', int(r.k))] : []), tipRow(null, 'Per 100,000 people a year', f1(r5(r)))]);
+    for (const r of rows) hit(f, box, r.n, () => [tipHead(`${r.n} · ${a} to ${b}`), ...(m !== 'killed' ? [tipRow(swatch(INJ), 'Injured', int(r.i))] : []), ...(m !== 'injured' ? [tipRow(swatch(KIL), 'Fatal', int(r.k))] : []), tipRow(null, 'Per 100,000 people a year', f1(r5(r)))]);
     const q = d3.sort(rows, (r) => -r5(r)), most = d3.greatest(rows, S.v), one = (r) => (m === 'killed' ? f1 : d3.format('.0f'))(r5(r));
     tiles.replaceChildren(tileEl(`Highest rate · ${a} to ${b}`, one(q[0]), 'per 100,000 a year', [[q[0].n, `(${int(S.v(q[0]))} in five years)`]]), tileEl(`Lowest rate · ${a} to ${b}`, one(q.at(-1)), 'per 100,000 a year', [[q.at(-1).n, ''], [one(T), 'for Ireland']]), tileEl(`Highest number · ${a} to ${b}`, int(S.v(most)), S.name, [[most.n, `(${p0(S.v(most) / S.v(T))} of the total)`]]));
     const I = countyRows(D, 'injured'), K = countyRows(D, 'killed'), km = new Map(K.rows.map((r) => [r.n, r]));
-    $('rc-th-il').textContent = `Injured, ${I.b}`; $('rc-th-i').textContent = `Injured, ${I.a} to ${I.b}`; $('rc-th-kl').textContent = `Killed, ${K.b}`; $('rc-th-k').textContent = `Killed, ${K.a} to ${K.b}`;
+    $('rc-th-il').textContent = `Injured, ${I.b}`; $('rc-th-i').textContent = `Injured, ${I.a} to ${I.b}`; $('rc-th-kl').textContent = `Fatal, ${K.b}`; $('rc-th-k').textContent = `Fatal, ${K.a} to ${K.b}`;
     const line = (key, cells, cls) => { const tr = el('tr'); tr.dataset.key = key; tr.append(...[key, ...cells].map((c) => el('td', cls, c))); return tr; }, sum = (rs, g) => d3.sum(rs, g), pr = (n, p) => f1(n / p * 1e5);
     tbody.replaceChildren(...d3.sort(I.rows, (r) => -r.i / r.pop).map((r) => { const k = km.get(r.n); return line(r.n, [int(+r.last.injured), int(r.i), pr(r.i, r.pop), int(+k.last.killed), int(k.k), pr(k.k, k.pop)]); }),
       line('All counties', [int(sum(I.rows, (r) => +r.last.injured)), int(sum(I.rows, (r) => r.i)), pr(sum(I.rows, (r) => r.i), sum(I.rows, (r) => r.pop)), int(sum(K.rows, (r) => +r.last.killed)), int(sum(K.rows, (r) => r.k)), pr(sum(K.rows, (r) => r.k), sum(K.rows, (r) => r.pop))], 'rc-total'));

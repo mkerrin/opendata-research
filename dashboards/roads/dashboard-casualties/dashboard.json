@@ -2,7 +2,7 @@
   "title": "Road Casualties in Ireland",
   "summary": "Everyone recorded as killed or injured on Ireland's roads: how many each year, month by month against earlier years, the hours, days and months when it happens and how deadly each is, how counties compare once their population is allowed for, each county over time, and a table of every year.",
   "artifact_url": null,
-  "page_version": 2,
+  "page_version": 3,
   "saved_at": "2027-01-01",
   "attribution": "Sources: Road Safety Authority via CSO tables ROA15, ROA17, ROA18 and ROA19, numbers of people killed and injured and of collisions (https://data.cso.ie/table/ROA17); Central Statistics Office population estimates PEA08. Licence: CC BY 4.0. Rates and five-year totals worked out here.",
   "licence": "Road tables ROA15, ROA17, ROA18 and ROA19 (Road Safety Authority, via CSO PxStat): CC BY 4.0, credit the RSA and the CSO. PEA08 (CSO): CC BY 4.0, credit the CSO. Changes: five-year totals, averages, ratios and rates per 100,000 people worked out. Shareable with these credits. Checked 2027-01-01 (road tables) and 2026-11-20 (population).",
@@ -43,7 +43,7 @@
     "branch": "public",
     "path": "dashboards/roads/dashboard-casualties/",
     "published_at": "2027-01-01",
-    "page_version": 2,
+    "page_version": 3,
     "topic_title": "Roads",
     "sections": [
       {
