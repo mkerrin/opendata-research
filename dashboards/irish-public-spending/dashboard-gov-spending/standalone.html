@@ -27788,7 +27788,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 <div class="gs">
   <header class="gs-head" id="overview">
     <h1>Irish government spending and revenue</h1>
-    <p>What the government spends and takes in: spending against revenue since 2000, where revenue comes from and how each source has changed, how revenue flows into spending, what the money is spent on, each department's spending by pay, non-pay, pensions and capital, one department's spending over time, charts of its programmes and its subheads in the chosen year, and the open datasets with more detail on it.</p>
+    <p>What the government spends and takes in: spending against revenue since 2000, where revenue comes from and how each source has changed, what the money is spent on, each department's spending by pay, non-pay, pensions and capital, one department's spending over time, charts of its programmes and its subheads in the chosen year, and the open datasets with more detail on it.</p>
     <p class="note"><b>Related dashboards:</b> <a href="../dashboard-european-general-expenditure/standalone.html">spending by function</a> · <a href="../dashboard-gov-debt/standalone.html">debt and interest</a> · <a href="../dashboard-etenders/standalone.html">eTenders procurement</a>.</p>
   </header>
 
@@ -27887,23 +27887,6 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       </div>
     </div>
     <div class="gs-chart dash-skeleton" id="trend-plot" data-source="revenue4q"></div>
-  </section>
-
-  <section class="gs-card" id="flows">
-    <div class="gs-cardhead">
-      <div>
-        <h2>Where the money flows</h2>
-    <ul class="note gs-points">
-      <li>Revenue by source on the left, flowing through total revenue to spending by type on the right, over four quarters, € billion.</li>
-      <li><b>Band width</b>: its amount.</li>
-      <li><b>Surplus or borrowing</b>: a surplus leaves on the right; in a deficit year borrowing joins on the left to make up the gap.</li>
-      <li>Hover a band for its amount and share.</li>
-    </ul>
-        <p class="note gs-src-line">Sources: <a href="#gfq04_spending">gfq04_spending</a> (<a class="gs-dl" data-id="gfq04_spending" href="gfq04_spending.csv" download title="Download gfq04_spending.csv">download CSV</a>), cut from <a href="#src-GFQ04">GFQ04</a>; <a href="#gfq03_revenue">gfq03_revenue</a> (<a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a>), cut from <a href="#src-GFQ03">GFQ03</a></p>
-      </div>
-      <label class="gs-pick">Four quarters to <select id="flow-period" aria-label="Four quarters to"></select></label>
-    </div>
-    <div class="gs-chart gs-flow-wrap dash-skeleton" id="flow-plot" data-source="revenue4q rolling4q"></div>
   </section>
 
   <section class="gs-card" id="mix-chart">
@@ -28096,12 +28079,12 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <table class="gs-src-table">
         <thead><tr><th scope="col">ID</th><th scope="col">Dataset</th><th scope="col">Used in</th><th scope="col">Coverage and provenance</th><th scope="col">Last updated</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr id="src-GFQ04"><td><a class="gs-src-id" href="#src-GFQ04">GFQ04</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ04">General Government: detailed classification of expenditure</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#flows">Where the money flows</a><br><a href="#mix-chart">Where the money goes</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government expenditure and its main ESA2010 items. From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-11-20.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="src-GFQ04"><td><a class="gs-src-id" href="#src-GFQ04">GFQ04</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ04">General Government: detailed classification of expenditure</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#mix-chart">Where the money goes</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government expenditure and its main ESA2010 items. From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-11-20.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-voted-public-expenditure"><td><a class="gs-src-id" href="#src-voted-public-expenditure">Voted expenditure</a></td><td>Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, <a href="https://data.gov.ie/dataset/voted-public-expenditure">voted public expenditure</a> (<a href="https://databank.per.gov.ie/OpenData/Open%20Data%20Estimates%20Expenditure%20Source.csv">databank file</a>)</td><td class="gs-src-used"><a href="#dept-flows">How each department's money is spent</a><br><a href="#departments">Spending by department</a><br><a href="#department">One department</a><br><a href="#programmes">Programmes of the department</a><br><a href="#subheads">Subheads of the department</a></td><td>Annual, € thousand, 1994 to 2026: gross voted spending and appropriations-in-aid by vote, department group, programme and subhead, split into pay, non-pay, pensions and capital. Past years are outturn; 2026 is the allocation. From the DPENDR databank: by department group under the name it had each year for the flows and the highlights (cut by make_spending_data.py); by department under its 2026 name, programme and subhead for the bars and one department, earlier names mapped to 2026 ones (cut by make_departments_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-07-07</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">credit the Department (licence from the <a href="https://data.gov.ie/dataset/voted-public-expenditure">data.gov.ie record</a>)</span></td></tr>
-          <tr id="src-GFQ03"><td><a class="gs-src-id" href="#src-GFQ03">GFQ03</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ03">General Government: detailed classification of revenue</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#flows">Where the money flows</a><br><a href="#revenue-mix">Where the money comes from</a><br><a href="#revenue-trend">Revenue sources over time</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government revenue and its parts: income tax, corporation tax, VAT, other taxes, social contributions and other revenue (ESA2010). From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="src-GFQ03"><td><a class="gs-src-id" href="#src-GFQ03">GFQ03</a></td><td>Central Statistics Office, <a href="https://data.cso.ie/table/GFQ03">General Government: detailed classification of revenue</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#revenue-mix">Where the money comes from</a><br><a href="#revenue-trend">Revenue sources over time</a></td><td>Quarterly, € million, 2000Q1 to 2026Q2: total general government revenue and its parts: income tax, corporation tax, VAT, other taxes, social contributions and other revenue (ESA2010). From the CSO PxStat API (cut by make_spending_data.py). Downloaded 2026-12-11.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="src-catalogue"><td><a class="gs-src-id" href="#src-catalogue">Dataset search</a></td><td>Searches of the <a href="https://data.gov.ie/">data.gov.ie</a> catalogue and <a href="https://data.cso.ie/">CSO PxStat</a>, one row per dataset found</td><td class="gs-src-used"><a href="#datasets">More detail on this department's spending</a></td><td>Titles, publishers, coverage, formats and licences as the catalogues give them, checked 2026-12-12. The data itself is not included; each row links to its record.</td><td class="gs-src-date">2026-12-12</td><td class="gs-src-lic">Each dataset's own<span class="gs-src-sub">see the Licence column; catalogue records are CC BY 4.0</span></td></tr>
-          <tr id="gfq04_spending"><td><a class="gs-src-id" href="#gfq04_spending">gfq04_spending</a></td><td>CSO GFQ04 government spending, the data file cut for this page: <a class="gs-dl" data-id="gfq04_spending" href="gfq04_spending.csv" download title="Download gfq04_spending.csv">download CSV</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#flows">Where the money flows</a><br><a href="#mix-chart">Where the money goes</a></td><td>106 rows, one per <code>quarter</code>: total spending and its main items, € million. Cut from <a href="#src-GFQ04">GFQ04</a> by <a href="make_spending_data.py">make_spending_data.py</a>.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
-          <tr id="gfq03_revenue"><td><a class="gs-src-id" href="#gfq03_revenue">gfq03_revenue</a></td><td>CSO GFQ03 government revenue, the data file cut for this page: <a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#revenue-mix">Where the money comes from</a><br><a href="#revenue-trend">Revenue sources over time</a><br><a href="#flows">Where the money flows</a></td><td>106 rows, one per <code>quarter</code>: total revenue and its parts, € million. Cut from <a href="#src-GFQ03">GFQ03</a> by <a href="make_spending_data.py">make_spending_data.py</a>.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="gfq04_spending"><td><a class="gs-src-id" href="#gfq04_spending">gfq04_spending</a></td><td>CSO GFQ04 government spending, the data file cut for this page: <a class="gs-dl" data-id="gfq04_spending" href="gfq04_spending.csv" download title="Download gfq04_spending.csv">download CSV</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#mix-chart">Where the money goes</a></td><td>106 rows, one per <code>quarter</code>: total spending and its main items, € million. Cut from <a href="#src-GFQ04">GFQ04</a> by <a href="make_spending_data.py">make_spending_data.py</a>.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
+          <tr id="gfq03_revenue"><td><a class="gs-src-id" href="#gfq03_revenue">gfq03_revenue</a></td><td>CSO GFQ03 government revenue, the data file cut for this page: <a class="gs-dl" data-id="gfq03_revenue" href="gfq03_revenue.csv" download title="Download gfq03_revenue.csv">download CSV</a></td><td class="gs-src-used"><a href="#revenue-spending">Spending and revenue</a><br><a href="#revenue-mix">Where the money comes from</a><br><a href="#revenue-trend">Revenue sources over time</a></td><td>106 rows, one per <code>quarter</code>: total revenue and its parts, € million. Cut from <a href="#src-GFQ03">GFQ03</a> by <a href="make_spending_data.py">make_spending_data.py</a>.</td><td class="gs-src-date">2026-10-22</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">© Government of Ireland; credit the CSO (<a href="https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/">policy</a>)</span></td></tr>
           <tr id="dept_kind"><td><a class="gs-src-id" href="#dept_kind">dept_kind</a></td><td>DPENDR voted spending by department and kind, the data file cut for this page: <a class="gs-dl" data-id="dept_kind" href="dept_kind.csv" download title="Download dept_kind.csv">download CSV</a></td><td class="gs-src-used"><a href="#dept-flows">How each department's money is spent</a><br><a href="#departments">Spending by department</a></td><td>2,335 rows, one per <code>year</code>, department (<code>dept</code>) and <code>kind</code> of spending: <code>eur_k</code> in € thousand; departments' own receipts (AinA) are negative. Cut from <a href="#src-voted-public-expenditure">Voted expenditure</a> by <a href="make_spending_data.py">make_spending_data.py</a>.</td><td class="gs-src-date">2026-07-07</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">credit the Department (licence from the <a href="https://data.gov.ie/dataset/voted-public-expenditure">data.gov.ie record</a>)</span></td></tr>
           <tr id="voted_departments"><td><a class="gs-src-id" href="#voted_departments">voted_departments</a></td><td>Voted spending by department, programme and subhead, the data file cut for this page: <a class="gs-dl" data-id="voted_departments" href="voted_departments.csv" download title="Download voted_departments.csv">download CSV</a></td><td class="gs-src-used"><a href="#departments">Spending by department</a><br><a href="#department">One department</a><br><a href="#programmes">Programmes of the department</a><br><a href="#subheads">Subheads of the department</a></td><td>24,395 rows, one per <code>year</code>, <code>department</code> (2026 name), <code>vote</code>, <code>programme</code>, <code>subhead</code> and <code>kind</code> of spending: <code>eur_k</code> in € thousand. Cut from <a href="#src-voted-public-expenditure">Voted expenditure</a> by <a href="make_departments_data.py">make_departments_data.py</a>.</td><td class="gs-src-date">2026-07-07</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">credit the Department (licence from the <a href="https://data.gov.ie/dataset/voted-public-expenditure">data.gov.ie record</a>)</span></td></tr>
           <tr id="dept_names"><td><a class="gs-src-id" href="#dept_names">dept_names</a></td><td>Department names by year, the data file cut for this page: <a class="gs-dl" data-id="dept_names" href="dept_names.csv" download title="Download dept_names.csv">download CSV</a></td><td class="gs-src-used"><a href="#departments">Spending by department</a><br><a href="#department">One department</a><br><a href="#programmes">Programmes of the department</a><br><a href="#subheads">Subheads of the department</a></td><td>529 rows, one per <code>year</code> and <code>department</code>: <code>name_then</code>, what it was called that year. Cut from <a href="#src-voted-public-expenditure">Voted expenditure</a> by <a href="make_departments_data.py">make_departments_data.py</a>.</td><td class="gs-src-date">2026-07-07</td><td class="gs-src-lic"><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="gs-src-sub">credit the Department (licence from the <a href="https://data.gov.ie/dataset/voted-public-expenditure">data.gov.ie record</a>)</span></td></tr>
@@ -28705,99 +28688,6 @@ function drawMix(el, rows, series = SERIES, mark = null) {
     for (let i = series.length - 1; i >= 0; i--) tipRow(tip, dash.colors[i], series[i].name, bn2(d[series[i].key]));
     tipRow(tip, null, 'Total', bn2(d.total));
   });
-}
-
-// Sankey of revenue sources -> total -> spending types for the four quarters to `quarter`.
-// Hand-made layout (three columns, cubic-bezier ribbons): the page bundles core d3 only.
-function drawFlows(el, revRows, spendRows, quarter) {
-  el.textContent = '';
-  el.classList.remove('dash-skeleton');
-  const rv = revRows.find((r) => r.quarter === quarter);
-  const sp = spendRows.find((r) => r.quarter === quarter);
-  if (!rv || !sp) { fail(el); return; }
-  const neutral = 'var(--color-fg-muted)';
-  const gap = rv.total - sp.total;  // > 0 surplus, < 0 deficit
-  const left = REV_SERIES.map((s, i) => ({ name: s.name, v: rv[s.key], color: dash.colors[i] }))
-    .sort((a, b) => b.v - a.v);
-  const right = SERIES.map((s, i) => ({ name: s.name, v: sp[s.key], color: dash.colors[i] }))
-    .sort((a, b) => b.v - a.v);
-  if (gap < 0) left.push({ name: 'Borrowing (deficit)', v: -gap, color: neutral });
-  else right.push({ name: 'Surplus', v: gap, color: neutral });
-  const mid = { name: gap < 0 ? 'Spending' : 'Revenue', v: Math.max(rv.total, sp.total) };
-
-  const holder = document.createElement('div');
-  holder.style.position = 'relative';
-  el.appendChild(holder);
-  const W = Math.max(320, el.clientWidth || 700);
-  const narrow = W < 640;
-  const pad = 6, nw = 12;
-  const m = { t: 24, b: 8, l: narrow ? 120 : 190, r: narrow ? 120 : 200 };
-  const H = 440;
-  const n = Math.max(left.length, right.length);
-  const k = (H - m.t - m.b - pad * (n - 1)) / mid.v;
-  const xL = m.l, xR = W - m.r - nw, xM = (xL + xR) / 2;
-  const total = mid.v;
-  const share = (v) => (v / total * 100).toFixed(1) + '%';
-
-  // Stack the nodes of one side, centred on the middle node.
-  const place = (nodes) => {
-    const h = nodes.reduce((a, d) => a + d.v * k, 0) + pad * (nodes.length - 1);
-    let y = m.t + (H - m.t - m.b - h) / 2;
-    for (const d of nodes) { d.y0 = y; d.y1 = y + d.v * k; y = d.y1 + pad; }
-  };
-  place(left); place(right);
-  mid.y0 = m.t + (H - m.t - m.b - total * k) / 2; mid.y1 = mid.y0 + total * k;
-
-  const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
-    .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img')
-    .attr('aria-label', `Revenue sources flowing to spending types, four quarters to ${quarter}`);
-  const ribbon = (x0, a0, a1, x1, b0, b1) => {
-    const c = (x0 + x1) / 2;
-    return `M${x0},${a0}C${c},${a0} ${c},${b0} ${x1},${b0}L${x1},${b1}C${c},${b1} ${c},${a1} ${x0},${a1}Z`;
-  };
-  const links = [];
-  let my = mid.y0;
-  for (const d of left) { links.push({ d, path: ribbon(xL + nw, d.y0, d.y1, xM, my, my + d.v * k), dir: 'in' }); my += d.v * k; }
-  my = mid.y0;
-  for (const d of right) { links.push({ d, path: ribbon(xM + nw, my, my + d.v * k, xR, d.y0, d.y1), dir: 'out' }); my += d.v * k; }
-
-  const tip = tooltip(holder);
-  const linkSel = svg.append('g').selectAll('path').data(links).join('path')
-    .attr('class', 'gs-flow-link').attr('d', (l) => l.path)
-    .attr('fill', (l) => l.d.color).attr('fill-opacity', 0.35)
-    .on('pointermove', (ev, l) => {
-      linkSel.attr('fill-opacity', (o) => (o === l ? 0.6 : 0.15));
-      tip.textContent = '';
-      const w = document.createElement('div');
-      w.className = 'when';
-      w.textContent = l.dir === 'in' ? `${l.d.name} → ${mid.name}` : `${mid.name} → ${l.d.name}`;
-      tip.appendChild(w);
-      tipRow(tip, l.d.color, 'Four quarters to ' + quarter, bn2(l.d.v));
-      tipRow(tip, null, `Share of ${mid.name.toLowerCase()}`, share(l.d.v));
-      const [px, py] = d3.pointer(ev, holder);
-      placeTip(holder, tip, px);
-      tip.style.top = Math.max(0, py - tip.offsetHeight - 12) + 'px';
-    })
-    .on('pointerleave', () => { tip.hidden = true; linkSel.attr('fill-opacity', 0.35); });
-
-  const node = (x, d, color) => svg.append('rect').attr('x', x).attr('y', d.y0).attr('width', nw)
-    .attr('height', Math.max(1, d.y1 - d.y0)).attr('rx', 2).attr('fill', color);
-  const label = (x, y, anchor, name, v) => {
-    const t = svg.append('text').attr('x', x).attr('y', y).attr('text-anchor', anchor).attr('dominant-baseline', 'middle')
-      .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)');
-    t.append('tspan').text(name + ' ');
-    t.append('tspan').attr('font-weight', 'var(--cds-font-weight-medium)').text(bn2(v));
-  };
-  // Label at each node's middle, pushed down where small nodes would make labels overlap.
-  const spread = (nodes) => {
-    let prev = -Infinity;
-    return nodes.map((d) => { prev = Math.max((d.y0 + d.y1) / 2, prev + 15); return prev; });
-  };
-  const ly = spread(left), ry = spread(right);
-  left.forEach((d, i) => { node(xL, d, d.color); label(xL - 6, ly[i], 'end', d.name, d.v); });
-  right.forEach((d, i) => { node(xR, d, d.color); label(xR + nw + 6, ry[i], 'start', d.name, d.v); });
-  node(xM, mid, 'var(--color-fg)');
-  label(xM + nw / 2, mid.y0 - 12, 'middle', mid.name, mid.v);
 }
 
 function fillSelect(id, quarters, chosen) {
@@ -29830,15 +29720,6 @@ function render() {
 
   const rev = dash.data('revenue4q');
   const revEl = document.getElementById('rev-plot');
-  const flowEl = document.getElementById('flow-plot');
-  if (rev.status === 'ok' && r.status === 'ok' && rev.data.length) {
-    const have = new Set(r.data.map((d) => d.quarter));
-    const quarters = rev.data.map((d) => d.quarter).filter((q) => have.has(q));
-    const fq = quarters.includes(dash.params().fq) ? dash.params().fq : quarters[quarters.length - 1];
-    fillSelect('flow-period', quarters, fq);
-    drawFlows(flowEl, rev.data, r.data, fq);
-  } else if (rev.status === 'error' || r.status === 'error') { flowEl.classList.remove('dash-skeleton'); fail(flowEl); }
-  else { flowEl.textContent = ''; flowEl.classList.add('dash-skeleton'); }
   const rd = dash.data('revdetail4q');
   let revPeriod = null;
   if (rd.status === 'ok' && rd.data.length) {
@@ -29926,7 +29807,7 @@ function linkPeriods(groups) {
 }
 // Department years: dy is the year of the flows (dsk-year) and the department bars (dept-year); py is one department's
 // year (dp-year). Choosing either moves the other, to the nearest year the department has.
-const setLinked = linkPeriods([[["rq", "rev-period"], ["fq", "flow-period"]], [["dy", "dept-year"], ["py", "dp-year"]]]);
+const setLinked = linkPeriods([[["dy", "dept-year"], ["py", "dp-year"]]]);
 document.getElementById('dsk-year').addEventListener('change', (ev) => setLinked({ dy: ev.target.value }));
 document.getElementById('dept-year').addEventListener('change', (ev) => setLinked({ dy: ev.target.value }));
 document.getElementById('dp-dept').addEventListener('change', (ev) => { sbSel = null; pcSel = null; setLinked({ dd: ev.target.value, py: null, so: '' }); });
@@ -29945,13 +29826,12 @@ document.addEventListener('keydown', (ev) => { const d = document.getElementById
 document.getElementById('sb-clear').addEventListener('click', () => { pcSel = null; sbSel = null; renderProgrammes(); renderSubheads(); });
 document.getElementById('trend-bn').addEventListener('click', () => setTrendMode('bn'));
 document.getElementById('trend-share').addEventListener('click', () => setTrendMode('share'));
-document.getElementById('flow-period').addEventListener('change', (ev) => setLinked({ fq: ev.target.value }));
-document.getElementById('rev-period').addEventListener('change', (ev) => setLinked({ rq: ev.target.value }));
+document.getElementById('rev-period').addEventListener('change', (ev) => dash.setParams({ rq: ev.target.value }));
 
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026. Data: gfq04_spending.csv, gfq03_revenue.csv, dept_kind.csv, voted_departments.csv, dept_names.csv, datasets_catalogue.csv. Built 2026-12-31. Online version: <a href="https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp">claude.ai artifact</a>.</p>
+<p class="sa-foot">Source: CSO tables GFQ04 (General Government detailed classification of expenditure) and GFQ03 (revenue), € million (https://data.cso.ie/table/GFQ04, https://data.cso.ie/table/GFQ03). Spending by department: Department of Public Expenditure, Infrastructure, Public Service Reform and Digitalisation, voted expenditure (https://data.gov.ie/dataset/voted-public-expenditure). Licence: CSO and DPENDR data CC BY 4.0. Dataset list from searches of data.gov.ie and CSO PxStat, 12 Dec 2026. Data: gfq04_spending.csv, gfq03_revenue.csv, dept_kind.csv, voted_departments.csv, dept_names.csv, datasets_catalogue.csv. Built 2027-01-01. Online version: <a href="https://claude.ai/artifact/DqS79jJVSt7BeozT3L41pp">claude.ai artifact</a>.</p>
 </div>
 </body>
 </html>
