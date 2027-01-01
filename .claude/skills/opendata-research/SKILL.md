@@ -124,6 +124,7 @@ data/<topic>/                     # kebab-case topic, e.g. ferry-fares, school-p
   dashboard-<name>/               # local HTML reports and dashboards (§4), standalone.html offline,
                                   #   with the make_<name>_data.py that cuts their data
   summary.html                    # built: one short page listing the topic's dashboards (§4.1)
+data/summary.html                 # built: every topic's dashboards on one page (§4.3)
 ```
 
 - `<source>` is `cso`, `dgi` (data.gov.ie), `eurostat` or the publisher's
@@ -421,7 +422,7 @@ data/<topic>/dashboard-<name>/
    screenshot and stop the server).
 5. **Log** `[[file:dashboard-<name>/standalone.html]]` under the question's
    `*** Outputs` in `notes.org`.
-6. **Rebuild the topic summary** (§4.1).
+6. **Rebuild the topic summary** (§4.1), which also rebuilds the list of all dashboards (§4.3).
 
 ### 4.1 The topic summary: `data/<topic>/summary.html`
 
@@ -496,6 +497,23 @@ listed at the end.
 - Rebuild it with the summary: whenever a dashboard's Sources section
   changes, a dashboard is added, renamed or removed, or a refresh adds a
   snapshot. It is local; publishing it falls under the same guard.
+
+### 4.3 All dashboards: `data/summary.html`
+
+One page listing every topic's dashboards: each one's title (linked to its
+`standalone.html`), saved date, page version, web copy or "Local only", and
+`summary` text, all from `dashboard.json`. Topics and the dashboards in them
+are most recently saved first, and each topic links to its own summary and
+sources pages. Retired dashboards are in a section at the end. Asked for 2027-01-01.
+
+`build_summary.py` rebuilds it every time it runs, so it needs no step of its
+own. To build it alone, e.g. after removing a topic:
+
+```sh
+python3 -I .claude/skills/opendata-research/build_all_summary.py data
+```
+
+It is local; publishing it falls under the same guard.
 
 A one-off static chart can still be a matplotlib PNG from an analysis script
 (§2 layout). Use the HTML report when the user wants something to explore,

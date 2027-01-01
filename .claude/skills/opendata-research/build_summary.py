@@ -23,6 +23,8 @@ stay off this page (the user found them too much to read, 2026-12-09): they are 
 dashboard.json is listed with a note asking for one, and the script prints which ones those are. A dashboard whose
 dashboard.json has "retired" (when and why, e.g. "2026-12-18: moved into dashboard-revenue") is left out: its folder is
 kept as a record, but it is no longer a dashboard of the topic.
+
+It then rebuilds data/summary.html, the list of every topic's dashboards (build_all_summary.py).
 """
 
 import html
@@ -276,6 +278,7 @@ licence) are in its own Sources card.{sources_note}</p>
         note = "" if b["meta"].get("summary") else "  (no summary in dashboard.json)"
         pub = (b["meta"].get("published") or {}).get("url")
         print(f"  {b['dir']}: {len(b['sections'])} sections, {len(b['sources'])} sources{note}" + (f"  published: {pub}" if pub else ""))
+    load_sibling("build_all_summary").build(topic.parent)  # data/summary.html, every topic's dashboards
 
 
 if __name__ == "__main__":
