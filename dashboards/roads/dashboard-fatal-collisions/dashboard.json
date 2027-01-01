@@ -1,0 +1,107 @@
+{
+  "title": "Fatal Road Collisions in Ireland",
+  "summary": "Road deaths and fatal collisions in Ireland: deaths month by month against earlier years, the long-run yearly trend, who was killed by type of road user, the hours, days and months when fatal collisions happen, how counties compare once their population is allowed for, deaths by age and sex, and a table of every year.",
+  "artifact_url": null,
+  "page_version": 1,
+  "saved_at": "2027-01-01",
+  "attribution": "Sources: Road Safety Authority via CSO tables ROA12, ROA15, ROA16, ROA17, ROA18, ROA19, ROA27 and ROA29, numbers of people killed and of collisions (https://data.cso.ie/table/ROA29); Central Statistics Office population estimates PEA01 and PEA08. Licence: CC BY 4.0. Rates and five-year totals worked out here.",
+  "licence": "Road tables ROA12, ROA15-ROA19, ROA27 and ROA29 (Road Safety Authority, via CSO PxStat): CC BY 4.0, credit the RSA and the CSO. PEA01 and PEA08 (CSO): CC BY 4.0, credit the CSO. Changes: smaller road user types grouped, ages merged, five-year totals and rates per 100,000 people worked out. Shareable with these credits. Checked 2027-01-01 (road tables) and 2026-11-20 (population).",
+  "datasets": {
+    "monthly": {
+      "title": "People killed each month",
+      "description": "323 rows, one per year and month (1 to 12): deaths, people killed.",
+      "local_file": "monthly.csv",
+      "derived_from": "../cso-ROA29/2027-01-01.csv",
+      "built_by": "make_fatal_collisions_data.py"
+    },
+    "yearly": {
+      "title": "People killed and fatal collisions each year",
+      "description": "26 rows, one per year: deaths, people killed, and fatal_collisions, blank where not published.",
+      "local_file": "yearly.csv",
+      "derived_from": [
+        "../cso-ROA12/2027-01-01.csv",
+        "../cso-ROA17/2027-01-01.csv"
+      ],
+      "built_by": "make_fatal_collisions_data.py"
+    },
+    "road_users": {
+      "title": "People killed by type of road user",
+      "description": "130 rows, one per year and road_user: deaths, people killed.",
+      "local_file": "road_users.csv",
+      "derived_from": "../cso-ROA12/2027-01-01.csv",
+      "built_by": "make_fatal_collisions_data.py"
+    },
+    "times": {
+      "title": "Collisions by hour, weekday and month",
+      "description": "215 rows, one per kind of slot (by), slot and year: fatal_collisions and all_collisions (fatal and injury), numbers.",
+      "local_file": "times.csv",
+      "derived_from": [
+        "../cso-ROA19/2027-01-01.csv",
+        "../cso-ROA18/2027-01-01.csv",
+        "../cso-ROA17/2027-01-01.csv"
+      ],
+      "built_by": "make_fatal_collisions_data.py"
+    },
+    "counties": {
+      "title": "Deaths, fatal collisions and population by county",
+      "description": "156 rows, one per county and year: deaths, fatal_collisions (blank where not published) and population, in persons.",
+      "local_file": "counties.csv",
+      "derived_from": [
+        "../cso-ROA15/2027-01-01.csv",
+        "../cso-ROA27/2027-01-01.csv",
+        "../../population/cso-PEA08/2026-10-23.csv"
+      ],
+      "built_by": "make_fatal_collisions_data.py"
+    },
+    "age_sex": {
+      "title": "People killed by age, sex and type of road user",
+      "description": "420 rows, one per year, sex, age and road_user: deaths, people killed, and population, everyone of that age and sex.",
+      "local_file": "age_sex.csv",
+      "derived_from": [
+        "../cso-ROA16/2027-01-01.csv",
+        "../../population/cso-PEA01/2026-10-23.csv"
+      ],
+      "built_by": "make_fatal_collisions_data.py"
+    }
+  },
+  "published": {
+    "url": "https://mkerrin.github.io/opendata-research/dashboards/roads/dashboard-fatal-collisions/standalone.html",
+    "site": "GitHub Pages",
+    "repo": "mkerrin/opendata-research",
+    "branch": "public",
+    "path": "dashboards/roads/dashboard-fatal-collisions/",
+    "published_at": "2027-01-01",
+    "page_version": 1,
+    "topic_title": "Roads",
+    "sections": [
+      {
+        "id": "months",
+        "heading": "Road deaths by month"
+      },
+      {
+        "id": "years",
+        "heading": "Road deaths and fatal collisions each year"
+      },
+      {
+        "id": "road-users",
+        "heading": "Who was killed: type of road user"
+      },
+      {
+        "id": "when",
+        "heading": "Fatal collisions by hour of the day"
+      },
+      {
+        "id": "counties",
+        "heading": "Road deaths by county"
+      },
+      {
+        "id": "age-and-sex",
+        "heading": "People killed by age and sex"
+      },
+      {
+        "id": "table",
+        "heading": "Every year"
+      }
+    ]
+  }
+}

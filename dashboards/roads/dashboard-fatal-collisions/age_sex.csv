@@ -1,0 +1,421 @@
+year,sex,age,road_user,deaths,population
+2020,Female,0–14,All,3,493700
+2020,Female,0–14,Car users,2,493700
+2020,Female,0–14,Cyclists,0,493700
+2020,Female,0–14,Motorcyclists,0,493700
+2020,Female,0–14,Other,0,493700
+2020,Female,0–14,Pedestrians,1,493700
+2020,Female,15–24,All,4,313100
+2020,Female,15–24,Car users,4,313100
+2020,Female,15–24,Cyclists,0,313100
+2020,Female,15–24,Motorcyclists,0,313100
+2020,Female,15–24,Other,0,313100
+2020,Female,15–24,Pedestrians,0,313100
+2020,Female,25–34,All,4,318600
+2020,Female,25–34,Car users,4,318600
+2020,Female,25–34,Cyclists,0,318600
+2020,Female,25–34,Motorcyclists,0,318600
+2020,Female,25–34,Other,0,318600
+2020,Female,25–34,Pedestrians,0,318600
+2020,Female,35–44,All,2,402500
+2020,Female,35–44,Car users,1,402500
+2020,Female,35–44,Cyclists,0,402500
+2020,Female,35–44,Motorcyclists,0,402500
+2020,Female,35–44,Other,0,402500
+2020,Female,35–44,Pedestrians,1,402500
+2020,Female,45–54,All,10,343100
+2020,Female,45–54,Car users,3,343100
+2020,Female,45–54,Cyclists,0,343100
+2020,Female,45–54,Motorcyclists,0,343100
+2020,Female,45–54,Other,0,343100
+2020,Female,45–54,Pedestrians,7,343100
+2020,Female,55–64,All,3,282900
+2020,Female,55–64,Car users,1,282900
+2020,Female,55–64,Cyclists,0,282900
+2020,Female,55–64,Motorcyclists,0,282900
+2020,Female,55–64,Other,0,282900
+2020,Female,55–64,Pedestrians,2,282900
+2020,Female,65+,All,11,384200
+2020,Female,65+,Car users,8,384200
+2020,Female,65+,Cyclists,0,384200
+2020,Female,65+,Motorcyclists,0,384200
+2020,Female,65+,Other,0,384200
+2020,Female,65+,Pedestrians,3,384200
+2020,Male,0–14,All,5,519900
+2020,Male,0–14,Car users,2,519900
+2020,Male,0–14,Cyclists,1,519900
+2020,Male,0–14,Motorcyclists,0,519900
+2020,Male,0–14,Other,0,519900
+2020,Male,0–14,Pedestrians,2,519900
+2020,Male,15–24,All,11,324800
+2020,Male,15–24,Car users,10,324800
+2020,Male,15–24,Cyclists,0,324800
+2020,Male,15–24,Motorcyclists,1,324800
+2020,Male,15–24,Other,0,324800
+2020,Male,15–24,Pedestrians,0,324800
+2020,Male,25–34,All,24,309300
+2020,Male,25–34,Car users,8,309300
+2020,Male,25–34,Cyclists,1,309300
+2020,Male,25–34,Motorcyclists,6,309300
+2020,Male,25–34,Other,3,309300
+2020,Male,25–34,Pedestrians,6,309300
+2020,Male,35–44,All,19,381600
+2020,Male,35–44,Car users,5,381600
+2020,Male,35–44,Cyclists,1,381600
+2020,Male,35–44,Motorcyclists,6,381600
+2020,Male,35–44,Other,3,381600
+2020,Male,35–44,Pedestrians,4,381600
+2020,Male,45–54,All,17,339500
+2020,Male,45–54,Car users,7,339500
+2020,Male,45–54,Cyclists,2,339500
+2020,Male,45–54,Motorcyclists,3,339500
+2020,Male,45–54,Other,4,339500
+2020,Male,45–54,Pedestrians,1,339500
+2020,Male,55–64,All,13,274700
+2020,Male,55–64,Car users,2,274700
+2020,Male,55–64,Cyclists,4,274700
+2020,Male,55–64,Motorcyclists,1,274700
+2020,Male,55–64,Other,6,274700
+2020,Male,55–64,Pedestrians,1,274700
+2020,Male,65+,All,21,341900
+2020,Male,65+,Car users,11,341900
+2020,Male,65+,Cyclists,1,341900
+2020,Male,65+,Motorcyclists,0,341900
+2020,Male,65+,Other,3,341900
+2020,Male,65+,Pedestrians,5,341900
+2021,Female,0–14,All,3,491900
+2021,Female,0–14,Car users,1,491900
+2021,Female,0–14,Cyclists,1,491900
+2021,Female,0–14,Motorcyclists,0,491900
+2021,Female,0–14,Other,0,491900
+2021,Female,0–14,Pedestrians,1,491900
+2021,Female,15–24,All,6,314400
+2021,Female,15–24,Car users,6,314400
+2021,Female,15–24,Cyclists,0,314400
+2021,Female,15–24,Motorcyclists,0,314400
+2021,Female,15–24,Other,0,314400
+2021,Female,15–24,Pedestrians,0,314400
+2021,Female,25–34,All,5,316700
+2021,Female,25–34,Car users,2,316700
+2021,Female,25–34,Cyclists,0,316700
+2021,Female,25–34,Motorcyclists,0,316700
+2021,Female,25–34,Other,1,316700
+2021,Female,25–34,Pedestrians,2,316700
+2021,Female,35–44,All,5,404800
+2021,Female,35–44,Car users,4,404800
+2021,Female,35–44,Cyclists,0,404800
+2021,Female,35–44,Motorcyclists,0,404800
+2021,Female,35–44,Other,0,404800
+2021,Female,35–44,Pedestrians,1,404800
+2021,Female,45–54,All,4,349800
+2021,Female,45–54,Car users,3,349800
+2021,Female,45–54,Cyclists,0,349800
+2021,Female,45–54,Motorcyclists,0,349800
+2021,Female,45–54,Other,0,349800
+2021,Female,45–54,Pedestrians,1,349800
+2021,Female,55–64,All,5,288000
+2021,Female,55–64,Car users,4,288000
+2021,Female,55–64,Cyclists,0,288000
+2021,Female,55–64,Motorcyclists,0,288000
+2021,Female,55–64,Other,0,288000
+2021,Female,55–64,Pedestrians,1,288000
+2021,Female,65+,All,9,395000
+2021,Female,65+,Car users,8,395000
+2021,Female,65+,Cyclists,0,395000
+2021,Female,65+,Motorcyclists,0,395000
+2021,Female,65+,Other,0,395000
+2021,Female,65+,Pedestrians,1,395000
+2021,Male,0–14,All,2,515700
+2021,Male,0–14,Car users,1,515700
+2021,Male,0–14,Cyclists,0,515700
+2021,Male,0–14,Motorcyclists,0,515700
+2021,Male,0–14,Other,0,515700
+2021,Male,0–14,Pedestrians,1,515700
+2021,Male,15–24,All,19,325900
+2021,Male,15–24,Car users,11,325900
+2021,Male,15–24,Cyclists,0,325900
+2021,Male,15–24,Motorcyclists,7,325900
+2021,Male,15–24,Other,0,325900
+2021,Male,15–24,Pedestrians,1,325900
+2021,Male,25–34,All,17,308500
+2021,Male,25–34,Car users,13,308500
+2021,Male,25–34,Cyclists,0,308500
+2021,Male,25–34,Motorcyclists,2,308500
+2021,Male,25–34,Other,1,308500
+2021,Male,25–34,Pedestrians,1,308500
+2021,Male,35–44,All,19,381800
+2021,Male,35–44,Car users,12,381800
+2021,Male,35–44,Cyclists,0,381800
+2021,Male,35–44,Motorcyclists,5,381800
+2021,Male,35–44,Other,1,381800
+2021,Male,35–44,Pedestrians,1,381800
+2021,Male,45–54,All,19,347900
+2021,Male,45–54,Car users,5,347900
+2021,Male,45–54,Cyclists,4,347900
+2021,Male,45–54,Motorcyclists,7,347900
+2021,Male,45–54,Other,1,347900
+2021,Male,45–54,Pedestrians,2,347900
+2021,Male,55–64,All,3,281700
+2021,Male,55–64,Car users,0,281700
+2021,Male,55–64,Cyclists,0,281700
+2021,Male,55–64,Motorcyclists,0,281700
+2021,Male,55–64,Other,1,281700
+2021,Male,55–64,Pedestrians,2,281700
+2021,Male,65+,All,20,352500
+2021,Male,65+,Car users,12,352500
+2021,Male,65+,Cyclists,2,352500
+2021,Male,65+,Motorcyclists,1,352500
+2021,Male,65+,Other,0,352500
+2021,Male,65+,Pedestrians,5,352500
+2022,Female,0–14,All,1,495300
+2022,Female,0–14,Car users,1,495300
+2022,Female,0–14,Cyclists,0,495300
+2022,Female,0–14,Motorcyclists,0,495300
+2022,Female,0–14,Other,0,495300
+2022,Female,0–14,Pedestrians,0,495300
+2022,Female,15–24,All,4,319100
+2022,Female,15–24,Car users,4,319100
+2022,Female,15–24,Cyclists,0,319100
+2022,Female,15–24,Motorcyclists,0,319100
+2022,Female,15–24,Other,0,319100
+2022,Female,15–24,Pedestrians,0,319100
+2022,Female,25–34,All,3,323100
+2022,Female,25–34,Car users,3,323100
+2022,Female,25–34,Cyclists,0,323100
+2022,Female,25–34,Motorcyclists,0,323100
+2022,Female,25–34,Other,0,323100
+2022,Female,25–34,Pedestrians,0,323100
+2022,Female,35–44,All,3,414200
+2022,Female,35–44,Car users,2,414200
+2022,Female,35–44,Cyclists,0,414200
+2022,Female,35–44,Motorcyclists,0,414200
+2022,Female,35–44,Other,0,414200
+2022,Female,35–44,Pedestrians,1,414200
+2022,Female,45–54,All,4,360900
+2022,Female,45–54,Car users,1,360900
+2022,Female,45–54,Cyclists,0,360900
+2022,Female,45–54,Motorcyclists,0,360900
+2022,Female,45–54,Other,0,360900
+2022,Female,45–54,Pedestrians,3,360900
+2022,Female,55–64,All,4,296300
+2022,Female,55–64,Car users,2,296300
+2022,Female,55–64,Cyclists,0,296300
+2022,Female,55–64,Motorcyclists,0,296300
+2022,Female,55–64,Other,0,296300
+2022,Female,55–64,Pedestrians,2,296300
+2022,Female,65+,All,16,413100
+2022,Female,65+,Car users,6,413100
+2022,Female,65+,Cyclists,1,413100
+2022,Female,65+,Motorcyclists,0,413100
+2022,Female,65+,Other,0,413100
+2022,Female,65+,Pedestrians,9,413100
+2022,Male,0–14,All,3,519000
+2022,Male,0–14,Car users,1,519000
+2022,Male,0–14,Cyclists,0,519000
+2022,Male,0–14,Motorcyclists,0,519000
+2022,Male,0–14,Other,1,519000
+2022,Male,0–14,Pedestrians,1,519000
+2022,Male,15–24,All,19,330600
+2022,Male,15–24,Car users,11,330600
+2022,Male,15–24,Cyclists,0,330600
+2022,Male,15–24,Motorcyclists,2,330600
+2022,Male,15–24,Other,1,330600
+2022,Male,15–24,Pedestrians,5,330600
+2022,Male,25–34,All,18,310500
+2022,Male,25–34,Car users,10,310500
+2022,Male,25–34,Cyclists,0,310500
+2022,Male,25–34,Motorcyclists,6,310500
+2022,Male,25–34,Other,2,310500
+2022,Male,25–34,Pedestrians,0,310500
+2022,Male,35–44,All,14,386400
+2022,Male,35–44,Car users,6,386400
+2022,Male,35–44,Cyclists,0,386400
+2022,Male,35–44,Motorcyclists,4,386400
+2022,Male,35–44,Other,0,386400
+2022,Male,35–44,Pedestrians,4,386400
+2022,Male,45–54,All,15,357900
+2022,Male,45–54,Car users,5,357900
+2022,Male,45–54,Cyclists,4,357900
+2022,Male,45–54,Motorcyclists,3,357900
+2022,Male,45–54,Other,1,357900
+2022,Male,45–54,Pedestrians,2,357900
+2022,Male,55–64,All,12,289200
+2022,Male,55–64,Car users,2,289200
+2022,Male,55–64,Cyclists,0,289200
+2022,Male,55–64,Motorcyclists,7,289200
+2022,Male,55–64,Other,1,289200
+2022,Male,55–64,Pedestrians,2,289200
+2022,Male,65+,All,37,368200
+2022,Male,65+,Car users,17,368200
+2022,Male,65+,Cyclists,2,368200
+2022,Male,65+,Motorcyclists,1,368200
+2022,Male,65+,Other,4,368200
+2022,Male,65+,Pedestrians,13,368200
+2023,Female,0–14,All,3,495100
+2023,Female,0–14,Car users,1,495100
+2023,Female,0–14,Cyclists,0,495100
+2023,Female,0–14,Motorcyclists,0,495100
+2023,Female,0–14,Other,0,495100
+2023,Female,0–14,Pedestrians,2,495100
+2023,Female,15–24,All,10,327200
+2023,Female,15–24,Car users,7,327200
+2023,Female,15–24,Cyclists,1,327200
+2023,Female,15–24,Motorcyclists,0,327200
+2023,Female,15–24,Other,1,327200
+2023,Female,15–24,Pedestrians,1,327200
+2023,Female,25–34,All,2,327400
+2023,Female,25–34,Car users,2,327400
+2023,Female,25–34,Cyclists,0,327400
+2023,Female,25–34,Motorcyclists,0,327400
+2023,Female,25–34,Other,0,327400
+2023,Female,25–34,Pedestrians,0,327400
+2023,Female,35–44,All,1,422200
+2023,Female,35–44,Car users,0,422200
+2023,Female,35–44,Cyclists,1,422200
+2023,Female,35–44,Motorcyclists,0,422200
+2023,Female,35–44,Other,0,422200
+2023,Female,35–44,Pedestrians,0,422200
+2023,Female,45–54,All,2,372000
+2023,Female,45–54,Car users,2,372000
+2023,Female,45–54,Cyclists,0,372000
+2023,Female,45–54,Motorcyclists,0,372000
+2023,Female,45–54,Other,0,372000
+2023,Female,45–54,Pedestrians,0,372000
+2023,Female,55–64,All,2,305200
+2023,Female,55–64,Car users,1,305200
+2023,Female,55–64,Cyclists,0,305200
+2023,Female,55–64,Motorcyclists,0,305200
+2023,Female,55–64,Other,0,305200
+2023,Female,55–64,Pedestrians,1,305200
+2023,Female,65+,All,19,426400
+2023,Female,65+,Car users,9,426400
+2023,Female,65+,Cyclists,1,426400
+2023,Female,65+,Motorcyclists,0,426400
+2023,Female,65+,Other,0,426400
+2023,Female,65+,Pedestrians,9,426400
+2023,Male,0–14,All,7,516500
+2023,Male,0–14,Car users,3,516500
+2023,Male,0–14,Cyclists,1,516500
+2023,Male,0–14,Motorcyclists,0,516500
+2023,Male,0–14,Other,1,516500
+2023,Male,0–14,Pedestrians,2,516500
+2023,Male,15–24,All,36,340000
+2023,Male,15–24,Car users,21,340000
+2023,Male,15–24,Cyclists,1,340000
+2023,Male,15–24,Motorcyclists,6,340000
+2023,Male,15–24,Other,1,340000
+2023,Male,15–24,Pedestrians,7,340000
+2023,Male,25–34,All,23,318100
+2023,Male,25–34,Car users,13,318100
+2023,Male,25–34,Cyclists,0,318100
+2023,Male,25–34,Motorcyclists,5,318100
+2023,Male,25–34,Other,2,318100
+2023,Male,25–34,Pedestrians,3,318100
+2023,Male,35–44,All,24,390000
+2023,Male,35–44,Car users,9,390000
+2023,Male,35–44,Cyclists,0,390000
+2023,Male,35–44,Motorcyclists,6,390000
+2023,Male,35–44,Other,6,390000
+2023,Male,35–44,Pedestrians,3,390000
+2023,Male,45–54,All,21,365100
+2023,Male,45–54,Car users,6,365100
+2023,Male,45–54,Cyclists,1,365100
+2023,Male,45–54,Motorcyclists,4,365100
+2023,Male,45–54,Other,4,365100
+2023,Male,45–54,Pedestrians,6,365100
+2023,Male,55–64,All,8,296400
+2023,Male,55–64,Car users,3,296400
+2023,Male,55–64,Cyclists,0,296400
+2023,Male,55–64,Motorcyclists,3,296400
+2023,Male,55–64,Other,1,296400
+2023,Male,55–64,Pedestrians,1,296400
+2023,Male,65+,All,21,379900
+2023,Male,65+,Car users,8,379900
+2023,Male,65+,Cyclists,3,379900
+2023,Male,65+,Motorcyclists,1,379900
+2023,Male,65+,Other,1,379900
+2023,Male,65+,Pedestrians,8,379900
+2024,Female,0–14,All,4,494400
+2024,Female,0–14,Car users,4,494400
+2024,Female,0–14,Cyclists,0,494400
+2024,Female,0–14,Motorcyclists,0,494400
+2024,Female,0–14,Other,0,494400
+2024,Female,0–14,Pedestrians,0,494400
+2024,Female,15–24,All,7,330000
+2024,Female,15–24,Car users,5,330000
+2024,Female,15–24,Cyclists,1,330000
+2024,Female,15–24,Motorcyclists,0,330000
+2024,Female,15–24,Other,0,330000
+2024,Female,15–24,Pedestrians,1,330000
+2024,Female,25–34,All,5,334200
+2024,Female,25–34,Car users,4,334200
+2024,Female,25–34,Cyclists,0,334200
+2024,Female,25–34,Motorcyclists,0,334200
+2024,Female,25–34,Other,1,334200
+2024,Female,25–34,Pedestrians,0,334200
+2024,Female,35–44,All,3,426400
+2024,Female,35–44,Car users,2,426400
+2024,Female,35–44,Cyclists,0,426400
+2024,Female,35–44,Motorcyclists,0,426400
+2024,Female,35–44,Other,0,426400
+2024,Female,35–44,Pedestrians,1,426400
+2024,Female,45–54,All,5,384600
+2024,Female,45–54,Car users,4,384600
+2024,Female,45–54,Cyclists,0,384600
+2024,Female,45–54,Motorcyclists,0,384600
+2024,Female,45–54,Other,1,384600
+2024,Female,45–54,Pedestrians,0,384600
+2024,Female,55–64,All,4,313600
+2024,Female,55–64,Car users,3,313600
+2024,Female,55–64,Cyclists,0,313600
+2024,Female,55–64,Motorcyclists,0,313600
+2024,Female,55–64,Other,0,313600
+2024,Female,55–64,Pedestrians,1,313600
+2024,Female,65+,All,16,440100
+2024,Female,65+,Car users,11,440100
+2024,Female,65+,Cyclists,0,440100
+2024,Female,65+,Motorcyclists,0,440100
+2024,Female,65+,Other,0,440100
+2024,Female,65+,Pedestrians,5,440100
+2024,Male,0–14,All,4,516000
+2024,Male,0–14,Car users,2,516000
+2024,Male,0–14,Cyclists,0,516000
+2024,Male,0–14,Motorcyclists,0,516000
+2024,Male,0–14,Other,1,516000
+2024,Male,0–14,Pedestrians,1,516000
+2024,Male,15–24,All,35,351200
+2024,Male,15–24,Car users,25,351200
+2024,Male,15–24,Cyclists,2,351200
+2024,Male,15–24,Motorcyclists,2,351200
+2024,Male,15–24,Other,4,351200
+2024,Male,15–24,Pedestrians,2,351200
+2024,Male,25–34,All,21,327300
+2024,Male,25–34,Car users,9,327300
+2024,Male,25–34,Cyclists,0,327300
+2024,Male,25–34,Motorcyclists,7,327300
+2024,Male,25–34,Other,2,327300
+2024,Male,25–34,Pedestrians,3,327300
+2024,Male,35–44,All,22,391500
+2024,Male,35–44,Car users,11,391500
+2024,Male,35–44,Cyclists,2,391500
+2024,Male,35–44,Motorcyclists,3,391500
+2024,Male,35–44,Other,1,391500
+2024,Male,35–44,Pedestrians,5,391500
+2024,Male,45–54,All,12,374100
+2024,Male,45–54,Car users,4,374100
+2024,Male,45–54,Cyclists,1,374100
+2024,Male,45–54,Motorcyclists,1,374100
+2024,Male,45–54,Other,1,374100
+2024,Male,45–54,Pedestrians,5,374100
+2024,Male,55–64,All,11,304000
+2024,Male,55–64,Car users,1,304000
+2024,Male,55–64,Cyclists,3,304000
+2024,Male,55–64,Motorcyclists,4,304000
+2024,Male,55–64,Other,1,304000
+2024,Male,55–64,Pedestrians,2,304000
+2024,Male,65+,All,21,393100
+2024,Male,65+,Car users,10,393100
+2024,Male,65+,Cyclists,3,393100
+2024,Male,65+,Motorcyclists,0,393100
+2024,Male,65+,Other,2,393100
+2024,Male,65+,Pedestrians,6,393100
