@@ -62,6 +62,8 @@ export type Dashboard = {
   publishedAt?: string
   /** `published.page_version`: page version of the web copy, to spot a newer local page. */
   publishedVersion?: number
+  /** `published.commit`: the public-branch commit that published it; its time clears the ● mark. */
+  publishedCommit?: string
   /** When and why it was retired (dashboard.json `retired`, save-dashboard skill): kept as a record, replaced by another. */
   retired?: string
   /** Dataset ids the page loads (dashboard.json `datasets` keys). */

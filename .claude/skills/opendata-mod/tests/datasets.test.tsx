@@ -415,3 +415,80 @@ test('publishedBoards reads each publish in a command, skipping dry runs', async
     .toEqual([{ topic: 'energy', folder: 'dashboard-oil' }])
   expect(publishedBoards('python3 -I publish_dashboard.py --site')).toEqual([])
 })
+
+// Publishes no command here names (a loop's `dashboard-$x`, a script, another session) are found by the time of
+// the commit dashboard.json records.
+const COMMIT = 'e8e55eb749d11b5b42e652612349cf656096dee9'
+const LOOP = 'for x in monthly; do python3 -I .claude/skills/publish-dashboard/publish_dashboard.py data/housing-supply/dashboard-$x; done'
+const committed = (over: Record<string, unknown> = {}) => {
+  const json = JSON.parse(PUBLISHED_JSON)
+  return JSON.stringify({ ...json, ...over, published: { ...json.published, commit: COMMIT } })
+}
+
+const gitRun = async (
+  $: Parameters<TestBody>[0],
+  on: Parameters<TestBody>[1],
+  { files, json = committed(), at = START_ + 120_000, exitCode = 0, calls = [{ command: LOOP }] }:
+    { files: Entry[]; json?: string; at?: number; exitCode?: number; calls?: { command: string }[] },
+) => {
+  const git: (readonly string[])[] = []
+  engine(on, SOURCE, json, { startedAt: START_, files, now: START_ + 300_000 })
+  on('process.run', (_, e) => {
+    git.push(e.argv)
+    return { value: { exitCode, stdout: exitCode === 0 ? `${COMMIT} ${at / 1000}\n` : '', stderr: '' } as never }
+  })
+  for (const { command } of calls) {
+    // @ts-ignore TS2589: the tool-call union is too deep for tsc here; runs fine
+    await $.tool.call({ tool: 'Bash', command })
+  }
+  const ui = await $.ui.mount(PANE)
+  await ui.press({ key: 'tab-dashboards' })
+  return { ui, git }
+}
+
+const REBUILT = [file('standalone.html', START_ + 60_000)]
+const MARKED = { type: 'Text', text: /^● Housing supply, monthly$/ } as const
+const UNMARKED = { type: 'Text', text: /^Housing supply, monthly$/ } as const
+
+test('a git that fails keeps the mark', async ($, on) => {
+  const { ui, git } = await gitRun($, on, { files: REBUILT, exitCode: 128 })
+  expect(git.length > 0).toBeTruthy()
+  expect(await ui.find(MARKED)).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a publish run in a loop removes the mark', async ($, on) => {
+  const { ui } = await gitRun($, on, { files: REBUILT })
+  expect(await ui.find(UNMARKED)).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a publish from another session removes the mark, also of a folder used here', async ($, on) => {
+  const { ui } = await gitRun($, on, { files: REBUILT, calls: [{ command: `ls ${BOARD}/` }] })
+  expect(await ui.find(UNMARKED)).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a folder used again after its publish is marked again', async ($, on) => {
+  const { ui } = await gitRun($, on, { files: REBUILT, calls: [{ command: LOOP }, { command: `ls ${BOARD}/` }] })
+  expect(await ui.find(MARKED)).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a file changed after the publish commit keeps the mark', async ($, on) => {
+  const { ui } = await gitRun($, on, { files: [file('index.html', START_ + 180_000)] })
+  expect(await ui.find(MARKED)).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a local page newer than the web copy keeps the mark', async ($, on) => {
+  const { ui } = await gitRun($, on, { files: REBUILT, json: committed({ page_version: 11 }) })
+  expect(await ui.find(MARKED)).toBeTruthy()
+  await ui.unmount()
+})
+
+test('a publish before the session started clears nothing', async ($, on) => {
+  const { ui } = await gitRun($, on, { files: [], at: START_ - 60_000, calls: [{ command: `ls ${BOARD}/` }] })
+  expect(await ui.find(MARKED)).toBeTruthy()
+  await ui.unmount()
+})

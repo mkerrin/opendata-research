@@ -378,6 +378,7 @@ export const summariseDashboard = (
       publishedUrl: str(asRecord(d.published).url),
       publishedAt: str(asRecord(d.published).published_at),
       publishedVersion: num(asRecord(d.published).page_version),
+      publishedCommit: str(asRecord(d.published).commit),
       retired: str(d.retired),
       datasets: Object.keys(sets),
       sources: [...sources].sort(),
@@ -428,6 +429,64 @@ export const changedSince = (entries: readonly Entry[], since: number): Entry[] 
     .filter(entry => entry.kind === 'file' && entry.mtimeMs >= since)
     .sort((a, b) => b.mtimeMs - a.mtimeMs)
 
+/** The web copy is the local page version. */
+const isPublishedCurrent = (b: Dashboard) => b.publishedVersion !== undefined && b.publishedVersion === b.pageVersion
+
+/** Commit times already read from git (ms since the epoch): a commit's time never changes. */
+const commitTimes = new Map<string, number>()
+
+/**
+ * When each up-to-date published dashboard was published: the time of the commit its dashboard.json
+ * records, read from git, so it holds however it was published (a loop, a script, another session).
+ * Folders with no commit, or one git here doesn't know, are left out.
+ */
+const publishTimes = async ($: EngineInterface, dir: string, boards: readonly Dashboard[]) => {
+  const commits = new Map(
+    boards
+      .filter(isPublishedCurrent)
+      .flatMap(b => (b.publishedCommit !== undefined && /^[0-9a-f]{7,64}$/.test(b.publishedCommit) ? [[b.folder, b.publishedCommit] as const] : [])),
+  )
+  const unknown = [...new Set(commits.values())].filter(c => !commitTimes.has(c))
+
+  if (unknown.length > 0) {
+    try {
+      const { exitCode, stdout } = await $.process.run(
+        ['git', '-C', dir, 'log', '--no-walk', '--ignore-missing', '--format=%H %ct', ...unknown],
+        { timeoutMs: 5000 },
+      )
+
+      for (const line of exitCode === 0 ? stdout.split('\n') : []) {
+        const [hash, seconds] = line.trim().split(' ')
+        const commit = unknown.find(c => hash?.startsWith(c))
+        if (commit !== undefined && Number(seconds) > 0) commitTimes.set(commit, Number(seconds) * 1000)
+      }
+    } catch {
+      // no git, or not a checkout: only the publish commands this session runs clear marks
+    }
+  }
+
+  return new Map([...commits].flatMap(([folder, c]) => {
+    const at = commitTimes.get(c)
+    return at === undefined ? [] : [[folder, at] as const]
+  }))
+}
+
+/** Clears dashboards' ● marks as of `at`: out of the used list, and only later file changes count. */
+const clearMarks = async ($: EngineInterface, name: string, at: Record<string, number>) => {
+  const folders = Object.keys(at)
+
+  if (folders.length === 0) {
+    return
+  }
+
+  await update($, cleared, map => ({ ...map, [name]: { ...(map[name] ?? {}), ...at } }))
+  await update($, used, map => {
+    const had = map[name] ?? []
+    const kept = had.filter(f => !folders.includes(f))
+    return kept.length === had.length ? map : { ...map, [name]: kept }
+  })
+}
+
 const loadDashboards = async (
   $: EngineInterface,
   name: string,
@@ -445,7 +504,7 @@ const loadDashboards = async (
 
   const started = await sessionStart($)
   const clearedHere = (await read($, cleared))[name] ?? {}
-  const list = await Promise.all(
+  const loaded = await Promise.all(
     folders.map(async folder => {
       const at = `${dir}/${folder}`
       const [json, html, hasStandalone, entries] = await Promise.all([
@@ -454,16 +513,30 @@ const loadDashboards = async (
         $.fs.exists(`${at}/standalone.html`).catch(() => false),
         started === null ? Promise.resolve([]) : $.fs.list(at).catch(() => []),
       ])
-      const board = summariseDashboard(folder, at, json, html, hasStandalone)
-      // A publish this session clears the mark: only files written after it count.
-      const since = started === null ? null : Math.max(started, clearedHere[folder] ?? 0)
-      const changed = since === null ? [] : changedSince(entries, since)
-
-      return changed.length === 0
-        ? board
-        : { ...board, changedFiles: changed.map(f => f.name), changedAt: changed[0]?.mtimeMs }
+      return { board: summariseDashboard(folder, at, json, html, hasStandalone), entries }
     }),
   )
+
+  if (started === null) {
+    return { topic: name, list: loaded.map(r => r.board) }
+  }
+
+  // A publish since the session started clears the mark, once: only files written after it count, and a
+  // later tool call can mark the folder used again.
+  const times = await publishTimes($, dir, loaded.map(r => r.board))
+  const fresh = Object.fromEntries(
+    [...times].filter(([folder, at]) => at > Math.max(started, clearedHere[folder] ?? 0)),
+  )
+  await clearMarks($, name, fresh)
+
+  const list = loaded.map(({ board, entries }) => {
+    const since = Math.max(started, clearedHere[board.folder] ?? 0, fresh[board.folder] ?? 0)
+    const changed = changedSince(entries, since)
+
+    return changed.length === 0
+      ? board
+      : { ...board, changedFiles: changed.map(f => f.name), changedAt: changed[0]?.mtimeMs }
+  })
 
   return { topic: name, list }
 }
@@ -484,7 +557,7 @@ const openInBrowser = async ($: EngineInterface, path: string) => {
 
 /**
  * After a publish command: each dashboard whose dashboard.json now records the local page version as
- * published loses its ● mark. Its folder leaves the session's used list, and only files modified after
+ * published loses its ● mark, even when the publish made no new commit. Its folder leaves the used list, and only files modified after
  * the publish started mark it changed again (the script keeps dashboard.json's modification time).
  */
 const clearPublished = async ($: EngineInterface, name: string, folders: string[], at: number) => {
@@ -500,24 +573,12 @@ const clearPublished = async ($: EngineInterface, name: string, folders: string[
     const json = await readIf($, `${dir}/${folder}/dashboard.json`).catch(() => null)
     const board = summariseDashboard(folder, `${dir}/${folder}`, json, null, false)
 
-    if (board.publishedVersion !== undefined && board.publishedVersion === board.pageVersion) {
+    if (isPublishedCurrent(board)) {
       done.push(folder)
     }
   }
 
-  if (done.length === 0) {
-    return
-  }
-
-  await update($, cleared, map => ({
-    ...map,
-    [name]: { ...(map[name] ?? {}), ...Object.fromEntries(done.map(f => [f, at])) },
-  }))
-  await update($, used, map => {
-    const had = map[name] ?? []
-    const kept = had.filter(f => !done.includes(f))
-    return kept.length === had.length ? map : { ...map, [name]: kept }
-  })
+  await clearMarks($, name, Object.fromEntries(done.map(f => [f, at])))
 }
 
 const refresh = async ($: EngineInterface, name: string) => {
