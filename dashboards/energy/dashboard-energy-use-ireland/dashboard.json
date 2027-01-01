@@ -2,8 +2,8 @@
   "title": "Ireland's energy balance",
   "summary": "All the energy Ireland's users take in, from 1990, as one drill-down: all sectors, one sector or a sub-sector over time by fuel, the sectors in a chosen year, its sub-sectors (industries, transport modes, and commercial and public services activities), and the fuels it uses, then data centres (information and communication) beside the largest industries since 2009. Clicking a year, sector, sub-sector or fuel filters the charts below it, choosing a fuel follows only that fuel through every chart, and any set of sub-sectors from one or more sectors can be ticked and shown on their own and added together; the sector, sub-sector and fuel charts can show the years before or around the chosen year as a trend (one setting for all three), and both can show TWh or each column's percentage of the total.",
   "artifact_url": null,
-  "page_version": 13,
-  "saved_at": "2026-12-31",
+  "page_version": 16,
+  "saved_at": "2027-01-01",
   "attribution": "Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01), total final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; fuels grouped and units converted here.",
   "datasets": {
     "energy_use": {
@@ -26,8 +26,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy/dashboard-energy-use-ireland/",
-    "published_at": "2026-12-31",
-    "page_version": 13,
+    "published_at": "2027-01-01",
+    "page_version": 16,
     "topic_title": "Energy",
     "sections": [
       {
