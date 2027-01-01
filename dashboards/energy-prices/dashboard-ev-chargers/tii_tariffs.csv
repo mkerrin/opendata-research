@@ -116,8 +116,8 @@ f786e8b43edd170b741d029dcbc1fdaf,IE-EPO,0.7300,0.8300,0.30,included,ePower Funde
 47038cdaaf6a677b9333989f040dc001,IE-ESB,0.7194,0.7194,,added,OTP tariff for chargers with an output of less than 22kW,706,386
 57e5902af9cf4bd4375bc2cadae1e8d3,IE-ESB,0.8502,0.8502,,added,OTP tariff for chargers between 20 and 50kW,279,122
 c3375a8197e0abe31600fb9ca9b26277,IE-ESB,0.8502,0.8502,,added,OTP tariff for chargers greater than 50kW,353,62
-4d820e26abc3d2944c4e0027d889eb68,IE-EZO,0.5800,0.5800,1.32,included,,598,206
-a3f11e7260680fcbe50b07fc9e3dc003,IE-EZO,0.6800,0.6800,1.32,included,,437,200
+4d820e26abc3d2944c4e0027d889eb68,IE-EZO,0.5800,0.5800,1.32,included,,594,204
+a3f11e7260680fcbe50b07fc9e3dc003,IE-EZO,0.6800,0.6800,1.32,included,,423,193
 IEICPC1752683089496,IE-ICP,0.8501,0.8501,,added,Public price 0.7799 € / kWh net v2025-07-16,42,11
 2c077b054c0c88bc1f185802924404d3,IE-IOY,0.7400,0.7400,,included,,12,1
 508f312ef5eb8b68b0fa5a434cc05ff3,IE-IOY,0.7400,0.7400,,included,,12,1

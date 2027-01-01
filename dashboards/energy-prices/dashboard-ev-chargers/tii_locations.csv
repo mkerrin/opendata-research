@@ -470,8 +470,8 @@ EZO,IE-EZO,IE,Bellbridge House Hotel,Miltown Malbay Bellbridge House Hot,Dough,5
 EZO,IE-EZO,IE,Homeland Ballinrobe,Claremorris Road Homeland,Ballinrobe,53.626691,-9.218559,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Mayo,0,2
 EZO,IE-EZO,IE,Ballyconnell,Bridge Street Car Park,Ballyconnell,54.115638,-7.582402,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Cavan,0,2
 EZO,IE-EZO,IE,"Borris, Co. Carlow",Main Street 1,Borris,52.600686,-6.925746,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Carlow,0,2
-EZO,IE-EZO,IE,"Hotel Kilkenny, Kilkenny",Callan Road 0,Sugarloafhill,52.642762,-7.261811,5,5,2,,5,4d820e26abc3d2944c4e0027d889eb68;a3f11e7260680fcbe50b07fc9e3dc003,Kilkenny,0,5
-EZO,IE-EZO,IE,Amazon Developments,Stephen Street Amazon Developments,Dunlavin,53.055398,-6.699465,4,4,2,,4,4d820e26abc3d2944c4e0027d889eb68;a3f11e7260680fcbe50b07fc9e3dc003,Wicklow,0,4
+EZO,IE-EZO,IE,"Hotel Kilkenny, Kilkenny",Callan Road 0,Sugarloafhill,52.642762,-7.261811,3,3,0,,3,4d820e26abc3d2944c4e0027d889eb68,Kilkenny,0,3
+EZO,IE-EZO,IE,Amazon Developments,Stephen Street Amazon Developments,Dunlavin,53.055398,-6.699465,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Wicklow,0,2
 EZO,IE-EZO,IE,"Charlestown Co, Mayo",The Fairgreens 19,Lowpark,53.962288,-8.798202,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Mayo,0,2
 EZO,IE-EZO,IE,Radisson Blu Letterkenny,Paddy Harte Road Radisson Blu Hotel,Letterkenny,54.947193,-7.734257,4,4,0,,4,4d820e26abc3d2944c4e0027d889eb68,Donegal,0,4
 EZO,IE-EZO,IE,Jinny's Bakery and Tearooms,R207 1,Drumduff North,54.036621,-8.048603,3,3,2,,3,4d820e26abc3d2944c4e0027d889eb68;a3f11e7260680fcbe50b07fc9e3dc003,Leitrim,0,3
@@ -490,7 +490,7 @@ EZO,IE-EZO,IE,Ashford Castle Castle Carpark,"Leaf Island, Cong 1",Cong,53.535330
 EZO,IE-EZO,IE,Ballinagh,1 1,Ballinagh,53.930032,-7.410234,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Cavan,0,2
 EZO,IE-EZO,IE,Talbot Hotel Cork,Oriel Court Talbot Hotel,Ballincollig,51.887806,-8.600711,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Cork,0,2
 EZO,IE-EZO,IE,Lidl Wilton,Bishopstown Road IE0197,Wilton,51.881434,-8.512447,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Cork,0,2
-EZO,IE-EZO,IE,Granard Co. Longford,Barrack Lane 1,Granard,53.779066,-7.495475,4,4,2,,4,4d820e26abc3d2944c4e0027d889eb68;a3f11e7260680fcbe50b07fc9e3dc003,Longford,0,4
+EZO,IE-EZO,IE,Granard Co. Longford,Barrack Lane 1,Granard,53.779066,-7.495475,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Longford,0,2
 EZO,IE-EZO,IE,"River Lee Hotel, Cork",Western Road River Lee Hotel,The Lough,51.895859,-8.485229,4,4,2,,4,4d820e26abc3d2944c4e0027d889eb68;a3f11e7260680fcbe50b07fc9e3dc003,Cork,0,4
 EZO,IE-EZO,IE,Meath County Council,Dublin Road Buvinda House,Navan,53.642617,-6.666100,6,6,0,,6,4d820e26abc3d2944c4e0027d889eb68,Meath,0,6
 EZO,IE-EZO,IE,St Helen's Hotel,Stillorgan Road St Helen's Hotel,Dublin,53.305073,-6.205645,6,6,0,,6,4d820e26abc3d2944c4e0027d889eb68,Dublin,0,6
@@ -506,7 +506,6 @@ EZO,IE-EZO,IE,Westpark Fitness,Greenhills Rd Westpark Fitness Tal,Tallaght,53.29
 EZO,IE-EZO,IE,"Lyrath Estate Hotel, Kilkenny",Lyrath Lyrath House,Kilkenny,52.647448,-7.195483,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Kilkenny,0,2
 EZO,IE-EZO,IE,Faughs GAA Club,Orwell Park View Faughs GAA,Templeogue,53.296187,-6.325342,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Dublin,0,2
 EZO,IE-EZO,IE,UCC Enterprise,North Mall Butler Building,University College Cork,51.899542,-8.488083,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Cork,0,2
-EZO,IE-EZO,IE,Four Seasons Carlingford,Liberties Of Carlingford Four Seasons Hotel,Carlingford,54.039815,-6.182137,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Louth,0,2
 EZO,IE-EZO,IE,"Maldron Hotel Newlands Cross, Dublin",Fonthill Road South 1,Brideswell Commons,53.313791,-6.393433,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Dublin,0,2
 EZO,IE-EZO,IE,Church Road Daingean,Church Road Offaly,Daingean,53.294483,-7.292788,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Offaly,0,2
 EZO,IE-EZO,IE,Court View Car Park Roscommon Town,Court View 5,Ardnanagh,53.630144,-8.191592,4,4,4,,4,a3f11e7260680fcbe50b07fc9e3dc003,Roscommon,0,4
@@ -518,7 +517,6 @@ EZO,IE-EZO,IE,Starbucks Naas,Naas Retail Park Starbucks,Jigginstown,53.209640,-6
 EZO,IE-EZO,IE,Lidl Virginia,Ballyjamesduff Road IE0199,Virginia,53.834106,-7.087448,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Cavan,0,2
 EZO,IE-EZO,IE,Connacht Hotel Galway City,Old Dublin Road The Connacht Hotel,Galway,53.279777,-9.022029,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Galway,0,2
 EZO,IE-EZO,IE,"Fred Kilmartin Ford Garage, Co.Galway",Church Street Fred Kilmartin Servi,Ballinasloe,53.329817,-8.208837,1,1,0,,1,4d820e26abc3d2944c4e0027d889eb68,Galway,0,1
-EZO,IE-EZO,IE,Ballyheigue Community Centre,Sandhills Road Ballyheigue Communit,Buncurrig,52.388397,-9.833696,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Kerry,0,2
 EZO,IE-EZO,IE,"Carrick-on-Suir, Co. Tipperary",St nicholas church carpark,Townparks,52.347250,-7.410861,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Tipperary,0,2
 EZO,IE-EZO,IE,"Hodson Bay Hotel, Co.Roscommon",Roscommon Road Hodson Bay Hotel,Barry More,53.468420,-7.987716,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Roscommon,0,2
 EZO,IE-EZO,IE,Bantry Bay Port,Wolfe Tone Square Bantry Bay Port,Bantry,51.679671,-9.461285,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Cork,0,2
@@ -542,7 +540,6 @@ EZO,IE-EZO,IE,The Ardilaun Hotel,Taylor's Hill Road 1,Galway,53.267595,-9.081229
 EZO,IE-EZO,IE,Market Street Tramore,Market Street 14,Tramore West,52.161190,-7.152467,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Waterford,0,2
 EZO,IE-EZO,IE,Ballyphehane Community Centre,Tory Top Road Ballyphehane Centre,Ballyphehane,51.884751,-8.475102,1,1,0,,1,4d820e26abc3d2944c4e0027d889eb68,Cork,0,1
 EZO,IE-EZO,IE,"Ford Coltons, Tullamore",Clara Road Colton Motors,Puttaghan,53.278343,-7.499029,4,4,0,,4,4d820e26abc3d2944c4e0027d889eb68,Offaly,0,4
-EZO,IE-EZO,IE,"Ballina, Co. Mayo",Humbert Street Car Park,Ballina,54.116689,-9.153560,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Mayo,0,2
 EZO,IE-EZO,IE,"Watersgate, Co. Waterford",Water's Gate 4,Bilberry,52.269580,-7.136901,4,4,0,,4,4d820e26abc3d2944c4e0027d889eb68,Waterford,0,4
 EZO,IE-EZO,IE,Moneygall Community Hall,Monaeygall Community Hall,Loyer,52.880328,-7.953529,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Offaly,0,2
 EZO,IE-EZO,IE,KRA Network Enterprise Park,Network Enterprise Park E11A,Ballycrone,53.099275,-6.062985,1,1,0,,1,4d820e26abc3d2944c4e0027d889eb68,Wicklow,0,1
@@ -610,7 +607,7 @@ EZO,IE-EZO,IE,Enniskerry Co. Wicklow,Enniskerry Enniskerry Car Park,Enniskerry V
 EZO,IE-EZO,IE,"Kilmacthomas, Co. Waterford",The Square 2,Kilmacthomas,52.206127,-7.420960,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Waterford,0,2
 EZO,IE-EZO,IE,Walkinstown,Walkinstown Avenue Eir,Dublin,53.323208,-6.341350,7,7,7,,7,a3f11e7260680fcbe50b07fc9e3dc003,Dublin,0,7
 EZO,IE-EZO,IE,Supervalu Ballybofey,Trusk Road The Navenny Centre,Rosslare,54.795742,-7.782765,4,4,4,,4,a3f11e7260680fcbe50b07fc9e3dc003,Donegal,0,4
-EZO,IE-EZO,IE,Kinnitty Castle Hotel,Castletown And Glinsk Kinnitty Castle Hote,Kinnity,53.101938,-7.698026,4,4,2,,4,4d820e26abc3d2944c4e0027d889eb68;a3f11e7260680fcbe50b07fc9e3dc003,Offaly,0,4
+EZO,IE-EZO,IE,Kinnitty Castle Hotel,Castletown And Glinsk Kinnitty Castle Hote,Kinnity,53.101938,-7.698026,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Offaly,0,2
 EZO,IE-EZO,IE,Portarlington Leisure Centre Co. Laois,Link Road 1,Cooltederry,53.158711,-7.185650,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Laois,0,2
 EZO,IE-EZO,IE,"St Augustines Car Park, Dungarvan, Co. Waterford",St Augustines Street 1,Dungarvan,52.088293,-7.619940,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Waterford,0,2
 EZO,IE-EZO,IE,Scally's SuperValu Clonakilty,Clonakilty Shopping Centre Unit 8,Clonakilty,51.623568,-8.882653,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Cork,0,2
@@ -629,7 +626,7 @@ EZO,IE-EZO,IE,Killarney Park Hotel,Park Hotel,Killarney,52.057998,-9.505358,2,2,
 EZO,IE-EZO,IE,Emmett Street Thurles,Emmett Street 1,Thurles Townparks,52.678039,-7.811931,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Tipperary,0,2
 EZO,IE-EZO,IE,Centra Killenaule,Main Street Centra,Killenaule,52.567660,-7.672087,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Tipperary,0,2
 EZO,IE-EZO,IE,Lidl Donegal Town,Ballybofey Road IE0224,Donegal,54.658450,-8.087859,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Donegal,0,2
-EZO,IE-EZO,IE,Talbot Suites at Stonebridge,Paul Quay 2,Ferrybank South,52.336640,-6.458251,4,4,0,,4,4d820e26abc3d2944c4e0027d889eb68,Wexford,0,4
+EZO,IE-EZO,IE,Talbot Suites at Stonebridge,Paul Quay 2,Ferrybank South,52.336640,-6.458251,3,3,0,,3,4d820e26abc3d2944c4e0027d889eb68,Wexford,0,3
 EZO,IE-EZO,IE,Rathdrum,Back Lane Rathdrum,Rathdrum,52.931599,-6.232642,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Wicklow,0,2
 EZO,IE-EZO,IE,Lidl Enniscorthy,Kiltealy Road IE0255,Enniscorthy,52.507109,-6.581358,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Wexford,0,2
 EZO,IE-EZO,IE,Lidl Limerick Childers Road,Childers Road IE0205,Limerick,52.648491,-8.634437,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Limerick,0,2
@@ -660,7 +657,6 @@ EZO,IE-EZO,IE,Glen Emmets GAA,Glen Emmets Gaelic Football Club,Tullyallen,53.738
 EZO,IE-EZO,IE,"GRETB, Castlerea Roscommon",Roselawn Drive GRETB Roscommon,Castlereagh,53.764265,-8.487506,1,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Roscommon,0,1
 EZO,IE-EZO,IE,Armada Hotel,Breaffy South 0,Breaffy South,52.845235,-9.436805,3,6,0,,6,4d820e26abc3d2944c4e0027d889eb68,Clare,0,3
 EZO,IE-EZO,IE,Leisure Complex at Lough Lannagh Castlebar,Castlebar Leisure Complex,Knockacroghery,53.849697,-9.311021,4,4,2,,4,4d820e26abc3d2944c4e0027d889eb68;a3f11e7260680fcbe50b07fc9e3dc003,Mayo,0,4
-EZO,IE-EZO,IE,Lidl Tallaght,Main Street IE0206,Tallaght,53.288103,-6.352737,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Dublin,0,2
 EZO,IE-EZO,IE,Birr,Mill Street 1,Birr,53.094681,-7.910738,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Offaly,0,2
 EZO,IE-EZO,IE,"Blacklion, Co. Cavan",Belcoo Road Blacklion Enterprise,Blacklion,54.291815,-7.876061,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Cavan,0,2
 EZO,IE-EZO,IE,Lidl Swords Dublin Road,Dublin Road IE0186,Swords,53.451235,-6.227134,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Dublin,0,2
@@ -685,7 +681,6 @@ EZO,IE-EZO,IE,Ennis Eir Og GAA,"Clonroadbeg, Inis Eire OG GAA Club",Ennis,52.832
 EZO,IE-EZO,IE,DCU St. Pat,Upper Drumcondra Road St. Pats DCU,Drumcondra,53.371953,-6.256090,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Dublin,0,2
 EZO,IE-EZO,IE,"UCC, University Hall",Victoria Cross Road University Hall Stud,County Cork,51.892727,-8.504628,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Cork,0,2
 EZO,IE-EZO,IE,Gleann Fia Country House,Gleann Fia Country House 1,Derreen,52.075176,-9.506653,2,2,0,,2,4d820e26abc3d2944c4e0027d889eb68,Kerry,0,2
-EZO,IE-EZO,IE,Lidl Ballybough,Ballybough Road IE0246,Ballybough,53.359789,-6.245584,1,1,0,,1,4d820e26abc3d2944c4e0027d889eb68,Dublin,0,1
 EZO,IE-EZO,IE,"Enniscorthy Enterprise & Technology Centre, Co.Wexford","Milehouse Rd, Bellefield 1",Enniscorthy,52.511612,-6.583784,3,3,0,,3,4d820e26abc3d2944c4e0027d889eb68,Wexford,0,3
 EZO,IE-EZO,IE,Bon Secours Cork,1 1,University College,51.891463,-8.497317,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Cork,0,2
 EZO,IE-EZO,IE,Louisburgh,Chapel Street 1,Clooncarrabaun,53.762722,-9.806560,2,2,2,,2,a3f11e7260680fcbe50b07fc9e3dc003,Mayo,0,2
@@ -1149,7 +1144,7 @@ Lidl Ireland GmbH,IE-LDL,IE,Lidl Old Golf Links Road,Old Golf Links Road,Louth,5
 Lidl Ireland GmbH,IE-LDL,IE,Lidl Claregalway,Lakeview House,Galway,53.341891,-8.944353,3,3,2,50,0,45a20724e0a9a652e510529df15510b1;d4e43ed846f29436ea2742940bfc15c4,Galway,3,0
 Lidl Ireland GmbH,IE-LDL,IE,Lidl Dundalk - The Marshes,Avenue Road,Dundalk,53.994800,-6.388445,2,2,2,50,0,45a20724e0a9a652e510529df15510b1,Louth,2,0
 Lidl Ireland GmbH,IE-LDL,IE,Lidl Dublin Newcastle,Main Street,Dublin,53.298852,-6.502743,3,3,2,50,0,45a20724e0a9a652e510529df15510b1;d4e43ed846f29436ea2742940bfc15c4,Dublin,3,0
-Lidl Ireland GmbH,IE-LDL,IE,Lidl Carlow - Castlecomer Road 1,Castlecomer Road,Carlow,52.836908,-6.943506,6,6,6,50,0,45a20724e0a9a652e510529df15510b1,Carlow,6,0
+Lidl Ireland GmbH,IE-LDL,IE,Lidl Carlow - Castlecomer Road 3,Castlecomer Road,Carlow,52.836908,-6.943506,6,6,6,50,0,45a20724e0a9a652e510529df15510b1,Carlow,6,0
 Lidl Ireland GmbH,IE-LDL,IE,Lild Ballincollig,Innishmore Drive,Cork,51.887052,-8.609906,3,3,2,50,0,45a20724e0a9a652e510529df15510b1;d4e43ed846f29436ea2742940bfc15c4,Cork,3,0
 Lidl Ireland GmbH,IE-LDL,IE,Lidl Killorglin,Laharn Road,Kerry,52.105613,-9.796833,3,3,2,180,0,45a20724e0a9a652e510529df15510b1;d4e43ed846f29436ea2742940bfc15c4,Kerry,2,0
 Lidl Ireland GmbH,IE-LDL,IE,Lidl Limerick - Dock Road,Dock Road,Limerick,52.658210,-8.639381,3,3,2,50,0,45a20724e0a9a652e510529df15510b1;d4e43ed846f29436ea2742940bfc15c4,Limerick,3,0
