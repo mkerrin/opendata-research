@@ -820,6 +820,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 .gs-head .note a { color: inherit; }
 .gs-pick { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .gs-pick select { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
+.gs-pick select.gs-zoomed { border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-ytd-key { display: inline-flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
 .gs-ytd-key span { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
 .gs-ytd-key i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; background: var(--color-fg-muted); }
@@ -881,6 +882,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="sm-h">Each month against earlier years</h2>
       <label class="gs-pick">Fuel <select id="sm-fuel" aria-label="Fuel"></select></label>
+      <label class="gs-pick">Y-axis <select id="sm-zoom" aria-label="Y-axis scale" title="Filters never change the scale; choose a smaller one to see small values"></select></label>
       <div class="gs-seg gs-meas" role="group" aria-label="Measure">
         <button type="button" data-m="" aria-pressed="true">Energy</button><button type="button" data-m="ml" aria-pressed="false">Volume</button><button type="button" data-m="kt" aria-pressed="false">Emissions</button>
       </div>
@@ -888,6 +890,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <ul class="note gs-points">
       <li>One line a year, January to December, for all fuels or the fuel chosen.</li>
       <li><b>Dark line</b>: the latest year. <b>Grey line</b>: the year before it. <b>Faint lines</b>: earlier years.</li>
+      <li><b>Y-axis</b>: stays the same whichever fuel you choose, so charts can be compared. To see small values, choose a smaller scale or <b>Fit to this view</b>; it then stays there until you change it.</li>
     </ul>
     <p class="note gs-src-line">Sources: <a href="#transport_fuel">transport_fuel</a> (<a class="gs-dl" data-id="transport_fuel" href="transport_fuel.csv" download title="Download transport_fuel.csv">download CSV</a>), cut from <a href="#src-SEI07">SEI07</a></p>
       </div>
@@ -1077,6 +1080,27 @@ function yAxis(svg, y, W, m, fmt, unit) {
     .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
     .attr('stroke', (d) => (d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)')).attr('stroke-width', 1);
 }
+// The reader's own y-axis scale for a card. It starts at the full, fixed scale and only this menu changes it, never a
+// filter. "Fit to this view" picks the smallest step that holds what is showing now, and then stays there too.
+// full: the largest value the chart can ever show; max: the largest showing now. Each unit (tag) keeps its own choice.
+function zoomed(id, full, max, unit = 'TWh', tag = '') {
+  const key = 'z' + id + tag, sel = document.getElementById(id + '-zoom');
+  const steps = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1].filter((v) => v < full * 0.95 && v >= full / 500 && (unit !== '%' || v >= 1));
+  const cur = steps.find((v) => String(v) === (dash.params() || {})[key]);
+  const fit = [...steps].reverse().find((v) => v >= max) ?? '';
+  sel.replaceChildren(...['', 'fit', ...steps].map((v) => new Option(v === '' ? 'Full scale' : v === 'fit' ? 'Fit to this view' : `0 to ${d3.format(',')(v)}${unit === '%' ? '%' : ' ' + unit}`, v)));
+  sel.value = cur ? String(cur) : '';
+  sel.classList.toggle('gs-zoomed', !!cur);
+  sel.onchange = () => dash.setParams({ [key]: String(sel.value === 'fit' ? fit : sel.value) });
+  return cur || full;
+}
+// Lines stop at the top of the chosen scale rather than running outside the chart.
+function clipLines(svg, m, W, H, high) {
+  const id = 'gs-clip-' + (clipLines.n = (clipLines.n || 0) + 1);
+  svg.append('clipPath').attr('id', id).append('rect').attr('x', 0).attr('width', W).attr('y', m.t - 1).attr('height', H - m.b - m.t + 2);
+  if (high) { const u = svg.select('.gs-yunit'); u.attr('data-cut', 1).text(u.text() + ' · some lines go higher'); }
+  return `url(#${id})`;
+}
 function tooltip(el) {
   const tip = document.createElement('div');
   tip.className = 'gs-tip';
@@ -1148,7 +1172,7 @@ function stackMonths(el, months, M, meas) {
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `Fuel use each month, ${U}`);
   const tot = (k) => M.total(k, meas);
-  const y = d3.scaleLinear([0, d3.max(months, tot) || 1], [H - m.b, m.t]).nice();
+  const y = d3.scaleLinear([0, d3.max(M.months, tot) || 1], [H - m.b, m.t]).nice();  // the same scale for both date ranges
   yAxis(svg, y, W, m, (d) => d3.format(',')(d), U);
   const x = d3.scaleBand(months, [m.l, W - m.r]).padding(months.length > 60 ? 0.12 : 0.2);
   // Month names under the columns, as many as fit (every month, or every 2nd, 3rd, 4th or 6th counted from January),
@@ -1197,7 +1221,7 @@ function stackMonths(el, months, M, meas) {
 }
 
 // Lines over a shared x (months, or Jan-Dec), with a crosshair tooltip and end labels for the series that ask for one.
-function lines(el, { keys, series, axis, unit, fmt, head, tickKeys, tickText, title, H = 314, endLabels = true, tipOrder }) {
+function lines(el, { keys, series, axis, unit, fmt, head, tickKeys, tickText, title, H = 314, endLabels = true, tipOrder, yMax = null }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
@@ -1207,26 +1231,27 @@ function lines(el, { keys, series, axis, unit, fmt, head, tickKeys, tickText, ti
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title);
   const vmax = d3.max(series, (s) => d3.max(s.vals, (v) => v ?? 0)) || 1;
-  const y = d3.scaleLinear([0, vmax], [H - m.b, m.t]).nice();
+  const y = d3.scaleLinear([0, yMax || vmax], [H - m.b, m.t]).nice(), cap = y.domain()[1];
   yAxis(svg, y, W, m, axis, unit);
+  const clip = clipLines(svg, m, W, H, vmax > cap);
   const x = d3.scalePoint(keys, [m.l + 4, W - m.r - 4]);
   svg.append('g').selectAll('text').data(tickKeys).join('text')
     .attr('x', (k) => x(k)).attr('y', H - 6).attr('text-anchor', 'middle')
     .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text(tickText);
   const line = d3.line().defined((v) => v != null).x((_, i) => x(keys[i])).y((v) => y(v));
   for (const s of series) {
-    svg.append('path').attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 2)
+    svg.append('path').attr('clip-path', clip).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 2)
       .attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('stroke-dasharray', s.dash || null).attr('d', line(s.vals));
   }
   // End labels, nudged apart so they don't overlap.
-  const ends = labelled.map((s) => { let i = s.vals.length - 1; while (i >= 0 && s.vals[i] == null) i--; return { s, i, y: y(s.vals[i]) }; }).filter((e) => e.i >= 0);
+  const ends = labelled.map((s) => { let i = s.vals.length - 1; while (i >= 0 && s.vals[i] == null) i--; return { s, i, up: s.vals[i] > cap, y: y(Math.min(cap, s.vals[i])) }; }).filter((e) => e.i >= 0);
   ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
   for (const e of ends) {
-    svg.append('circle').attr('cx', x(keys[e.i])).attr('cy', y(e.s.vals[e.i])).attr('r', 3.5).attr('fill', e.s.color)
+    if (!e.up) svg.append('circle').attr('cx', x(keys[e.i])).attr('cy', y(e.s.vals[e.i])).attr('r', 3.5).attr('fill', e.s.color)
       .attr('stroke', 'var(--color-panel)').attr('stroke-width', 2);
     svg.append('text').attr('x', x(keys[e.i]) + 8).attr('y', e.y).attr('dominant-baseline', 'middle')
-      .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)').text(e.s.label);
+      .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg)').text(e.s.label + (e.up ? ' ↑' : ''));
   }
   const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3').attr('opacity', 0);
   const t = tooltip(holder);
@@ -1379,6 +1404,8 @@ function renderSameMonth(M, S) {
     { name: `${years[0]} to ${String(+py - 1)}`, color: 'var(--cds-chart-muted)', line: true },
   ]);
   lines(document.getElementById('sm-plot'), {
+    // Fixed at the highest month of all fuels together, whichever fuel is chosen.
+    yMax: zoomed('sm', d3.max(M.months, (k) => M.total(k, S.meas)), d3.max(series, (s) => d3.max(s.vals, (v) => v ?? 0)) || 0, U, S.meas),
     keys, series, axis: (d) => d3.format(',')(d), unit: U, fmt: num, title: `${fname}, each month by year, ${U}`,
     head: (mm) => `${fname}, ${MON[+mm - 1]}, ${U}`, tickKeys: keys, tickText: (mm) => MON3[+mm - 1],
     tipOrder: (list) => [...list].sort((a, b) => b.year.localeCompare(a.year)),
@@ -1434,7 +1461,10 @@ function renderBlend(M, S) {
   const years = keys.filter((k) => k.endsWith('-01'));
   const W = document.getElementById('bl-plot').clientWidth || 700;
   const every = Math.ceil(years.length / Math.max(3, Math.floor(W / 60)));
+  // One scale for the rolling and the monthly shares: the highest month.
+  const yMax = d3.max(M.months, (k) => Math.max(blendShare(M, k, 'Biodiesel', 'Diesel') || 0, blendShare(M, k, 'Bioethanol', 'Petrol') || 0));
   lines(document.getElementById('bl-plot'), {
+    yMax,
     keys, series, axis: (d) => d + '%', unit: '% of energy', fmt: p1, title: 'Biofuel share of road fuel energy',
     head: (k) => (R ? `12 months to ${mLabel(k)}` : mLabel(k)), tickKeys: years.filter((_, i) => (years.length - 1 - i) % every === 0),
     tickText: (k) => k.slice(0, 4), H: 274,
@@ -1477,7 +1507,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI07 Monthly Fuel Consumption for Transport (https://data.cso.ie/table/SEI07), road diesel, petrol, biodiesel, bioethanol and aviation jet kerosene, monthly from January 2016; energy in TJ shown as GWh, volume in kilolitres shown as million litres, emissions in kt CO2eq. Licence: CC BY 4.0; units converted and totals, changes and blend shares worked out here. Data: transport_fuel.csv. Built 2026-12-31.</p>
+<p class="sa-foot">Source: SEAI, SEI07 Monthly Fuel Consumption for Transport (https://data.cso.ie/table/SEI07), road diesel, petrol, biodiesel, bioethanol and aviation jet kerosene, monthly from January 2016; energy in TJ shown as GWh, volume in kilolitres shown as million litres, emissions in kt CO2eq. Licence: CC BY 4.0; units converted and totals, changes and blend shares worked out here. Data: transport_fuel.csv. Built 2027-01-02.</p>
 </div>
 </body>
 </html>
