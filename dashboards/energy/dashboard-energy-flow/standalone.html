@@ -2126,6 +2126,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 .gs-sk svg { display: block; overflow: visible; }
 .gs-sk .lnk { fill: none; stroke-opacity: .42; transition: stroke-opacity var(--cds-dur-fast, .12s); }
 .gs-sk .lnk.dim { stroke-opacity: .08; }
+.gs-points a { color: inherit; }
 .gs-sk .lnk.on { stroke-opacity: .7; }
 .gs-sk .nd { cursor: pointer; }
 .gs-sk .nd.dim rect { opacity: .3; }
@@ -2178,7 +2179,9 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <li><b>Left</b>: production in Ireland and net imports, into each fuel.</li>
       <li><b>Middle</b>: fuels burned in power stations, with wind, hydro and solar power, become electricity and generation losses.</li>
       <li><b>Right</b>: the sectors that use the energy, own use and other losses, and non-energy use.</li>
-      <li><b>Click a box</b> to pick out its flows; hover over a band or a box to read it.</li>
+      <li><b>Click a box</b>, such as Indigenous production, to follow its energy to the right. The filled part of each band is its share; the faint part came from elsewhere.</li>
+      <li><b>Shares are estimates</b> once energy mixes: if production is 18% of natural gas, it is taken as 18% of every use of natural gas (see <a href="#trace-note">Notes</a>).</li>
+      <li><b>Hover</b> over a band or a box to read it.</li>
       <li><b>⤢ Expand</b>: opens the diagram in a larger window.</li>
     </ul>
     <p class="note gs-src-line">Sources: <a href="#flows">flows</a> (<a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a>; <a href="#totals">totals</a> (<a class="gs-dl" data-id="totals" href="totals.csv" download title="Download totals.csv">download CSV</a>), cut from <a href="#src-SEI05">SEI05</a></p>
@@ -2192,7 +2195,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <dialog class="gs-modal" id="sk-modal" aria-labelledby="sk-modal-h">
       <div class="gs-modal-head"><h3 id="sk-modal-h">Energy flow</h3><div class="gs-modal-right"><div id="sk-modal-ctl"></div><button type="button" class="gs-modal-close" aria-label="Close" title="Close (Esc)">✕</button></div></div>
       <div class="gs-sk" id="sk-big"></div>
-      <p class="note">Hover over a band or a box to read it; click a box to pick out its flows. Esc or ✕ closes this window.</p>
+      <p class="note">Hover over a band or a box to read it; click a box to follow its energy to the right. Esc or ✕ closes this window.</p>
     </dialog>
   </section>
 
@@ -2203,7 +2206,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <ul class="note gs-points">
       <li>The flows in the diagram above for the chosen year, TWh, largest first.</li>
       <li><b>Share</b>: how much of what leaves its source each flow carries.</li>
-      <li>When a box is picked out above, only its flows are listed.</li>
+      <li><b>Picked out</b>: when a box is clicked above, only the flows it feeds are listed, with its part of each, and the flows straight into it.</li>
     </ul>
     <p class="note gs-src-line">Sources: <a href="#flows">flows</a> (<a class="gs-dl" data-id="flows" href="flows.csv" download title="Download flows.csv">download CSV</a>), cut from <a href="#src-SEI01">SEI01</a></p>
     <div class="gs-tablewrap gs-flowwrap dash-skeleton" id="fl-table" data-source="flows"></div>
@@ -2225,12 +2228,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="me-h">How this was calculated</h2>
     </div>
-    <p class="note">From SEAI's published energy balance to the diagram in four steps, with the files this page was built from.</p>
+    <p class="note">From SEAI's published energy balance to the diagram in five steps, with the files this page was built from.</p>
     <ol class="gs-steps">
       <li><b>Download.</b> SEAI's energy balance (<a href="#src-SEI01">SEI01</a>) and its supply-to-use totals (<a href="#src-SEI05">SEI05</a>), as CSV from the CSO's PxStat service: <a href="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SEI01/CSV/1.0/en">SEI01 CSV</a>, <a href="https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SEI05/CSV/1.0/en">SEI05 CSV</a>. Each download is kept unedited as a dated snapshot (SEI01 2026-11-20, SEI05 2026-12-25). Both are in whole thousand tonnes of oil equivalent (ktoe).</li>
       <li><b>Cut into flows.</b> The Python script <a href="make_energy_flow_data.py"><code>make_energy_flow_data.py</code></a> reads the latest snapshot of each and, for every year and every fuel group, turns the rows of the balance into flows from a source to a target, using the rules in the table below. It converts ktoe to GWh (1 ktoe = 11.63 GWh), keeps the flows above zero and writes <a href="flows.csv"><code>flows.csv</code></a> (year, source, target, GWh). It stops rather than write the file if any flow comes out negative, if power stations give out more electricity than goes into them, or if SEAI starts publishing values for heat, which it does not model.</li>
       <li><b>Check.</b> The same script adds the flows up into SEAI's stage totals (primary energy supply, transformation input, own use and distribution losses, non-energy use, final consumption) and writes them beside SEI05's published figures in <a href="totals.csv"><code>totals.csv</code></a>. <a href="#check">Totals against SEI05</a> shows them: they agree to within 3 ktoe (0.03 TWh) in every year, the rounding of whole ktoe.</li>
       <li><b>Draw.</b> This page reads the two files, shows GWh as TWh, and lays out the chosen year's flows in columns: where the energy comes from, the fuels, electricity generation, electricity, and the uses and losses, each band as wide as its flow.</li>
+      <li><b>Follow a box.</b> When a box is clicked, the page works out its share of each box to its right, column by column: the energy reaching that box from the clicked one, divided by everything flowing into it. Every flow out of a box is given that box's share.</li>
     </ol>
     <p class="gs-notes-h">The rules: each flow and the SEI01 rows it comes from</p>
     <div class="gs-tablewrap">
@@ -2273,6 +2277,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
         <p class="gs-notes-h"><a href="#energy-flow">Energy flow</a>: how the flows are built</p>
         <ul class="gs-notes">
           <li><b>See <a href="#method">How this was calculated</a></b> for the steps, the rule for every flow, and the data files and script.</li>
+          <li id="trace-note"><b>Following a box to the right is an estimate.</b> The balance says how much natural gas was produced and imported, and how much each sector used, but not whose gas went where. So each use is given the same mix as the whole. In electricity generation this also shares out the losses evenly, although nearly all of them come from burning fuel and none from wind, hydro and solar power: renewables' part of the losses is too high here, and their part of electricity too low.</li>
           <li><b>Heat</b> is a fuel in the balance but has no values in any year, so it is not shown. Geothermal (heat pumps) is counted in Renewables.</li>
         </ul>
         <p class="gs-notes-h">All sections</p>
@@ -2415,6 +2420,17 @@ function nodeTotals(links) {
   return n;
 }
 
+// ---- Following a picked box to the right. Once its energy mixes with other energy in a box, the balance does not say
+// which part goes where, so each flow out of that box is taken to carry the same share of it as flows in.
+// Returns the picked-out share (0 to 1) of every box, and of every flow through part().
+function trace(links, name) {
+  const N = nodeTotals(links), share = new Map([[name, 1]]);
+  for (const n of [...N.values()].sort((a, b) => a.col - b.col))
+    if (n.name !== name) share.set(n.name, n.in ? d3.sum(n.ins, (l) => l.value * (share.get(l.source) || 0)) / n.in : 0);
+  // The flows straight into the picked box are shown whole; everything to its right by its share.
+  return { share, part: (l) => (l.target === name ? 1 : share.get(l.source) || 0) };
+}
+
 // ---- Sankey: fixed columns and box order; the single generation and electricity boxes sit at the
 // height of the flows feeding them. Bands are ordered at each box by the other end's height.
 function layout(links, W, H) {
@@ -2422,7 +2438,7 @@ function layout(links, W, H) {
   const cols = COLS.map((c) => c.map((k) => nodes.get(k)).filter((n) => n && n.value > 0));
   const nw = 12, pad = 16, top = 22;
   const ky = d3.min(cols, (c) => (H - top - pad * (c.length - 1)) / d3.sum(c, (n) => n.value));
-  const right = 250;
+  const right = 285;  // room for "Commercial and public services 4.73 of 23.82"
   const xs = [0, 0.24, 0.47, 0.62, 1].map((f) => f * (W - right - nw));
   cols.forEach((c, i) => {
     let y = top;
@@ -2468,46 +2484,61 @@ function renderSankey(M, S, el = document.getElementById('sk-plot'), H = 560) {
     .attr('aria-label', `Energy flow in Ireland, ${S.year}: sources to fuels to electricity and uses. Every flow is listed in the table below.`);
   COL_H.forEach((h, c) => { if (h) svg.append('text').attr('class', 'colh').attr('x', L.xs[c]).attr('y', 10).text(h); });
   const t = tooltip(el);
-  const near = (l) => !S.hl || l.source === S.hl || l.target === S.hl;
-  const gl = svg.append('g');
+  const T = S.hl ? trace(links, S.hl) : null;
+  const gl = svg.append('g'), go = svg.append('g').attr('pointer-events', 'none');
+  // Fill the picked box's part of every flow, along the top of its band; the rest of the band stays faint.
+  const fill = (tr) => {
+    paths.attr('class', (l) => 'lnk' + (tr ? ' dim' : ''));
+    go.selectAll('path').data(tr ? links.filter((l) => l.w > 0 && tr.part(l) > 0) : []).join('path').attr('class', 'lnk on')
+      .attr('d', (l) => { const up = l.w * (1 - tr.part(l)) / 2; return linkPath({ ...l, y0: l.y0 - up, y1: l.y1 - up }, N, L.nw); })
+      .attr('stroke', linkColor).attr('stroke-width', (l) => Math.max(0.75, l.w * tr.part(l)));
+  };
   const paths = gl.selectAll('path').data(links.filter((l) => l.w > 0)).join('path')
-    .attr('class', (l) => 'lnk' + (S.hl ? (near(l) ? ' on' : ' dim') : ''))
+    .attr('class', 'lnk')
     .attr('d', (l) => linkPath(l, N, L.nw)).attr('stroke', linkColor).attr('stroke-width', (l) => Math.max(1, l.w))
     .on('pointermove', (ev, l) => {
       const s = N.get(l.source);
       tipHead(t, `${label(l.source)} → ${label(l.target)}, ${S.year}`);
       tipRow(t, linkColor(l), 'Flow', tFmt(l.value));
+      if (T && l.target !== S.hl && l.source !== S.hl && T.part(l) > 0) tipRow(t, null, `From ${label(S.hl)}`, `${tFmt(l.value * T.part(l))} · ${pct(T.part(l), 1)}`);
       tipRow(t, null, `Share of what leaves ${label(l.source)}`, pct(l.value, s.out));
       const [x, y] = d3.pointer(ev, el); placeTip(el, t, x, y);
     })
     .on('pointerleave', () => { t.hidden = true; });
+  fill(T);
   const gn = svg.append('g');
   for (const n of N.values()) {
-    const g = gn.append('g').attr('class', 'nd' + (S.hl && S.hl !== n.name && !links.some((l) => near(l) && (l.source === n.name || l.target === n.name)) ? ' dim' : ''))
+    // Downstream of the picked box: the part of this box that came from it.
+    const sh = T ? T.share.get(n.name) || 0 : 1, partly = T && sh > 0 && sh < 0.9995;
+    const g = gn.append('g').attr('class', 'nd' + (T && !sh && !links.some((l) => l.source === n.name && l.target === S.hl) ? ' dim' : ''))
       .attr('tabindex', 0).attr('role', 'button').attr('aria-label', `${label(n.name)}: ${tFmt(n.value)}. Pick out its flows`);
-    g.append('rect').attr('x', n.x).attr('y', n.y).attr('width', L.nw).attr('height', n.h).attr('rx', 2).attr('fill', color(n.name));
+    g.append('rect').attr('x', n.x).attr('y', n.y).attr('width', L.nw).attr('height', n.h).attr('rx', 2).attr('fill', color(n.name)).attr('opacity', partly ? 0.3 : 1);
+    if (partly) g.append('rect').attr('x', n.x).attr('y', n.y).attr('width', L.nw).attr('height', Math.max(0.75, n.h * sh)).attr('fill', color(n.name));
     const above = n.col === 2 || n.col === 3;  // the single middle boxes: label above, clear of the bands
     const tx = above
       ? g.append('text').attr('x', n.x + L.nw / 2).attr('y', n.y - 8).attr('text-anchor', 'middle')
       : g.append('text').attr('x', n.x + L.nw + 6).attr('y', n.y + n.h / 2).attr('dominant-baseline', 'middle');
-    if (above && n.col === 2) { tx.append('tspan').attr('x', n.x + L.nw / 2).text('Electricity'); tx.append('tspan').attr('x', n.x + L.nw / 2).attr('dy', 14).text('generation '); tx.attr('y', n.y - 22); }
+    if (above && n.col === 2) { tx.append('tspan').attr('x', n.x + L.nw / 2).text('Electricity'); tx.append('tspan').attr('x', n.x + L.nw / 2).attr('dy', 14).text('generation '); tx.attr('y', n.y - (partly ? 36 : 22)); }
     else
       tx.append('tspan').text(label(n.name) + ' ');
-    tx.append('tspan').attr('class', 'v').text(t2(n.value));
+    const val = tx.append('tspan').attr('class', 'v');
+    if (above && partly) { val.attr('x', n.x + L.nw / 2).attr('dy', 14); if (n.col === 3) tx.attr('y', n.y - 22); }  // on its own line, so the two middle labels don't meet
+    val.text(partly ? `${t2(n.value * sh)} of ${t2(n.value)}` : t2(n.value));
     // generous hit area
     g.append('rect').attr('x', n.x - 4).attr('y', n.y - 3).attr('width', L.nw + 8).attr('height', n.h + 6).attr('fill', 'transparent');
     const pick = () => dash.setParams({ hl: S.hl === n.name ? '' : n.name });
     g.on('click', pick).on('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } })
-      .on('pointerenter', () => { if (!S.hl) paths.attr('class', (l) => 'lnk' + (l.source === n.name || l.target === n.name ? ' on' : ' dim')); })
+      .on('pointerenter', () => { if (!S.hl) fill(trace(links, n.name)); })
       .on('pointermove', (ev) => {
         tipHead(t, `${label(n.name)}, ${S.year}`);
         tipRow(t, color(n.name), 'Total', tFmt(n.value));
+        if (partly) tipRow(t, null, `From ${label(S.hl)}`, `${tFmt(n.value * sh)} · ${pct(sh, 1)}`);
         const rows = (n.outs.length ? n.outs.map((l) => [l.target, l]) : n.ins.map((l) => [l.source, l])).sort((a, b) => b[1].value - a[1].value);
         for (const [k, l] of rows.slice(0, 8)) tipRow(t, null, (n.outs.length ? 'to ' : 'from ') + label(k), `${t2(l.value)} · ${pct(l.value, n.value)}`);
         tipRow(t, null, S.hl === n.name ? 'Click to show all flows' : 'Click to pick out its flows', '');
         const [x, y] = d3.pointer(ev, el); placeTip(el, t, x, y);
       })
-      .on('pointerleave', () => { t.hidden = true; if (!S.hl) paths.attr('class', 'lnk'); });
+      .on('pointerleave', () => { t.hidden = true; if (!S.hl) fill(null); });
   }
   // Tiles: generation losses and the renewable share of electricity made, from the flows.
   const gen = N.get('Electricity generation');
@@ -2524,18 +2555,19 @@ function renderFlows(M, S) {
   document.getElementById('fl-h').textContent = `Every flow, ${S.year}, TWh` + (S.hl ? `: ${label(S.hl)}` : '');
   const links = M.by.get(S.year), out = new Map();
   for (const l of links) out.set(l.source, (out.get(l.source) || 0) + l.value);
-  const rows = links.filter((l) => !S.hl || l.source === S.hl || l.target === S.hl).sort((a, b) => b.value - a.value);
+  const T = S.hl ? trace(links, S.hl) : null, part = (l) => (T ? T.part(l) : 1);
+  const rows = links.filter((l) => part(l) > 0).sort((a, b) => b.value * part(b) - a.value * part(a));
   const tb = document.createElement('table'); tb.className = 'gs-table';
-  tb.innerHTML = '<thead><tr><th class="gs-l" scope="col">From</th><th class="gs-l" scope="col">To</th><th scope="col">TWh</th><th scope="col">Share of what leaves its source</th></tr></thead>';
+  tb.innerHTML = '<thead><tr><th class="gs-l" scope="col">From</th><th class="gs-l" scope="col">To</th>' + (T ? '<th scope="col">Picked out, TWh</th><th scope="col">Whole flow, TWh</th><th scope="col">Share picked out</th>' : '<th scope="col">TWh</th><th scope="col">Share of what leaves its source</th>') + '</tr></thead>';
   const body = document.createElement('tbody');
   for (const l of rows) {
     const tr = document.createElement('tr');
     const a = document.createElement('td'); a.className = 'gs-l';
     const k = document.createElement('i'); k.className = 'key'; k.style.background = linkColor(l); a.append(k, label(l.source));
     const b = document.createElement('td'); b.className = 'gs-l'; b.textContent = label(l.target);
-    const c = document.createElement('td'); c.textContent = t2(l.value);
-    const d = document.createElement('td'); d.textContent = pct(l.value, out.get(l.source));
-    tr.append(a, b, c, d); body.appendChild(tr);
+    tr.append(a, b);
+    for (const v of T ? [t2(l.value * part(l)), t2(l.value), pct(part(l), 1)] : [t2(l.value), pct(l.value, out.get(l.source))]) { const c = document.createElement('td'); c.textContent = v; tr.append(c); }
+    body.appendChild(tr);
   }
   tb.appendChild(body); el.appendChild(tb);
 }
@@ -2621,7 +2653,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01) and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the balance rearranged into flows here. Data: flows.csv, totals.csv. Built 2026-12-31.</p>
+<p class="sa-foot">Source: SEAI, SEI01 Energy Balance (https://data.cso.ie/table/SEI01) and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the balance rearranged into flows here. Data: flows.csv, totals.csv. Built 2027-01-02.</p>
 </div>
 </body>
 </html>
