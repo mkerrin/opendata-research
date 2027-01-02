@@ -9295,6 +9295,8 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg);
 .gs-legend i.band { opacity: .35; }
 .gs-pick { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .gs-pick select { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
+.gs-pick[hidden] { display: none; }
+.gs-pick select.gs-zoomed { border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-tip { position: absolute; top: 0; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; font-variant-numeric: tabular-nums; }
 .gs-tip .when { color: var(--cds-text-secondary); margin-bottom: 2px; }
 .gs-tip .row { display: flex; align-items: center; gap: var(--cds-gap-xs); }
@@ -9414,6 +9416,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <div class="gs-card-main">
     <div class="gs-cardhead">
       <h2 id="ct-h">One sector by fuel</h2>
+      <label class="gs-pick">Y-axis <select id="ct-zoom" aria-label="Y-axis scale" title="Filters never change the scale; choose a smaller one to see small values"></select></label>
       <div class="gs-seg" id="ct-clear-wrap" hidden><button type="button" id="ct-clear" title="Unselect the fuel: show every fuel at full colour">✕ No fuel</button></div>
       <div class="gs-seg" role="group" aria-label="Show as">
         <button type="button" id="ct-twh" aria-pressed="true">TWh</button>
@@ -9431,6 +9434,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <ul class="note gs-points">
       <li>Everything the chosen sectors or sub-sectors used each year, added together, TWh, by fuel.</li>
       <li><b>Chosen fuel</b>: solid at the bottom of each column, the others lighter above it. Pick it by clicking a fuel here, in the next card or in the grid; <b>✕ No fuel</b> unselects it.</li>
+      <li><b>Y-axis</b>: stays the same whatever you choose, so charts can be compared. To see small values, choose a smaller scale or <b>Fit to this view</b>; it then stays there until you change it.</li>
       <li><b>% of its energy</b>: each fuel's share of that year's total.</li>
       <li><b>Sector</b>: the one chosen in the <a href="#sector-fuel">Sectors by fuel</a> grid or by a road bar; all sectors at first.</li>
       <li><b>Choose sub-sectors</b>: tick any sectors and sub-sectors to add together. <b>Only chosen</b> shows just those; the first button shows the sector again.</li>
@@ -9457,9 +9461,11 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Years <select id="sf-years" aria-label="Years shown">
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
+      <label class="gs-pick">Y-axis <select id="sf-zoom" aria-label="Y-axis scale" title="Filters never change the scale; choose a smaller one to see small values"></select></label>
     </div>
     <ul class="note gs-points">
       <li>The sector or sub-sectors shown above, by fuel in the chosen year, TWh, largest first, coloured by fuel group.</li>
+      <li><b>Y-axis</b>: stays the same whatever you choose, so charts can be compared. To see small values, choose a smaller scale or <b>Fit to this view</b>; it then stays there until you change it.</li>
       <li><b>Years</b>: 3 or 5 years before or around the chosen one, side by side, older years lighter, with the change over the span above each fuel.</li>
       <li><b>Click a fuel</b> to make it the chosen fuel above; click it again to unselect it.</li>
     </ul>
@@ -9512,6 +9518,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <div class="gs-cardhead">
       <h2 id="of-h">One fuel, every sector</h2>
       <label class="gs-pick">Fuel <select id="of-fuel" aria-label="Fuel"></select></label>
+      <label class="gs-pick">Y-axis <select id="of-zoom" aria-label="Y-axis scale" title="Filters never change the scale; choose a smaller one to see small values"></select></label>
       <div class="gs-seg" role="group" aria-label="Show as">
         <button type="button" id="of-twh" aria-pressed="true">TWh</button>
         <button type="button" id="of-pct" aria-pressed="false">% of the fuel</button>
@@ -9519,6 +9526,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     </div>
     <ul class="note gs-points">
       <li>The chosen fuel (all fuels until one is chosen) each year, TWh, split by the sector that used it.</li>
+      <li><b>Y-axis</b>: stays the same whatever you choose, so charts can be compared. To see small values, choose a smaller scale or <b>Fit to this view</b>; it then stays there until you change it.</li>
       <li><b>% of the fuel</b>: each sector's share of that fuel.</li>
       <li><b>Click a column</b> to choose that year for the whole page; click it again to unselect it.</li>
     </ul>
@@ -9579,6 +9587,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
     <ul class="note gs-points">
       <li>Road fuel in the chosen year by vehicle type, TWh, split by fuel.</li>
       <li><b>% of its energy</b>: each fuel's share of that vehicle type's energy.</li>
+      <li><b>Scale</b>: the same in every year, so years can be compared.</li>
       <li><b>Click a bar</b> to follow it over time above.</li>
     </ul>
     <p class="note gs-src-line">Sources: <a href="#fuel_use">fuel_use</a> (<a class="gs-dl" data-id="fuel_use" href="fuel_use.csv" download title="Download fuel_use.csv">download CSV</a>), cut from <a href="#src-SEI06">SEI06</a></p>
@@ -9752,6 +9761,26 @@ function yAxis(svg, y, W, m, fmt, unit) {
     .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d))
     .attr('stroke', (d) => (d === 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)')).attr('stroke-width', 1);
 }
+// The reader's own y-axis scale for a card. It starts at the full, fixed scale and only this menu changes it, never a
+// filter. "Fit to this view" picks the smallest step that holds what is showing now, and then stays there too.
+// full: the largest value the chart can ever show; max: the largest showing now. Each unit (tag) keeps its own choice.
+function zoomed(id, full, max, unit = 'TWh', tag = '') {
+  const key = 'z' + id + tag, sel = document.getElementById(id + '-zoom');
+  const steps = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1].filter((v) => v < full * 0.95 && v >= full / 500 && (unit !== '%' || v >= 1));
+  const cur = steps.find((v) => String(v) === (dash.params() || {})[key]);
+  const fit = [...steps].reverse().find((v) => v >= max) ?? '';
+  sel.replaceChildren(...['', 'fit', ...steps].map((v) => new Option(v === '' ? 'Full scale' : v === 'fit' ? 'Fit to this view' : `0 to ${d3.format(',')(v)}${unit === '%' ? '%' : ' ' + unit}`, v)));
+  sel.value = cur ? String(cur) : '';
+  sel.classList.toggle('gs-zoomed', !!cur);
+  sel.onchange = () => dash.setParams({ [key]: String(sel.value === 'fit' ? fit : sel.value) });
+  return cur || full;
+}
+// A gap across a column that goes higher (or lower) than the chosen scale, and the note beside the unit that explains it.
+function cutNote(svg, text) { const u = svg.select('.gs-yunit'); if (!u.attr('data-cut')) u.attr('data-cut', 1).text(u.text() + ' · ' + text); }
+function cutMark(svg, x, w, top) {
+  svg.append('path').attr('class', 'gs-cut').attr('d', `M${x - 1},${top + 13}L${x + w + 1},${top + 8}v4L${x - 1},${top + 17}Z`).attr('fill', 'var(--color-panel)').style('pointer-events', 'none');
+  cutNote(svg, 'a gap marks a column that goes higher');
+}
 function tooltip(el) {
   const tip = document.createElement('div');
   tip.className = 'gs-tip';
@@ -9799,7 +9828,7 @@ function fillOptions(id, values, chosen, label = (v) => v) {
 }
 
 // Stacked columns, one per year, by division; clickable.
-function stackYears(el, rows, { series, fmt, axis, unit, selected, onClick, H = 316, title }) {
+function stackYears(el, rows, { series, fmt, axis, unit, selected, onClick, H = 316, title, yMax }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const used = series.filter((s) => rows.some((r) => (r[s.key] || 0) > 0));
@@ -9810,7 +9839,7 @@ function stackYears(el, rows, { series, fmt, axis, unit, selected, onClick, H = 
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title || '');
   const tot = (r) => d3.sum(used, (s) => Math.max(0, r[s.key] || 0));
-  const y = d3.scaleLinear([0, d3.max(rows, tot) || 1], [H - m.b, m.t]).nice();
+  const y = d3.scaleLinear([0, yMax], [H - m.b, m.t]).nice().clamp(true);
   yAxis(svg, y, W, m, axis, unit);
   const x = d3.scaleBand(rows.map((r) => r.year), [m.l, W - m.r]).padding(0.18);
   const every = Math.ceil(rows.length / Math.max(4, Math.floor((W - m.l) / 46)));
@@ -9829,6 +9858,7 @@ function stackYears(el, rows, { series, fmt, axis, unit, selected, onClick, H = 
         .attr('height', Math.max(0, h - (h > 2 ? 1 : 0))).attr('fill', dash.colors[s.c]);
       y0 += v;
     }
+    if (y0 > y.domain()[1] * 1.0001) cutMark(svg, x(r.year), x.bandwidth(), m.t);
     if (selected && r.year === selected) {
       svg.append('rect').attr('x', x(r.year) - 2).attr('width', x.bandwidth() + 4).attr('y', y(y0) - 2)
         .attr('height', y(0) - y(y0) + 4).attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('rx', 2);
@@ -9852,7 +9882,7 @@ function stackYears(el, rows, { series, fmt, axis, unit, selected, onClick, H = 
 }
 
 // Horizontal stacked bars, one row per item (councils), parts coloured by division; clickable.
-function stackBars(el, items, { selected, onClick, tip, label, fmt }) {
+function stackBars(el, items, { selected, onClick, tip, label, fmt, xMax }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const W = Math.max(320, el.clientWidth || 700);
@@ -9862,7 +9892,7 @@ function stackBars(el, items, { selected, onClick, tip, label, fmt }) {
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', label);
-  const x = d3.scaleLinear([0, d3.max(items, (d) => d.total) || 1], [m.l, W - m.r]);
+  const x = d3.scaleLinear([0, xMax], [m.l, W - m.r]);
   const t = tooltip(holder);
   const maxc = Math.floor(m.l / 6.4);
   items.forEach((d, i) => {
@@ -9946,6 +9976,11 @@ function rowsOf(M, atoms) {
     if (k.length === want.length) rows.push(sec.key); else rows.push(...k);
   }
   return rows.length === SECTORS.length && rows.every((r, i) => r === SECTORS[i].key) ? [ALL] : rows;
+}
+// The fixed y-axes, in TWh: the largest value each chart can show in any year, whatever is chosen.
+function peaks(M) {
+  return M.peaks ??= { all: d3.max(M.years, (y) => d3.sum(FUELS, (f) => rowVal(M, y, ALL, f))), fuel: d3.max(M.years, (y) => d3.max(FUELS, (f) => rowVal(M, y, ALL, f))),
+    total: d3.max(M.years, (y) => rowVal(M, y, ALL, TOTAL)), road: d3.max(M.years, (y) => d3.max(ROAD, (b) => get(M, y, 'Transport', b, TOTAL))) };
 }
 const selVal = (M, y, rows, f) => d3.sum(rows, (r) => rowVal(M, y, r, f));
 const selName = (rows) => (rows.length === 1 ? rowName(rows[0]) : rows.length <= 3 ? rows.map((r) => splitRow(r)[1] || splitRow(r)[0]).join(' + ') : `${rows.length} chosen`);
@@ -10183,7 +10218,8 @@ function renderCell(M, S) {
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', `${name} by fuel${f ? `, ${f} first` : ''}`);
-  const y = d3.scaleLinear([0, P ? 100 : d3.max(sum) || 1], [H - m.b, m.t]).nice();
+  document.getElementById('ct-zoom').parentElement.hidden = P;
+  const y = d3.scaleLinear([0, P ? 100 : zoomed('ct', peaks(M).all, d3.max(sum) || 0)], [H - m.b, m.t]).nice().clamp(true);
   yAxis(svg, y, W, m, P ? (d) => d + '%' : (d) => d3.format(',')(d), P ? '% of its energy' : 'TWh');
   const x = d3.scaleBand(M.years, [m.l, W - m.r]).padding(0.18);
   const every = Math.ceil(M.years.length / Math.max(4, Math.floor((W - m.l) / 46)));
@@ -10215,13 +10251,14 @@ function renderCell(M, S) {
       const v = shown[i][fu];
       if (!(v > 0)) continue;
       const h = y(y0) - y(y0 + v);
-      svg.append('rect').attr('x', x(yr)).attr('width', x.bandwidth()).attr('y', y(y0 + v)).attr('height', Math.max(0.5, h - (h > 2 ? 0.5 : 0)))
+      svg.append('rect').attr('x', x(yr)).attr('width', x.bandwidth()).attr('y', y(y0 + v)).attr('height', h > 0 ? Math.max(0.5, h - (h > 2 ? 0.5 : 0)) : 0)
         .attr('fill', dash.colors[GROUP_OF[fu].c]).attr('fill-opacity', !f || isCh(fu) ? (yr === S.picked ? 1 : 0.85) : (yr === S.picked ? 0.4 : 0.3))
         .style('cursor', 'pointer')
         .on('click', () => (fu === S.cf ? pickYear(yr) : dash.setParams({ cf: fu })))
         .on('pointermove', (ev) => showTip(ev, i, fu)).on('pointerleave', () => { t.hidden = true; });
       y0 += v;
     }
+    if (y0 > y.domain()[1] * 1.0001) cutMark(svg, x(yr), x.bandwidth(), m.t);
     if (yr === S.picked) svg.append('rect').attr('x', x(yr) - 2).attr('width', x.bandwidth() + 4).attr('y', y(y0) - 2)
       .attr('height', y(0) - y(y0) + 4).attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('rx', 2)
       .style('pointer-events', 'none');
@@ -10257,7 +10294,8 @@ function renderOneFuel(M, S) {
     for (const s of SECTORS) o[s.key] = P ? (all ? (raw[s.key] / all) * 100 : 0) : raw[s.key];
     return o;
   });
-  stackYears(el, rows, { series: SECTORS, fmt: P ? p1 : tFmt, axis: P ? (d) => d + '%' : (d) => d3.format(',')(d), unit: P ? '% of the fuel' : 'TWh', selected: S.picked, title: `${f} by sector`, onClick: (r) => pickYear(r.year) });
+  document.getElementById('of-zoom').parentElement.hidden = P;
+  stackYears(el, rows, { yMax: P ? 100 : zoomed('of', peaks(M).total, d3.max(rows, (r) => d3.sum(SECTORS, (s) => r[s.key])) || 0), series: SECTORS, fmt: P ? p1 : tFmt, axis: P ? (d) => d + '%' : (d) => d3.format(',')(d), unit: P ? '% of the fuel' : 'TWh', selected: S.picked, title: `${f} by sector`, onClick: (r) => pickYear(r.year) });
   const tot = (y) => rowVal(M, y, ALL, f);
   const Y = tot(S.year);
   setText('oft-name', f); setText('oft-year', S.year); setText('oft-year2', S.year); setText('oft-v', t2(Y));
@@ -10415,6 +10453,7 @@ function renderRoad(M, S) {
   if (!items.length) { empty(el, `No road transport figures for ${y}.`); return; }
   if (!P) items.sort((a, b) => b.raw - a.raw);
   stackBars(el, items, {
+    xMax: P ? 100 : peaks(M).road,
     selected: S.row && S.row.startsWith('Transport|') ? splitRow(S.row)[1] : null, label: `Road transport by vehicle and fuel, ${y}`, fmt: P ? p1 : tFmt,
     onClick: (d) => { setRow(`Transport|${d.key}`); scrollTo('sector-fuel-trend'); },
     tip: (t, d) => {
@@ -10441,7 +10480,7 @@ function renderRoad(M, S) {
 // Vertical columns, one group per item: d.vals holds one value per year (oldest first), drawn side by side in the
 // item's colour, the chosen year solid and the others lighter, the earliest lightest. One year: one column each,
 // value on top; several: the change from the first year with data to the last above each group.
-function cols(el, items, { label, years, current, selected = null, onClick = null }) {
+function cols(el, items, { label, years, current, domain, selected = null, onClick = null }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const W = Math.max(320, el.clientWidth || 700);
@@ -10459,7 +10498,7 @@ function cols(el, items, { label, years, current, selected = null, onClick = nul
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', label);
   const all = items.flatMap((d) => d.vals);
-  const y = d3.scaleLinear([Math.min(0, d3.min(all)), d3.max(all) || 1], [H - m.b, m.t]).nice();
+  const y = d3.scaleLinear(domain, [H - m.b, m.t]).nice().clamp(true), cap = y.domain();
   yAxis(svg, y, W, m, (v) => d3.format(',')(v), 'TWh');
   const x = d3.scaleBand(items.map((d) => d.label), [m.l, Math.min(W - m.r, m.l + items.length * (multi ? 30 + 16 * years.length : 80))]).padding(0.22);
   const t = tooltip(holder);
@@ -10471,6 +10510,7 @@ function cols(el, items, { label, years, current, selected = null, onClick = nul
         .attr('rx', 2).attr('fill', d.color).attr('opacity', shade(i) * (selected && d.label !== selected ? 0.55 : 1));
     });
     if (d.label === selected) { const hi = y(Math.max(0, d3.max(d.vals))), lo = y(Math.min(0, d3.min(d.vals))); svg.append('rect').attr('x', x(d.label) - 3).attr('width', x.bandwidth() + 6).attr('y', hi - 3).attr('height', lo - hi + 6).attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('rx', 3).style('pointer-events', 'none'); }
+    d.vals.forEach((v, i) => { if (v > cap[1]) cutMark(svg, xi(years[i]), xi.bandwidth(), m.t); else if (v < cap[0]) cutMark(svg, xi(years[i]), xi.bandwidth(), H - m.b - 25); });
     const cx = x(d.label) + x.bandwidth() / 2, top = y(Math.max(0, d3.max(d.vals)));
     let lab = '';
     if (!multi) lab = x.bandwidth() >= 34 ? t2(d.vals[0]) : '';
@@ -10519,7 +10559,7 @@ function renderSectorFuels(M, S) {
   });
   const el = document.getElementById('sf-plot');
   if (!items.length) { el.textContent = ''; el.classList.remove('dash-skeleton'); el.append(`Nothing used by ${name} in ${multi ? span : y}.`); }
-  else cols(el, items, { label: `Fuels used by ${name}, ${multi ? span : y}`, years: yrs, current: y, selected: S.cf && !/^g:/.test(S.cf) ? S.cf : null,
+  else cols(el, items, { label: `Fuels used by ${name}, ${multi ? span : y}`, years: yrs, current: y, domain: [0, zoomed('sf', peaks(M).fuel, d3.max(items, (d) => d3.max(d.vals)) || 0)], selected: S.cf && !/^g:/.test(S.cf) ? S.cf : null,
     onClick: (d) => dash.setParams({ cf: d.label === S.cf ? NO_FUEL : d.label }) });
   const top = items[0];
   setText('sft-year', y); setText('sft-year2', y);
@@ -10591,7 +10631,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here. Data: fuel_use.csv. Built 2026-12-31.</p>
+<p class="sa-foot">Source: SEAI, SEI06 Fuel Consumption (ktoe) (https://data.cso.ie/table/SEI06), final energy consumption by sector, sub-sector and fuel, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and sum rows left out here. Data: fuel_use.csv. Built 2027-01-02.</p>
 </div>
 </body>
 </html>
