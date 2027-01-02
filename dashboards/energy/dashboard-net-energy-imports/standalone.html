@@ -1005,6 +1005,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <li>Each oil product's net imports in the chosen year, TWh.</li>
       <li><b>Crude oil</b>: goes to Ireland's one refinery, at Whitegate; the rest are finished fuels.</li>
       <li><b>Bars to the left</b>: net exports, mostly fuel oil from the refinery.</li>
+      <li><b>Scale</b>: the same in every year, so years can be compared.</li>
     </ul>
     <p class="note gs-src-line">Sources: <a href="#net_imports">net_imports</a> (<a class="gs-dl" data-id="net_imports" href="net_imports.csv" download title="Download net_imports.csv">download CSV</a>), cut from <a href="#src-SEI03">SEI03</a></p>
       </div>
@@ -1367,18 +1368,17 @@ function lineChart(el, years, series, { fmt, axis, unit = 'TWh', selected, onCli
 }
 
 // Horizontal bars from a zero line: net imports to the right, net exports to the left. items: { key, v, prev }.
-function divBars(el, items, { title, share }) {
+function divBars(el, items, { title, share, domain }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const W = Math.max(320, el.clientWidth || 700);
   const narrow = W < 640;
-  const hasNeg = items.some((d) => d.v < 0);
+  const [lo, hi] = domain, hasNeg = lo < 0;  // the same scale every year
   const rowH = 26, m = { t: 4, r: 80, b: 4, l: narrow ? 120 : 160 };
   const H = m.t + m.b + items.length * rowH;
   const holder = document.createElement('div'); holder.style.position = 'relative'; el.appendChild(holder);
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', title);
-  const lo = Math.min(0, d3.min(items, (d) => d.v)), hi = Math.max(0, d3.max(items, (d) => d.v)) || 1;
   const x = d3.scaleLinear([lo, hi], [m.l + (hasNeg ? 80 : 0), W - m.r]);
   svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).attr('stroke', 'var(--cds-chart-axis)');
   const t = tooltip(holder);
@@ -1482,7 +1482,7 @@ function renderOilProducts(M, S) {
   const imp = d3.sum(items, (d) => Math.max(0, d.v));
   const exps = items.filter((d) => d.v < 0);
   legend(document.getElementById('op-legend'), [{ name: 'Net import', c: IMP }, ...(exps.length ? [{ name: 'Net export', c: EXP }] : [])]);
-  divBars(document.getElementById('op-plot'), items, { title: `Oil products, ${y}`, share: imp });
+  divBars(document.getElementById('op-plot'), items, { title: `Oil products, ${y}`, share: imp, domain: d3.extent([0, ...M.years.flatMap((yy) => M.F(yy).filter((r) => r.g === 'Oil').map((r) => r.v))]) });
   setText('opt-year', y); setText('opt-year2', y);
   if (items.length) { setText('opt-top', t2(items[0].v)); setText('opt-name', items[0].key); setText('opt-share', pct(items[0].v, imp)); }
   setText('opt-exp', t2(-d3.sum(exps, (d) => d.v)));
@@ -1577,7 +1577,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI03 Net Energy Imports (https://data.cso.ie/table/SEI03), net imports by fuel, and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), primary energy supply, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the share imported worked out here. Data: net_imports.csv, primary_supply.csv. Built 2026-12-31.</p>
+<p class="sa-foot">Source: SEAI, SEI03 Net Energy Imports (https://data.cso.ie/table/SEI03), net imports by fuel, and SEI05 Gross Energy Consumption (https://data.cso.ie/table/SEI05), primary energy supply, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and the share imported worked out here. Data: net_imports.csv, primary_supply.csv. Built 2027-01-02.</p>
 </div>
 </body>
 </html>
