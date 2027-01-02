@@ -878,6 +878,7 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
 .gs-head .note b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-head .note a { color: inherit; }
 .gs-pick select { font: inherit; color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 2px var(--cds-pad-xs); }
+.gs-pick select.gs-zoomed { border-color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .gs-detail-h { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); }
 .gs-table tr.grp td { font-weight: var(--cds-font-weight-medium); }
 .gs-table td.ind { padding-left: 1.4em; }
@@ -937,11 +938,13 @@ table.gs-src-table { width: 100%; border-collapse: collapse; font-size: var(--cd
       <label class="gs-pick">Years <select id="yd-years" aria-label="Years shown">
         <option value="">One year</option><option value="b3">3 years before</option><option value="c3">3 years either side</option>
         <option value="b5">5 years before</option><option value="c5">5 years either side</option></select></label>
+      <label class="gs-pick">Y-axis <select id="yd-zoom" aria-label="Y-axis scale" title="Filters never change the scale; choose a smaller one to see small values"></select></label>
       <button type="button" class="gs-expand" id="yd-expand" aria-haspopup="dialog" aria-controls="yd-modal" title="Open the chart in a larger window">⤢ Expand</button>
     </div>
     <ul class="note gs-points">
       <li>Each fuel used to make electricity in the chosen year, TWh, largest first, coloured by fuel group.</li>
       <li><b>Table</b>: every fuel group and its fuels, with shares and the change on the year before.</li>
+      <li><b>Y-axis</b>: stays the same whatever you choose, so charts can be compared. To see small values, choose a smaller scale or <b>Fit to this view</b>; it then stays there until you change it.</li>
       <li><b>Years</b>: 3 or 5 years before or around the chosen one, side by side, older years lighter, with the change over the span above each fuel. The table gets a column for each year.</li>
       <li><b>⤢ Expand</b>: opens the chart in a larger window.</li>
     </ul>
@@ -1156,6 +1159,26 @@ function xYears(svg, years, x, W, H, m) {
     .attr('x', (d) => x(d)).attr('y', H - 6).attr('text-anchor', 'middle')
     .attr('font-size', 'var(--cds-font-size-caption)').attr('fill', 'var(--color-fg-muted)').text((d) => d);
 }
+// The reader's own y-axis scale for a card. It starts at the full, fixed scale and only this menu changes it, never a
+// filter. "Fit to this view" picks the smallest step that holds what is showing now, and then stays there too.
+// full: the largest value the chart can ever show; max: the largest showing now. Each unit (tag) keeps its own choice.
+function zoomed(id, full, max, unit = 'TWh', tag = '') {
+  const key = 'z' + id + tag, sel = document.getElementById(id + '-zoom');
+  const steps = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1].filter((v) => v < full * 0.95 && v >= full / 500 && (unit !== '%' || v >= 1));
+  const cur = steps.find((v) => String(v) === (dash.params() || {})[key]);
+  const fit = [...steps].reverse().find((v) => v >= max) ?? '';
+  sel.replaceChildren(...['', 'fit', ...steps].map((v) => new Option(v === '' ? 'Full scale' : v === 'fit' ? 'Fit to this view' : `0 to ${d3.format(',')(v)}${unit === '%' ? '%' : ' ' + unit}`, v)));
+  sel.value = cur ? String(cur) : '';
+  sel.classList.toggle('gs-zoomed', !!cur);
+  sel.onchange = () => dash.setParams({ [key]: String(sel.value === 'fit' ? fit : sel.value) });
+  return cur || full;
+}
+// A gap across a column that goes higher (or lower) than the chosen scale, and the note beside the unit that explains it.
+function cutNote(svg, text) { const u = svg.select('.gs-yunit'); if (!u.attr('data-cut')) u.attr('data-cut', 1).text(u.text() + ' · ' + text); }
+function cutMark(svg, x, w, top) {
+  svg.append('path').attr('class', 'gs-cut').attr('d', `M${x - 1},${top + 13}L${x + w + 1},${top + 8}v4L${x - 1},${top + 17}Z`).attr('fill', 'var(--color-panel)').style('pointer-events', 'none');
+  cutNote(svg, 'a gap marks a column that goes higher');
+}
 function tooltip(el) {
   const tip = document.createElement('div');
   tip.className = 'gs-tip';
@@ -1302,7 +1325,7 @@ function lineYears(el, years, series, { fmt, axis, unit, selected, onClick, titl
 // Vertical columns, one group per item: d.vals holds one value per year (oldest first), drawn side by side in the
 // item's colour, the chosen year solid and the others lighter, the earliest lightest. One year: one column each,
 // value on top; several: the change from the first year with data to the last above each group.
-function cols(el, items, { label, years, current }) {
+function cols(el, items, { label, years, current, domain }) {
   el.textContent = '';
   el.classList.remove('dash-skeleton');
   const W = Math.max(320, el.clientWidth || 700);
@@ -1320,7 +1343,7 @@ function cols(el, items, { label, years, current }) {
   const svg = d3.select(holder).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('font-family', 'var(--font-anthropic-sans)').attr('role', 'img').attr('aria-label', label);
   const all = items.flatMap((d) => d.vals);
-  const y = d3.scaleLinear([Math.min(0, d3.min(all)), d3.max(all) || 1], [H - m.b, m.t]).nice();
+  const y = d3.scaleLinear(domain, [H - m.b, m.t]).nice().clamp(true), cap = y.domain();
   yAxis(svg, y, W, m, (v) => d3.format(',')(v), 'TWh');
   const x = d3.scaleBand(items.map((d) => d.label), [m.l, Math.min(W - m.r, m.l + items.length * (multi ? 30 + 16 * years.length : 80))]).padding(0.22);
   const t = tooltip(holder);
@@ -1331,6 +1354,7 @@ function cols(el, items, { label, years, current }) {
       svg.append('rect').attr('x', xi(years[i])).attr('width', xi.bandwidth()).attr('y', y(Math.max(0, v))).attr('height', Math.max(0.5, Math.abs(y(v) - y(0))))
         .attr('rx', 2).attr('fill', d.color).attr('opacity', shade(i));
     });
+    d.vals.forEach((v, i) => { if (v > cap[1]) cutMark(svg, xi(years[i]), xi.bandwidth(), m.t); else if (v < cap[0]) cutMark(svg, xi(years[i]), xi.bandwidth(), H - m.b - 25); });
     const cx = x(d.label) + x.bandwidth() / 2, top = y(Math.max(0, d3.max(d.vals)));
     let lab = '';
     if (!multi) lab = x.bandwidth() >= 34 ? t2(d.vals[0]) : '';
@@ -1358,7 +1382,9 @@ function model(data) {
     else o.fuel[r.fuel] = v;
   }
   const years = [...by.keys()].sort();
-  MODEL = { by, years, latest: years[years.length - 1] };
+  // The y-axis of Fuels in detail is fixed at the largest and smallest fuel of any year, so years can be compared.
+  const every = [...by.values()].flatMap((o) => Object.values(o.fuel));
+  MODEL = { by, years, latest: years[years.length - 1], yMax: d3.max(every), yMin: Math.min(0, d3.min(every)) };
   MODEL_SRC = data;
   return MODEL;
 }
@@ -1485,7 +1511,8 @@ function renderDetail(M, S) {
       } else if (po) tipRow(t, null, `Change on ${p}`, po.fuel[f] > 0 && v > 0 ? chg(v, po.fuel[f]) : `${tFmt(po.fuel[f] || 0)} in ${p}`);
     } };
   });
-  cols(document.getElementById('yd-plot'), items, { label: `Fuels used to make electricity, ${multi ? span : y}`, years: yrs, current: y });
+  const yTop = zoomed('yd', M.yMax, d3.max(items, (d) => d3.max(d.vals, Math.abs)));
+  cols(document.getElementById('yd-plot'), items, { label: `Fuels used to make electricity, ${multi ? span : y}`, years: yrs, current: y, domain: [Math.max(M.yMin, -yTop), yTop] });
   // Table: every group (SEAI's own totals) with its fuels, largest group first.
   const tb = document.getElementById('yd-table');
   tb.textContent = '';
@@ -1565,7 +1592,7 @@ new ResizeObserver(() => {
 dash.onData(render);
 </script>
 
-<p class="sa-foot">Source: SEAI, SEI04 Fuels Used in Electricity Production (https://data.cso.ie/table/SEI04), fuel inputs and net electricity imports, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and shares worked out here. Data: electricity_fuels.csv. Built 2026-12-31.</p>
+<p class="sa-foot">Source: SEAI, SEI04 Fuels Used in Electricity Production (https://data.cso.ie/table/SEI04), fuel inputs and net electricity imports, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and shares worked out here. Data: electricity_fuels.csv. Built 2027-01-02.</p>
 </div>
 </body>
 </html>

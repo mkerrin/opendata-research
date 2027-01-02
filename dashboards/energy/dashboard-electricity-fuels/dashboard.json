@@ -2,8 +2,8 @@
   "title": "Fuels used to make Ireland's electricity",
   "summary": "The fuels that go into making Ireland's electricity each year from 1990, with net electricity imports as their own series: all of it by fuel group, as TWh or each year's percentage of the total, with net exports shown below the zero line; the chosen year's fuels in detail, as columns and a table with each fuel's share and change on the year before, or with the 3 or 5 years before or around it side by side; the phase-out of coal, peat and oil; and renewables by kind, including the recent rise of solar PV. Clicking a year in any chart chooses it for the rest; clicking it again unselects it. The figures are energy going into power stations, not electricity generated.",
   "artifact_url": null,
-  "page_version": 3,
-  "saved_at": "2026-12-31",
+  "page_version": 4,
+  "saved_at": "2027-01-02",
   "attribution": "Source: SEAI, SEI04 Fuels Used in Electricity Production (https://data.cso.ie/table/SEI04), fuel inputs and net electricity imports, 1990-2025, ktoe shown as TWh. Licence: CC BY 4.0; units converted and shares worked out here.",
   "datasets": {
     "electricity_fuels": {
@@ -21,8 +21,8 @@
     "repo": "mkerrin/opendata-research",
     "branch": "public",
     "path": "dashboards/energy/dashboard-electricity-fuels/",
-    "published_at": "2026-12-31",
-    "page_version": 3,
+    "published_at": "2027-01-02",
+    "page_version": 4,
     "topic_title": "Energy",
     "sections": [
       {
